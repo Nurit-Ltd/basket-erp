@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    /*  Font family */
+  --font-archivo: "Archivo", sans-serif;
+  /* Colors */
+  --color-purple-900: #352680; /* Purple-900 */
+  --color-purple-700: #6E5DC6; /* Purple-700 */
+  --color-purple-300: #B8ACF6; /* Purple-300 */
+  --color-neutral-1100: #091E42; /* Neutral-1100 */
+  --color-neutral-500: #7D8BA2; /* Neutral-500 */
+  --color-neutral-700: #5B6B86; /* Neutral-700 */
+  --color-teal-600: #2898BD; /* Teal-600 */
+  --color-red-800: #AE0336; /* Red-800 */
+  --color-green-800: #216E4E; /* Green-800 */
+  --color-neutral-300: #091E42; /* Neutral-300 */
+
+}
+
+
+
