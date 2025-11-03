@@ -1,0 +1,102 @@
+import {
+  SidebarHome,
+  SidebarInventory,
+  SidebarSales,
+  SidebarPurchase,
+  SidebarFinance,
+  SidebarUserManagement,
+  SidebarCRM,
+  SidebarReports,
+} from "@/components/shared/svg";
+
+export const modules = [
+  { id: "Home", icon: SidebarHome },
+  { id: "Inventory", icon: SidebarInventory },
+  { id: "Sales", icon: SidebarSales },
+  { id: "Purchase", icon: SidebarPurchase },
+  { id: "Finance", icon: SidebarFinance },
+  { id: "User Management", icon: SidebarUserManagement },
+  { id: "CRM", icon: SidebarCRM },
+  { id: "Reports", icon: SidebarReports },
+];
+
+export const moduleTitles = {
+  Home: "Home",
+  Inventory: "Inventory",
+  Sales: "Sales",
+  Purchase: "Purchase",
+  Finance: "Finance",
+  "User Management": "User Management",
+  CRM: "CRM",
+  Reports: "Reports",
+};
+
+export const moduleDescriptions = {
+  Home: "View key insights and manage your ERP from one place.",
+  Inventory: "Manage your inventory and stock levels.",
+  Sales: "Track sales, manage customers, and boost your revenue.",
+  Purchase: "Handle purchase orders and suppliers.",
+  Finance: "Manage your finances easily with clear accounting tools.",
+  "User Management": "Manage users and permissions.",
+  CRM: "Customer relationship management.",
+  Reports: "View reports and analytics.",
+};
+
+export const moduleMenus = {
+  Home: [
+    { id: "Dashboard", name: "Dashboard", type: "menu" },
+    { id: "Updates", name: "Updates", type: "menu" },
+    { id: "Get Basket Support", name: "Get Basket Support", type: "menu" },
+  ],
+  Sales: [
+    { id: "Overview", name: "Overview", type: "menu" },
+    { type: "divider" },
+    { id: "Quotations", name: "Quotations", type: "menu" },
+    { id: "Sales Order", name: "Sales Order", type: "menu" },
+    { id: "Invoices", name: "Invoices", type: "menu" },
+    { id: "POS", name: "Point of Sale (POS)", type: "menu" },
+    { id: "Shipping", name: "Shipping", type: "menu" },
+    { id: "Payments", name: "Payments", type: "menu" },
+    { type: "divider" },
+    { id: "Sales Return", name: "Sales Return", type: "menu" },
+    { id: "Credit Notes", name: "Credit Notes", type: "menu" },
+    { type: "divider" },
+    { id: "Subscriptions", name: "Subscriptions", type: "menu", locked: true },
+    { id: "Rentals", name: "Rentals", type: "menu", locked: true },
+    { type: "divider" },
+    { id: "Products & Services", name: "Products & Services", type: "menu" },
+    { id: "Customers", name: "Customers", type: "menu" },
+    { id: "Sales Team", name: "Sales Team", type: "menu" },
+    { type: "divider" },
+    { id: "Reports", name: "Reports", type: "menu" },
+    { id: "Configuration", name: "Configuration", type: "menu", locked: true },
+  ],
+  Finance: [
+    { id: "Overview", name: "Overview - ACC", type: "menu" },
+    {
+      id: "Sales",
+      name: "Sales",
+      type: "parent",
+      children: [
+        { id: "Invoices", name: "Invoices", type: "submenu" },
+        { id: "Customer Payments", name: "Customer Payments", type: "submenu" },
+        { id: "Customer List", name: "Customer List", type: "submenu" },
+        { id: "Recurring Invoices", name: "Recurring Invoices", type: "submenu", locked: true },
+        { id: "Customer Deposits", name: "Customer Deposits", type: "submenu", locked: true },
+        { id: "Credit Notes & Refunds", name: "Credit Notes & Refunds", type: "submenu", locked: true },
+      ],
+    },
+    { id: "Purchases", name: "Purchases", type: "parent", children: [] },
+    { id: "Expenses", name: "Expenses", type: "parent", children: [] },
+    { id: "Core Accounting", name: "Core Accounting", type: "parent", children: [] },
+    { id: "Banking & Cash", name: "Banking & Cash", type: "parent", children: [] },
+    { id: "Reports", name: "Reports", type: "parent", children: [] },
+    { id: "Settings", name: "Settings - ACC", type: "parent", children: [] },
+    { id: "Taxes", name: "Taxes", type: "menu", locked: true },
+    { id: "Assets Management", name: "Assets Management", type: "menu", locked: true },
+    { id: "Payroll & People", name: "Payroll & People", type: "menu", locked: true },
+    { id: "Projects & Jobs", name: "Projects & Jobs", type: "menu", locked: true },
+    { id: "Budgeting & Forecasting", name: "Budgeting & Forecasting", type: "menu", locked: true },
+    { id: "Integrations", name: "Integrations", type: "menu", locked: true },
+  ],
+};

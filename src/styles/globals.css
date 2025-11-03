@@ -12,6 +12,7 @@
   --color-purple-300: #B8ACF6; /* Purple-300 */
   --color-neutral-1100: #091E42; /* Neutral-1100 */
   --color-neutral-500: #7D8BA2; /* Neutral-500 */
+  --color-neutral-200: #091E42; /* Neutral-200 */
   --color-neutral-700: #5B6B86; /* Neutral-700 */
   --color-teal-600: #2898BD; /* Teal-600 */
   --color-red-800: #AE0336; /* Red-800 */
@@ -20,5 +21,35 @@
 
 }
 
+.sidebar-search-input {
+  color: rgba(255, 255, 255, 0.16);
+}
 
+.sidebar-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.sidebar-search-input:focus {
+  color: rgba(255, 255, 255, 1);
+}
+
+.sidebar-search-input:focus::placeholder {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+
+/* Hide scrollbar for Chrome, Safari and Edge */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for Firefox */
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+/* Hide scrollbar for IE, Edge (old) */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+}
 
