@@ -1,0 +1,79 @@
+'use client'
+
+import React, { useState } from 'react'
+import Image from 'next/image'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { FilterIcon } from '@/components/shared/svg'
+
+const InvoicesTopStats = () => {
+  const [selectedTimeFilter, setSelectedTimeFilter] = useState('All Time')
+  const timeFilters = ['All Time', 'This Week', 'This Month', 'This Year', 'Custom']
+
+  return (
+    <div className="bg-white rounded-2xl py-4 px-4">
+      {/* Time Filter Tabs */}
+      <div className="flex items-center gap-0.5 bg-[rgba(9,30,66,0.03)] rounded-md p-0.5 w-fit ">
+        {timeFilters.map((filter) => (
+          <Button
+            key={filter}
+            onClick={() => setSelectedTimeFilter(filter)}
+            className={cn(
+              'px-2 h-6.5 rounded cursor-pointer text-xs font-semibold font-archivo transition-colors',
+              selectedTimeFilter === filter ? 'bg-white text-neutral-1100' : 'text-neutral-700'
+            )}
+          >
+            {filter}
+          </Button>
+        ))}
+      </div>
+
+      {/* Stats Cards */}
+      <div className="flex items-center px-4 justify-between mb-2">
+        <div className="flex flex-col gap-2">
+          <span className="text-sm font-normal font-archivo text-neutral-1100">Total Sales</span>
+          <span className="text-2xl font-light text-neutral-1100">$ 38,850</span>
+        </div>
+
+        <div className="flex border-neutral-100 border-l flex-col gap-2 pl-3">
+          <span className="text-sm font-normal text-neutral-1100">Total Outstanding</span>
+          <span className="text-2xl font-light text-neutral-1100">$ 23,500</span>
+        </div>
+
+        <div className="flex border-neutral-100 border-l flex-col gap-2 pl-3">
+          <span className="text-sm font-normal text-neutral-1100">Total Overdue</span>
+          <span className="text-2xl font-light text-neutral-1100">$ 7,100</span>
+        </div>
+
+        <div className="flex border-neutral-100 border-l flex-col gap-2 pl-3">
+          <span className="text-sm font-normal text-neutral-1100">Total Paid</span>
+          <span className="text-2xl font-light text-neutral-1100">$ 15,350</span>
+        </div>
+
+        <div className="flex border-neutral-100 border-l flex-col gap-2 pl-3">
+          <span className="text-sm font-normal text-neutral-1100">Invoices Created</span>
+          <span className="text-2xl font-light text-neutral-1100">21</span>
+        </div>
+
+        <div>
+          <Image src={'/invoices/sales-revenue-forecast.png'} alt="Sales Revenue" width={320} height={128} />
+        </div>
+      </div>
+
+      {/* Filter Button */}
+      <div className="flex items-center gap-2 -mb-2 px-3 py-3 border-t border-neutral-100">
+        <Button
+          variant="outline"
+          className="h-8 px-3 cursor-pointer border-purple-600 text-purple-700 text-sm font-semibold hover:bg-transparent"
+        >
+          <FilterIcon className="w-4 h-4" />
+          Add Filter
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+export default InvoicesTopStats
+
+

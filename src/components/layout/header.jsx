@@ -16,16 +16,16 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 
 const Header = () => {
   return (
-    <header className="w-full p-4 flex justify-center xl:justify-end font-archivo">
-      <div className="flex flex-wrap md:flex-nowrap items-center gap-3 px-4 md:px-6 py-3 bg-gray-100 rounded-full max-w-full md:max-w-fit">
+    <header className=" p-4 flex  bg-none justify-center xl:justify-end font-archivo">
+      <div className="flex flex-wrap md:flex-nowrap items-center gap-3 px-4 md:px-6 py-3 bg-white/70 backdrop-blur-md border border-white/20 shadow-sm rounded-full max-w-full md:max-w-fit">
         
         {/* Settings Button */}
-        <Button className="flex items-center justify-center p-2 text-gray-800 hover:bg-gray-200 rounded-lg transition">
+        <Button className="flex items-center justify-center p-2 text-gray-800 hover:bg-white/60 rounded-lg transition">
           <SettingsIcon size={24} className="text-neutral-1100" strokeWidth={1.5} />
         </Button>
 
      
-        <Button className="flex items-center justify-center p-2 text-gray-800 hover:bg-gray-200 rounded-lg transition">
+        <Button className="flex items-center justify-center p-2 text-gray-800 hover:bg-white/60 rounded-lg transition">
           <BellIcon size={24} className="text-neutral-1100" strokeWidth={1.5} />
         </Button>
 
@@ -34,7 +34,7 @@ const Header = () => {
         
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <div className="hidden md:flex items-center gap-2 px-3 py-1 cursor-pointer hover:bg-gray-200 rounded-lg transition">
+            <div className="hidden md:flex items-center gap-2 px-3 py-1 cursor-pointer hover:bg-white/60 rounded-lg transition">
               <div className="flex items-center justify-center w-8 h-8 bg-teal-100 rounded-full">
                 <span className="text-base font-semibold text-teal-600">A</span>
               </div>
@@ -46,7 +46,7 @@ const Header = () => {
               </div>
             </div>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 border-none">
+          <DropdownMenuContent className="w-56 bg-white border-none">
             <DropdownMenuLabel>Account</DropdownMenuLabel>
             <DropdownMenuItem>Profile</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
@@ -75,7 +75,7 @@ const Header = () => {
               </div>
             </div>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 border-none mt-2">
+          <DropdownMenuContent className="w-56 bg-white border-none mt-2">
             <DropdownMenuLabel>Account</DropdownMenuLabel>
             <DropdownMenuItem>Profile</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>

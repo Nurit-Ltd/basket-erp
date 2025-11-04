@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   SidebarChevronDown,
   SideBarLockIcon,
@@ -16,9 +18,11 @@ import {
   moduleTitles,
   moduleDescriptions,
   moduleMenus,
+  getMenuHref,
 } from "@/data/nav-item-data";
 
 const Sidebar = () => {
+  const pathname = usePathname();
   const [activeModule, setActiveModule] = useState("Home");
   const [activeMenu, setActiveMenu] = useState(null);
   const [expandedMenus, setExpandedMenus] = useState({});
@@ -27,11 +31,30 @@ const Sidebar = () => {
     setExpandedMenus((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  // Set active module based on current pathname
+  useEffect(() => {
+    if (pathname?.startsWith("/sales")) {
+      setActiveModule("Sales");
+    } else if (pathname?.startsWith("/inventory")) {
+      setActiveModule("Inventory");
+    } else if (pathname?.startsWith("/purchase")) {
+      setActiveModule("Purchase");
+    } else if (pathname?.startsWith("/finance")) {
+      setActiveModule("Finance");
+    } else if (pathname?.startsWith("/user-management")) {
+      setActiveModule("User Management");
+    } else if (pathname?.startsWith("/crm")) {
+      setActiveModule("CRM");
+    } else if (pathname?.startsWith("/reports")) {
+      setActiveModule("Reports");
+    } else {
+      setActiveModule("Home");
+    }
+  }, [pathname]);
+
   useEffect(() => {
     if (activeModule === "Finance") {
       setExpandedMenus((prev) => ({ ...prev, Sales: true }));
-    } else {
-      setExpandedMenus({});
     }
   }, [activeModule]);
 
@@ -158,40 +181,47 @@ const Sidebar = () => {
 
                       {isExpanded && item.children?.length > 0 && (
                         <div className="pl-2">
-                          {item.children.map((sub, subIndex) => (
-                            <Button
-                              key={`sub-${sub.id}-${subIndex}`}
-                              onClick={() =>
-                                !sub.locked && setActiveMenu(sub.id)
-                              }
-                              disabled={sub.locked}
-                              className={`
-                               relative flex  items-center h-8 pl-4 gap-2 rounded-lg w-full
-                               ${sub.locked ? "opacity-60 cursor-not-allowed" : ""}
-                               ${
-                               activeMenu === sub.id
-                                ? "bg-transparent"
-                                : "hover:pl-6 hover:bg-white/5 transition-all duration-300"
-                                 }
-                                `}
-                            >
-                              <span
-                                className={`flex-1  text-sm text-left ${
-                                  sub.locked ? "text-purple-300" : "text-white"
-                                }`}
+                          {item.children.map((sub, subIndex) => {
+                            const href = getMenuHref(activeModule, sub.id);
+                            const isActive = pathname === href;
+                            
+                            return (
+                              <Link
+                                key={`sub-${sub.id}-${subIndex}`}
+                                href={href}
+                                onClick={() => !sub.locked && setActiveMenu(sub.id)}
                               >
-                                {sub.name}
-                              </span>
+                                <Button
+                                  disabled={sub.locked}
+                                  className={`
+                                   relative flex  items-center h-8 pl-4 gap-2 rounded-lg w-full
+                                   ${sub.locked ? "opacity-60 cursor-not-allowed" : ""}
+                                   ${
+                                   isActive
+                                    ? "bg-transparent"
+                                    : "hover:pl-6 hover:bg-white/5 transition-all duration-300"
+                                     }
+                                    `}
+                                >
+                                  <span
+                                    className={`flex-1  text-sm text-left ${
+                                      sub.locked ? "text-purple-300" : "text-white"
+                                    }`}
+                                  >
+                                    {sub.name}
+                                  </span>
 
-                              {/* Active line after text */}
-                              {activeMenu === sub.id && (
-                                <span className=" w-[80%] h-px bg-purple-300 rounded-full -ml-2 translate-x-4"></span>
-                              )}
+                                  {/* Active line after text */}
+                                  {isActive && !sub.locked && (
+                                    <span className=" w-[80%] h-px bg-purple-300 rounded-full -ml-2 translate-x-4"></span>
+                                  )}
 
-                              {/* Lock icon */}
-                              {sub.locked && <SideBarLockIcon size={12} />}
-                            </Button>
-                          ))}
+                                  {/* Lock icon */}
+                                  {sub.locked && <SideBarLockIcon size={12} />}
+                                </Button>
+                              </Link>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
@@ -199,36 +229,43 @@ const Sidebar = () => {
                 }
 
                 if (item.type === "menu") {
+                  const href = getMenuHref(activeModule, item.id);
+                  const isActive = pathname === href;
+                  
                   return (
-                    <Button
+                    <Link
                       key={`menu-${item.id}-${index}`}
+                      href={href}
                       onClick={() => !item.locked && setActiveMenu(item.id)}
-                      disabled={item.locked}
-                      className={`
-                      flex items-center h-8 pl-2 gap-2 rounded-lg w-full
-                       ${item.locked ? "opacity-60 cursor-not-allowed" : ""}
-                        ${
-                        activeMenu === item.id
-                        ? "bg-transparent"
-                        : "hover:pl-4 hover:bg-neutral-100/4 transition-all duration-300"
-                         }
-                        `}
                     >
-                      <span
-                        className={`flex-1 text-sm font-medium cursor-pointer text-left ${
-                          item.locked ? "text-purple-300" : "text-white"
-                        }`}
+                      <Button
+                        disabled={item.locked}
+                        className={`
+                        flex items-center  h-8 pl-2 gap-2 rounded-lg w-full
+                         ${item.locked ? "cursor-not-allowed" : ""}
+                          ${
+                          isActive
+                          ? "bg-transparent"
+                          : "hover:pl-4 hover:bg-neutral-100/4 transition-all duration-300"
+                           }
+                          `}
                       >
-                        {item.name}
-                      </span>
+                        <span
+                          className={`flex-1 text-sm font-medium cursor-pointer text-left ${
+                            item.locked ? "text-purple-300" : "text-white"
+                          }`}
+                        >
+                          {item.name}
+                        </span>
 
-                      {/* Right after text: active line */}
-                      {activeMenu === item.id && (
-                        <span className="-ml-2 translate-x-4 bg-purple-300 rounded-full w-full h-px"></span>
-                      )}
+                        {/* Right after text: active line */}
+                        {isActive && !item.locked && (
+                          <span className="-ml-2 translate-x-4 bg-purple-300 rounded-full w-full h-px"></span>
+                        )}
 
-                      {item.locked && <SideBarLockIcon size={12} />}
-                    </Button>
+                        {item.locked && <SideBarLockIcon size={12} />}
+                      </Button>
+                    </Link>
                   );
                 }
 

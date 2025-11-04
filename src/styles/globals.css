@@ -8,10 +8,15 @@
   --font-archivo: "Archivo", sans-serif;
   /* Colors */
   --color-purple-900: #352680; /* Purple-900 */
+  --color-purple-600: #8270DB; /* Purple-600 */
   --color-purple-700: #6E5DC6; /* Purple-700 */
+  --color-purple-800: #5E4DB2; /* Purple-800 */
   --color-purple-300: #B8ACF6; /* Purple-300 */
   --color-neutral-1100: #091E42; /* Neutral-1100 */
+  --color-neutral-400: #091E42; /* Neutral-400 */
   --color-neutral-500: #7D8BA2; /* Neutral-500 */
+  --color-neutral-100: #F5F7FA; /* Neutral-100 */
+  --color-neutral-150: #091E4208; /* Neutral-100/3 */
   --color-neutral-200: #091E42; /* Neutral-200 */
   --color-neutral-700: #5B6B86; /* Neutral-700 */
   --color-teal-600: #2898BD; /* Teal-600 */
