@@ -59,7 +59,7 @@ const Sidebar = () => {
   }, [activeModule]);
 
   return (
-    <div className="fixed top-6 left-0 min-h-screen  w-73 hidden xl:flex flex-col text-white font-archivo">
+    <div className="fixed top-6 left-0 max-h-screen  w-73 hidden xl:flex flex-col text-white font-archivo">
       <div className="w-9 h-9 relative -top-2 left-0 ml-2 flex items-center justify-center">
         <Image src="/logo.svg" width={36} height={36} alt="Basket Logo" />
       </div>
@@ -122,7 +122,7 @@ const Sidebar = () => {
         </div>
 
         {/* Right Menu Section */}
-        <div className="flex flex-col w-60 rounded-lg  bg-purple-900 gap-16">
+        <div className="flex flex-col w-60 rounded-lg bg-purple-900 gap-16 h-[1064px]">
           {activeModule && (
             <div className="flex flex-col gap-3 px-3 py-3 p-2">
               <div>
@@ -148,7 +148,7 @@ const Sidebar = () => {
 
           {/* Menus */}
           {activeModule && (
-            <div className="flex flex-col pl-2  font-archivo font-medium gap-2 overflow-y-auto h-screen scrollbar-hide">
+            <div className="flex flex-col pl-2 font-archivo font-medium gap-2 overflow-y-auto scrollbar-hide" style={{height: 'calc(1064px - 200px)'}}>
               {moduleMenus[activeModule]?.map((item, index) => {
                 if (item.type === "divider")
                   return (
@@ -189,7 +189,6 @@ const Sidebar = () => {
                               <Link
                                 key={`sub-${sub.id}-${subIndex}`}
                                 href={href}
-                                onClick={() => !sub.locked && setActiveMenu(sub.id)}
                               >
                                 <Button
                                   disabled={sub.locked}
@@ -236,7 +235,6 @@ const Sidebar = () => {
                     <Link
                       key={`menu-${item.id}-${index}`}
                       href={href}
-                      onClick={() => !item.locked && setActiveMenu(item.id)}
                     >
                       <Button
                         disabled={item.locked}
