@@ -72,7 +72,7 @@ export const navigation = [
     href: "/sales",
     hasDropdown: true,
     children: [
-      { name: "Overview", icon: BarChart3, href: "/sales/overview" },
+      { name: "Overview", icon: BarChart3, href: "" },
       { name: "Quotations", icon: FileText, href: "/sales/quotations" },
       { name: "Sales Order", icon: ShoppingCart, href: "/sales/orders" },
       { name: "Invoices", icon: Receipt, href: "/sales/invoices" },
@@ -308,7 +308,7 @@ export const moduleMenus = {
   ],
 };
 
-// Mapping function to get href from module and menu id
+
 export const getMenuHref = (module, menuId) => {
   const hrefMap = {
     Home: {
@@ -349,7 +349,7 @@ export const getMenuHref = (module, menuId) => {
       "Projects & Jobs": "/finance/projects",
       "Budgeting & Forecasting": "/finance/budgeting",
       "Integrations": "/finance/integrations",
-      // Finance submenu items
+      
       "Invoices": "/finance/sales/invoices",
       "Customer Payments": "/finance/sales/payments",
       "Customer List": "/finance/sales/customers",
@@ -396,7 +396,7 @@ export const getMenuHref = (module, menuId) => {
   return hrefMap[module]?.[menuId] || "#";
 };
 
-// Dropdown items for user menu (like profile, settings, logout)
+
 export const dropdownItems = [
   { icon: Users, label: "My Profile", href: "/settings/profile" },
   { icon: Settings, label: "Settings", href: "/settings" },

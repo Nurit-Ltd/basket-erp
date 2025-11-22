@@ -5,6 +5,12 @@ import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { FilterIcon } from '@/components/shared/svg'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import AddFilter from '@/components/scenes/sales/invoices/add-filter-modal' 
 
 const InvoicesTopStats = () => {
   const [selectedTimeFilter, setSelectedTimeFilter] = useState('All Time')
@@ -60,20 +66,27 @@ const InvoicesTopStats = () => {
         </div>
       </div>
 
-      {/* Filter Button */}
+      {/* Filter Button with Dropdown */}
       <div className="flex items-center gap-2 -mb-2 px-3 py-3 border-t border-neutral-100">
-        <Button
-          variant="outline"
-          className="h-8 px-3 cursor-pointer border-purple-600 text-purple-700 text-sm font-semibold hover:bg-transparent"
-        >
-          <FilterIcon className="w-4 h-4" />
-          Add Filter
-        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="outline"
+              className="h-8 px-3 cursor-pointer border-purple-600 text-purple-700 text-sm font-semibold hover:bg-transparent"
+            >
+              <FilterIcon className="w-4 h-4" />
+              Add Filter
+            </Button>
+          </DropdownMenuTrigger>
+
+          <DropdownMenuContent className="py-0  px-0 border-none bg-transparent shadow-none min-w-124.5">
+            
+            <AddFilter />
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </div>
   )
 }
 
 export default InvoicesTopStats
-
-
