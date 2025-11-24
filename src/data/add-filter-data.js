@@ -1,0 +1,72 @@
+export const invoiceStatuses = [
+  { id: "draft", label: "Draft", color: "bg-blue-500" },
+  { id: "sent", label: "Sent", color: "bg-green-500" },
+  { id: "viewed", label: "Viewed", color: "bg-yellow-500" },
+  { id: "cancelled", label: "Cancelled", color: "bg-red-500" },
+  { id: "credit-note", label: "Credit Note Issued", color: "bg-pink-500" },
+];
+
+export const paymentStatuses = [
+  { id: "unpaid", label: "Unpaid", color: "bg-blue-500" },
+  { id: "partially Paid", label: "Partially Paid", color: "bg-yellow-500" },
+  { id: "paid", label: "Paid", color: "bg-green-500" },
+  { id: "overdue", label: "Overdue", color: "bg-red-500" },
+  { id: "refunded", label: "Refunded", color: "bg-magenta-500" },
+  { id: "bad Debt", label: "Bad Debt", color: "bg-neutral-500" },
+];
+
+export const customerTypes = [
+  { id: "retail", label: "Retail" },
+  { id: "wholesale", label: "Wholesale" },
+  { id: "corporate", label: "Corporate" },
+  { id: "government", label: "Government" },
+  { id: "internal", label: "Internal" },
+];
+
+export const customers = [
+  {
+    id: "sarah-johnson",
+    name: "Sarah Johnson",
+    email: "sarah.johnson@example.com",
+    phone: "+1 (202) 555-0147",
+    avatar: "/invoices/add-filter/sarah.svg",
+  },
+  {
+    id: "michael-lee",
+    name: "Michael Lee",
+    email: "michael.lee@example.com",
+    phone: "+44 7700 900482",
+    avatar: "/invoices/add-filter/michael.svg",
+  },
+  {
+    id: "priya-das",
+    name: "Priya Das",
+    email: "priya.das@example.com",
+    phone: "+91 98765 43210",
+    avatar: "/invoices/add-filter/priya.svg",
+  },
+  {
+    id: "james-smith",
+    name: "James Smith",
+    email: "james.smith@example.com",
+    phone: "+61 412 345 678",
+    avatar: "/invoices/add-filter/james.svg",
+  },
+  {
+    id: "ayesha-rahman",
+    name: "Ayesha Rahman",
+    email: "ayesha.rahman@example.com",
+    phone: "+880 1712 345678",
+    avatar: "/invoices/add-filter/ayesha.svg",
+  },
+];
+
+export const filterCategories = [
+  { id: "invoice-status", label: "Invoice Status" },
+  { id: "payment-status", label: "Payment Status" },
+  { id: "customer", label: "Customer" },
+  { id: "date-range", label: "Date Range" },
+  { id: "invoice-number", label: "Invoice Number" },
+  { id: "invoice-type", label: "Invoice Type" },
+  { id: "saved-filters", label: "Saved Filters" },
+];

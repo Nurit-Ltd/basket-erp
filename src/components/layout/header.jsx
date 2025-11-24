@@ -17,9 +17,9 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 const Header = () => {
   return (
     <header className=" p-4 flex  bg-none justify-center xl:justify-end font-archivo">
-      <div className="flex flex-wrap md:flex-nowrap items-center gap-3 px-4 md:px-6 py-3 bg-white/70 backdrop-blur-md border border-white/20 shadow-sm rounded-full max-w-full md:max-w-fit">
+      <div className="flex flex-wrap md:flex-nowrap items-center gap-3 px-4 md:px-6 py-3 bg-neutral-100/3 BoxShadowBlur border border-white/20 shadow-sm rounded-full max-w-full md:max-w-fit">
         
-        {/* Settings Button */}
+      
         <Button className="flex items-center justify-center p-2 text-gray-800 hover:bg-white/60 rounded-lg transition">
           <SettingsIcon size={24} className="text-neutral-1100" strokeWidth={1.5} />
         </Button>
@@ -65,7 +65,7 @@ const Header = () => {
                 <AvatarFallback>A</AvatarFallback>
               </Avatar>
 
-              {/* Purple Overlay on Hover */}
+             
               <div className="absolute inset-0 bg-purple-900/60 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10">
                 <ChevronDown 
                   size={20} 

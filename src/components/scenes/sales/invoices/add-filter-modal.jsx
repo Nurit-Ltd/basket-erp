@@ -1,70 +1,120 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Settings, ChevronRight, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { cn } from '@/lib/utils';
-import { Label } from '@/components/ui/label';
-import { AdvanceFilterIcon, CustomizeViewIcon } from '@/components/shared/svg';
+import { useState } from "react";
+import { ChevronRight, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { Label } from "@/components/ui/label";
+import {
+  AdvanceFilterIcon,
+  ArrowRightSmallIcon,
+  MailSmallIcon,
+  PhoneSmallIcon,
+  QusIcon,
+  SearchIcon,
+} from "@/components/shared/svg";
+import Image from "next/image";
 
-const invoiceStatuses = [
-  { id: 'draft', label: 'Draft', color: 'bg-blue-500' },
-  { id: 'sent', label: 'Sent', color: 'bg-green-500' },
-  { id: 'viewed', label: 'Viewed', color: 'bg-yellow-500' },
-  { id: 'cancelled', label: 'Cancelled', color: 'bg-red-500' },
-  { id: 'credit-note', label: 'Credit Note Issued', color: 'bg-pink-500' },
-];
-
-const filterCategories = [
-  { id: 'invoice-status', label: 'Invoice Status' },
-  { id: 'payment-status', label: 'Payment Status' },
-  { id: 'customer', label: 'Customer' },
-  { id: 'date-range', label: 'Date Range' },
-  { id: 'invoice-number', label: 'Invoice Number' },
-  { id: 'invoice-type', label: 'Invoice Type' },
-  { id: 'saved-filters', label: 'Saved Filters' },
-];
+import {
+  invoiceStatuses,
+  paymentStatuses,
+  customers,
+  customerTypes,
+  filterCategories,
+} from "@/data/add-filter-data";
 
 export default function AddFiltersPage() {
-  const [activeTab, setActiveTab] = useState('basic');
-  const [expandedCategory, setExpandedCategory] = useState('invoice-status');
+  const [activeTab, setActiveTab] = useState("basic");
+  const [expandedCategory, setExpandedCategory] = useState("invoice-status");
   const [selectedStatuses, setSelectedStatuses] = useState([]);
+  const [selectedPaymentStatuses, setSelectedPaymentStatuses] = useState([]);
+  const [selectedCustomers, setSelectedCustomers] = useState([]);
+  const [selectedCustomerTypes, setSelectedCustomerTypes] = useState([]);
+  const [customerSearch, setCustomerSearch] = useState("");
+  const [invoiceNumber, setInvoiceNumber] = useState("");
 
-  const toggleStatus = (statusId) => {
+  const [invoiceDateStart, setInvoiceDateStart] = useState("");
+  const [invoiceDateEnd, setInvoiceDateEnd] = useState("");
+  const [dueDateStart, setDueDateStart] = useState("");
+  const [dueDateEnd, setDueDateEnd] = useState("");
+
+  const toggleStatus = (id) => {
     setSelectedStatuses((prev) =>
-      prev.includes(statusId)
-        ? prev.filter((id) => id !== statusId)
-        : [...prev, statusId]
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
     );
   };
 
-  const toggleCategory = (categoryId) => {
-    setExpandedCategory((prev) => (prev === categoryId ? null : categoryId));
+  const togglePaymentStatus = (id) => {
+    setSelectedPaymentStatuses((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const toggleCustomerType = (id) => {
+    setSelectedCustomerTypes((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const toggleCustomer = (id) => {
+    setSelectedCustomers((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const filteredCustomers = customers.filter(
+    (c) =>
+      c.name.toLowerCase().includes(customerSearch.toLowerCase()) ||
+      c.email.toLowerCase().includes(customerSearch.toLowerCase())
+  );
+
+  const toggleCategory = (id) => {
+    setExpandedCategory((prev) => (prev === id ? "" : id));
   };
 
   const clearFilters = () => {
     setSelectedStatuses([]);
+    setSelectedPaymentStatuses([]);
+    setSelectedCustomers([]);
+    setSelectedCustomerTypes([]);
+    setCustomerSearch("");
+    setInvoiceDateStart("");
+    setInvoiceDateEnd("");
+    setDueDateStart("");
+    setDueDateEnd("");
   };
 
   const applyFilters = () => {
-    // Apply filters logic here
-    console.log('Applying filters:', selectedStatuses);
+    console.log("Applying filters:", {
+      selectedStatuses,
+      selectedPaymentStatuses,
+      selectedCustomers,
+      selectedCustomerTypes,
+      invoiceDateStart,
+      invoiceDateEnd,
+      dueDateStart,
+      dueDateEnd,
+      invoiceNumber,
+    });
   };
 
   return (
-    <div className="w-[480px] bg-white rounded-lg shadow-lg">
-      {/* Header */}
+    <div className="max-w-[950px] bg-white rounded-lg shadow-xl font-archivo text-gray-900">
       <div className="flex items-center justify-between px-4 py-4 pb-15 border-b border-gray-200">
         <h2 className="text-lg font-semibold text-gray-900">Filter</h2>
-        <Button 
-          variant="ghost" 
+        <Button
+          variant="ghost"
           className="text-purple-600 hover:text-purple-700 hover:bg-purple-50 text-sm font-medium"
-          onClick={() => setActiveTab('advanced')}
+          onClick={() => setActiveTab("advanced")}
         >
-          <AdvanceFilterIcon className=" h-4 w-4 text-purple-700" />
-          Advanced Filter
+          <AdvanceFilterIcon className="h-4 w-4 text-purple-700" />
+          <span className="relative">
+            Advanced Filter
+            <span className="absolute left-0 bottom-0.5 w-3 h-px bg-purple-600 "></span>
+          </span>
         </Button>
       </div>
 
@@ -72,9 +122,13 @@ export default function AddFiltersPage() {
       <div className="flex">
         {/* Left Panel - Categories */}
         <div className="w-60 border-r border-gray-200">
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full gap-0 -mt-9">
+          <Tabs
+            value={activeTab}
+            onValueChange={setActiveTab}
+            className="w-full gap-0 -mt-9"
+          >
             <TabsList className="w-full justify-start rounded-none border-b border-gray-200 bg-transparent p-0">
-              {['basic', 'financial', 'location', 'operational'].map((tab) => (
+              {["basic", "financial", "location", "operational"].map((tab) => (
                 <TabsTrigger
                   key={tab}
                   value={tab}
@@ -93,14 +147,15 @@ export default function AddFiltersPage() {
                     onClick={() => toggleCategory(category.id)}
                     className={cn(
                       "flex w-full items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors",
-                      expandedCategory === category.id && "bg-neutral-100 ml-2 text-purple-700 font-medium"
+                      expandedCategory === category.id &&
+                        "bg-neutral-100 ml-2 text-purple-700 font-medium"
                     )}
                   >
                     <span>{category.label}</span>
                     <ChevronRight
                       className={cn(
-                        'h-4 w-4 text-neutral-1100 transition-transform',
-                        expandedCategory === category.id && ' text-purple-600'
+                        "h-4 w-4 text-neutral-1100 transition-transform",
+                        expandedCategory === category.id && " text-purple-600"
                       )}
                     />
                   </Button>
@@ -109,69 +164,301 @@ export default function AddFiltersPage() {
             </TabsContent>
 
             <TabsContent value="financial" className="mt-0 p-4">
-              <p className="text-sm text-gray-500">Financial filters will be displayed here</p>
+              <p className="text-sm text-gray-500">
+                Financial filters will be displayed here
+              </p>
             </TabsContent>
 
             <TabsContent value="location" className="mt-0 p-4">
-              <p className="text-sm text-gray-500">Location filters will be displayed here</p>
+              <p className="text-sm text-gray-500">
+                Location filters will be displayed here
+              </p>
             </TabsContent>
 
             <TabsContent value="operational" className="mt-0 p-4">
-              <p className="text-sm text-gray-500">Operational filters will be displayed here</p>
+              <p className="text-sm text-gray-500">
+                Operational filters will be displayed here
+              </p>
             </TabsContent>
           </Tabs>
         </div>
 
         {/* Right Panel - Filter Options */}
-        <div className="flex-1 bg-gray-50">
-          {expandedCategory === 'invoice-status' && (
-            <div className="p-4">
-              
-              <div className="space-y-3">
-                {invoiceStatuses.map((status) => (
-                  <div key={status.id} className="flex items-center space-x-3">
+        <div className="flex-1 bg-neutral-100 p-4">
+          {/* Invoice Status */}
+          {expandedCategory === "invoice-status" && (
+            <div className="space-y-1">
+              {invoiceStatuses.map((status) => (
+                <div key={status.id} className="flex items-center gap-1">
+                  <div className="rounded-full duration-500 ease-in-out w-7 h-7 flex items-center justify-center cursor-pointer hover:bg-purple-100">
                     <Checkbox
                       id={status.id}
                       checked={selectedStatuses.includes(status.id)}
                       onChange={() => toggleStatus(status.id)}
+                      className="h-4 w-4 rounded border-neutral-450"
+                    />
+                  </div>
+                  <Label
+                    htmlFor={status.id}
+                    className="flex flex-1 cursor-pointer items-center gap-3 text-sm"
+                  >
+                    <span className="text-neutral-700 text-sm font-medium font-archivo">
+                      {status.label}
+                    </span>
+                    <div className={cn("h-2 w-2 rounded-xs", status.color)} />
+                  </Label>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Payment Status */}
+          {expandedCategory === "payment-status" && (
+            <div className="space-y-1">
+              {paymentStatuses.map((status) => (
+                <div key={status.id} className="flex items-center gap-1">
+                  <div className="rounded-full duration-500 ease-in-out w-7 h-7 flex items-center justify-center cursor-pointer hover:bg-purple-100">
+                    <Checkbox
+                      id={status.id}
+                      checked={selectedPaymentStatuses.includes(status.id)}
+                      onChange={() => togglePaymentStatus(status.id)}
                       className="h-4 w-4 border-neutral-450"
                     />
-                    <Label
-                      htmlFor={status.id}
-                      className="flex flex-1 cursor-pointer items-center gap-3 text-sm"
-                    >
-                      <span className="text-gray-700">{status.label}</span>
-                      <div className={cn('h-2.5 w-2.5 rounded-xs', status.color)} />
-                    </Label>
                   </div>
-                ))}
+                  <Label
+                    htmlFor={status.id}
+                    className="flex flex-1 cursor-pointer items-center gap-3 text-sm"
+                  >
+                    <span className="text-neutral-700 text-sm font-medium font-archivo">
+                      {status.label}
+                    </span>
+                    <div className={cn("h-2 w-2 rounded-xs", status.color)} />
+                  </Label>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Customer */}
+          {expandedCategory === "customer" && (
+            <div className="flex h-[500px] flex-col">
+              <div className="border-b border-neutral-250 p-2">
+                <div className="relative">
+                  <SearchIcon className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2" />
+                  <Input
+                    placeholder="Search"
+                    value={customerSearch}
+                    onChange={(e) => setCustomerSearch(e.target.value)}
+                    className="h-8 pl-8 border-neutral-450 text-sm placeholder:text-neutral-450 font-archivo focus-visible:ring-0"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-1 gap-4 overflow-hidden px-4">
+                {/* Customer Types */}
+                <div className="w-40 py-4">
+                  <h3 className="text-sm font-archivo text-neutral-1100 font-normal mb-2">
+                    Customer Type
+                  </h3>
+                  {customerTypes.map((type) => (
+                    <div key={type.id} className="flex items-center gap-2 ">
+                      <div className="rounded-full duration-500 ease-in-out w-7 h-7 flex items-center justify-center cursor-pointer hover:bg-purple-100">
+                        <Checkbox
+                          id={type.id}
+                          className="border-neutral-450 cursor-pointer h-4 w-4"
+                          checked={selectedCustomerTypes.includes(type.id)}
+                          onChange={() => toggleCustomerType(type.id)}
+                        />
+                      </div>
+                      <Label
+                        htmlFor={type.id}
+                        className="font-archivo text-neutral-700 font-medium text-sm cursor-pointer"
+                      >
+                        {type.label}
+                      </Label>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Vertical divider */}
+                <div className="w-px h-full bg-neutral-250" />
+
+                {/* Customer List */}
+                <div className="flex-1 overflow-y-auto space-y-1 py-4">
+                  <h3 className="text-sm font-archivo text-neutral-1100 font-normal mb-1">
+                    Customers
+                  </h3>
+                  {filteredCustomers.map((c) => (
+                    <div
+                      key={c.id}
+                      onClick={() => toggleCustomer(c.id)}
+                      className="flex items-center gap-3 p-2 rounded cursor-pointer hover:bg-white"
+                    >
+                      <Image
+                        width={32}
+                        height={32}
+                        src={c.avatar}
+                        alt={c.name}
+                        className="h-8 w-8 rounded-full object-cover"
+                      />
+                      <div className="flex-1 font-archivo ">
+                        <div className="font-semibold text-sm">{c.name}</div>
+                        <div className="flex items-center justify-between gap-1">
+                          <div className="text-xs flex items-center text-neutral-700 font-medium gap-1">
+                            <PhoneSmallIcon className="h-3 w-3" /> {c.phone}
+                          </div>
+                          <div className="text-xs flex items-center text-neutral-700 font-medium gap-1">
+                            <MailSmallIcon className="h-3 w-3" />
+                            {c.email.length > 10
+                              ? c.email.slice(0, 10) + "..."
+                              : c.email}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           )}
 
+          {/* Date Range */}
+          {expandedCategory === "date-range" && (
+            <div>
+              {/* Invoice Date */}
+              <Label className="block font-medium text-sm text-neutral-1100">
+                Invoice Date
+              </Label>
+              <div className="relative flex items-center w-full border border-gray-300 rounded-sm bg-white overflow-hidden">
+                <Input
+                  type="number"
+                  placeholder="DD MMM YYYY"
+                  value={invoiceDateStart}
+                  onChange={(e) => setInvoiceDateStart(e.target.value)}
+                  className="flex-1 border-r border-t-0 border-l-0 border-b-0 h-8 border-neutral-450 rounded-none shadow-none focus-visible:ring-0 text-gray-900 placeholder:text-neutral-500 text-sm"
+                />
+                <div className="w-5 h-5 flex items-center justify-center -ml-2.5 border border-neutral-400 bg-white rounded-full">
+                  <ArrowRightSmallIcon className="w-3 h-3 " />
+                </div>
+                <Input
+                  type="number"
+                  placeholder="DD MMM YYYY"
+                  value={invoiceDateEnd}
+                  onChange={(e) => setInvoiceDateEnd(e.target.value)}
+                  className="flex-1 border-0 focus-visible:ring-0 h-8 placeholder:text-neutral-500 text-gray-900 "
+                />
+              </div>
+
+              {/* Due Date */}
+              <Label className="block font-medium text-sm mt-4 text-neutral-1100">
+                Due Date
+              </Label>
+              <div className="relative flex items-center w-full border border-gray-300 rounded-sm bg-white overflow-hidden">
+                <Input
+                  type="text"
+                  placeholder="DD MMM YYYY"
+                  value={dueDateStart}
+                  onChange={(e) => setDueDateStart(e.target.value)}
+                  className="flex-1 border-r border-t-0 border-l-0 border-b-0 h-8 border-neutral-450 rounded-none shadow-none focus-visible:ring-0 text-gray-900 placeholder:text-neutral-500 text-sm"
+                />
+                <div className="w-5 h-5 flex items-center justify-center -ml-2.5 border border-neutral-400 bg-white rounded-full">
+                  <ArrowRightSmallIcon className="w-3 h-3" />
+                </div>
+                <Input
+                  type="text"
+                  placeholder="DD MMM YYYY"
+                  value={dueDateEnd}
+                  onChange={(e) => setDueDateEnd(e.target.value)}
+                  className="flex-1 border-0 focus-visible:ring-0 text-gray-900 h-8 placeholder:text-gray-400"
+                />
+              </div>
+
+              {/* Description */}
+              <div className="mt-4 pt-4 border-t border-neutral-200/6 flex gap-3 text-xs ">
+                <QusIcon className=" w-4 h-4" />
+                <div className="flex flex-col ">
+                  <p className="text-neutral-700">
+                    <strong className="font-semibold text-neutral-1100">
+                      Start date only
+                    </strong>{" "}
+                    → from that day to today.
+                  </p>
+                  <p className="text-neutral-700">
+                    <strong className="font-semibold text-neutral-1100">
+                      End date only{" "}
+                    </strong>
+                    → all data before that day.
+                  </p>
+                  <p className="text-neutral-700">
+                    <strong className="font-semibold text-neutral-1100">
+                      Both dates{" "}
+                    </strong>
+                    → results between them.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+          {expandedCategory === "invoice-number" && (
+            <div className="space-y-4">
+              <div className="relative w-full h-8 mb-6.5 max-w-[200px]">
+                <Input
+                  type="number"
+                  placeholder=""
+                  value={invoiceNumber}
+                  onChange={(e) => setInvoiceNumber(e.target.value)}
+                  className="
+                   w-full h-10 pl-3 pr-10 rounded-md border border-neutral-450 bg-white text-sm text-neutral-900 placeholder:text-neutral-400  focus-visible:ring-0 transition-all duration-150  "
+                />
+                <Button
+                  type="button"
+                  className=" absolute right-1 top-[14%] flex items-center justify-center w-8 h-8 bg-neutral-100 rounded-md text-neutral-500 transition-colors"
+                >
+                  <SearchIcon className="h-4 w-4" />
+                </Button>
+              </div>
+
+              <p className="text-xs flex items-center py-4 gap-2 border-t border-neutral-250 text-neutral-1100">
+                <span>
+                  <QusIcon />
+                </span>
+                Enter whole number or a few digits for quick match.
+              </p>
+            </div>
+          )}
+
           {!expandedCategory && (
-            <div className="flex h-full items-center justify-center text-gray-400">
-              <p className="text-sm">Select a filter category to view options</p>
+            <div className="flex h-full items-center justify-center text-black p-8">
+              <p className="text-sm text-center">
+                Select a filter category to view options
+              </p>
             </div>
           )}
         </div>
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between px-6 py-2 border-t border-gray-200">
+      <div className="flex items-center justify-between px-2 py-2 border-t border-gray-200">
         <Button
           variant="ghost"
           onClick={clearFilters}
           className="text-red-600 hover:bg-red-50 hover:text-red-700 text-sm font-medium"
         >
-          <X className="h-4 w-4" />
-          Clear Filter
+          <X className="h-4 w-4 -ml-1" />
+          <span className="relative">
+            Clear Filter
+            <span className="absolute left-0 bottom-0.5 w-3 h-px bg-red-600 "></span>
+          </span>
         </Button>
-        <Button 
-          className="bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium px-6"
+
+        <Button
+          className="relative bg-purple-800 hover:bg-purple-700 text-white text-sm font-medium px-6"
           onClick={applyFilters}
         >
-          Apply Filter
+          <span className="relative">
+            Apply Filter
+            <span className="absolute left-0 bottom-0.5 w-3 h-px bg-white "></span>
+          </span>
         </Button>
       </div>
     </div>
