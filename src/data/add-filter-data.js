@@ -60,6 +60,18 @@ export const customers = [
     avatar: "/invoices/add-filter/ayesha.svg",
   },
 ];
+export const invoiceType = [
+  { id: "one-time", label: "One Time" },
+  { id: "recurring", label: "Recurring" },
+ 
+  
+];
+export const SaveFilterType = [
+  { id: "custom-view", label: "Custom View" },
+  { id: "sales-report-view", label: "Sales Report View" },
+ 
+  
+];
 
 export const filterCategories = [
   { id: "invoice-status", label: "Invoice Status" },

@@ -69,7 +69,7 @@ const Header = () => {
               <div className="absolute inset-0 bg-purple-900/60 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10">
                 <ChevronDown 
                   size={20} 
-                  className="text-white transform transition-all duration-300 ease-out group-hover:translate-y-0 translate-y-[-8px] group-hover:opacity-100 opacity-0" 
+                  className="text-white transform transition-all duration-300 ease-out group-hover:translate-y-0 -translate-y-2 group-hover:opacity-100 opacity-0" 
                   strokeWidth={2.5}
                 />
               </div>

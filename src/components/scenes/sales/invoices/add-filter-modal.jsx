@@ -24,6 +24,8 @@ import {
   customers,
   customerTypes,
   filterCategories,
+  invoiceType,
+  SaveFilterType,
 } from "@/data/add-filter-data";
 
 export default function AddFiltersPage() {
@@ -40,6 +42,7 @@ export default function AddFiltersPage() {
   const [invoiceDateEnd, setInvoiceDateEnd] = useState("");
   const [dueDateStart, setDueDateStart] = useState("");
   const [dueDateEnd, setDueDateEnd] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const toggleStatus = (id) => {
     setSelectedStatuses((prev) =>
@@ -102,7 +105,7 @@ export default function AddFiltersPage() {
   };
 
   return (
-    <div className="max-w-[950px] bg-white rounded-lg shadow-xl font-archivo text-gray-900">
+    <div className="max-w-[950px]   bg-white rounded-lg shadow-xl font-archivo text-gray-900">
       <div className="flex items-center justify-between px-4 py-4 pb-15 border-b border-gray-200">
         <h2 className="text-lg font-semibold text-gray-900">Filter</h2>
         <Button
@@ -399,6 +402,7 @@ export default function AddFiltersPage() {
               </div>
             </div>
           )}
+          {/* Invoice Number */}
           {expandedCategory === "invoice-number" && (
             <div className="space-y-4">
               <div className="relative w-full h-8 mb-6.5 max-w-[200px]">
@@ -424,6 +428,76 @@ export default function AddFiltersPage() {
                 </span>
                 Enter whole number or a few digits for quick match.
               </p>
+            </div>
+          )}
+          {/* Invoice Type */}
+          {expandedCategory === "invoice-type" && (
+            <div className="space-y-2">
+              {invoiceType.map((status) => (
+                <div
+                  key={status.id}
+                  className="flex items-center   gap-1 rounded-md  transition-colors cursor-pointer"
+                >
+                  <div className="rounded-full duration-500 ease-in-out w-7 h-7 flex items-center justify-center cursor-pointer hover:bg-purple-100">
+                    <Checkbox
+                      id={status.id}
+                      checked={selectedStatuses.includes(status.id)}
+                      onChange={() => toggleStatus(status.id)}
+                      className="h-4 w-4 rounded border-neutral-450"
+                    />
+                  </div>
+                  <Label
+                    htmlFor={status.id}
+                    className="flex-1 cursor-pointer flex items-center justify-between text-sm"
+                  >
+                    <span className="text-neutral-700 text-sm font-medium font-archivo">
+                      {status.label}
+                    </span>
+                  </Label>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Saved Filter */}
+          {expandedCategory === "saved-filters" && (
+            <div className="space-y-2">
+              {/* Search input at the top */}
+              <div className="flex items-center gap-2 border border-neutral-450 rounded px-2 h-8 w-full max-w-46">
+                <SearchIcon className="w-4 h-4 text-neutral-500" />
+                <Input
+                  type="text"
+                  placeholder="Search"
+                  className="border-0 shadow-none placeholder:text-neutral-450 placeholder:font-archivo focus-visible:ring-0 focus-visible:ring-offset-0 h-full text-sm flex-1"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+
+              {/* List of saved filters */}
+              {SaveFilterType.map((status) => (
+                <div
+                  key={status.id}
+                  className="flex items-center gap-3 rounded-md   transition-colors cursor-pointer"
+                >
+                  <div className="rounded-full duration-500 ease-in-out w-7 h-7 flex items-center justify-center cursor-pointer hover:bg-purple-100">
+                    <Checkbox
+                      id={status.id}
+                      checked={selectedStatuses.includes(status.id)}
+                      onChange={() => toggleStatus(status.id)}
+                      className="h-4 w-4 rounded border-neutral-450"
+                    />
+                  </div>
+                  <Label
+                    htmlFor={status.id}
+                    className="flex-1 cursor-pointer text-sm flex items-center justify-between"
+                  >
+                    <span className="text-neutral-700 text-sm font-medium font-archivo">
+                      {status.label}
+                    </span>
+                  </Label>
+                </div>
+              ))}
             </div>
           )}
 
