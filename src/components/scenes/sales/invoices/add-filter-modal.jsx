@@ -30,6 +30,8 @@ import {
   invoiceType,
   SaveFilterType,
   taxApplied,
+  balanceDue,
+  paymentMode,
 } from "@/data/add-filter-data";
 
 export default function AddFiltersPage() {
@@ -763,6 +765,66 @@ export default function AddFiltersPage() {
               </div>
             </div>
           )}
+
+          {/* Balance Due */}
+             {expandedCategory === "balance-due" && (
+            <div className="space-y-2">
+              {balanceDue.map((status) => (
+                <div
+                  key={status.id}
+                  className="flex items-center   gap-1 rounded-md  transition-colors cursor-pointer"
+                >
+                  <div className="rounded-full duration-500 ease-in-out w-7 h-7 flex items-center justify-center cursor-pointer hover:bg-purple-100">
+                    <Checkbox
+                      id={status.id}
+                      checked={selectedStatuses.includes(status.id)}
+                      onChange={() => toggleStatus(status.id)}
+                      className="h-4 w-4 rounded border-neutral-450"
+                    />
+                  </div>
+                  <Label
+                    htmlFor={status.id}
+                    className="flex-1 cursor-pointer flex items-center justify-between text-sm"
+                  >
+                    <span className="text-neutral-700 text-sm font-medium font-archivo">
+                      {status.label}
+                    </span>
+                  </Label>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Payment Mode */}
+             {expandedCategory === "payment-mode" && (
+            <div className="space-y-2">
+              {paymentMode.map((status) => (
+                <div
+                  key={status.id}
+                  className="flex items-center   gap-1 rounded-md  transition-colors cursor-pointer"
+                >
+                  <div className="rounded-full duration-500 ease-in-out w-7 h-7 flex items-center justify-center cursor-pointer hover:bg-purple-100">
+                    <Checkbox
+                      id={status.id}
+                      checked={selectedStatuses.includes(status.id)}
+                      onChange={() => toggleStatus(status.id)}
+                      className="h-4 w-4 rounded border-neutral-450"
+                    />
+                  </div>
+                  <Label
+                    htmlFor={status.id}
+                    className="flex-1 cursor-pointer flex items-center justify-between text-sm"
+                  >
+                    <span className="text-neutral-700 text-sm font-medium font-archivo">
+                      {status.label}
+                    </span>
+                  </Label>
+                </div>
+              ))}
+            </div>
+          )}
+
+
         </div>
       </div>
 

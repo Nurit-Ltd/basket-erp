@@ -99,3 +99,16 @@ export const taxApplied = [
  
   
 ];
+export const balanceDue = [
+  { id: "fully-due", label: "Fully Due" },
+  { id: "partially-due", label: "Partially Due" },
+  { id: "zero-balance", label: "Zero Balance" },
+];
+export const paymentMode = [
+  { id: "cash", label: "Cash" },
+  { id: "bank-transfer", label: "Bank Transfer" },
+  { id: "credit-card", label: "Credit Card" },
+  { id: "mobile-payment", label: "Mobile Payment" },
+  { id: "cheque", label: "Cheque" },
+  { id: "wallet", label: "Wallet" },
+];
