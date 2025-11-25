@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronRight, X } from "lucide-react";
+import { ArrowRight, ChevronRight, Info, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -14,7 +14,9 @@ import {
   MailSmallIcon,
   PhoneSmallIcon,
   QusIcon,
+  RightIcon,
   SearchIcon,
+  WarningCircleIcon,
 } from "@/components/shared/svg";
 import Image from "next/image";
 
@@ -23,14 +25,16 @@ import {
   paymentStatuses,
   customers,
   customerTypes,
-  filterCategories,
+  basicCategories,
+  financialCategories,
   invoiceType,
   SaveFilterType,
+  taxApplied,
 } from "@/data/add-filter-data";
 
 export default function AddFiltersPage() {
   const [activeTab, setActiveTab] = useState("basic");
-  const [expandedCategory, setExpandedCategory] = useState("invoice-status");
+  const [expandedCategory, setExpandedCategory] = useState("amount");
   const [selectedStatuses, setSelectedStatuses] = useState([]);
   const [selectedPaymentStatuses, setSelectedPaymentStatuses] = useState([]);
   const [selectedCustomers, setSelectedCustomers] = useState([]);
@@ -39,10 +43,18 @@ export default function AddFiltersPage() {
   const [invoiceNumber, setInvoiceNumber] = useState("");
 
   const [invoiceDateStart, setInvoiceDateStart] = useState("");
+
   const [invoiceDateEnd, setInvoiceDateEnd] = useState("");
   const [dueDateStart, setDueDateStart] = useState("");
   const [dueDateEnd, setDueDateEnd] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [amountMin, setAmountMin] = useState("");
+  const [amountMax, setAmountMax] = useState("");
+
+  const [selectedDiscountType, setSelectedDiscountType] =
+    useState("discounted");
+  const [minValue, setMinValue] = useState("0");
+  const [maxValue, setMaxValue] = useState("100");
 
   const toggleStatus = (id) => {
     setSelectedStatuses((prev) =>
@@ -78,6 +90,9 @@ export default function AddFiltersPage() {
     setExpandedCategory((prev) => (prev === id ? "" : id));
   };
 
+  const handleDiscountTypeChange = (type) => {
+    setSelectedDiscountType(type);
+  };
   const clearFilters = () => {
     setSelectedStatuses([]);
     setSelectedPaymentStatuses([]);
@@ -127,7 +142,10 @@ export default function AddFiltersPage() {
         <div className="w-60 border-r border-gray-200">
           <Tabs
             value={activeTab}
-            onValueChange={setActiveTab}
+            onValueChange={(tab) => {
+              setActiveTab(tab);
+              setExpandedCategory("");
+            }}
             className="w-full gap-0 -mt-9"
           >
             <TabsList className="w-full justify-start rounded-none border-b border-gray-200 bg-transparent p-0">
@@ -135,7 +153,7 @@ export default function AddFiltersPage() {
                 <TabsTrigger
                   key={tab}
                   value={tab}
-                  className="rounded-none border-l-0 border-r-0 border-t-0 shadow-none data-[state=active]:shadow-none border-b-2 border-transparent px-4 py-3 text-sm font-medium text-neutral-700 data-[state=active]:border-purple-600 data-[state=active]:text-neutral-1100 hover:text-neutral-1100"
+                  className="rounded-none border-l-0 border-r-0 border-t-0 shadow-none data-[state=active]:shadow-none border-b-2 font-semibold border-transparent px-4 py-3 text-sm  text-neutral-700 data-[state=active]:border-purple-700 data-[state=active]:text-neutral-1100 hover:text-neutral-1100"
                 >
                   {tab.charAt(0).toUpperCase() + tab.slice(1)}
                 </TabsTrigger>
@@ -144,21 +162,21 @@ export default function AddFiltersPage() {
 
             <TabsContent value="basic" className="mt-0">
               <div>
-                {filterCategories.map((category) => (
+                {basicCategories.map((category) => (
                   <Button
                     key={category.id}
                     onClick={() => toggleCategory(category.id)}
                     className={cn(
-                      "flex w-full items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 transition-colors",
+                      "flex w-full items-center justify-between px-4 py-3 text-sm text-neutral-700 font-semibold hover:bg-gray-50 transition-colors",
                       expandedCategory === category.id &&
                         "bg-neutral-100 ml-2 text-purple-700 font-medium"
                     )}
                   >
                     <span>{category.label}</span>
-                    <ChevronRight
+                    <RightIcon
                       className={cn(
                         "h-4 w-4 text-neutral-1100 transition-transform",
-                        expandedCategory === category.id && " text-purple-600"
+                        expandedCategory === category.id && " text-purple-700"
                       )}
                     />
                   </Button>
@@ -166,10 +184,28 @@ export default function AddFiltersPage() {
               </div>
             </TabsContent>
 
-            <TabsContent value="financial" className="mt-0 p-4">
-              <p className="text-sm text-gray-500">
-                Financial filters will be displayed here
-              </p>
+            <TabsContent value="financial" className="mt-0">
+              <div>
+                {financialCategories.map((category) => (
+                  <Button
+                    key={category.id}
+                    onClick={() => toggleCategory(category.id)}
+                    className={cn(
+                      "flex w-full items-center rounded-none justify-between px-4 py-3 text-sm text-neutral-700 font-semibold hover:bg-gray-50 transition-colors",
+                      expandedCategory === category.id &&
+                        "bg-neutral-100 ml-2 text-purple-700 font-semibold"
+                    )}
+                  >
+                    <span className="">{category.label}</span>
+                    <RightIcon
+                      className={cn(
+                        "h-4 w-4 text-neutral-1100 transition-transform",
+                        expandedCategory === category.id && " text-purple-700 "
+                      )}
+                    />
+                  </Button>
+                ))}
+              </div>
             </TabsContent>
 
             <TabsContent value="location" className="mt-0 p-4">
@@ -380,21 +416,21 @@ export default function AddFiltersPage() {
               <div className="mt-4 pt-4 border-t border-neutral-200/6 flex gap-3 text-xs ">
                 <QusIcon className=" w-4 h-4" />
                 <div className="flex flex-col ">
-                  <p className="text-neutral-700">
+                  <p className="text-neutral-700 flex items-center gap-1">
                     <strong className="font-semibold text-neutral-1100">
                       Start date only
-                    </strong>{" "}
+                    </strong>
                     → from that day to today.
                   </p>
-                  <p className="text-neutral-700">
+                  <p className="text-neutral-700 flex items-center gap-1">
                     <strong className="font-semibold text-neutral-1100">
-                      End date only{" "}
+                      End date only
                     </strong>
                     → all data before that day.
                   </p>
-                  <p className="text-neutral-700">
+                  <p className="text-neutral-700 flex items-center gap-1">
                     <strong className="font-semibold text-neutral-1100">
-                      Both dates{" "}
+                      Both dates
                     </strong>
                     → results between them.
                   </p>
@@ -501,11 +537,230 @@ export default function AddFiltersPage() {
             </div>
           )}
 
-          {!expandedCategory && (
-            <div className="flex h-full items-center justify-center text-black p-8">
-              <p className="text-sm text-center">
-                Select a filter category to view options
-              </p>
+          {/* Financial Categories */}
+          {/* Amount Range */}
+          {expandedCategory === "amount-range" && (
+            <div>
+              <Label className="block font-medium text-sm text-neutral-1100">
+                Chose Amount Range
+              </Label>
+              <div className="relative flex items-center w-full border border-gray-300 rounded-sm bg-white overflow-hidden">
+                <span className="absolute left-2 text-neutral-1100 text-sm pointer-events-none">
+                  Min
+                </span>
+
+                <Input
+                  type="number"
+                  placeholder="0"
+                  value={amountMin}
+                  onChange={(e) => setAmountMin(e.target.value)}
+                  className="flex-1 border-r pl-10 border-t-0 border-l-0 border-b-0 h-8 border-neutral-450 rounded-none shadow-none focus-visible:ring-0 text-gray-900 placeholder:text-neutral-500 text-sm"
+                />
+
+                <div className="w-5 h-5 flex items-center justify-center -ml-2.5 border border-neutral-400 bg-white rounded-full">
+                  <ArrowRightSmallIcon className="w-3 h-3" />
+                </div>
+
+                <span className="absolute right-45 text-neutral-1100 text-sm pointer-events-none">
+                  Max
+                </span>
+
+                <Input
+                  type="number"
+                  placeholder="0"
+                  value={amountMax}
+                  onChange={(e) => setAmountMax(e.target.value)}
+                  className="flex-1 border-0 pl-12 focus-visible:ring-0 h-8 placeholder:text-neutral-500 text-gray-900 text-sm"
+                />
+              </div>
+
+              <div className="mt-4 pt-4 border-t border-neutral-200/6 flex gap-3 text-xs ">
+                <QusIcon className=" w-4 h-4" />
+                <div className="flex flex-col ">
+                  <p className="text-neutral-700 flex items-center gap-1">
+                    <strong className="font-semibold text-neutral-1100">
+                      Enter only minimum
+                    </strong>
+                    → shows amounts from that value up
+                  </p>
+                  <p className="text-neutral-700 flex items-center gap-1">
+                    <strong className="font-semibold text-neutral-1100">
+                      Enter only maximum
+                    </strong>
+                    → shows amounts up to that value
+                  </p>
+                  <p className="text-neutral-700 flex items-center gap-1">
+                    <strong className="font-semibold text-neutral-1100">
+                      Enter both
+                    </strong>
+                    → shows amounts between them
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Tax Applied */}
+          {expandedCategory === "tax-applied" && (
+            <div className="space-y-2">
+              {taxApplied.map((status) => (
+                <div
+                  key={status.id}
+                  className="flex items-center   gap-1 rounded-md  transition-colors cursor-pointer"
+                >
+                  <div className="rounded-full duration-500 ease-in-out w-7 h-7 flex items-center justify-center cursor-pointer hover:bg-purple-100">
+                    <Checkbox
+                      id={status.id}
+                      checked={selectedStatuses.includes(status.id)}
+                      onChange={() => toggleStatus(status.id)}
+                      className="h-4 w-4 rounded border-neutral-450"
+                    />
+                  </div>
+                  <Label
+                    htmlFor={status.id}
+                    className="flex-1 cursor-pointer flex items-center justify-between text-sm"
+                  >
+                    <span className="text-neutral-700 text-sm font-medium font-archivo">
+                      {status.label}
+                    </span>
+                  </Label>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Discount Type */}
+          {expandedCategory === "discount-type" && (
+            <div className="space-y-1">
+              {/* Discounted */}
+              <div
+                className={`bg-neutral-150 rounded-lg h-12 w-118  px-4 py-2.5 cursor-pointer transition-all ${
+                  selectedDiscountType === "discounted"
+                }`}
+                onClick={() => handleDiscountTypeChange("discounted")}
+              >
+                <div className="flex items-center gap-2">
+                  <div className="relative">
+                    <div className="rounded-full duration-500 ease-in-out w-6 h-6 flex items-center justify-center cursor-pointer hover:bg-purple-100">
+                      <div
+                        className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                          selectedDiscountType === "discounted"
+                            ? "border-purple-700 bg-white"
+                            : "border-neutral-450 bg-white"
+                        }`}
+                      >
+                        {selectedDiscountType === "discounted" && (
+                          <div className="w-2.5 h-2.5 bg-purple-700 rounded-full"></div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-base font-semibold text-neutral-1100">
+                    Show Only Discounted
+                  </span>
+                </div>
+              </div>
+
+              {/* Without Discounts */}
+              <div
+                className={`bg-neutral-150 rounded-lg h-12  w-118 px-4 py-2.5 cursor-pointer transition-all ${
+                  selectedDiscountType === "without-discounts"
+                }`}
+                onClick={() => handleDiscountTypeChange("without-discounts")}
+              >
+                <div className="flex items-center gap-2">
+                  <div className="relative">
+                    <div className="rounded-full duration-500 ease-in-out w-6 h-6 flex items-center justify-center cursor-pointer hover:bg-purple-100">
+                      <div
+                        className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                          selectedDiscountType === "without-discounts"
+                            ? "border-purple-700 bg-white"
+                            : "border-neutral-450 bg-white"
+                        }`}
+                      >
+                        {selectedDiscountType === "without-discounts" && (
+                          <div className="w-2.5 h-2.5 bg-purple-700 rounded-full"></div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-base font-semibold text-neutral-1100">
+                    Show Without Discounts
+                  </span>
+                </div>
+              </div>
+
+              {/* Custom Range */}
+              <div
+                className={`bg-neutral-150 rounded-lg  w-118 cursor-pointer transition-all ${
+                  selectedDiscountType === "custom-range"
+                }`}
+              >
+                <div
+                  className="px-4 py-2.5 cursor-pointer"
+                  onClick={() => handleDiscountTypeChange("custom-range")}
+                >
+                  <div className="flex items-center gap-2">
+                    <div className="rounded-full duration-500 ease-in-out w-6 h-6 flex items-center justify-center cursor-pointer hover:bg-purple-100">
+                      <div
+                        className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                          selectedDiscountType === "custom-range"
+                            ? "border-purple-700"
+                            : "border-neutral-450"
+                        }`}
+                      >
+                        {selectedDiscountType === "custom-range" && (
+                          <div className="w-2.5 h-2.5 bg-purple-700 rounded-full"></div>
+                        )}
+                      </div>
+                    </div>
+
+                    <span className="text-base font-semibold text-neutral-1100">
+                      Set Custom Discount Range
+                    </span>
+                  </div>
+                </div>
+
+                {selectedDiscountType === "custom-range" && (
+                  <div className="px-5 pb-5 space-y-3">
+                    {/* Range Input Fixed */}
+                    <div className="relative flex items-center w-full border border-gray-300 rounded-sm bg-white overflow-hidden">
+                      <span className="absolute left-2 text-neutral-1100 text-sm pointer-events-none">
+                        Min
+                      </span>
+
+                      <Input
+                        type="number"
+                        placeholder="0"
+                        value={amountMin}
+                        onChange={(e) => setAmountMin(e.target.value)}
+                        className="flex-1 border-r pl-10 border-t-0 border-l-0 border-b-0 h-8 border-neutral-450 rounded-none shadow-none focus-visible:ring-0 text-gray-900 placeholder:text-neutral-500 text-sm"
+                      />
+
+                      <div className="w-5 h-5 flex items-center justify-center -ml-2.5 border border-neutral-400 bg-white rounded-full">
+                        <ArrowRightSmallIcon className="w-3 h-3" />
+                      </div>
+
+                      <span className="absolute right-45 text-neutral-1100 text-sm pointer-events-none">
+                        Max
+                      </span>
+
+                      <Input
+                        type="number"
+                        placeholder="100"
+                        value={amountMax}
+                        onChange={(e) => setAmountMax(e.target.value)}
+                        className="flex-1 border-0 pl-12 focus-visible:ring-0 h-8 placeholder:text-neutral-500 text-gray-900 text-sm"
+                      />
+                    </div>
+
+                    <div className="flex items-center gap-2 text-xs text-neutral-700">
+                      <WarningCircleIcon className="w-4 h-4 " />
+                      <span>Can't Exceed 100</span>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>

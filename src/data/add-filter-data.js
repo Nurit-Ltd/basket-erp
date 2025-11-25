@@ -73,7 +73,7 @@ export const SaveFilterType = [
   
 ];
 
-export const filterCategories = [
+export const basicCategories = [
   { id: "invoice-status", label: "Invoice Status" },
   { id: "payment-status", label: "Payment Status" },
   { id: "customer", label: "Customer" },
@@ -81,4 +81,21 @@ export const filterCategories = [
   { id: "invoice-number", label: "Invoice Number" },
   { id: "invoice-type", label: "Invoice Type" },
   { id: "saved-filters", label: "Saved Filters" },
+];
+
+export const financialCategories = [
+  { id: "amount-range", label: "Amount Range" },
+  { id: "tax-applied", label: "Tax Applied" },
+  { id: "discount-type", label: "Discount Type" },
+  { id: "balance-due", label: "Balance Due" },
+  { id: "payment-mode", label: "Payment Mode" },
+];
+
+export const taxApplied = [
+  { id: "all-taxable", label: "All Taxable" },
+  { id: "all-non-taxable", label: "All Non-Taxable" },
+  { id: "vat-15%", label: "VAT 15%" },
+  { id: "gst-10%", label: "GST 10%" },
+ 
+  
 ];

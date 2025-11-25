@@ -556,3 +556,23 @@ export const QusIcon = ({ className, ...props }) => (
     />
   </svg>
 );
+
+export const WarningCircleIcon = ({ className, ...props }) => {
+  return (
+    <svg
+      className={className}
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width={16}
+      height={16}
+      viewBox="0 0 16 16"
+      fill="none"
+    >
+      <rect width="16" height="16" rx="8" fill="#5B6B86" />
+      <path
+        d="M7.284 9.588L6.876 3.768H8.748L8.328 9.588H7.284ZM6.96 12V10.32H8.664V12H6.96Z"
+        fill="white"
+      />
+    </svg>
+  );
+};
