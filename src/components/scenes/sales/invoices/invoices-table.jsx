@@ -260,7 +260,7 @@ const InvoicesTable = () => {
                     variant="secondary"
                     className="h-8 px-4 bg-neutral-150 text-neutral-1100 text-sm font-semibold hover:bg-[rgba(9,30,66,0.05)] rounded-r-none border-r-0 flex items-center gap-2"
                   >
-                    <span className="hidden md:inline relative">
+                    <span className="hidden  items-center gap-1 md:flex relative">
                       Download
                        <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100 "></span>
                        {selectedFormat}

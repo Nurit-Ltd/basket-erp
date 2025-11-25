@@ -32,7 +32,11 @@ import {
   taxApplied,
   balanceDue,
   paymentMode,
+  operationalCategories,
+  createBy,
+  salesPerson,
 } from "@/data/add-filter-data";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function AddFiltersPage() {
   const [activeTab, setActiveTab] = useState("basic");
@@ -52,6 +56,8 @@ export default function AddFiltersPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [amountMin, setAmountMin] = useState("");
   const [amountMax, setAmountMax] = useState("");
+  const [country, setCountry] = useState('');
+   const countries = ['United States', 'Canada', 'United Kingdom', 'Australia', 'Germany', 'France', 'Japan'];
 
   const [selectedDiscountType, setSelectedDiscountType] =
     useState("discounted");
@@ -161,7 +167,7 @@ export default function AddFiltersPage() {
                 </TabsTrigger>
               ))}
             </TabsList>
-
+            {/* Basic Tab */}
             <TabsContent value="basic" className="mt-0">
               <div>
                 {basicCategories.map((category) => (
@@ -185,7 +191,7 @@ export default function AddFiltersPage() {
                 ))}
               </div>
             </TabsContent>
-
+            {/* Financial Tab */}
             <TabsContent value="financial" className="mt-0">
               <div>
                 {financialCategories.map((category) => (
@@ -209,17 +215,45 @@ export default function AddFiltersPage() {
                 ))}
               </div>
             </TabsContent>
-
+            {/* Location Tab */}
             <TabsContent value="location" className="mt-0 p-4">
-              <p className="text-sm text-gray-500">
-                Location filters will be displayed here
-              </p>
+               <div className="space-y-1 h-64">
+            <Label className="text-sm font-medium text-gray-700">Country</Label>
+            <Select value={country} onValueChange={setCountry}>
+              <SelectTrigger className="w-full border-neutral-450 border ">
+                <SelectValue placeholder="Search and select" />
+              </SelectTrigger>
+              <SelectContent className="bg-white border border-neutral-450">
+                {countries.map((item) => (
+                  <SelectItem key={item} value={item}>
+                    {item}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
             </TabsContent>
-
-            <TabsContent value="operational" className="mt-0 p-4">
-              <p className="text-sm text-gray-500">
-                Operational filters will be displayed here
-              </p>
+            {/* Operational Tab */}
+            <TabsContent value="operational" className="mt-0  ">
+              {operationalCategories.map((category) => (
+                  <Button
+                    key={category.id}
+                    onClick={() => toggleCategory(category.id)}
+                    className={cn(
+                      "flex w-full items-center justify-between px-4 py-3 text-sm text-neutral-700 font-semibold hover:bg-gray-50 transition-colors",
+                      expandedCategory === category.id &&
+                        "bg-neutral-100 ml-2 text-purple-700 font-medium"
+                    )}
+                  >
+                    <span>{category.label}</span>
+                    <RightIcon
+                      className={cn(
+                        "h-4 w-4 text-neutral-1100 transition-transform",
+                        expandedCategory === category.id && " text-purple-700"
+                      )}
+                    />
+                  </Button>
+                ))}
             </TabsContent>
           </Tabs>
         </div>
@@ -821,6 +855,154 @@ export default function AddFiltersPage() {
                   </Label>
                 </div>
               ))}
+            </div>
+          )}
+
+          {/* Location Categories */}
+            {expandedCategory === "location" && (
+            <div className="flex h-64 flex-col">
+             
+
+              <div className="flex flex-1 gap-4 overflow-hidden px-4">
+                {/* Customer Types */}
+                <div className="w-40 py-4">
+                  <h3 className="text-sm font-archivo text-neutral-1100 font-normal mb-2">
+                    Customer Type
+                  </h3>
+                  
+                </div>
+
+                {/* Vertical divider */}
+                <div className="w-px h-full bg-neutral-250" />
+
+                {/* Customer List */}
+                <div className="flex-1 overflow-y-auto space-y-1 py-4">
+                  <h3 className="text-sm font-archivo text-neutral-1100 font-normal mb-1">
+                    Customers
+                  </h3>
+                 
+                </div>
+              </div>
+            </div>
+          )}
+
+
+          {/* Operational Categories */}
+          {/* Created By */}
+           {expandedCategory === "created-by" && (
+            <div className="flex  max-w-95  flex-col">
+              <div className="border-b border-neutral-250 p-2">
+                <div className="relative">
+                  <SearchIcon className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2" />
+                  <Input
+                    placeholder="Search"
+                    value={customerSearch}
+                    onChange={(e) => setCustomerSearch(e.target.value)}
+                    className="h-8 pl-8 border-neutral-450 text-sm placeholder:text-neutral-450 font-archivo focus-visible:ring-0"
+                  />
+                </div>
+              </div>
+
+              <div className="flex">
+               
+
+               
+
+                {/* Customer List */}
+                <div className="flex-1 overflow-y-auto  space-y-1 py-4">
+                  <h3 className="text-sm font-archivo text-neutral-1100 font-normal mb-1">
+                    Customers
+                  </h3>
+                  {createBy.map((c) => (
+                    <div
+                      key={c.id}
+                      onClick={() => toggleCustomer(c.id)}
+                      className="flex items-center gap-3 p-2 rounded cursor-pointer hover:bg-white"
+                    >
+                      <Image
+                        width={32}
+                        height={32}
+                        src={c.avatar}
+                        alt={c.name}
+                        className="h-8 w-8 rounded-full object-cover"
+                      />
+                      <div className="flex-1 font-archivo ">
+                        <div className="font-semibold text-sm">{c.name}</div>
+                        <div className="flex items-center  gap-4">
+                          <div className="text-xs flex items-center text-neutral-700 font-medium gap-1">
+                            <PhoneSmallIcon className="h-3 w-3" /> {c.phone}
+                          </div>
+                          <div className="text-xs flex items-center text-neutral-700 font-medium gap-1">
+                            <MailSmallIcon className="h-3 w-3" />
+                            {c.email.length > 16
+                              ? c.email.slice(0, 16) + "..."
+                              : c.email}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Sales Person */}
+             {expandedCategory === "sales-person" && (
+            <div className="flex max-w-95  flex-col">
+              <div className="border-b border-neutral-250 p-2">
+                <div className="relative">
+                  <SearchIcon className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2" />
+                  <Input
+                    placeholder="Search"
+                    value={customerSearch}
+                    onChange={(e) => setCustomerSearch(e.target.value)}
+                    className="h-8 pl-8 border-neutral-450 text-sm placeholder:text-neutral-450 font-archivo focus-visible:ring-0"
+                  />
+                </div>
+              </div>
+
+              <div className="flex">
+               
+
+               
+
+                {/* Customer List */}
+                <div className="flex-1 overflow-y-auto  space-y-1 py-4">
+                  <h3 className="text-sm font-archivo text-neutral-1100 font-normal mb-1">
+                    Customers
+                  </h3>
+                  {salesPerson.map((c) => (
+                    <div
+                      key={c.id}
+                      onClick={() => toggleCustomer(c.id)}
+                      className="flex items-center gap-3 p-2 rounded cursor-pointer hover:bg-white"
+                    >
+                      <Image
+                        width={32}
+                        height={32}
+                        src={c.avatar}
+                        alt={c.name}
+                        className="h-8 w-8 rounded-full object-cover"
+                      />
+                      <div className="flex-1 font-archivo ">
+                        <div className="font-semibold text-sm">{c.name}</div>
+                        <div className="flex items-center  gap-4">
+                          <div className="text-xs flex items-center text-neutral-700 font-medium gap-1">
+                            <PhoneSmallIcon className="h-3 w-3" /> {c.phone}
+                          </div>
+                          <div className="text-xs flex items-center text-neutral-700 font-medium gap-1">
+                            <MailSmallIcon className="h-3 w-3" />
+                            {c.email.length > 16
+                              ? c.email.slice(0, 16) + "..."
+                              : c.email}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
 

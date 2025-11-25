@@ -112,3 +112,85 @@ export const paymentMode = [
   { id: "cheque", label: "Cheque" },
   { id: "wallet", label: "Wallet" },
 ];
+
+
+export const operationalCategories = [
+  { id: "created-by", label: "Created By" },
+  { id: "sales-person", label: "Sales Person" },
+ 
+];
+export const salesPerson = [
+   {
+    id: "ayesha-rahman",
+    name: "Ayesha Rahman",
+    email: "ayesha.rahman@example.com",
+    phone: "+880 1712 345678",
+    avatar: "/invoices/add-filter/ayesha.svg",
+  },
+   {
+    id: "james-smith",
+    name: "James Smith",
+    email: "james.smith@example.com",
+    phone: "+61 412 345 678",
+    avatar: "/invoices/add-filter/james.svg",
+  },
+    {
+    id: "michael-lee",
+    name: "Michael Lee",
+    email: "michael.lee@example.com",
+    phone: "+44 7700 900482",
+    avatar: "/invoices/add-filter/michael.svg",
+  },
+   {
+    id: "priya-das",
+    name: "Priya Das",
+    email: "priya.das@example.com",
+    phone: "+91 98765 43210",
+    avatar: "/invoices/add-filter/priya.svg",
+  },
+  {
+    id: "sarah-johnson",
+    name: "Sarah Johnson",
+    email: "sarah.johnson@example.com",
+    phone: "+1 (202) 555-0147",
+    avatar: "/invoices/add-filter/sarah.svg",
+  },
+];
+export const createBy = [
+  {
+    id: "sarah-johnson",
+    name: "Sarah Johnson",
+    email: "sarah.johnson@example.com",
+    phone: "+1 (202) 555-0147",
+    avatar: "/invoices/add-filter/sarah.svg",
+  },
+  {
+    id: "priya-das",
+    name: "Priya Das",
+    email: "priya.das@example.com",
+    phone: "+91 98765 43210",
+    avatar: "/invoices/add-filter/priya.svg",
+  },
+  {
+    id: "james-smith",
+    name: "James Smith",
+    email: "james.smith@example.com",
+    phone: "+61 412 345 678",
+    avatar: "/invoices/add-filter/james.svg",
+  },
+  {
+    id: "michael-lee",
+    name: "Michael Lee",
+    email: "michael.lee@example.com",
+    phone: "+44 7700 900482",
+    avatar: "/invoices/add-filter/michael.svg",
+  },
+    {
+    id: "ayesha-rahman",
+    name: "Ayesha Rahman",
+    email: "ayesha.rahman@example.com",
+    phone: "+880 1712 345678",
+    avatar: "/invoices/add-filter/ayesha.svg",
+  },
+ 
+];
