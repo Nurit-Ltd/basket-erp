@@ -52,6 +52,8 @@ import {
   SideBarLockIcon,
   SidebarSearch,
 } from "@/components/shared/svg";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import CustomViewSheet from "./custom-view-sheet";
 
 const InvoicesTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
@@ -242,17 +244,27 @@ const InvoicesTable = () => {
 
           <div className="w-px h-6 bg-[rgba(9,30,66,0.06)]" />
 
-          <Button
-            variant="secondary"
-            className="h-8 px-4 bg-neutral-150 text-neutral-1100 text-sm font-semibold hover:bg-[rgba(9,30,66,0.05)] flex items-center gap-2"
-          >
-            <CustomizeViewIcon className="w-4 h-4" />
+         <Sheet>
+  {/* Trigger Button */}
+  <SheetTrigger asChild>
+    <Button
+      variant="secondary"
+      className="h-8 px-4 bg-neutral-150 text-neutral-1100 text-sm font-semibold hover:bg-[rgba(9,30,66,0.05)] flex items-center gap-2"
+    >
+      <CustomizeViewIcon className="w-4 h-4" />
 
-            <span className="hidden 2xl:inline relative">
-              Customize View
-              <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100 "></span>
-            </span>
-          </Button>
+      <span className="hidden 2xl:inline relative">
+        Customize View
+        <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100 "></span>
+      </span>
+    </Button>
+  </SheetTrigger>
+
+  {/* TOP SHEET */}
+  <SheetContent side="top" className="px-4 py-4 h-200 border-none  BackdropBlur64 bg-white">
+    <CustomViewSheet/>
+  </SheetContent>
+</Sheet>
 
           <div className="flex items-center gap-0">
             <DropdownMenu>
@@ -320,15 +332,15 @@ const InvoicesTable = () => {
                 <DropdownMenuItem className="text-neutral-1100 cursor-pointer hover:bg-neutral-250">
                   Upload Invoice
                 </DropdownMenuItem>
-                <DropdownMenuItem className="border-b pb-4 cursor-not-allowed border-neutral-250 flex items-center justify-between rounded-none">
+                <DropdownMenuItem className="border-b pb-4 cursor-pointer border-neutral-250 flex items-center justify-between rounded-none">
                   Scan Invoice
                   <SideBarLockIcon />
                 </DropdownMenuItem>
-                <DropdownMenuItem className="pt-4 cursor-not-allowed flex items-center justify-between">
+                <DropdownMenuItem className="pt-4 cursor-pointer flex items-center justify-between">
                   New Subscription
                   <SideBarLockIcon />
                 </DropdownMenuItem>
-                <DropdownMenuItem className="cursor-not-allowed flex items-center justify-between">
+                <DropdownMenuItem className="cursor-pointer flex items-center justify-between">
                   New Credit Note
                   <SideBarLockIcon />
                 </DropdownMenuItem>
@@ -482,34 +494,34 @@ const InvoicesTable = () => {
                         align="end"
                         className="bg-white border-4 w-50 font-semibold text-sm text-neutral-1100 border-neutral-250 "
                       >
-                        <DropdownMenuItem className="flex items-center cursor-pointer gap-2">
-                          <DropdownEditIcon />
+                        <DropdownMenuItem className="flex items-center hover:bg-neutral-250 cursor-pointer gap-2">
+                          <DropdownEditIcon/>
                           Edit
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="border-b pb-2 cursor-pointer rounded-none flex items-center gap-2 border-neutral-250">
+                        <DropdownMenuItem className="border-b pb-2 hover:bg-neutral-250 cursor-pointer rounded-none flex items-center gap-2 border-neutral-250">
                           <DropdownRecordPaymentIcon />
                           Record Payment
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="flex items-center cursor-pointer gap-2">
+                        <DropdownMenuItem className="flex items-center hover:bg-neutral-250 cursor-pointer gap-2">
                           <DropdownFolderDownloadIcon />
                           Download as PDF
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="flex items-center cursor-pointer gap-2">
+                        <DropdownMenuItem className="flex items-center hover:bg-neutral-250 cursor-pointer gap-2">
                           <DropdownPrintIcon />
                           Print
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="flex items-center cursor-pointer gap-2">
+                        <DropdownMenuItem className="flex items-center hover:bg-neutral-250 cursor-pointer gap-2">
                           <DropdownMailIcon />
                           Send Email
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="border-b pb-2 text-neutral-500 cursor-not-allowed justify-between rounded-none flex items-center  border-neutral-250">
+                        <DropdownMenuItem className="border-b pb-2  text-neutral-500 cursor-pointer justify-between rounded-none flex items-center  border-neutral-250">
                           <span className="flex items-center gap-2">
                             <DropdownUnlinkIcon />
                             Share Link
                           </span>
                           <SideBarLockIcon />
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="flex items-center cursor-pointer gap-2 text-red-700 pt-2">
+                        <DropdownMenuItem className="flex items-center hover:bg-red-100 cursor-pointer gap-2 text-red-700 pt-2">
                           <DropdownTrashIcon />
                           Delete
                         </DropdownMenuItem>
