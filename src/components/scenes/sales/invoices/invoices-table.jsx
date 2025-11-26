@@ -135,7 +135,6 @@ const InvoicesTable = () => {
 
   return (
     <div className="">
-     
       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4 md:gap-0">
         <div className="flex items-center gap-0 border-b w-full md:w-[45%] border-[rgba(9,30,66,0.06)] overflow-x-auto scrollbar-hide">
           {tabs.map((tab, index) => (
@@ -157,7 +156,7 @@ const InvoicesTable = () => {
               ) : (
                 <>
                   {tab}
-                 
+
                   {index === 0 && (
                     <span
                       className={cn(
@@ -212,9 +211,7 @@ const InvoicesTable = () => {
           ))}
         </div>
 
-       
         <div className="relative flex items-center gap-3">
-         
           <div className="hidden 2xl:flex items-center gap-2 border border-neutral-450 rounded px-2 h-8 w-full md:w-64">
             <SearchIcon className="w-4 h-4 text-neutral-1100" />
             <Input
@@ -224,7 +221,6 @@ const InvoicesTable = () => {
             />
           </div>
 
-         
           <Button
             onClick={() => setShowSearch(!showSearch)}
             className="2xl:hidden flex items-center p-2 rounded-full hover:bg-gray-100 transition"
@@ -232,7 +228,6 @@ const InvoicesTable = () => {
             <SearchIcon className="w-5 h-5 text-neutral-1100" />
           </Button>
 
-         
           {showSearch && (
             <div className="absolute top-10 left-0 right-0 flex md:hidden items-center gap-2 border border-neutral-400/30 bg-white rounded px-2 h-8 w-full shadow-sm z-50">
               <SearchIcon className="w-4 h-4 text-neutral-1100" />
@@ -253,29 +248,27 @@ const InvoicesTable = () => {
           >
             <CustomizeViewIcon className="w-4 h-4" />
 
-            <span className="hidden 2xl:inline relative">Customize View
-               <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100 "></span>
+            <span className="hidden 2xl:inline relative">
+              Customize View
+              <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100 "></span>
             </span>
           </Button>
 
-         
           <div className="flex items-center gap-0">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <div className="flex">
-                 
                   <Button
                     variant="secondary"
                     className="h-8 px-4 bg-neutral-150 text-neutral-1100 text-sm font-semibold hover:bg-[rgba(9,30,66,0.05)] rounded-r-none border-r-0 flex items-center gap-2"
                   >
                     <span className="hidden  items-center gap-1 md:flex relative">
                       Download
-                       <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100 "></span>
-                       {selectedFormat}
+                      <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100 "></span>
+                      {selectedFormat}
                     </span>
                   </Button>
 
-                 
                   <Button
                     variant="secondary"
                     className="h-8 px-2 bg-neutral-150 text-neutral-1100 hover:bg-[rgba(9,30,66,0.05)] rounded-l-none border-l border-white"
@@ -287,15 +280,15 @@ const InvoicesTable = () => {
 
               <DropdownMenuContent
                 align="end"
-                className="bg-white w-43 font-archivo text-neutral-1100 font-semibold border-none shadow-md"
+                className="bg-white w-49 font-archivo text-neutral-1100 font-semibold border-4 border-neutral-250 "
               >
-                <DropdownMenuItem onClick={() => handleDownload("CSV")}>
+                <DropdownMenuItem className="hover:bg-neutral-250" onClick={() => handleDownload("CSV")}>
                   <CsvFileIcon /> Download .csv
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleDownload("XLSX")}>
+                <DropdownMenuItem className="hover:bg-neutral-250" onClick={() => handleDownload("XLSX")}>
                   <CsvFileIcon /> Download .xlsx
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleDownload("PDF")}>
+                <DropdownMenuItem className="hover:bg-neutral-250" onClick={() => handleDownload("PDF")}>
                   <PdfIcon /> Download .pdf
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -303,20 +296,48 @@ const InvoicesTable = () => {
           </div>
 
           <div className="flex items-center gap-0">
-            <Button className="h-8 px-4 bg-purple-800  text-white text-sm font-semibold hover:bg-purple-800/90 rounded-r-none border-r border-white/20">
-              <span className=" relative">
+            <Button className="h-8 px-4 bg-purple-800 text-white text-sm font-semibold hover:bg-purple-800/90 rounded-r-none border-r border-white/20">
+              <span className="relative">
                 Add New
-                 <span className="absolute left-0 bottom-0.5 w-3 h-px bg-white "></span>
-                </span>
+                <span className="absolute left-0 bottom-0.5 w-3 h-px bg-white"></span>
+              </span>
             </Button>
-            <Button className="h-8 px-3 bg-purple-800 text-white hover:bg-purple-800/90 rounded-l-none border-l border-white">
-              <SidebarChevronDown className="w-4 h-4" />
-            </Button>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button className="h-8 px-3 bg-purple-800 text-white hover:bg-purple-800/90 rounded-l-none border-l border-white">
+                  <SidebarChevronDown className="w-4 h-4" />
+                </Button>
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent
+                className="w-51 bg-white border-4 text-neutral-500 text-sm font-semibold border-neutral-250 rounded-md"
+                align="end"
+              >
+                <DropdownMenuItem className="text-neutral-1100 cursor-pointer hover:bg-neutral-250 ">
+                  New Invoice
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-neutral-1100 cursor-pointer hover:bg-neutral-250">
+                  Upload Invoice
+                </DropdownMenuItem>
+                <DropdownMenuItem className="border-b pb-4 cursor-not-allowed border-neutral-250 flex items-center justify-between rounded-none">
+                  Scan Invoice
+                  <SideBarLockIcon />
+                </DropdownMenuItem>
+                <DropdownMenuItem className="pt-4 cursor-not-allowed flex items-center justify-between">
+                  New Subscription
+                  <SideBarLockIcon />
+                </DropdownMenuItem>
+                <DropdownMenuItem className="cursor-not-allowed flex items-center justify-between">
+                  New Credit Note
+                  <SideBarLockIcon />
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </div>
 
-     
       <div className="hidden md:block overflow-hidden">
         <Table>
           <TableHeader>
@@ -462,27 +483,34 @@ const InvoicesTable = () => {
                         className="bg-white border-4 w-50 font-semibold text-sm text-neutral-1100 border-neutral-250 "
                       >
                         <DropdownMenuItem className="flex items-center cursor-pointer gap-2">
-                          <DropdownEditIcon/>
-                          Edit</DropdownMenuItem>
+                          <DropdownEditIcon />
+                          Edit
+                        </DropdownMenuItem>
                         <DropdownMenuItem className="border-b pb-2 cursor-pointer rounded-none flex items-center gap-2 border-neutral-250">
-                          <DropdownRecordPaymentIcon/>
-                          Record Payment</DropdownMenuItem>
+                          <DropdownRecordPaymentIcon />
+                          Record Payment
+                        </DropdownMenuItem>
                         <DropdownMenuItem className="flex items-center cursor-pointer gap-2">
-                          <DropdownFolderDownloadIcon/>
-                          Download as PDF</DropdownMenuItem>
+                          <DropdownFolderDownloadIcon />
+                          Download as PDF
+                        </DropdownMenuItem>
                         <DropdownMenuItem className="flex items-center cursor-pointer gap-2">
-                          <DropdownPrintIcon/>
-                          Print</DropdownMenuItem>
+                          <DropdownPrintIcon />
+                          Print
+                        </DropdownMenuItem>
                         <DropdownMenuItem className="flex items-center cursor-pointer gap-2">
-                          <DropdownMailIcon/>
-                          Send Email</DropdownMenuItem>
+                          <DropdownMailIcon />
+                          Send Email
+                        </DropdownMenuItem>
                         <DropdownMenuItem className="border-b pb-2 text-neutral-500 cursor-not-allowed justify-between rounded-none flex items-center  border-neutral-250">
-                          <span className="flex items-center gap-2"><DropdownUnlinkIcon/>
-                          Share Link</span>
-                          <SideBarLockIcon/>
-                          </DropdownMenuItem>
+                          <span className="flex items-center gap-2">
+                            <DropdownUnlinkIcon />
+                            Share Link
+                          </span>
+                          <SideBarLockIcon />
+                        </DropdownMenuItem>
                         <DropdownMenuItem className="flex items-center cursor-pointer gap-2 text-red-700 pt-2">
-                          <DropdownTrashIcon/>
+                          <DropdownTrashIcon />
                           Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -495,10 +523,8 @@ const InvoicesTable = () => {
         </Table>
       </div>
 
-     
       <div className="sticky bottom-0 left-0 w-full">
         <div className="flex  items-center justify-between gap-2 px-6 py-2 bg-neutral-100 mt-4 border-t border-[rgba(9,30,66,0.06)] shadow-[0px_-24px_16px_0px_rgba(9,30,66,0.03),0px_-12px_8px_0px_rgba(9,30,66,0.03),0px_-6px_4px_0px_rgba(9,30,66,0.03)]">
-         
           <div className="flex items-center gap-2">
             <span className="text-xs font-normal text-neutral-700">Show</span>
             <div className="flex items-center  px-1 border border-neutral-400/30 rounded bg-white h-8 w-20">
@@ -521,7 +547,6 @@ const InvoicesTable = () => {
             </span>
           </div>
 
-         
           <div className="flex-1  text-center">
             <span className="text-xs font-normal text-neutral-700">
               Showing
@@ -536,7 +561,6 @@ const InvoicesTable = () => {
             </span>
           </div>
 
-         
           <div className="flex items-center gap-0.5">
             <Button
               variant="ghost"
