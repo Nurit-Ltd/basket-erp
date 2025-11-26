@@ -37,13 +37,23 @@ import {
   CustomizeViewIcon,
   DoubleLeftIcon,
   DoubleRightIcon,
+  DropdownEditIcon,
+  DropdownFolderDownloadIcon,
+  DropdownMailIcon,
+  DropdownPrintIcon,
+  DropdownRecordPaymentIcon,
+  DropdownTrashIcon,
+  DropdownUnlinkIcon,
   LeftIcon,
   PdfIcon,
   RightIcon,
   SearchIcon,
   SidebarChevronDown,
+  SideBarLockIcon,
   SidebarSearch,
 } from "@/components/shared/svg";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import CustomViewSheet from "./custom-view-sheet";
 
 const InvoicesTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
@@ -127,7 +137,6 @@ const InvoicesTable = () => {
 
   return (
     <div className="">
-      {/* Tab Navigation and Actions */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4 md:gap-0">
         <div className="flex items-center gap-0 border-b w-full md:w-[45%] border-[rgba(9,30,66,0.06)] overflow-x-auto scrollbar-hide">
           {tabs.map((tab, index) => (
@@ -137,7 +146,7 @@ const InvoicesTable = () => {
               className={cn(
                 "px-4 h-8 flex rounded-none items-center gap-2 text-sm font-semibold border-b-2 transition-colors relative",
                 selectedTab === tab
-                  ? "text-neutral-1100 border-[#6E5DC6]"
+                  ? "text-neutral-1100 border-purple-700"
                   : "text-neutral-700 border-transparent"
               )}
             >
@@ -149,7 +158,7 @@ const InvoicesTable = () => {
               ) : (
                 <>
                   {tab}
-                  {/* Example badges */}
+
                   {index === 0 && (
                     <span
                       className={cn(
@@ -204,19 +213,16 @@ const InvoicesTable = () => {
           ))}
         </div>
 
-        {/* Search & Actions */}
         <div className="relative flex items-center gap-3">
-          {/* Desktop Search Input */}
-          <div className="hidden 2xl:flex items-center gap-2 border border-neutral-400/30 rounded px-2 h-8 w-full md:w-64">
+          <div className="hidden 2xl:flex items-center gap-2 border border-neutral-450 rounded px-2 h-8 w-full md:w-64">
             <SearchIcon className="w-4 h-4 text-neutral-1100" />
             <Input
               type="text"
               placeholder="Search"
-              className="border-0 shadow-none placeholder:text-neutral-400/30 placeholder:font-archivo focus-visible:ring-0 focus-visible:ring-offset-0 h-auto text-sm flex-1"
+              className="border-0 shadow-none placeholder:text-neutral-450 placeholder:font-archivo focus-visible:ring-0 focus-visible:ring-offset-0 h-auto text-sm flex-1"
             />
           </div>
 
-          {/* Mobile/Tablet Search Icon */}
           <Button
             onClick={() => setShowSearch(!showSearch)}
             className="2xl:hidden flex items-center p-2 rounded-full hover:bg-gray-100 transition"
@@ -224,7 +230,6 @@ const InvoicesTable = () => {
             <SearchIcon className="w-5 h-5 text-neutral-1100" />
           </Button>
 
-          {/* Expandable Mobile/Tablet Search */}
           {showSearch && (
             <div className="absolute top-10 left-0 right-0 flex md:hidden items-center gap-2 border border-neutral-400/30 bg-white rounded px-2 h-8 w-full shadow-sm z-50">
               <SearchIcon className="w-4 h-4 text-neutral-1100" />
@@ -239,31 +244,43 @@ const InvoicesTable = () => {
 
           <div className="w-px h-6 bg-[rgba(9,30,66,0.06)]" />
 
-          <Button
-            variant="secondary"
-            className="h-8 px-4 bg-neutral-150 text-neutral-1100 text-sm font-semibold hover:bg-[rgba(9,30,66,0.05)] flex items-center gap-2"
-          >
-            <CustomizeViewIcon className="w-4 h-4" />
+         <Sheet>
+  {/* Trigger Button */}
+  <SheetTrigger asChild>
+    <Button
+      variant="secondary"
+      className="h-8 px-4 bg-neutral-150 text-neutral-1100 text-sm font-semibold hover:bg-[rgba(9,30,66,0.05)] flex items-center gap-2"
+    >
+      <CustomizeViewIcon className="w-4 h-4" />
 
-            <span className="hidden 2xl:inline">Customize View</span>
-          </Button>
+      <span className="hidden 2xl:inline relative">
+        Customize View
+        <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100 "></span>
+      </span>
+    </Button>
+  </SheetTrigger>
 
-          {/* CSV & Add */}
+  {/* TOP SHEET */}
+  <SheetContent side="top" className="px-4 py-4 h-200 border-none  BackdropBlur64 bg-white">
+    <CustomViewSheet/>
+  </SheetContent>
+</Sheet>
+
           <div className="flex items-center gap-0">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <div className="flex">
-                  {/* Main button */}
                   <Button
                     variant="secondary"
                     className="h-8 px-4 bg-neutral-150 text-neutral-1100 text-sm font-semibold hover:bg-[rgba(9,30,66,0.05)] rounded-r-none border-r-0 flex items-center gap-2"
                   >
-                    <span className="hidden md:inline">
-                      Download {selectedFormat}
+                    <span className="hidden  items-center gap-1 md:flex relative">
+                      Download
+                      <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100 "></span>
+                      {selectedFormat}
                     </span>
                   </Button>
 
-                  {/* Dropdown icon */}
                   <Button
                     variant="secondary"
                     className="h-8 px-2 bg-neutral-150 text-neutral-1100 hover:bg-[rgba(9,30,66,0.05)] rounded-l-none border-l border-white"
@@ -275,15 +292,15 @@ const InvoicesTable = () => {
 
               <DropdownMenuContent
                 align="end"
-                className="bg-white w-43 font-archivo text-neutral-1100 font-semibold border-none shadow-md"
+                className="bg-white w-49 font-archivo text-neutral-1100 font-semibold border-4 border-neutral-250 "
               >
-                <DropdownMenuItem onClick={() => handleDownload("CSV")}>
+                <DropdownMenuItem className="hover:bg-neutral-250" onClick={() => handleDownload("CSV")}>
                   <CsvFileIcon /> Download .csv
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleDownload("XLSX")}>
+                <DropdownMenuItem className="hover:bg-neutral-250" onClick={() => handleDownload("XLSX")}>
                   <CsvFileIcon /> Download .xlsx
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleDownload("PDF")}>
+                <DropdownMenuItem className="hover:bg-neutral-250" onClick={() => handleDownload("PDF")}>
                   <PdfIcon /> Download .pdf
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -291,17 +308,48 @@ const InvoicesTable = () => {
           </div>
 
           <div className="flex items-center gap-0">
-            <Button className="h-8 px-4 bg-purple-800  text-white text-sm font-semibold hover:bg-purple-800/90 rounded-r-none border-r border-white/20">
-              Add New
+            <Button className="h-8 px-4 bg-purple-800 text-white text-sm font-semibold hover:bg-purple-800/90 rounded-r-none border-r border-white/20">
+              <span className="relative">
+                Add New
+                <span className="absolute left-0 bottom-0.5 w-3 h-px bg-white"></span>
+              </span>
             </Button>
-            <Button className="h-8 px-3 bg-purple-800 text-white hover:bg-purple-800/90 rounded-l-none border-l border-white">
-              <SidebarChevronDown className="w-4 h-4" />
-            </Button>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button className="h-8 px-3 bg-purple-800 text-white hover:bg-purple-800/90 rounded-l-none border-l border-white">
+                  <SidebarChevronDown className="w-4 h-4" />
+                </Button>
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent
+                className="w-51 bg-white border-4 text-neutral-500 text-sm font-semibold border-neutral-250 rounded-md"
+                align="end"
+              >
+                <DropdownMenuItem className="text-neutral-1100 cursor-pointer hover:bg-neutral-250 ">
+                  New Invoice
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-neutral-1100 cursor-pointer hover:bg-neutral-250">
+                  Upload Invoice
+                </DropdownMenuItem>
+                <DropdownMenuItem className="border-b pb-4 cursor-pointer border-neutral-250 flex items-center justify-between rounded-none">
+                  Scan Invoice
+                  <SideBarLockIcon />
+                </DropdownMenuItem>
+                <DropdownMenuItem className="pt-4 cursor-pointer flex items-center justify-between">
+                  New Subscription
+                  <SideBarLockIcon />
+                </DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer flex items-center justify-between">
+                  New Credit Note
+                  <SideBarLockIcon />
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </div>
 
-      {/* Table */}
       <div className="hidden md:block overflow-hidden">
         <Table>
           <TableHeader>
@@ -437,19 +485,44 @@ const InvoicesTable = () => {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8 rounded-full bg-purple-800"
+                          className="h-8 w-8 rounded-full cursor-pointer bg-purple-800"
                         >
                           <EllipsisVertical className="w-4 h-4 text-white" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent
                         align="end"
-                        className="bg-white border-none"
+                        className="bg-white border-4 w-50 font-semibold text-sm text-neutral-1100 border-neutral-250 "
                       >
-                        <DropdownMenuItem>View</DropdownMenuItem>
-                        <DropdownMenuItem>Edit</DropdownMenuItem>
-                        <DropdownMenuItem>Duplicate</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">
+                        <DropdownMenuItem className="flex items-center hover:bg-neutral-250 cursor-pointer gap-2">
+                          <DropdownEditIcon/>
+                          Edit
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="border-b pb-2 hover:bg-neutral-250 cursor-pointer rounded-none flex items-center gap-2 border-neutral-250">
+                          <DropdownRecordPaymentIcon />
+                          Record Payment
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="flex items-center hover:bg-neutral-250 cursor-pointer gap-2">
+                          <DropdownFolderDownloadIcon />
+                          Download as PDF
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="flex items-center hover:bg-neutral-250 cursor-pointer gap-2">
+                          <DropdownPrintIcon />
+                          Print
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="flex items-center hover:bg-neutral-250 cursor-pointer gap-2">
+                          <DropdownMailIcon />
+                          Send Email
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="border-b pb-2  text-neutral-500 cursor-pointer justify-between rounded-none flex items-center  border-neutral-250">
+                          <span className="flex items-center gap-2">
+                            <DropdownUnlinkIcon />
+                            Share Link
+                          </span>
+                          <SideBarLockIcon />
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="flex items-center hover:bg-red-100 cursor-pointer gap-2 text-red-700 pt-2">
+                          <DropdownTrashIcon />
                           Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -462,10 +535,8 @@ const InvoicesTable = () => {
         </Table>
       </div>
 
-      {/* Pagination */}
       <div className="sticky bottom-0 left-0 w-full">
         <div className="flex  items-center justify-between gap-2 px-6 py-2 bg-neutral-100 mt-4 border-t border-[rgba(9,30,66,0.06)] shadow-[0px_-24px_16px_0px_rgba(9,30,66,0.03),0px_-12px_8px_0px_rgba(9,30,66,0.03),0px_-6px_4px_0px_rgba(9,30,66,0.03)]">
-          {/* Left side: Show per page */}
           <div className="flex items-center gap-2">
             <span className="text-xs font-normal text-neutral-700">Show</span>
             <div className="flex items-center  px-1 border border-neutral-400/30 rounded bg-white h-8 w-20">
@@ -488,22 +559,20 @@ const InvoicesTable = () => {
             </span>
           </div>
 
-          {/* Center: Showing results */}
           <div className="flex-1  text-center">
             <span className="text-xs font-normal text-neutral-700">
               Showing
               <span className="font-semibold ml-1 text-neutral-1100">
                 {startIndex + 1}
-              </span>{" "}
+              </span>
               from
               <span className="font-semibold ml-1 text-neutral-1100">
                 {totalItems}
-              </span>{" "}
+              </span>
               results
             </span>
           </div>
 
-          {/* Right side: Page navigation */}
           <div className="flex items-center gap-0.5">
             <Button
               variant="ghost"

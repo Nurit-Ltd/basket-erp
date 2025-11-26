@@ -13,17 +13,20 @@
   --color-purple-800: #5E4DB2; /* Purple-800 */
   --color-purple-300: #B8ACF6; /* Purple-300 */
   --color-neutral-1100: #091E42; /* Neutral-1100 */
-  --color-neutral-400: #091E42; /* Neutral-400 */
+  --color-neutral-400: #A9B2C4; /* Neutral-400 */
   --color-neutral-500: #7D8BA2; /* Neutral-500 */
   --color-neutral-100: #F5F7FA; /* Neutral-100 */
-  --color-neutral-150: #091E4208; /* Neutral-100/3 */
+  --color-neutral-150: #091E4208; /* Neutral-150 */
   --color-neutral-200: #091E42; /* Neutral-200 */
   --color-neutral-450: #091E424F; /* Neutral-400/30 */
   --color-neutral-700: #5B6B86; /* Neutral-700 */
   --color-teal-600: #2898BD; /* Teal-600 */
   --color-red-800: #AE0336; /* Red-800 */
+  --color-red-600: #CE0037; /* Red-600 */
   --color-green-800: #216E4E; /* Green-800 */
   --color-neutral-300: #091E42; /* Neutral-300 */
+  --color-neutral-250: #091E420F; /* Neutral-250 */
+  --color-magenta-500: #DA62AC; /* Magenta-500 */
 
 }
 
@@ -59,3 +62,25 @@
   -ms-overflow-style: none;
 }
 
+/* Box Shadows */
+.BoxShadowOne {
+  box-shadow: 0px 24px 64px 0px #091E42;
+}
+
+.BoxShadowTwo {
+  box-shadow: 0px 12px 32px 0px #091E42;
+}
+
+.BoxShadowThree {
+  box-shadow: 0px 6px 16px 0px #091E42;
+}
+
+/* Backdrop Blur */
+.BoxShadowBlur {
+  backdrop-filter: blur(64px);
+  -webkit-backdrop-filter: blur(64px); /* for Safari support */
+}
+.BackdropBlur64 {
+  backdrop-filter: blur(64px);
+  -webkit-backdrop-filter: blur(64px); /* for Safari */
+}
