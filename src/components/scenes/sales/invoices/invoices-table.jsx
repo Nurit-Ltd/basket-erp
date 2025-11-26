@@ -37,11 +37,19 @@ import {
   CustomizeViewIcon,
   DoubleLeftIcon,
   DoubleRightIcon,
+  DropdownEditIcon,
+  DropdownFolderDownloadIcon,
+  DropdownMailIcon,
+  DropdownPrintIcon,
+  DropdownRecordPaymentIcon,
+  DropdownTrashIcon,
+  DropdownUnlinkIcon,
   LeftIcon,
   PdfIcon,
   RightIcon,
   SearchIcon,
   SidebarChevronDown,
+  SideBarLockIcon,
   SidebarSearch,
 } from "@/components/shared/svg";
 
@@ -444,19 +452,37 @@ const InvoicesTable = () => {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8 rounded-full bg-purple-800"
+                          className="h-8 w-8 rounded-full cursor-pointer bg-purple-800"
                         >
                           <EllipsisVertical className="w-4 h-4 text-white" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent
                         align="end"
-                        className="bg-white border-none"
+                        className="bg-white border-4 w-50 font-semibold text-sm text-neutral-1100 border-neutral-250 "
                       >
-                        <DropdownMenuItem>View</DropdownMenuItem>
-                        <DropdownMenuItem>Edit</DropdownMenuItem>
-                        <DropdownMenuItem>Duplicate</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">
+                        <DropdownMenuItem className="flex items-center cursor-pointer gap-2">
+                          <DropdownEditIcon/>
+                          Edit</DropdownMenuItem>
+                        <DropdownMenuItem className="border-b pb-2 cursor-pointer rounded-none flex items-center gap-2 border-neutral-250">
+                          <DropdownRecordPaymentIcon/>
+                          Record Payment</DropdownMenuItem>
+                        <DropdownMenuItem className="flex items-center cursor-pointer gap-2">
+                          <DropdownFolderDownloadIcon/>
+                          Download as PDF</DropdownMenuItem>
+                        <DropdownMenuItem className="flex items-center cursor-pointer gap-2">
+                          <DropdownPrintIcon/>
+                          Print</DropdownMenuItem>
+                        <DropdownMenuItem className="flex items-center cursor-pointer gap-2">
+                          <DropdownMailIcon/>
+                          Send Email</DropdownMenuItem>
+                        <DropdownMenuItem className="border-b pb-2 text-neutral-500 cursor-not-allowed justify-between rounded-none flex items-center  border-neutral-250">
+                          <span className="flex items-center gap-2"><DropdownUnlinkIcon/>
+                          Share Link</span>
+                          <SideBarLockIcon/>
+                          </DropdownMenuItem>
+                        <DropdownMenuItem className="flex items-center cursor-pointer gap-2 text-red-700 pt-2">
+                          <DropdownTrashIcon/>
                           Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>

@@ -128,7 +128,7 @@ export default function AddFiltersPage() {
   };
 
   return (
-    <div className="max-w-[950px]   bg-white rounded-lg shadow-xl font-archivo text-gray-900">
+    <div className="max-w-[950px] border-4 border-neutral-250  bg-white rounded-lg shadow-xl font-archivo text-gray-900">
       <div className="flex items-center justify-between px-4 py-4 pb-15 border-b border-gray-200">
         <h2 className="text-lg font-semibold text-gray-900">Filter</h2>
         <Button
