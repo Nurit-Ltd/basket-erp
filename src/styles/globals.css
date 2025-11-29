@@ -25,6 +25,7 @@
   --color-red-600: #CE0037; /* Red-600 */
   --color-green-800: #216E4E; /* Green-800 */
   --color-neutral-300: #091E42; /* Neutral-300 */
+  --color-neutral-350: #091E4224; /* Neutral-350 */
   --color-neutral-250: #091E420F; /* Neutral-250 */
   --color-magenta-500: #DA62AC; /* Magenta-500 */
 
@@ -64,21 +65,21 @@
 
 /* Box Shadows */
 .BoxShadowOne {
-  box-shadow: 0px 24px 64px 0px #091E42;
+  box-shadow: 0px 24px 10px 0px #091E42;
 }
 
 .BoxShadowTwo {
-  box-shadow: 0px 12px 32px 0px #091E42;
+  box-shadow: 0px 12px 10px 0px #091E42;
 }
 
 .BoxShadowThree {
-  box-shadow: 0px 6px 16px 0px #091E42;
+  box-shadow: 0px 6px 10px 0px #091E42;
 }
 
 /* Backdrop Blur */
 .BoxShadowBlur {
   backdrop-filter: blur(64px);
-  -webkit-backdrop-filter: blur(64px); /* for Safari support */
+  -webkit-backdrop-filter: blur(64px); 
 }
 .BackdropBlur64 {
   backdrop-filter: blur(64px);

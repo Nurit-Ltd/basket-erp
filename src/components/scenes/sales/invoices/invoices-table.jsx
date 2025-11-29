@@ -261,7 +261,7 @@ const InvoicesTable = () => {
   </SheetTrigger>
 
   {/* TOP SHEET */}
-  <SheetContent side="top" className="px-4 py-4 h-200 border-none  BackdropBlur64 bg-white">
+  <SheetContent side="top" className="  h-180 border-none  BackdropBlur64 bg-white">
     <CustomViewSheet/>
   </SheetContent>
 </Sheet>
