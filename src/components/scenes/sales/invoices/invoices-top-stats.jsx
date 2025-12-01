@@ -101,7 +101,7 @@ const InvoicesTopStats = () => {
           <DropdownMenuTrigger asChild>
             <Button
               variant="outline"
-              className="h-8 px-3 cursor-pointer border-purple-600 text-purple-700 text-sm font-semibold hover:bg-transparent"
+              className="h-8 px-3 cursor-pointer border-purple-600 text-purple-700 text-sm font-semibold hover:bg-purple-50"
             >
               <FilterIcon className="w-4 h-4" />
              <span className="relative">

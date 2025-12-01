@@ -36,7 +36,15 @@ import {
   createBy,
   salesPerson,
 } from "@/data/add-filter-data";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import AdvanceFilterSheet from "./advanced-filter-sheet";
 
 export default function AddFiltersPage() {
   const [activeTab, setActiveTab] = useState("basic");
@@ -56,8 +64,16 @@ export default function AddFiltersPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [amountMin, setAmountMin] = useState("");
   const [amountMax, setAmountMax] = useState("");
-  const [country, setCountry] = useState('');
-   const countries = ['United States', 'Canada', 'United Kingdom', 'Australia', 'Germany', 'France', 'Japan'];
+  const [country, setCountry] = useState("");
+  const countries = [
+    "United States",
+    "Canada",
+    "United Kingdom",
+    "Australia",
+    "Germany",
+    "France",
+    "Japan",
+  ];
 
   const [selectedDiscountType, setSelectedDiscountType] =
     useState("discounted");
@@ -131,17 +147,28 @@ export default function AddFiltersPage() {
     <div className="max-w-[950px] border-4 border-neutral-250  bg-white rounded-lg shadow-xl font-archivo text-gray-900">
       <div className="flex items-center justify-between px-4 py-4 pb-15 border-b border-gray-200">
         <h2 className="text-lg font-semibold text-gray-900">Filter</h2>
-        <Button
-          variant="ghost"
-          className="text-purple-600 hover:text-purple-700 hover:bg-purple-50 text-sm font-medium"
-          onClick={() => setActiveTab("advanced")}
-        >
-          <AdvanceFilterIcon className="h-4 w-4 text-purple-700" />
-          <span className="relative">
-            Advanced Filter
-            <span className="absolute left-0 bottom-0.5 w-3 h-px bg-purple-600 "></span>
-          </span>
-        </Button>
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button
+              variant="ghost"
+              className="text-purple-600 hover:text-purple-700 hover:bg-purple-50 text-sm font-medium"
+              onClick={() => setActiveTab("advanced")}
+            >
+              <AdvanceFilterIcon className="h-4 w-4 text-purple-700" />
+              <span className="relative">
+                Advanced Filter
+                <span className="absolute left-0 bottom-0.5 w-3 h-px bg-purple-600 "></span>
+              </span>
+            </Button>
+          </SheetTrigger>
+
+          <SheetContent
+            side="top"
+            className="  h-130 border-none  BackdropBlur64 bg-white"
+          >
+            <AdvanceFilterSheet />
+          </SheetContent>
+        </Sheet>
       </div>
 
       {/* Content */}
@@ -217,43 +244,45 @@ export default function AddFiltersPage() {
             </TabsContent>
             {/* Location Tab */}
             <TabsContent value="location" className="mt-0 p-4">
-               <div className="space-y-1 h-64">
-            <Label className="text-sm font-medium text-gray-700">Country</Label>
-            <Select value={country} onValueChange={setCountry}>
-              <SelectTrigger className="w-full border-neutral-450 border ">
-                <SelectValue placeholder="Search and select" />
-              </SelectTrigger>
-              <SelectContent className="bg-white border border-neutral-450">
-                {countries.map((item) => (
-                  <SelectItem key={item} value={item}>
-                    {item}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+              <div className="space-y-1 h-64">
+                <Label className="text-sm font-medium text-gray-700">
+                  Country
+                </Label>
+                <Select value={country} onValueChange={setCountry}>
+                  <SelectTrigger className="w-full border-neutral-450 border ">
+                    <SelectValue placeholder="Search and select" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border border-neutral-450">
+                    {countries.map((item) => (
+                      <SelectItem key={item} value={item}>
+                        {item}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </TabsContent>
             {/* Operational Tab */}
             <TabsContent value="operational" className="mt-0  ">
               {operationalCategories.map((category) => (
-                  <Button
-                    key={category.id}
-                    onClick={() => toggleCategory(category.id)}
+                <Button
+                  key={category.id}
+                  onClick={() => toggleCategory(category.id)}
+                  className={cn(
+                    "flex w-full items-center justify-between px-4 py-3 text-sm text-neutral-700 font-semibold hover:bg-gray-50 transition-colors",
+                    expandedCategory === category.id &&
+                      "bg-neutral-100 ml-2 text-purple-700 font-medium"
+                  )}
+                >
+                  <span>{category.label}</span>
+                  <RightIcon
                     className={cn(
-                      "flex w-full items-center justify-between px-4 py-3 text-sm text-neutral-700 font-semibold hover:bg-gray-50 transition-colors",
-                      expandedCategory === category.id &&
-                        "bg-neutral-100 ml-2 text-purple-700 font-medium"
+                      "h-4 w-4 text-neutral-1100 transition-transform",
+                      expandedCategory === category.id && " text-purple-700"
                     )}
-                  >
-                    <span>{category.label}</span>
-                    <RightIcon
-                      className={cn(
-                        "h-4 w-4 text-neutral-1100 transition-transform",
-                        expandedCategory === category.id && " text-purple-700"
-                      )}
-                    />
-                  </Button>
-                ))}
+                  />
+                </Button>
+              ))}
             </TabsContent>
           </Tabs>
         </div>
@@ -801,7 +830,7 @@ export default function AddFiltersPage() {
           )}
 
           {/* Balance Due */}
-             {expandedCategory === "balance-due" && (
+          {expandedCategory === "balance-due" && (
             <div className="space-y-2">
               {balanceDue.map((status) => (
                 <div
@@ -830,7 +859,7 @@ export default function AddFiltersPage() {
           )}
 
           {/* Payment Mode */}
-             {expandedCategory === "payment-mode" && (
+          {expandedCategory === "payment-mode" && (
             <div className="space-y-2">
               {paymentMode.map((status) => (
                 <div
@@ -859,17 +888,14 @@ export default function AddFiltersPage() {
           )}
 
           {/* Location Categories */}
-            {expandedCategory === "location" && (
+          {expandedCategory === "location" && (
             <div className="flex h-64 flex-col">
-             
-
               <div className="flex flex-1 gap-4 overflow-hidden px-4">
                 {/* Customer Types */}
                 <div className="w-40 py-4">
                   <h3 className="text-sm font-archivo text-neutral-1100 font-normal mb-2">
                     Customer Type
                   </h3>
-                  
                 </div>
 
                 {/* Vertical divider */}
@@ -880,16 +906,14 @@ export default function AddFiltersPage() {
                   <h3 className="text-sm font-archivo text-neutral-1100 font-normal mb-1">
                     Customers
                   </h3>
-                 
                 </div>
               </div>
             </div>
           )}
 
-
           {/* Operational Categories */}
           {/* Created By */}
-           {expandedCategory === "created-by" && (
+          {expandedCategory === "created-by" && (
             <div className="flex  max-w-95  flex-col">
               <div className="border-b border-neutral-250 p-2">
                 <div className="relative">
@@ -904,10 +928,6 @@ export default function AddFiltersPage() {
               </div>
 
               <div className="flex">
-               
-
-               
-
                 {/* Customer List */}
                 <div className="flex-1 overflow-y-auto  space-y-1 py-4">
                   <h3 className="text-sm font-archivo text-neutral-1100 font-normal mb-1">
@@ -948,7 +968,7 @@ export default function AddFiltersPage() {
           )}
 
           {/* Sales Person */}
-             {expandedCategory === "sales-person" && (
+          {expandedCategory === "sales-person" && (
             <div className="flex max-w-95  flex-col">
               <div className="border-b border-neutral-250 p-2">
                 <div className="relative">
@@ -963,10 +983,6 @@ export default function AddFiltersPage() {
               </div>
 
               <div className="flex">
-               
-
-               
-
                 {/* Customer List */}
                 <div className="flex-1 overflow-y-auto  space-y-1 py-4">
                   <h3 className="text-sm font-archivo text-neutral-1100 font-normal mb-1">
@@ -1005,8 +1021,6 @@ export default function AddFiltersPage() {
               </div>
             </div>
           )}
-
-
         </div>
       </div>
 

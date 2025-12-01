@@ -245,7 +245,7 @@ const InvoicesTable = () => {
           <div className="w-px h-6 bg-[rgba(9,30,66,0.06)]" />
 
          <Sheet>
-  {/* Trigger Button */}
+ 
   <SheetTrigger asChild>
     <Button
       variant="secondary"
@@ -260,7 +260,7 @@ const InvoicesTable = () => {
     </Button>
   </SheetTrigger>
 
-  {/* TOP SHEET */}
+
   <SheetContent side="top" className="  h-180 border-none  BackdropBlur64 bg-white">
     <CustomViewSheet/>
   </SheetContent>
