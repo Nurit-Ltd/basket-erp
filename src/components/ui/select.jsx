@@ -42,7 +42,7 @@ function SelectTrigger({
       {...props}>
       {children}
       <SelectPrimitive.Icon asChild>
-        <div className="-mr-2 flex items-center justify-center bg-neutral-250 w-6 h-6 rounded">
+        <div className="-mr-2 flex items-center justify-center bg-neutral-250 w-6.5 h-6.5 rounded-xs">
           <SidebarChevronDown className="size-4 text-neutral-1100" />
         </div>
       </SelectPrimitive.Icon>

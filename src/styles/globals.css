@@ -85,3 +85,6 @@
   backdrop-filter: blur(64px);
   -webkit-backdrop-filter: blur(64px); /* for Safari */
 }
+button{
+  cursor: pointer;
+}

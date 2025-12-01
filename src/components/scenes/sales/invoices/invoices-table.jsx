@@ -357,7 +357,7 @@ const InvoicesTable = () => {
               <TableHead className="w-12 py-3 px-3 text-center">
                 <Checkbox
                   type="checkbox"
-                  className="w-4 h-4 rounded border-neutral-300"
+                  className="w-4 h-4 rounded border-neutral-450"
                 />
               </TableHead>
               <TableHead className="w-[200px] py-3 px-2 text-xs font-semibold text-neutral-700 uppercase tracking-wide">
@@ -401,7 +401,7 @@ const InvoicesTable = () => {
                     type="checkbox"
                     checked={selectedInvoices.includes(invoice.id)}
                     onChange={() => toggleInvoiceSelection(invoice.id)}
-                    className="w-4 h-4 rounded border-neutral-300/30"
+                    className="w-4 h-4 rounded border-neutral-450"
                   />
                 </TableCell>
                 <TableCell className="w-[200px] py-4 px-2">
