@@ -136,7 +136,7 @@ const InvoicesTable = () => {
   };
 
   return (
-    <div className="">
+    <div>
       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4 md:gap-0">
         <div className="flex items-center gap-0 border-b w-full md:w-[45%] border-[rgba(9,30,66,0.06)] overflow-x-auto scrollbar-hide">
           {tabs.map((tab, index) => (
@@ -394,7 +394,7 @@ const InvoicesTable = () => {
             {paginatedInvoices.map((invoice) => (
               <TableRow
                 key={invoice.id}
-                className="group hover:bg-neutral-300/5  transition-colors border-b-0 "
+                className="group hover:bg-neutral-250   transition-colors border-b-0 "
               >
                 <TableCell className="w-12 py-4 px-9">
                   <Checkbox
