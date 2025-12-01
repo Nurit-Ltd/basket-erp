@@ -142,7 +142,7 @@ export default function NewInvoiceForm() {
 
   return (
     <div className="pb-24">
-      <div className="bg-white rounded-lg shadow-sm p-6 space-y-6">
+      <div className=" space-y-6">
         {/* Customer Select */}
         <div className="grid grid-cols-1 gap-4">
           <div>

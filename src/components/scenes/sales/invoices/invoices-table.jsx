@@ -54,6 +54,7 @@ import {
 } from "@/components/shared/svg";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import CustomViewSheet from "./custom-view-sheet";
+import Link from "next/link";
 
 const InvoicesTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
@@ -136,7 +137,8 @@ const InvoicesTable = () => {
   };
 
   return (
-    <div>
+   <div className="">
+     <div className="px-4">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4 md:gap-0">
         <div className="flex items-center gap-0 border-b w-full md:w-[45%] border-[rgba(9,30,66,0.06)] overflow-x-auto scrollbar-hide">
           {tabs.map((tab, index) => (
@@ -326,9 +328,11 @@ const InvoicesTable = () => {
                 className="w-51 bg-white border-4 text-neutral-500 text-sm font-semibold border-neutral-250 rounded-md"
                 align="end"
               >
-                <DropdownMenuItem className="text-neutral-1100 cursor-pointer hover:bg-neutral-250 ">
+                 <Link href="/sales/invoices/new-invoice">
+                 <DropdownMenuItem className="text-neutral-1100 cursor-pointer hover:bg-neutral-250 ">
                   New Invoice
                 </DropdownMenuItem>
+                 </Link>
                 <DropdownMenuItem className="text-neutral-1100 cursor-pointer hover:bg-neutral-250">
                   Upload Invoice
                 </DropdownMenuItem>
@@ -394,7 +398,7 @@ const InvoicesTable = () => {
             {paginatedInvoices.map((invoice) => (
               <TableRow
                 key={invoice.id}
-                className="group hover:bg-neutral-250   transition-colors border-b-0 "
+                className="group hover:bg-neutral-250 transition-colors border-b-0 "
               >
                 <TableCell className="w-12 py-4 px-9">
                   <Checkbox
@@ -535,6 +539,7 @@ const InvoicesTable = () => {
         </Table>
       </div>
 
+    </div>
       <div className="sticky bottom-0 left-0 w-full">
         <div className="flex  items-center justify-between gap-2 px-6 py-2 bg-neutral-100 mt-4 border-t border-[rgba(9,30,66,0.06)] shadow-[0px_-24px_16px_0px_rgba(9,30,66,0.03),0px_-12px_8px_0px_rgba(9,30,66,0.03),0px_-6px_4px_0px_rgba(9,30,66,0.03)]">
           <div className="flex items-center gap-2">
@@ -643,7 +648,7 @@ const InvoicesTable = () => {
           </div>
         </div>
       </div>
-    </div>
+   </div>
   );
 };
 
