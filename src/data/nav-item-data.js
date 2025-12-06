@@ -73,21 +73,21 @@ export const navigation = [
     hasDropdown: true,
     children: [
       { name: "Overview", icon: BarChart3, href: "" },
+      { name: "Customers", icon: ShoppingCart, href: "/sales/customers" },
       { name: "Quotations", icon: FileText, href: "/sales/quotations" },
-      { name: "Sales Order", icon: ShoppingCart, href: "/sales/orders" },
+      { name: "Orders", icon: CreditCard, href: "/sales/orders" },
       { name: "Invoices", icon: Receipt, href: "/sales/invoices" },
-      { name: "Point of Sale (POS)", icon: CreditCard, href: "/sales/pos" },
-      { name: "Shipping", icon: Truck, href: "/sales/shipping" },
+     
       { name: "Payments", icon: DollarSign, href: "/sales/payments" },
-      { name: "Sales Return", icon: RotateCcw, href: "/sales/returns" },
+      { name: "Returns", icon: RotateCcw, href: "/sales/returns" },
       { name: "Credit Notes", icon: FileCheck, href: "/sales/credit-notes" },
-      { name: "Subscriptions", icon: RefreshCw, href: "/sales/subscriptions", locked: true },
-      { name: "Rentals", icon: Calendar, href: "/sales/rentals", locked: true },
-      { name: "Products & Services", icon: Package, href: "/sales/products" },
-      { name: "Customers", icon: Users, href: "/sales/customers" },
-      { name: "Sales Team", icon: UserPlus, href: "/sales/team" },
+      
+     
+      
+     
+     
       { name: "Reports", icon: TrendingUp, href: "/sales/reports" },
-      { name: "Configuration", icon: Settings, href: "/sales/configuration", locked: true },
+      { name: "Configuration", icon: Settings, href: "/sales/configuration"},
     ],
   },
   {
@@ -258,25 +258,25 @@ export const moduleMenus = {
   Sales: [
     { id: "Overview", name: "Overview", type: "menu" },
     { type: "divider" },
+    { id: "Customers", name: "Customers", type: "menu" },
     { id: "Quotations", name: "Quotations", type: "menu" },
-    { id: "Sales Order", name: "Sales Order", type: "menu" },
+    { id: "Orders", name: "Orders", type: "menu" },
     { id: "Invoices", name: "Invoices", type: "menu" },
-    { id: "POS", name: "Point of Sale (POS)", type: "menu" },
-    { id: "Shipping", name: "Shipping", type: "menu" },
+   
     { id: "Payments", name: "Payments", type: "menu" },
     { type: "divider" },
-    { id: "Sales Return", name: "Sales Return", type: "menu" },
+    { id: "Returns", name: "Returns", type: "menu" },
     { id: "Credit Notes", name: "Credit Notes", type: "menu" },
-    { type: "divider" },
-    { id: "Subscriptions", name: "Subscriptions", type: "menu", locked: true },
-    { id: "Rentals", name: "Rentals", type: "menu", locked: true },
-    { type: "divider" },
-    { id: "Products & Services", name: "Products & Services", type: "menu" },
-    { id: "Customers", name: "Customers", type: "menu" },
-    { id: "Sales Team", name: "Sales Team", type: "menu" },
+   
+   
+   
+    
+    
+   
+   
     { type: "divider" },
     { id: "Reports", name: "Reports", type: "menu" },
-    { id: "Configuration", name: "Configuration", type: "menu", locked: true },
+    { id: "Configuration", name: "Configuration", type: "menu" },
   ],
   Finance: [
     { id: "Overview", name: "Overview - ACC", type: "menu" },

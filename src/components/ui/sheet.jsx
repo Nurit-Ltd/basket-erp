@@ -6,6 +6,7 @@ import { XIcon } from "lucide-react";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 
 import { cn } from "@/lib/utils";
+import { CrossIcon } from "../shared/svg";
 
 function Sheet(props) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />;
@@ -56,7 +57,7 @@ function SheetContent({ className, children, side = "right", ...props }) {
         )}
         {...props}
       >
-        {/* 🔥 Fix Radix accessibility warning */}
+       
         <VisuallyHidden>
           <SheetPrimitive.Title>Sheet</SheetPrimitive.Title>
         </VisuallyHidden>
@@ -64,9 +65,9 @@ function SheetContent({ className, children, side = "right", ...props }) {
         {children}
 
         <SheetPrimitive.Close
-          className="ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
+          className="ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute top-4 right-12 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none"
         >
-          <XIcon className="size-4" />
+          <CrossIcon className="size-5 border border-red-600 rounded-sm hover:bg-red-100 duration-500 cursor-pointer" />
           <span className="sr-only">Close</span>
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>

@@ -85,7 +85,7 @@ const Sidebar = () => {
                   className={`w-full p-3 cursor-pointer flex justify-center transition-all duration-300 ${
                     active
                       ? "bg-purple-900  text-white relative z-10 rounded-l-lg rounded-tr-none rounded-br-none"
-                      : "bg-transparent hover:bg-neutral-300/5 rounded-lg"
+                      : "bg-transparent hover:bg-neutral-250 rounded-lg"
                   }`}
                 >
                   <Icon

@@ -1,13 +1,15 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { CheckTickIcon } from "../shared/svg";
+
 
 const Checkbox = React.forwardRef(
   (
     {
       className,
       checked,
-      onCheckedChange, // shadcn style handler
-      onChange,        // native handler
+      onCheckedChange,
+      onChange,
       defaultChecked,
       ...props
     },
@@ -15,28 +17,49 @@ const Checkbox = React.forwardRef(
   ) => {
     const isControlled = checked !== undefined;
 
-    // Unified handler
     const handleChange = (e) => {
       const value = e.target.checked;
-
-      // Call both if provided
       onChange?.(e);
       onCheckedChange?.(value);
     };
 
     return (
-      <input
-        type="checkbox"
-        ref={ref}
-        {...(isControlled
-          ? { checked, onChange: handleChange }
-          : { defaultChecked, onChange: handleChange })}
-        className={cn(
-          "h-4 w-4 shrink-0 rounded-sm border border-[rgba(9,30,66,0.31)] bg-white ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 checked:bg-[#DFD8FD] checked:border-purple-600",
-          className
+      <label className="relative inline-flex items-center">
+       
+        <input
+          type="checkbox"
+          ref={ref}
+          {...(isControlled
+            ? { checked, onChange: handleChange }
+            : { defaultChecked, onChange: handleChange })}
+          className={cn(
+           
+            "appearance-none",
+
+           
+            "h-4 w-4 rounded-sm border border-[rgba(9,30,66,0.31)] bg-white",
+
+           
+            "checked:bg-purple-700 checked:border-purple-700",
+
+            
+            "transition-all",
+
+           
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600",
+
+            className
+          )}
+          {...props}
+        />
+
+        
+        {(isControlled ? checked : defaultChecked) && (
+          <span className="absolute inset-0 flex items-center justify-center text-white pointer-events-none">
+            <CheckTickIcon className="w-2.5 h-2.5  " />
+          </span>
         )}
-        {...props}
-      />
+      </label>
     );
   }
 );

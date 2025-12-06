@@ -51,22 +51,22 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${archivo.variable} ${geistMono.variable} antialiased`}
       >
-        <div className="flex h-screen overflow-hidden bg-neutral-100">
-          {/* Sidebar - Fixed positioning */}
+        <div className="flex h-screen overflow-hidden ">
+        
           <aside className="hidden xl:block relative">
             <Sidebar />
           </aside>
 
-          {/* Main content area - with margin for sidebar */}
+          
           <div className="flex flex-1 flex-col overflow-hidden xl:ml-[292px]">
-            {/* Header - Sticky glass background */}
-            <header className="sticky ">
+           
+            <header className="fixed right-0 ">
               <Header />
             </header>
 
-            {/* Main content */}
-            <main className="flex-1 overflow-y-auto focus:outline-none bg-neutral-100">
-              <div className="min-h-full p-6">{children}</div>
+           
+            <main className="flex-1 overflow-y-auto focus:outline-none ">
+              <div className="min-h-full p-1">{children}</div>
             </main>
           </div>
         </div>
