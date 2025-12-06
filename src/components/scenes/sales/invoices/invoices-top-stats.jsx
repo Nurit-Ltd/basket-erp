@@ -23,7 +23,12 @@ const InvoicesTopStats = () => {
   ];
 
   return (
-   <div className="px-4 pb-4">
+   <div className="bg-neutral-100 py-6">
+    <div className=" px-4 mb-8">
+      <h3 className="text-neutral-500 text-xs font-semibold">Sales</h3>
+      <h2 className="text-2xl font-semibold text-neutral-1100">Invoices</h2>
+    </div>
+    <div className="px-4 pb-4 ">
      <div className="bg-white rounded-2xl pt-6 px-4">
      
       <div className="flex items-center gap-0.5 bg-[rgba(9,30,66,0.03)] rounded-md p-0.5 w-fit ">
@@ -122,6 +127,7 @@ const InvoicesTopStats = () => {
         </DropdownMenu>
       </div>
     </div>
+   </div>
    </div>
   );
 };

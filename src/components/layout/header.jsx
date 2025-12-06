@@ -17,7 +17,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 const Header = () => {
   return (
     <header className=" p-4 flex  bg-none justify-center xl:justify-end font-archivo">
-      <div className="flex flex-wrap md:flex-nowrap items-center gap-3 px-4 md:px-6 py-3 bg-neutral-100/3 BoxShadowBlur border border-white/20 shadow-sm rounded-full max-w-full md:max-w-fit">
+      <div className="flex flex-wrap md:flex-nowrap items-center gap-3 px-4 md:px-6 py-3 bg-neutral-150 backdrop-blur-[64px] border border-white/20 shadow-sm rounded-full max-w-full md:max-w-fit">
         
       
         <Button className="flex items-center justify-center p-2 text-gray-800 hover:bg-white/60 rounded-lg transition">
