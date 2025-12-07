@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   SidebarChevronDown,
   SideBarLockIcon,
@@ -23,7 +23,18 @@ import {
 
 const Sidebar = () => {
   const pathname = usePathname();
-  const [activeModule, setActiveModule] = useState("Home");
+  const router = useRouter();
+  const getActiveModuleFromPath = (p) => {
+    if (p?.startsWith("/sales")) return "Sales";
+    if (p?.startsWith("/inventory")) return "Inventory";
+    if (p?.startsWith("/purchase")) return "Purchase";
+    if (p?.startsWith("/finance")) return "Finance";
+    if (p?.startsWith("/user-management")) return "User Management";
+    if (p?.startsWith("/crm")) return "CRM";
+    if (p?.startsWith("/reports")) return "Reports";
+    return "Home";
+  };
+  const activeModule = getActiveModuleFromPath(pathname);
   const [activeMenu, setActiveMenu] = useState(null);
   const [expandedMenus, setExpandedMenus] = useState({});
 
@@ -31,32 +42,7 @@ const Sidebar = () => {
     setExpandedMenus((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  // Set active module based on current pathname
-  useEffect(() => {
-    if (pathname?.startsWith("/sales")) {
-      setActiveModule("Sales");
-    } else if (pathname?.startsWith("/inventory")) {
-      setActiveModule("Inventory");
-    } else if (pathname?.startsWith("/purchase")) {
-      setActiveModule("Purchase");
-    } else if (pathname?.startsWith("/finance")) {
-      setActiveModule("Finance");
-    } else if (pathname?.startsWith("/user-management")) {
-      setActiveModule("User Management");
-    } else if (pathname?.startsWith("/crm")) {
-      setActiveModule("CRM");
-    } else if (pathname?.startsWith("/reports")) {
-      setActiveModule("Reports");
-    } else {
-      setActiveModule("Home");
-    }
-  }, [pathname]);
-
-  useEffect(() => {
-    if (activeModule === "Finance") {
-      setExpandedMenus((prev) => ({ ...prev, Sales: true }));
-    }
-  }, [activeModule]);
+  const defaultExpanded = activeModule === "Finance" ? { Sales: true } : {};
 
   return (
     <div className="fixed top-6 left-0 max-h-screen  w-73 hidden xl:flex flex-col text-white font-archivo">
@@ -81,7 +67,12 @@ const Sidebar = () => {
             return (
               <div key={`module-${mod.id}`} className="relative w-full mb-0">
                 <Button
-                  onClick={() => setActiveModule(mod.id)}
+                  onClick={() => {
+                    const list = moduleMenus[mod.id] || [];
+                    const first = list.find((it) => it.type === "menu" && !it.locked);
+                    const href = first ? getMenuHref(mod.id, first.id) : "/";
+                    router.push(href);
+                  }}
                   className={`w-full p-3 cursor-pointer flex justify-center transition-all duration-300 ${
                     active
                       ? "bg-purple-900  text-white relative z-10 rounded-l-lg rounded-tr-none rounded-br-none"
@@ -158,7 +149,7 @@ const Sidebar = () => {
                   );
 
                 if (item.type === "parent") {
-                  const isExpanded = expandedMenus[item.id];
+                  const isExpanded = (expandedMenus[item.id] ?? defaultExpanded[item.id] ?? false);
                   return (
                     <div
                       key={`parent-${item.id}-${index}`}
