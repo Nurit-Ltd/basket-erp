@@ -1,24 +1,25 @@
 "use client";
 
-import React, { useState } from "react";
+import {
+  CurvyTriangleIcon,
+  SideBarLockIcon,
+  SidebarChevronDown,
+  SidebarSearch,
+} from "@/components/shared/svg";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  SidebarChevronDown,
-  SideBarLockIcon,
-  SidebarSearch,
-} from "@/components/shared/svg";
+import { useState } from "react";
 
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 import {
-  modules,
-  moduleTitles,
+  getMenuHref,
   moduleDescriptions,
   moduleMenus,
-  getMenuHref,
+  moduleTitles,
+  modules,
 } from "@/data/nav-item-data";
 
 const Sidebar = () => {
@@ -52,30 +53,24 @@ const Sidebar = () => {
 
       <div className="flex flex-1 -mt-11.5 relative">
         {/* Left Sidebar Icons */}
-        <div className="w-11  bg-neutral-200/6 rounded-l-lg flex flex-col items-center h-72 pb-3 mt-47 ml-2 relative">
-          {activeModule && (
-            <div className="absolute -top-2.5 left-8.5  w-2 h-2">
-              <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                <path d="M12 0L12 12L0 12L12 0Z" fill="rgba(9,30,66,0.06)" />
-              </svg>
-            </div>
-          )}
-
-          {modules.map((mod) => {
+        <div className="w-11 bg-neutral-200/6 rounded-l-2xl flex flex-col items-center h-fit mt-47 ml-2 relative">
+          {modules.map((mod, index) => {
             const Icon = mod.icon;
             const active = activeModule === mod.id;
             return (
-              <div key={`module-${mod.id}`} className="relative w-full mb-0">
+              <div key={`module-${mod.id}`} className="relative w-full">
                 <Button
                   onClick={() => {
                     const list = moduleMenus[mod.id] || [];
-                    const first = list.find((it) => it.type === "menu" && !it.locked);
+                    const first = list.find(
+                      (it) => it.type === "menu" && !it.locked
+                    );
                     const href = first ? getMenuHref(mod.id, first.id) : "/";
                     router.push(href);
                   }}
-                  className={`w-full p-3 cursor-pointer flex justify-center transition-all duration-300 ${
+                  className={`w-full p-3 cursor-pointer flex justify-center transition-all duration-300 h-11 ${
                     active
-                      ? "bg-purple-900  text-white relative z-10 rounded-l-lg rounded-tr-none rounded-br-none"
+                      ? "bg-purple-900  text-white relative z-10 rounded-l-2xl rounded-tr-none rounded-br-none"
                       : "bg-transparent hover:bg-neutral-250 rounded-lg"
                   }`}
                 >
@@ -83,37 +78,29 @@ const Sidebar = () => {
                     className={active ? "text-white" : "text-neutral-1100"}
                     size={20}
                   />
+
+                  {(active || index === 0) && (
+                    <CurvyTriangleIcon
+                      className={`absolute top-0 right-0 -translate-y-full duration-300 transition-all select-none ${
+                        active ? "text-purple-900" : "text-neutral-200/6"
+                      }`}
+                    />
+                  )}
+                  {(active || index === modules.length - 1) && (
+                    <CurvyTriangleIcon
+                      className={`absolute bottom-0 right-0 -scale-y-[1] translate-y-full duration-300 transition-all select-none ${
+                        active ? "text-purple-900" : "text-neutral-200/6"
+                      }`}
+                    />
+                  )}
                 </Button>
-
-                {/* Top Right Corner Indicator */}
-                {active && (
-                <div className="absolute -top-3 -right-1 w-3 h-3 overflow-hidden">
-               <div className="w-3 h-3 bg-purple-900 transform rotate-45 origin-bottom-left" />
-                </div>
-                )}
-
-              {/* Bottom Right Corner Indicator */}
-              {active && (
-               <div className="absolute -bottom-3 -right-1 w-3 h-3 overflow-hidden">
-              <div className="w-3 h-3 bg-purple-900 transform -rotate-45 origin-top-left" />
-               </div>
-                )}
-
               </div>
             );
           })}
-
-          {activeModule && (
-            <div className="absolute -bottom-2.5 left-9 rotate-180 w-2 h-2">
-              <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                <path d="M12 12L0 12L0 0L12 12Z" fill="rgba(9,30,66,0.06)" />
-              </svg>
-            </div>
-          )}
         </div>
 
         {/* Right Menu Section */}
-        <div className="flex flex-col w-60 rounded-lg bg-purple-900 gap-16 h-[1064px]">
+        <div className="flex flex-col w-60 rounded-2xl bg-purple-900 gap-16 h-[1064px]">
           {activeModule && (
             <div className="flex flex-col gap-3 px-3 py-3 p-2">
               <div>
@@ -139,7 +126,10 @@ const Sidebar = () => {
 
           {/* Menus */}
           {activeModule && (
-            <div className="flex flex-col pl-2 font-archivo font-medium gap-2 overflow-y-auto scrollbar-hide" style={{height: 'calc(1064px - 200px)'}}>
+            <div
+              className="flex flex-col pl-2 font-archivo font-medium gap-2 overflow-y-auto scrollbar-hide"
+              style={{ height: "calc(1064px - 200px)" }}
+            >
               {moduleMenus[activeModule]?.map((item, index) => {
                 if (item.type === "divider")
                   return (
@@ -149,7 +139,8 @@ const Sidebar = () => {
                   );
 
                 if (item.type === "parent") {
-                  const isExpanded = (expandedMenus[item.id] ?? defaultExpanded[item.id] ?? false);
+                  const isExpanded =
+                    expandedMenus[item.id] ?? defaultExpanded[item.id] ?? false;
                   return (
                     <div
                       key={`parent-${item.id}-${index}`}
@@ -175,7 +166,7 @@ const Sidebar = () => {
                           {item.children.map((sub, subIndex) => {
                             const href = getMenuHref(activeModule, sub.id);
                             const isActive = pathname === href;
-                            
+
                             return (
                               <Link
                                 key={`sub-${sub.id}-${subIndex}`}
@@ -185,17 +176,23 @@ const Sidebar = () => {
                                   disabled={sub.locked}
                                   className={`
                                    relative flex  items-center h-8 pl-4 gap-2 rounded-lg w-full
-                                   ${sub.locked ? "opacity-60 cursor-not-allowed" : ""}
                                    ${
-                                   isActive
-                                    ? "bg-transparent"
-                                    : "hover:pl-6 hover:bg-white/5 transition-all duration-300"
-                                     }
+                                     sub.locked
+                                       ? "opacity-60 cursor-not-allowed"
+                                       : ""
+                                   }
+                                   ${
+                                     isActive
+                                       ? "bg-transparent"
+                                       : "hover:pl-6 hover:bg-white/5 transition-all duration-300"
+                                   }
                                     `}
                                 >
                                   <span
                                     className={`flex-1  text-sm text-left ${
-                                      sub.locked ? "text-purple-300" : "text-white"
+                                      sub.locked
+                                        ? "text-purple-300"
+                                        : "text-white"
                                     }`}
                                   >
                                     {sub.name}
@@ -221,22 +218,19 @@ const Sidebar = () => {
                 if (item.type === "menu") {
                   const href = getMenuHref(activeModule, item.id);
                   const isActive = pathname === href;
-                  
+
                   return (
-                    <Link
-                      key={`menu-${item.id}-${index}`}
-                      href={href}
-                    >
+                    <Link key={`menu-${item.id}-${index}`} href={href}>
                       <Button
                         disabled={item.locked}
                         className={`
                         flex items-center  h-8 pl-2 gap-2 rounded-lg w-full
                          ${item.locked ? "cursor-not-allowed" : ""}
                           ${
-                          isActive
-                          ? "bg-transparent"
-                          : "hover:pl-4 hover:bg-neutral-100/4 transition-all duration-300"
-                           }
+                            isActive
+                              ? "bg-transparent"
+                              : "hover:pl-4 hover:bg-neutral-100/4 transition-all duration-300"
+                          }
                           `}
                       >
                         <span
