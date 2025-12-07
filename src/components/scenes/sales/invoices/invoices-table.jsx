@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState } from "react";
 import {
   Search,
   Plus,
@@ -86,9 +86,10 @@ const InvoicesTable = () => {
   const endIndex = startIndex + itemsPerPage;
   const paginatedInvoices = filteredInvoices.slice(startIndex, endIndex);
 
-  useEffect(() => {
+  const handleSelectTab = (tab) => {
+    setSelectedTab(tab);
     setCurrentPage(1);
-  }, [selectedTab]);
+  };
 
   const handlePageChange = (page) => {
     if (page >= 1 && page <= totalPages) setCurrentPage(page);
@@ -145,7 +146,7 @@ const InvoicesTable = () => {
           {tabs.map((tab, index) => (
             <Button
               key={tab}
-              onClick={() => setSelectedTab(tab)}
+              onClick={() => handleSelectTab(tab)}
               className={cn(
                 "px-4 h-8 flex rounded-none items-center gap-2 text-sm font-semibold border-b-2 transition-colors relative",
                 selectedTab === tab

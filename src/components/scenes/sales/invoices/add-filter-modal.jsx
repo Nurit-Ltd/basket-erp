@@ -821,7 +821,7 @@ export default function AddFiltersPage() {
 
                     <div className="flex items-center gap-2 text-xs text-neutral-700">
                       <WarningCircleIcon className="w-4 h-4 " />
-                      <span>Can't Exceed 100</span>
+                      <span>Can&apos;t Exceed 100</span>
                     </div>
                   </div>
                 )}
