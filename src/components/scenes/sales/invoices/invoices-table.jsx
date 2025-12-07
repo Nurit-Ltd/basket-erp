@@ -226,12 +226,12 @@ const InvoicesTable = () => {
 
                       <DropdownMenuContent
                         align="end"
-                        className="w-36 bg-white border font-archivo  border-neutral-250"
+                        className="w-36 bg-white border font-archivo   border-neutral-250"
                       >
-                        <DropdownMenuItem className="px-3 py-2 hover:bg-neutral-250 text-xs cursor-pointer">
+                        <DropdownMenuItem className="px-3 py-2 text-neutral-1100 hover:bg-neutral-250 text-xs cursor-pointer">
                           View Details
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="px-3 py-2 hover:bg-neutral-250 text-xs cursor-pointer">
+                        <DropdownMenuItem className="px-3 py-2 text-neutral-1100 hover:bg-neutral-250 text-xs cursor-pointer">
                           Refresh
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -241,9 +241,9 @@ const InvoicesTable = () => {
                   {/* --- OTHER CARDS --- */}
                   <div className="bg-white border border-neutral-250 rounded-lg flex justify-between items-start">
                     <div className="pt-4 pl-4">
-                      <p className="text-xs  text-neutral-700">Total Sales</p>
+                      <p className="text-xs  text-neutral-700">Total Amount</p>
                       <p className="text-2xl font-light text-neutral-1100 mt-2 mb-4">
-                        $38,850
+                        $ 31,750
                       </p>
                     </div>
                     <DropdownMenu>
@@ -257,10 +257,10 @@ const InvoicesTable = () => {
                         align="end"
                         className="w-36 bg-white border font-archivo  border-neutral-250"
                       >
-                        <DropdownMenuItem className="px-3 py-2 hover:bg-neutral-250 text-xs cursor-pointer">
+                        <DropdownMenuItem className="px-3 py-2 text-neutral-1100 hover:bg-neutral-250 text-xs cursor-pointer">
                           View Details
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="px-3 py-2 hover:bg-neutral-250 text-xs cursor-pointer">
+                        <DropdownMenuItem className="px-3 py-2 text-neutral-1100 hover:bg-neutral-250 text-xs cursor-pointer">
                           Refresh
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -270,10 +270,10 @@ const InvoicesTable = () => {
                   <div className="bg-white border border-neutral-250 rounded-lg flex justify-between items-start">
                     <div className="pt-4 pl-4">
                       <p className="text-xs  text-neutral-700">
-                        Total Outstanding
+                        Total Paid
                       </p>
                       <p className="text-2xl font-light text-neutral-1100 mt-2 mb-4">
-                        $23,500
+                       $ 27,200
                       </p>
                     </div>
                     <DropdownMenu>
@@ -287,10 +287,10 @@ const InvoicesTable = () => {
                         align="end"
                         className="w-36 bg-white border font-archivo  border-neutral-250"
                       >
-                        <DropdownMenuItem className="px-3 py-2 hover:bg-neutral-250 text-xs cursor-pointer">
+                        <DropdownMenuItem className="px-3 py-2 text-neutral-1100 hover:bg-neutral-250 text-xs cursor-pointer">
                           View Details
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="px-3 py-2 hover:bg-neutral-250 text-xs cursor-pointer">
+                        <DropdownMenuItem className="px-3 py-2 text-neutral-1100 hover:bg-neutral-250 text-xs cursor-pointer">
                           Refresh
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -299,9 +299,9 @@ const InvoicesTable = () => {
 
                   <div className="bg-white border border-neutral-250 rounded-lg flex justify-between items-start">
                     <div className="pt-4 pl-4">
-                      <p className="text-xs  text-neutral-700">Total Overdue</p>
+                      <p className="text-xs  text-neutral-700">Total Due</p>
                       <p className="text-2xl font-light text-neutral-1100 mt-2 mb-4">
-                        $7,100
+                        $ 4,050
                       </p>
                     </div>
                     <DropdownMenu>
@@ -315,10 +315,10 @@ const InvoicesTable = () => {
                         align="end"
                         className="w-36 bg-white border font-archivo  border-neutral-250"
                       >
-                        <DropdownMenuItem className="px-3 py-2 hover:bg-neutral-250 text-xs cursor-pointer">
+                        <DropdownMenuItem className="px-3 py-2 text-neutral-1100 hover:bg-neutral-250 text-xs cursor-pointer">
                           View Details
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="px-3 py-2 hover:bg-neutral-250 text-xs cursor-pointer">
+                        <DropdownMenuItem className="px-3 py-2 text-neutral-1100 hover:bg-neutral-250 text-xs cursor-pointer">
                           Refresh
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -554,7 +554,7 @@ const InvoicesTable = () => {
                                  rounded-xl 
                                  shadow-lg 
                                  w-50 
-                                 py-2
+                                 
                                  "
                               >
                                 <DropdownMenuItem
@@ -591,7 +591,7 @@ const InvoicesTable = () => {
                                      text-sm
                                      font-semibold 
                                      text-red-600
-                                   hover:bg-red-50
+                                   hover:bg-red-100
                                       rounded-md
                     
                                       "
