@@ -1,4 +1,4 @@
-# Basket ERP (Next.js)
+# Basket ERP
 
 A modern ERP UI prototype built with Next.js, Tailwind CSS v4, and Radix UI primitives. The current focus is the Sales → Invoices workflow with a custom sidebar, header, and rich table interactions.
 
