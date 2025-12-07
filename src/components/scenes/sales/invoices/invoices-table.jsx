@@ -7,10 +7,7 @@ import {
   ChevronDown,
   Settings as SettingsIcon,
   EllipsisVertical,
-  ChevronLeft,
-  ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
+  
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,6 +31,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import {
   ArrowSwapIcon,
+  CreditNotesIcon,
   CsvFileIcon,
   CustomizeViewIcon,
   DoubleLeftIcon,
@@ -53,8 +51,7 @@ import {
   SideBarLockIcon,
   SidebarSearch,
 } from "@/components/shared/svg";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import CustomViewSheet from "./custom-view-sheet";
+
 import Link from "next/link";
 
 const InvoicesTable = () => {
@@ -63,7 +60,7 @@ const InvoicesTable = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [showSearch, setShowSearch] = useState(false);
-  const [selectedFormat, setSelectedFormat] = useState("CSV");
+  
 
   const tabs = ["All Invoices", "Sent", "Paid", "Overdue", "Draft", "Add View"];
 
@@ -113,29 +110,7 @@ const InvoicesTable = () => {
     return pages;
   };
 
-  const downloadFile = (filename, content, type) => {
-    const blob = new Blob([content], { type });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
-  const handleDownload = (format) => {
-    setSelectedFormat(format);
-    if (format === "CSV") {
-      downloadFile("data.csv", "name,age\nAlice,25\nBob,30", "text/csv");
-    } else if (format === "XLSX") {
-      downloadFile(
-        "data.xlsx",
-        "Example Excel content",
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-      );
-    } else if (format === "PDF") {
-      downloadFile("data.pdf", "Example PDF content", "application/pdf");
-    }
-  };
+ 
 
   return (
    <div className="bg-neutral-100 -mt-6">
@@ -247,68 +222,9 @@ const InvoicesTable = () => {
 
           <div className="w-px h-6 bg-[rgba(9,30,66,0.06)]" />
 
-         <Sheet>
- 
-  <SheetTrigger asChild>
-    <Button
-      variant="secondary"
-      className="h-8 px-4 bg-neutral-150 text-neutral-1100 text-sm font-semibold hover:bg-[rgba(9,30,66,0.05)] flex items-center gap-2"
-    >
-      <CustomizeViewIcon className="w-4 h-4" />
+        
 
-      <span className="hidden 2xl:inline relative">
-        Customize View
-        <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100 "></span>
-      </span>
-    </Button>
-  </SheetTrigger>
-
-
-  <SheetContent side="top" className="  h-180 border-none  BackdropBlur64 bg-white">
-    <CustomViewSheet/>
-  </SheetContent>
-</Sheet>
-
-          <div className="flex items-center gap-0">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <div className="flex">
-                  <Button
-                    variant="secondary"
-                    className="h-8 px-4 bg-neutral-150 text-neutral-1100 text-sm font-semibold hover:bg-[rgba(9,30,66,0.05)] rounded-r-none border-r-0 flex items-center gap-2"
-                  >
-                    <span className="hidden  items-center gap-1 md:flex relative">
-                      Download
-                      <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100 "></span>
-                      {selectedFormat}
-                    </span>
-                  </Button>
-
-                  <Button
-                    variant="secondary"
-                    className="h-8 px-2 bg-neutral-150 text-neutral-1100 hover:bg-[rgba(9,30,66,0.05)] rounded-l-none border-l border-white"
-                  >
-                    <SidebarChevronDown className="w-4 h-4" />
-                  </Button>
-                </div>
-              </DropdownMenuTrigger>
-
-              <DropdownMenuContent
-                align="end"
-                className="bg-white w-49 font-archivo text-neutral-1100 font-semibold border-4 border-neutral-250 "
-              >
-                <DropdownMenuItem className="hover:bg-neutral-250" onClick={() => handleDownload("CSV")}>
-                  <CsvFileIcon /> Download .csv
-                </DropdownMenuItem>
-                <DropdownMenuItem className="hover:bg-neutral-250" onClick={() => handleDownload("XLSX")}>
-                  <CsvFileIcon /> Download .xlsx
-                </DropdownMenuItem>
-                <DropdownMenuItem className="hover:bg-neutral-250" onClick={() => handleDownload("PDF")}>
-                  <PdfIcon /> Download .pdf
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+         
 
           <div className="flex items-center gap-0">
             <Button className="h-8 px-4 bg-purple-800 text-white text-sm font-semibold hover:bg-purple-800/90 rounded-r-none border-r border-white/20">
@@ -360,17 +276,15 @@ const InvoicesTable = () => {
   <TableHeader>
   <TableRow className="bg-transparent border-b border-[rgba(9,30,66,0.06)]">
 
-    {/* =============== ID COLUMN =============== */}
-    <TableHead className="flex gap-1 items-center justify-center mx-2 p-0 group">
+    
+    <TableHead className="flex gap-1 items-center justify-start min-w-32 px-2 py-1">
       <Checkbox
         checked={selectedInvoices.includes("")}
         onChange={() => toggleInvoiceSelection("")}
-        className="w-4 h-4"
+        className="w-4 h-4 -mb-2"
       />
 
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <div className="flex-1 flex items-center gap-1 pl-2 pr-0 pt-2.5 py-1 min-w-32 
+          <div className=" flex items-center gap-1 pl-2 px-2 -mb-2 py-1 min-w-32 
             hover:bg-purple-100 rounded overflow-hidden group/data
             data-[state=open]:bg-purple-100">
 
@@ -378,30 +292,33 @@ const InvoicesTable = () => {
               ID #
             </span>
 
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
               className="
-                w-8 h-8 p-0
+                w-8 h-8 p-0 mr-1
                 opacity-0
+                hover:bg-neutral-250
                 group-hover:opacity-100
                 group-data-[state=open]:opacity-100
                 transition-opacity
               "
             >
-              <ArrowSwapIcon />
+              <ArrowSwapIcon className="w-5 h-5" />
             </Button>
-
-          </div>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent align="end" className="bg-white border text-xs font-semibold">
-          <DropdownMenuItem>Newest First</DropdownMenuItem>
-          <DropdownMenuItem>Oldest First</DropdownMenuItem>
+        <DropdownMenuContent align="end" className="bg-white border-4  w-50 border-neutral-250 rounded-lg text-xs font-semibold">
+          <DropdownMenuItem className="hover:bg-neutral-250">Newest First</DropdownMenuItem>
+          <DropdownMenuItem className="hover:bg-neutral-250">Oldest First</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+          </div>
+
     </TableHead>
 
-    {/* ---------- COLUMN TEMPLATE FOR ALL HEADERS ---------- */}
+   
     {[
       { label: "Customer", min: "min-w-50", type: "newestOldest" },
       { label: "Date", min: "min-w-60", type: "newestOldest" },
@@ -417,8 +334,6 @@ const InvoicesTable = () => {
 
       return (
         <TableHead key={col.label} className={`${col.min} px-2 py-1 group`}>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
               <div className={`
                 flex items-center gap-1 hover:bg-purple-100 rounded pl-2 pr-0 py-1 group/data
                 data-[state=open]:bg-purple-100
@@ -431,6 +346,8 @@ const InvoicesTable = () => {
                   {col.label}
                 </span>
 
+                <DropdownMenu>
+                <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
                   className="
@@ -438,32 +355,32 @@ const InvoicesTable = () => {
                     opacity-0
                     mr-1
                     group-hover:opacity-100
-                    hover:bg-purple-200
+                    hover:bg-neutral-250
                     group-data-[state=open]:opacity-100
                     transition-opacity
                   "
                 >
-                  <ArrowSwapIcon />
+                  <ArrowSwapIcon className="w-5 h-5" />
                 </Button>
-              </div>
             </DropdownMenuTrigger>
-
-            <DropdownMenuContent align="end" className="bg-white border text-xs font-semibold">
+            <DropdownMenuContent align="end" className="bg-white border-4 w-50 border-neutral-250 rounded-lg text-xs font-semibold">
               {items.map((item) => (
-                <DropdownMenuItem key={item}>{item}</DropdownMenuItem>
+                <DropdownMenuItem className="hover:bg-neutral-250" key={item}>{item}</DropdownMenuItem>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+              </div>
+
         </TableHead>
       );
     })}
 
-    <TableHead className="w-12" />
+    <TableHead className="w-12  px-2 py-1" />
   </TableRow>
 </TableHeader>
 
 
-  {/* BODY — NO CHANGE */}
+ 
   <TableBody>
     {paginatedInvoices.map((invoice) => (
       <TableRow
@@ -542,32 +459,32 @@ const InvoicesTable = () => {
                 </Button>
               </DropdownMenuTrigger>
 
-              <DropdownMenuContent align="end" className="bg-white border-4 border-neutral-250 text-sm w-50 font-semibold">
+              <DropdownMenuContent align="end" className="bg-white border-4 border-neutral-250 text-sm w-57.5 font-semibold">
                 <DropdownMenuItem className="flex gap-2 hover:bg-neutral-250 cursor-pointer">
                   <DropdownEditIcon /> Edit
                 </DropdownMenuItem>
 
+                <DropdownMenuItem className="flex gap-2 hover:bg-neutral-250 cursor-pointer ">
+                  <DropdownRecordPaymentIcon /> Receive Payment
+                </DropdownMenuItem>
+
                 <DropdownMenuItem className="flex gap-2 hover:bg-neutral-250 cursor-pointer border-b pb-2 border-neutral-250">
-                  <DropdownRecordPaymentIcon /> Record Payment
+                  <CreditNotesIcon /> Convert to Credit Note
                 </DropdownMenuItem>
 
-                <DropdownMenuItem className="flex gap-2 hover:bg-neutral-250 cursor-pointer">
-                  <DropdownFolderDownloadIcon /> Download as PDF
-                </DropdownMenuItem>
-
-                <DropdownMenuItem className="flex gap-2 hover:bg-neutral-250 cursor-pointer">
-                  <DropdownPrintIcon /> Print
-                </DropdownMenuItem>
 
                 <DropdownMenuItem className="flex gap-2 hover:bg-neutral-250 cursor-pointer">
                   <DropdownMailIcon /> Send Email
                 </DropdownMenuItem>
 
-                <DropdownMenuItem className="flex items-center justify-between border-b pb-2 border-neutral-250 cursor-pointer">
+                <DropdownMenuItem className="flex items-center justify-between hover:bg-neutral-250 cursor-pointer">
                   <span className="flex items-center gap-2">
-                    <DropdownUnlinkIcon /> Share Link
+                    <DropdownMailIcon /> Send SMS
                   </span>
-                  <SideBarLockIcon />
+                 
+                </DropdownMenuItem>
+                <DropdownMenuItem className="flex gap-2 hover:bg-neutral-250 cursor-pointer border-b pb-2 border-neutral-250">
+                  <DropdownPrintIcon /> Print
                 </DropdownMenuItem>
 
                 <DropdownMenuItem className="flex gap-2 text-red-700 hover:bg-red-100 cursor-pointer pt-2">
