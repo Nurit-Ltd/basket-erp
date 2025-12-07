@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Basket ERP (Next.js)
 
-## Getting Started
+A modern ERP UI prototype built with Next.js, Tailwind CSS v4, and Radix UI primitives. The current focus is the Sales → Invoices workflow with a custom sidebar, header, and rich table interactions.
 
-First, run the development server:
+## Tech Stack
+
+- Next.js `16`
+- React `19`
+- Tailwind CSS `4` (`@tailwindcss/postcss` plugin)
+- Radix UI (`@radix-ui/react-*`)
+- Icons: `lucide-react`, `react-icons`
+- Utilities: `class-variance-authority`, `tailwind-merge`
+
+## Prerequisites
+
+- Node.js `>=18`
+- npm (or yarn/pnpm/bun)
+
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Key Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Sales Invoices table: `http://localhost:3000/sales/invoices`
+- New Invoice form: `http://localhost:3000/sales/invoices/new-invoice`
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+- `npm run dev` — start development server
+- `npm run build` — production build
+- `npm run start` — run the built app
+- `npm run lint` — run ESLint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/
+    sales/
+      invoices/
+        new-invoice/
+          page.jsx
+        page.jsx
+    layout.jsx
+    page.jsx
+  components/
+    layout/
+      header.jsx
+      sidebar.jsx
+    scenes/
+      sales/
+        invoices/
+          add-filter-modal.jsx
+          advanced-filter-sheet.jsx
+          custom-view-sheet.jsx
+          invoices-table.jsx
+          invoices-top-stats.jsx
+          new-invoice/
+            new-invoice-form.jsx
+    shared/
+      svg.jsx
+    ui/  (Radix-based, Tailwind styled)
+      avatar.jsx, button.jsx, dialog.jsx, input.jsx, select.jsx, sheet.jsx, ...
+  data/
+    invoices-data.js
+    add-filter-data.js
+    custom-view-sheet-data.js
+    nav-item-data.js
+  hooks/
+    use-test.js
+  lib/
+    utils.js
+  styles/
+    globals.css
+public/
+  fonts/Archivo/*.ttf
+  invoices/*
+  logo.svg
+```
 
-## Deploy on Vercel
+## Styling
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Tailwind v4 with `@tailwindcss/postcss` (`postcss.config.mjs`)
+- Global styles and theme tokens in `src/styles/globals.css` (`@theme inline`)
+- Utility `cn` helper combines `clsx` and `tailwind-merge`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Fonts
+
+- Google Geist via `next/font`
+- Local `Archivo` family loaded via `next/font/local` from `public/fonts/Archivo`
+
+## Navigation
+
+- Sidebar modules: Home, Inventory, Sales, Purchase, Finance, User Management, CRM, Reports
+- Many routes are UI stubs; some Finance submenus are intentionally locked
+
+## Data Model (Prototype)
+
+- UI is backed by local demo data under `src/data/*` (no backend or persistence)
+- Example: `invoices-data.js` for table rows and statuses
+
+## Linting
+
+- ESLint config: `eslint.config.mjs` (Next.js core web vitals)
+- Run: `npm run lint`
+
+## Deployment
+
+```bash
+npm run build
+npm run start
+```
+
+Deploy to any Node-compatible environment (e.g., Vercel). No special `next.config.mjs` options are required at this time.
+
+## Path Aliases
+
+- `@/*` → `./src/*` (see `jsconfig.json`)
+
+## Notes
+
+- This is a UI-first prototype; many screens are placeholders
+- No server-side data fetching or database integration yet
