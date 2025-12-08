@@ -32,30 +32,27 @@ import {
   ArrowSwapIcon,
   CreateNewSaleIcon,
   CreditNotesIcon,
-  CsvFileIcon,
-  CustomizeViewIcon,
-  DefineConditionPlusIcon,
+  
   DoubleLeftIcon,
   DoubleRightIcon,
   DropdownEditIcon,
-  DropdownFolderDownloadIcon,
+ 
   DropdownMailIcon,
   DropdownPrintIcon,
   DropdownRecordPaymentIcon,
   DropdownTrashIcon,
-  DropdownUnlinkIcon,
+
   FilterIcon,
   LeftIcon,
-  PdfIcon,
+
   RightIcon,
   SearchIcon,
   SidebarChevronDown,
-  SideBarLockIcon,
-  SidebarSearch,
+ 
 } from "@/components/shared/svg";
 
 import Link from "next/link";
-import AddFiltersPage from "./add-filter-modal";
+import AddFiltersPage from "@/components/scenes/sales/invoices/add-filter-modal";
 
 const InvoicesTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
