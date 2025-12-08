@@ -157,7 +157,7 @@ const AddFiltersPage = () => {
                 </div>
               </div>
             </PopoverTrigger>
-            <PopoverContent className="w-auto bg-white p-0">
+            <PopoverContent className="w-auto border-neutral-250 bg-white p-0">
               <Calendar
                 mode="range"
                 selected={filters.invoiceDate}
@@ -194,7 +194,7 @@ const AddFiltersPage = () => {
                 </div>
               </div>
             </PopoverTrigger>
-            <PopoverContent className="w-auto bg-white p-0">
+            <PopoverContent className="w-auto border-neutral-250 bg-white p-0">
               <Calendar
                 mode="range"
                 selected={filters.dueDate}
