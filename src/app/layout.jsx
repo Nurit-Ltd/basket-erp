@@ -48,7 +48,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${archivo.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${archivo.variable} ${geistMono.variable} antialiased bg-neutral-100`}
       >
         <div className="flex h-screen overflow-hidden ">
           <aside className="hidden xl:block relative">
