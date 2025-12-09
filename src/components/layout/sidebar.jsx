@@ -1,5 +1,9 @@
 "use client";
 
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   CurvyTriangleIcon,
   SideBarLockIcon,
@@ -24,18 +28,7 @@ import {
 
 const Sidebar = () => {
   const pathname = usePathname();
-  const router = useRouter();
-  const getActiveModuleFromPath = (p) => {
-    if (p?.startsWith("/sales")) return "Sales";
-    if (p?.startsWith("/inventory")) return "Inventory";
-    if (p?.startsWith("/purchase")) return "Purchase";
-    if (p?.startsWith("/finance")) return "Finance";
-    if (p?.startsWith("/user-management")) return "User Management";
-    if (p?.startsWith("/crm")) return "CRM";
-    if (p?.startsWith("/reports")) return "Reports";
-    return "Home";
-  };
-  const activeModule = getActiveModuleFromPath(pathname);
+  const [activeModule, setActiveModule] = useState("Home");
   const [activeMenu, setActiveMenu] = useState(null);
   const [expandedMenus, setExpandedMenus] = useState({});
 
@@ -43,7 +36,32 @@ const Sidebar = () => {
     setExpandedMenus((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const defaultExpanded = activeModule === "Finance" ? { Sales: true } : {};
+  // Set active module based on current pathname
+  useEffect(() => {
+    if (pathname?.startsWith("/sales")) {
+      setActiveModule("Sales");
+    } else if (pathname?.startsWith("/inventory")) {
+      setActiveModule("Inventory");
+    } else if (pathname?.startsWith("/purchase")) {
+      setActiveModule("Purchase");
+    } else if (pathname?.startsWith("/finance")) {
+      setActiveModule("Finance");
+    } else if (pathname?.startsWith("/user-management")) {
+      setActiveModule("User Management");
+    } else if (pathname?.startsWith("/crm")) {
+      setActiveModule("CRM");
+    } else if (pathname?.startsWith("/reports")) {
+      setActiveModule("Reports");
+    } else {
+      setActiveModule("Home");
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    if (activeModule === "Finance") {
+      setExpandedMenus((prev) => ({ ...prev, Sales: true }));
+    }
+  }, [activeModule]);
 
   return (
     <div className="fixed top-6 left-0 max-h-screen  w-73 hidden xl:flex flex-col text-white font-archivo">
