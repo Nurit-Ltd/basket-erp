@@ -1,42 +1,13 @@
 "use client";
 
-import React, { useMemo, useState, useEffect } from "react";
-import {
-  Search,
-  Plus,
-  ChevronDown,
-  Settings as SettingsIcon,
-  EllipsisVertical,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
-import { invoices } from "@/data/invoices-data";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import {
   ArrowSwapIcon,
-  CreateNewSaleIcon,
-  CreditNotesIcon,
-  
+  CreateNewPlusIcon,
+
   DoubleLeftIcon,
   DoubleRightIcon,
   DropdownEditIcon,
- 
+
   DropdownMailIcon,
   DropdownPrintIcon,
   DropdownRecordPaymentIcon,
@@ -48,11 +19,35 @@ import {
   RightIcon,
   SearchIcon,
   SidebarChevronDown,
- 
 } from "@/components/shared/svg";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { invoices } from "@/data/invoices-data";
+import { cn } from "@/lib/utils";
+import {
+  EllipsisVertical,
+  Plus
+} from "lucide-react";
+import { useMemo, useState } from "react";
 
-import Link from "next/link";
 import AddFiltersPage from "@/components/scenes/sales/invoices/add-filter-modal";
+import Link from "next/link";
 
 const InvoicesTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
@@ -82,9 +77,7 @@ const InvoicesTable = () => {
   const endIndex = startIndex + itemsPerPage;
   const paginatedInvoices = filteredInvoices.slice(startIndex, endIndex);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [selectedTab]);
+  
 
   const handlePageChange = (page) => {
     if (page >= 1 && page <= totalPages) setCurrentPage(page);
@@ -115,7 +108,10 @@ const InvoicesTable = () => {
         {tabs.map((tab, index) => (
           <Button
             key={tab}
-            onClick={() => setSelectedTab(tab)}
+            onClick={() => {
+              setSelectedTab(tab);
+              setCurrentPage(1);
+            }}
             className={cn(
               "px-4 h-8 flex rounded-none items-center gap-2 text-sm font-semibold border-b-2 transition-colors relative",
               selectedTab === tab
@@ -386,7 +382,7 @@ const InvoicesTable = () => {
                   <div className="flex items-center gap-0">
                      <Link href="/sales/invoices/new-invoice">
                      <Button className="h-8 px-4 flex items-center gap-2 bg-purple-800 text-white text-sm font-semibold hover:bg-purple-800/90 ">
-                      <CreateNewSaleIcon className="text-white"/>
+                      <CreateNewPlusIcon className="text-white"/>
                       <span className="relative ">
                        
                        Create New Sale
@@ -738,7 +734,7 @@ const InvoicesTable = () => {
                             </DropdownMenuItem>
 
                             <DropdownMenuItem className="flex gap-2 hover:bg-neutral-250 cursor-pointer">
-                              <CreditNotesIcon /> Convert to Credit Note
+                              <ArrowSwapIcon /> Convert to Credit Note
                             </DropdownMenuItem>
                             <div className="my-1 h-px bg-neutral-250" />
 
