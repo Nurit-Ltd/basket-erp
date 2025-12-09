@@ -1,13 +1,7 @@
 "use client";
 
 import React, { useMemo, useState, useEffect } from "react";
-import {
-  Search,
-  Plus,
-  ChevronDown,
-  Settings as SettingsIcon,
-  EllipsisVertical,
-} from "lucide-react";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -32,23 +26,19 @@ import {
   ArrowSwapIcon,
   CreateNewSaleIcon,
   CreditNotesIcon,
-  
   DoubleLeftIcon,
   DoubleRightIcon,
   DropdownEditIcon,
- 
   DropdownMailIcon,
   DropdownPrintIcon,
   DropdownRecordPaymentIcon,
   DropdownTrashIcon,
-
+  EllipsisVertical,
   FilterIcon,
   LeftIcon,
-
   RightIcon,
   SearchIcon,
   SidebarChevronDown,
- 
 } from "@/components/shared/svg";
 
 import Link from "next/link";
@@ -61,7 +51,14 @@ const InvoicesTable = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [showSearch, setShowSearch] = useState(false);
 
-  const tabs = ["All Invoices", "Due","Overdue", "Paid",  "Partially Paid", "Add View"];
+  const tabs = [
+    "All Invoices",
+    "Due",
+    "Overdue",
+    "Paid",
+    "Partially Paid",
+    "Add View",
+  ];
 
   const toggleInvoiceSelection = (id) => {
     setSelectedInvoices((prev) =>
@@ -266,11 +263,9 @@ const InvoicesTable = () => {
 
                   <div className="bg-white border border-neutral-250 rounded-lg flex justify-between items-start">
                     <div className="pt-4 pl-4">
-                      <p className="text-xs  text-neutral-700">
-                        Total Paid
-                      </p>
+                      <p className="text-xs  text-neutral-700">Total Paid</p>
                       <p className="text-2xl font-light text-neutral-1100 mt-2 mb-4">
-                       $ 27,200
+                        $ 27,200
                       </p>
                     </div>
                     <DropdownMenu>
@@ -330,7 +325,7 @@ const InvoicesTable = () => {
                         <Input
                           type="text"
                           placeholder="Search"
-                          className="border-0 bg-white rounded-none h-8 shadow-none placeholder:text-neutral-500 placeholder:font-archivo focus-visible:ring-0 focus-visible:ring-offset-0 h-auto text-sm flex-1"
+                          className="border-t border-b border-r-0 border-l-0 border-neutral-450 bg-white rounded-none h-8 shadow-none placeholder:text-neutral-500 placeholder:font-archivo focus-visible:ring-0 focus-visible:ring-offset-0  text-sm flex-1"
                         />
                         <div className="w-6 h-6 flex items-center justify-center rounded-xs -mr-1.5 bg-neutral-100">
                           <SearchIcon className="w-4 h-4 text-neutral-1100" />
@@ -384,18 +379,15 @@ const InvoicesTable = () => {
                   </div>
 
                   <div className="flex items-center gap-0">
-                     <Link href="/sales/invoices/new-invoice">
-                     <Button className="h-8 px-4 flex items-center gap-2 bg-purple-800 text-white text-sm font-semibold hover:bg-purple-800/90 ">
-                      <CreateNewSaleIcon className="text-white"/>
-                      <span className="relative ">
-                       
-                       Create New Sale
-                        <span className="absolute left-0 bottom-0.5 w-3 h-px bg-white"></span>
-                      </span>
-                    </Button>
-                     </Link>
-
-                   
+                    <Link href="/sales/invoices/new-invoice">
+                      <Button className="h-8 px-4 flex items-center gap-2 bg-purple-800 text-white text-sm font-semibold hover:bg-purple-800/90 ">
+                        <CreateNewSaleIcon className="text-white" />
+                        <span className="relative ">
+                          Create New Sale
+                          <span className="absolute left-0 bottom-0.5 w-3 h-px bg-white"></span>
+                        </span>
+                      </Button>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -418,10 +410,10 @@ const InvoicesTable = () => {
 
                     <div
                       className="
-      flex items-center gap-1 pl-2 px-2 -mb-2 py-1 min-w-32 
-      hover:bg-purple-100 rounded overflow-hidden group
-      data-[state=open]:bg-purple-100
-    "
+                      flex items-center gap-1 pl-2 px-2 -mb-2 py-1 min-w-32 
+                    hover:bg-purple-100 rounded overflow-hidden group
+                    data-[state=open]:bg-purple-100
+                    "
                     >
                       <span className="flex-1 font-semibold text-neutral-700 text-xs tracking-[0.24px] leading-3">
                         ID #
@@ -432,13 +424,13 @@ const InvoicesTable = () => {
                           <Button
                             variant="ghost"
                             className="
-            w-8 h-8 p-0 -mr-1
-            opacity-0
-            group-hover:opacity-100
-            hover:bg-neutral-250
-            data-[state=open]:opacity-100
-            transition-opacity
-          "
+                            w-8 h-8 p-0 -mr-1
+                            opacity-0
+                            group-hover:opacity-100
+                          hover:bg-neutral-250
+                            data-[state=open]:opacity-100
+                            transition-opacity
+                            "
                           >
                             <ArrowSwapIcon className="w-5 h-5" />
                           </Button>
@@ -470,7 +462,7 @@ const InvoicesTable = () => {
                       type: "newestOldest",
                     },
                     { label: "Date", min: "min-w-60", type: "newestOldest" },
-                    { label: "Status", min: "min-w-60", type: "status" }, // SPECIAL DROPDOWN
+                    { label: "Status", min: "min-w-60", type: "status" },
                     {
                       label: "Amount",
                       min: "min-w-60",

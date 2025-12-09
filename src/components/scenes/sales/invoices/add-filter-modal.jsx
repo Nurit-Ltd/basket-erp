@@ -141,6 +141,7 @@ const AddFiltersPage = () => {
               <div className="relative cursor-pointer">
                 <Input
                   readOnly
+                  
                   placeholder="DD MMM, YYYY  -  DD MMM, YYYY"
                   value={
                     filters.invoiceDate.from && filters.invoiceDate.to
@@ -150,7 +151,7 @@ const AddFiltersPage = () => {
                         )}`
                       : ""
                   }
-                  className="pr-12 border cursor-pointer focus-visible:ring-0 border-neutral-450 rounded-sm h-8 text-sm"
+                  className="pr-12 placeholder:text-neutral-500 border cursor-pointer focus-visible:ring-0 border-neutral-450 rounded-sm h-8 text-sm"
                 />
                 <div className="w-6 h-6 bg-neutral-100 flex items-center absolute right-1 top-1/2 -translate-y-1/2 justify-center rounded-xs">
                   <FilterCalendarIcon className="h-4 w-4 text-gray-500" />
@@ -187,7 +188,7 @@ const AddFiltersPage = () => {
                         )}`
                       : ""
                   }
-                  className="pr-12 border cursor-pointer focus-visible:ring-0 border-neutral-450 rounded-sm h-8 text-sm"
+                  className="pr-12 border placeholder:text-neutral-500 cursor-pointer focus-visible:ring-0 border-neutral-450 rounded-sm h-8 text-sm"
                 />
                 <div className="w-6 h-6 bg-neutral-100 flex items-center absolute right-1 top-1/2 -translate-y-1/2 justify-center rounded-xs">
                   <FilterCalendarIcon className="h-4 w-4 text-gray-500" />
