@@ -32,7 +32,7 @@ import {
   Phone,
   Mail,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import {
@@ -43,6 +43,7 @@ import {
 import {
   CreateNewPlusIcon,
   CrossIcon,
+  CustomerPlusIcon,
   CustomizeViewIcon,
   DefineConditionPlusIcon,
   MailSmallIcon,
@@ -60,6 +61,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 
 export default function NewInvoiceForm() {
   const [items, setItems] = useState([
@@ -202,19 +209,42 @@ export default function NewInvoiceForm() {
 
   return (
     <div className="pb-24 py-6 font-archivo ">
-      <div className=" px-4  mb-8">
-        <h3 className="text-neutral-500 text-xs font-semibold">Sales</h3>
-        <h2 className="text-2xl font-semibold text-neutral-1100">Invoices</h2>
+      <div className="px-4 mb-8">
+        {/* Breadcrumb */}
+        <Breadcrumb className="mb-1 flex gap-2">
+          <BreadcrumbItem>
+            <BreadcrumbLink
+              className="text-xs font-semibold text-neutral-500"
+              href="/"
+            >
+              Home
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <span className="text-xs font-semibold text-neutral-500">/</span>
+          <BreadcrumbItem>
+            <BreadcrumbLink
+              className="text-xs font-semibold text-neutral-500"
+              href="/sales/invoices"
+            >
+              Invoices
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+        </Breadcrumb>
+
+        {/* Page Title */}
+        <h1 className="text-2xl font-semibold text-neutral-1100">
+          Create New Invoice
+        </h1>
       </div>
       <div className=" space-y-6">
         {/* Customer Select */}
-        <div className="grid grid-cols-1 gap-4 px-4">
+        <div className="flex items-center w-full gap-1 px-4">
           <div>
             <Label
               htmlFor="customer"
               className="text-sm -mb-1 ml-1 font-medium"
             >
-              Select Customer <span className="text-red-500 -ml-1">*</span>
+              Customer <span className="text-red-500 -ml-1">*</span>
             </Label>
 
             <Select
@@ -226,7 +256,7 @@ export default function NewInvoiceForm() {
             >
               <SelectTrigger
                 id="customer"
-                className="mt-1.5 w-196.5 flex items-center gap-2"
+                className="mt-1.5 h-8.5! w-120 flex items-center gap-2"
               >
                 {selectedCustomer ? (
                   <div className="flex items-center gap-2">
@@ -250,7 +280,7 @@ export default function NewInvoiceForm() {
                   </div>
                 ) : (
                   <span className="text-neutral-500 text-sm">
-                    Select or add customer
+                    Select the customer for this invoice
                   </span>
                 )}
               </SelectTrigger>
@@ -270,7 +300,7 @@ export default function NewInvoiceForm() {
                           placeholder="Search"
                           value={inputValue}
                           onChange={(e) => setInputValue(e.target.value)}
-                          className="w-94 border-none shadow-none h-8 placeholder:text-neutral-450 focus-visible:ring-0"
+                          className="w-94 h-8 border-none shadow-none  placeholder:text-neutral-450 focus-visible:ring-0"
                         />
                       </div>
 
@@ -326,284 +356,256 @@ export default function NewInvoiceForm() {
               </SelectContent>
             </Select>
           </div>
+          <Button className="border w-8 h-8 mt-5.5 border-purple-600 flex items-center justify-center rounded-sm">
+            <CustomerPlusIcon className="w-4 h-4" />
+          </Button>
         </div>
 
-        <div className="bg-neutral-100 py-6 space-y-4 -mb-7 px-4 w-full h-full font-archivo">
-          <div className="grid grid-cols-1  md:grid-cols-2 gap-4">
-            <div>
-              <Label className="text-sm -mb-1 ml-1 text-neutral-1100 font-medium">
-                Invoice Number <span className="text-red-500 -ml-1">*</span>
-              </Label>
+        <div className="grid grid-cols-1 px-4 md:grid-cols-2 gap-4">
+          <div>
+            <Label className="text-sm -mb-1 ml-1 text-neutral-1100 font-medium">
+              Invoice Number <span className="text-red-500 -ml-1">*</span>
+            </Label>
 
-              <div className="relative mt-1.5 w-95">
-                <Input
-                  value={invoiceNumber}
-                  onChange={(e) => setInvoiceNumber(e.target.value)}
-                  disabled={!isManual && mode === "auto"}
-                  className={`pr-10 focus-visible:ring-0 w-95 h-8 border bg-white text-neutral-1100 border-neutral-450 rounded-sm text-sm
+            <div className="relative mt-1.5 w-95">
+              <Input
+                value={invoiceNumber}
+                onChange={(e) => setInvoiceNumber(e.target.value)}
+                disabled={!isManual && mode === "auto"}
+                className={`pr-10 focus-visible:ring-0 w-95 h-8 border bg-white text-neutral-1100 border-neutral-450 rounded-sm text-sm
                       ${
                         !isManual && mode === "auto"
                           ? "bg-white cursor-not-allowed"
                           : ""
                       }`}
-                />
+              />
 
-                <Button
-                  type="button"
-                  onClick={() => setOpen(true)}
-                  className="absolute right-0.5 top-1/2 -translate-y-1/2 flex items-center justify-center
+              <Button
+                type="button"
+                onClick={() => setOpen(true)}
+                className="absolute right-0.5 top-1/2 -translate-y-1/2 flex items-center justify-center
                      w-6.5 h-6.5 rounded-sm  bg-neutral-100"
-                >
-                  <CustomizeViewIcon className="w-4 h-4" />
-                </Button>
-              </div>
+              >
+                <CustomizeViewIcon className="w-4 h-4" />
+              </Button>
+            </div>
 
-              {/* Modal */}
-              <Dialog open={open} onOpenChange={setOpen}>
-                <DialogContent className="min-w-163 font-archivo bg-white rounded-lg border-4 border-neutral-250 ">
-                  <DialogHeader>
-                    <DialogTitle className="text-xl font-semibold text-neutral-1100 mb-4">
-                      Configure Invoice Number Preferences
-                    </DialogTitle>
-                  </DialogHeader>
+            {/* Modal */}
+            <Dialog open={open} onOpenChange={setOpen}>
+              <DialogContent className="min-w-163 font-archivo bg-white rounded-lg border-4 border-neutral-250 ">
+                <DialogHeader>
+                  <DialogTitle className="text-xl font-semibold text-neutral-1100 mb-4">
+                    Configure Invoice Number Preferences
+                  </DialogTitle>
+                </DialogHeader>
 
-                  <p className="text-sm max-w-151 flex flex-col  text-neutral-1100 ">
-                    Your invoice numbers are set on auto-generate mode to save
-                    your time.
-                    <span>Are you sure about changing this setting?</span>
-                  </p>
+                <p className="text-sm max-w-151 flex flex-col  text-neutral-1100 ">
+                  Your invoice numbers are set on auto-generate mode to save
+                  your time.
+                  <span>Are you sure about changing this setting?</span>
+                </p>
 
-                  {/* Radio Group */}
-                  <div className=" ">
-                    <RadioGroup className="gap-0 my-0" value={mode} onValueChange={(v) => setMode(v)}>
-                      {/* Auto-Generating Option */}
-                      <div
-                        className={`bg-neutral-150 rounded-lg w-full cursor-pointer transition-all duration-300 ${
-                          mode === "auto" ? "" : ""
-                        }`}
-                        onClick={() => setMode("auto")}
-                      >
-                        <div className="px-4 py-3 flex items-center gap-3">
+                {/* Radio Group */}
+                <div className=" ">
+                  <RadioGroup
+                    className="gap-0 my-0"
+                    value={mode}
+                    onValueChange={(v) => setMode(v)}
+                  >
+                    {/* Auto-Generating Option */}
+                    <div
+                      className={`bg-neutral-150 rounded-lg w-full cursor-pointer transition-all duration-300 ${
+                        mode === "auto" ? "" : ""
+                      }`}
+                      onClick={() => setMode("auto")}
+                    >
+                      <div className="px-4 py-3 flex items-center gap-3">
+                        {/* Custom Radio */}
+                        <div className="rounded-full w-6 h-6 flex items-center justify-center cursor-pointer hover:bg-purple-100 transition-all duration-300">
+                          <div
+                            className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                              mode === "auto"
+                                ? "border-purple-700"
+                                : "border-neutral-450"
+                            }`}
+                          >
+                            {mode === "auto" && (
+                              <div className="w-2.5 h-2.5 bg-purple-700 rounded-full"></div>
+                            )}
+                          </div>
+                        </div>
+
+                        <span className="text-base font-semibold text-neutral-1100">
+                          Auto-Generating Invoice Numbers
+                        </span>
+                      </div>
+
+                      {/* Auto Number Inputs */}
+                      {mode === "auto" && (
+                        <div className="px-5 pb-5 space-y-4 animate-in fade-in slide-in-from-top-1 duration-150">
+                          <div className="flex items-center px-6 gap-4">
+                            {/* Prefix Input */}
+                            <div className="flex flex-col">
+                              <Label className="text-sm font-medium text-neutral-1100">
+                                Prefix
+                              </Label>
+                              <Input
+                                value={prefix}
+                                onChange={(e) => setPrefix(e.target.value)}
+                                className="mt-1 h-8 w-32 border bg-white border-neutral-450 text-sm rounded-sm focus-visible:ring-0"
+                              />
+                            </div>
+
+                            {/* Next Number Input */}
+                            <div className="flex flex-col">
+                              <Label className="text-sm font-medium text-neutral-1100">
+                                Next Number
+                              </Label>
+                              <Input
+                                value={nextNumber}
+                                onChange={(e) => setNextNumber(e.target.value)}
+                                className="mt-1 h-8 w-64 bg-white border border-neutral-450 text-sm rounded-sm focus-visible:ring-0"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Manual Option */}
+                    <div
+                      className={`bg-neutral-150 rounded-lg h-12 w-full px-4 py-2.5 cursor-pointer transition-all duration-300 mt-1 ${
+                        mode === "manual" ? "" : ""
+                      }`}
+                      onClick={() => setMode("manual")}
+                    >
+                      <div className="flex items-center gap-2">
+                        <div className="relative">
                           {/* Custom Radio */}
-                          <div className="rounded-full w-6 h-6 flex items-center justify-center cursor-pointer hover:bg-purple-100 transition-all duration-300">
+                          <div className="rounded-full duration-500 ease-in-out w-6 h-6 flex items-center justify-center cursor-pointer hover:bg-purple-100">
                             <div
                               className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                                mode === "auto"
-                                  ? "border-purple-700"
-                                  : "border-neutral-450"
+                                mode === "manual"
+                                  ? "border-purple-700 bg-white"
+                                  : "border-neutral-450 bg-white"
                               }`}
                             >
-                              {mode === "auto" && (
+                              {mode === "manual" && (
                                 <div className="w-2.5 h-2.5 bg-purple-700 rounded-full"></div>
                               )}
                             </div>
                           </div>
-
-                          <span className="text-base font-semibold text-neutral-1100">
-                            Auto-Generating Invoice Numbers
-                          </span>
                         </div>
 
-                        {/* Auto Number Inputs */}
-                        {mode === "auto" && (
-                          <div className="px-5 pb-5 space-y-4 animate-in fade-in slide-in-from-top-1 duration-150">
-                            <div className="flex items-center px-6 gap-4">
-                              {/* Prefix Input */}
-                              <div className="flex flex-col">
-                                <Label className="text-sm font-medium text-neutral-1100">
-                                  Prefix
-                                </Label>
-                                <Input
-                                  value={prefix}
-                                  onChange={(e) => setPrefix(e.target.value)}
-                                  className="mt-1 h-8 w-32 border bg-white border-neutral-450 text-sm rounded-sm focus-visible:ring-0"
-                                />
-                              </div>
-
-                              {/* Next Number Input */}
-                              <div className="flex flex-col">
-                                <Label className="text-sm font-medium text-neutral-1100">
-                                  Next Number
-                                </Label>
-                                <Input
-                                  value={nextNumber}
-                                  onChange={(e) =>
-                                    setNextNumber(e.target.value)
-                                  }
-                                  className="mt-1 h-8 w-64 bg-white border border-neutral-450 text-sm rounded-sm focus-visible:ring-0"
-                                />
-                              </div>
-                            </div>
-                          </div>
-                        )}
+                        <span className="text-base font-semibold text-neutral-1100">
+                          Enter Invoice Numbers Manually
+                        </span>
                       </div>
+                    </div>
+                  </RadioGroup>
+                </div>
 
-                      {/* Manual Option */}
-                      <div
-                        className={`bg-neutral-150 rounded-lg h-12 w-full px-4 py-2.5 cursor-pointer transition-all duration-300 mt-1 ${
-                          mode === "manual" ? "" : ""
-                        }`}
-                        onClick={() => setMode("manual")}
-                      >
-                        <div className="flex items-center gap-2">
-                          <div className="relative">
-                            {/* Custom Radio */}
-                            <div className="rounded-full duration-500 ease-in-out w-6 h-6 flex items-center justify-center cursor-pointer hover:bg-purple-100">
-                              <div
-                                className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                                  mode === "manual"
-                                    ? "border-purple-700 bg-white"
-                                    : "border-neutral-450 bg-white"
-                                }`}
-                              >
-                                {mode === "manual" && (
-                                  <div className="w-2.5 h-2.5 bg-purple-700 rounded-full"></div>
-                                )}
-                              </div>
-                            </div>
-                          </div>
+                {/* Footer */}
+                <DialogFooter className="mt-4 flex justify-end gap-3">
+                  <Button
+                    variant="ghost"
+                    onClick={() => setOpen(false)}
+                    className="text-neutral-700 underline hover:no-underline"
+                  >
+                    Cancel
+                  </Button>
 
-                          <span className="text-base font-semibold text-neutral-1100">
-                            Enter Invoice Numbers Manually
-                          </span>
-                        </div>
-                      </div>
-                    </RadioGroup>
-                  </div>
-
-                  {/* Footer */}
-                  <DialogFooter className="mt-4 flex justify-end gap-3">
-                    <Button
-                      variant="ghost"
-                      onClick={() => setOpen(false)}
-                      className="text-neutral-700 underline hover:no-underline"
-                    >
-                      Cancel
-                    </Button>
-
-                    <Button
-                      onClick={handleSave}
-                      className="bg-[#6846F6] hover:bg-[#5736D9] text-white"
-                    >
-                      Save & Apply
-                    </Button>
-                  </DialogFooter>
-                </DialogContent>
-              </Dialog>
-            </div>
-
-            <div>
-              <Label htmlFor="currency" className="text-sm font-medium">
-                Currency
-              </Label>
-              <Input
-                id="currency"
-                defaultValue="$ BDT"
-                className="mt-1.5"
-                readOnly
-              />
+                  <Button
+                    onClick={handleSave}
+                    className="bg-[#6846F6] hover:bg-[#5736D9] text-white"
+                  >
+                    Save & Apply
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <Label htmlFor="invoice-date" className="text-sm font-medium">
+              Invoice Date <span className="text-red-500">*</span>
+            </Label>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  id="invoice-date"
+                  variant="outline"
+                  className="mt-1.5 w-full justify-between"
+                >
+                  {date ? format(date, "dd MMM yyyy") : "Select date"}
+                  <CalendarIcon className="h-4 w-4 text-gray-400" />
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0">
+                <Calendar
+                  mode="single"
+                  selected={date}
+                  onSelect={setDate}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
+          <div>
+            <Label htmlFor="payment-terms" className="text-sm font-medium">
+              Payment Terms
+            </Label>
+            <div className="relative mt-1.5">
+              <Select defaultValue="due-on-receipt">
+                <SelectTrigger id="payment-terms">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="due-on-receipt">Due on Receipt</SelectItem>
+                  <SelectItem value="net-15">Net 15</SelectItem>
+                  <SelectItem value="net-30">Net 30</SelectItem>
+                  <SelectItem value="net-60">Net 60</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
 
+          <div>
+            <Label htmlFor="due-date" className="text-sm font-medium">
+              Due Date
+            </Label>
+
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  id="due-date"
+                  variant="outline"
+                  className="mt-1.5 w-full justify-between"
+                >
+                  {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
+                  <CalendarIcon className="h-4 w-4 text-gray-400" />
+                </Button>
+              </PopoverTrigger>
+
+              <PopoverContent className="w-auto p-0">
+                <Calendar
+                  mode="single"
+                  selected={dueDate}
+                  onSelect={setDueDate}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
+        </div>
+        <div className="bg-neutral-100 py-6 space-y-4 -mb-7 px-4 w-full h-full font-archivo">
           {/* Dates & Payment Terms */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <Label htmlFor="invoice-date" className="text-sm font-medium">
-                Invoice Date <span className="text-red-500">*</span>
-              </Label>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    id="invoice-date"
-                    variant="outline"
-                    className="mt-1.5 w-full justify-between"
-                  >
-                    {date ? format(date, "dd MMM yyyy") : "Select date"}
-                    <CalendarIcon className="h-4 w-4 text-gray-400" />
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0">
-                  <Calendar
-                    mode="single"
-                    selected={date}
-                    onSelect={setDate}
-                    initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
-            </div>
-            <div>
-              <Label htmlFor="payment-terms" className="text-sm font-medium">
-                Payment Terms
-              </Label>
-              <div className="relative mt-1.5">
-                <Select defaultValue="due-on-receipt">
-                  <SelectTrigger id="payment-terms">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="due-on-receipt">
-                      Due on Receipt
-                    </SelectItem>
-                    <SelectItem value="net-15">Net 15</SelectItem>
-                    <SelectItem value="net-30">Net 30</SelectItem>
-                    <SelectItem value="net-60">Net 60</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <div>
-              <Label htmlFor="due-date" className="text-sm font-medium">
-                Due Date
-              </Label>
-
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    id="due-date"
-                    variant="outline"
-                    className="mt-1.5 w-full justify-between"
-                  >
-                    {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
-                    <CalendarIcon className="h-4 w-4 text-gray-400" />
-                  </Button>
-                </PopoverTrigger>
-
-                <PopoverContent className="w-auto p-0">
-                  <Calendar
-                    mode="single"
-                    selected={dueDate}
-                    onSelect={setDueDate}
-                    initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
-            </div>
-          </div>
 
           {/* Subject */}
-          <div>
-            <div className="flex items-center gap-2">
-              <Label htmlFor="subject" className="text-sm font-medium">
-                Subject
-              </Label>
-              <span className="text-xs text-gray-400 uppercase">Optional</span>
-            </div>
-            <div className="relative mt-1.5">
-              <Input
-                id="subject"
-                placeholder="Let your customer know what this invoice is for"
-                className="pr-8"
-              />
-              <button className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
-                <HelpCircle className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
 
           {/* Items Table */}
-          <div className="space-y-4">
+          <div className="space-y-4 px-4">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-gray-900">
                 Item Table
