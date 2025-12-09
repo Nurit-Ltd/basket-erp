@@ -1,4 +1,5 @@
 import CustomerStats from "@/components/scenes/sales/customers/customerStats";
+import CustomersTableSection from "@/components/scenes/sales/customers/customersTableSection";
 import CustomersTableView from "@/components/scenes/sales/customers/customersTableView";
 
 const CustomersPage = () => {
@@ -15,6 +16,10 @@ const CustomersPage = () => {
         <CustomersTableView className="mt-8" />
       </div>
       <CustomerStats />
+
+      {/* Customers Table Section */}
+
+      <CustomersTableSection />
     </div>
   );
 };
