@@ -18,11 +18,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import {
-  CrossIcon,
-  FilterCalendarIcon,
-  FilterCloseIcon,
-} from "@/components/shared/svg";
+import { CrossIcon } from "@/components/shared/svg";
 import { format } from "date-fns";
 
 const AddFiltersPage = () => {
@@ -95,7 +91,7 @@ const AddFiltersPage = () => {
           className="w-8 h-8 flex items-center justify-center cursor-pointer"
           onClick={() => setShowFilter(false)}
         >
-          <FilterCloseIcon className="w-4 h-4" />
+          <CrossIcon className="w-4 h-4" />
         </div>
       </div>
 
@@ -154,7 +150,7 @@ const AddFiltersPage = () => {
                   className="pr-12 placeholder:text-neutral-500 border cursor-pointer focus-visible:ring-0 border-neutral-450 rounded-sm h-8 text-sm"
                 />
                 <div className="w-6 h-6 bg-neutral-100 flex items-center absolute right-1 top-1/2 -translate-y-1/2 justify-center rounded-xs">
-                  <FilterCalendarIcon className="h-4 w-4 text-gray-500" />
+                  <CalendarIcon className="h-4 w-4 text-gray-500" />
                 </div>
               </div>
             </PopoverTrigger>
@@ -191,7 +187,7 @@ const AddFiltersPage = () => {
                   className="pr-12 border placeholder:text-neutral-500 cursor-pointer focus-visible:ring-0 border-neutral-450 rounded-sm h-8 text-sm"
                 />
                 <div className="w-6 h-6 bg-neutral-100 flex items-center absolute right-1 top-1/2 -translate-y-1/2 justify-center rounded-xs">
-                  <FilterCalendarIcon className="h-4 w-4 text-gray-500" />
+                  <CalendarIcon className="h-4 w-4 text-gray-500" />
                 </div>
               </div>
             </PopoverTrigger>
