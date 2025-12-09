@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Basket ERP
 
-## Getting Started
+Modern ERP UI built with Next.js App Router, Tailwind CSS, and Radix UI primitives. It provides a modular sidebar-driven navigation for Sales, Finance, Inventory, and more, with sample screens and UI components.
 
-First, run the development server:
+## Quick Start
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Prerequisites: Node.js (LTS recommended)
+- Install dependencies: `npm install`
+- Start dev server: `npm run dev`
+- App URL: `http://localhost:3000`
+
+## Scripts
+
+- `npm run dev` — start development server
+- `npm run build` — build production bundle
+- `npm run start` — run production server
+- `npm run lint` — run ESLint with Next core web vitals config
+
+## Tech Stack
+
+- Framework: `next@16`, `react@19`, `react-dom@19`
+- Styling: `tailwindcss@4`, `@tailwindcss/postcss`, `tw-animate-css`
+- UI primitives: Radix UI (`@radix-ui/react-*`), `lucide-react`
+- Utilities: `clsx`, `tailwind-merge`
+- Dates: `date-fns`, `react-day-picker`
+
+## Project Structure
+
+```text
+src/
+  app/
+    layout.jsx            # Root layout with fonts, header, sidebar
+    page.jsx              # Home page
+    sales/
+      customers/page.jsx  # Customers screen
+      invoices/
+        page.jsx          # Invoices list
+        new-invoice/page.jsx
+  components/
+    layout/header.jsx     # Top app header
+    layout/sidebar.jsx    # Left navigation sidebar
+    scenes/sales/...      # Feature-level scene components
+    ui/...                # Reusable UI components (button, table, etc.)
+    shared/svg.jsx        # SVG icons used across the app
+  data/
+    nav-item-data.js      # Module menus and getMenuHref() mapping
+    *.data.js             # Mock data for scenes
+  styles/globals.css      # Tailwind v4 styles and theme tokens
+public/
+  fonts/Archivo/*.ttf     # Local Archivo font
+  user/user.svg, logo.svg # Assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Routing & Navigation
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- App Router pages live under `src/app/*` and follow folder-based routing.
+- Sidebar modules and menu links are defined in `src/data/nav-item-data.js` and resolved via `getMenuHref(module, id)`.
+- Implemented routes include:
+  - `/` — Home
+  - `/sales/customers` — Customers page
+  - `/sales/invoices` — Invoices list
+  - `/sales/invoices/new-invoice` — New invoice form
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Styling & Fonts
 
-## Learn More
+- Tailwind CSS v4 is imported in `src/styles/globals.css`.
+- Custom theme tokens and variants (including `dark`) are declared in `globals.css`.
+- Fonts are loaded via `next/font`:
+  - Local `Archivo` family (Regular, Medium, SemiBold, Bold)
+  - Google `Geist` and `Geist_Mono`
 
-To learn more about Next.js, take a look at the following resources:
+## Path Aliases
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `jsconfig.json` defines `@/*` pointing to `./src/*` for clean imports, e.g. `import Button from '@/components/ui/button'`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Development Notes
 
-## Deploy on Vercel
+- UI components in `src/components/ui` wrap Radix primitives and Tailwind classes for consistent styling.
+- The sidebar determines the active module from `usePathname()` and uses `moduleMenus` to render nested menus with locks and dividers.
+- Mock data under `src/data/*.js` powers tables, sheets, and demo interactions.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Build & Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Build: `npm run build`
+- Production: `npm run start`
+- Next.js configuration lives in `next.config.mjs` (currently minimal).
+
+## License
+
+- No license specified in this repository.
