@@ -322,11 +322,11 @@ const InvoicesTable = () => {
                 <div className="relative flex justify-between items-center ">
                   <div>
                     <div className="flex items-center gap-3 ">
-                      <div className="hidden 2xl:flex items-center gap-2 border bg-white border-neutral-450 rounded px-2 h-8 w-full md:w-50">
+                      <div className="hidden 2xl:flex items-center gap-2 border bg-white border-neutral-250 rounded px-2 h-8 w-full md:w-50">
                         <Input
                           type="text"
                           placeholder="Search"
-                          className="border-0 bg-white rounded-none h-8 shadow-none placeholder:text-neutral-500 placeholder:font-archivo focus-visible:ring-0 focus-visible:ring-offset-0 h-auto text-sm flex-1"
+                          className="border-0 rounded-none h-8 shadow-none placeholder:text-neutral-500 placeholder:font-archivo focus-visible:ring-0 focus-visible:ring-offset-0 text-sm flex-1"
                         />
                         <div className="w-6 h-6 flex items-center justify-center rounded-xs -mr-1.5 bg-neutral-100">
                           <SearchIcon className="w-4 h-4 text-neutral-1100" />
