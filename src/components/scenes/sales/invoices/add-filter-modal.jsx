@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Calendar as CalendarIcon } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -18,7 +18,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { CrossIcon } from "@/components/shared/svg";
+import { CalendarIcon, CrossIcon } from "@/components/shared/svg";
 import { format } from "date-fns";
 
 const AddFiltersPage = () => {
