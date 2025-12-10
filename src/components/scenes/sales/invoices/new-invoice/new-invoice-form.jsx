@@ -20,7 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
-  CalendarIcon,
+  
   X,
   Plus,
   GripVertical,
@@ -29,8 +29,7 @@ import {
   Scan,
   Settings,
   ChevronDown,
-  Phone,
-  Mail,
+  
 } from "lucide-react";
 
 import { Calendar } from "@/components/ui/calendar";
@@ -41,16 +40,21 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import {
+  CalendarIcon,
   CreateNewPlusIcon,
   CrossIcon,
   CustomerPlusIcon,
+  CustomIcon,
   CustomizeViewIcon,
-  DefineConditionPlusIcon,
+ 
+  DottedGridIcon,
+ 
   MailSmallIcon,
   PhoneSmallIcon,
+  ScanIcon,
   SearchIcon,
   SidebarChevronDown,
-  SidebarSearch,
+ 
 } from "@/components/shared/svg";
 import Image from "next/image";
 import {
@@ -60,12 +64,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { RadioGroup } from "@/components/ui/radio-group";
 import {
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
-  BreadcrumbSeparator,
+  
 } from "@/components/ui/breadcrumb";
 
 export default function NewInvoiceForm() {
@@ -140,6 +144,9 @@ export default function NewInvoiceForm() {
   const [nextNumber, setNextNumber] = useState("005");
   const [invoiceNumber, setInvoiceNumber] = useState("INV-2025-005");
   const [isManual, setIsManual] = useState(false);
+  const [openIndex, setOpenIndex] = useState(null);
+
+
 
   const addCustomer = () => {
     if (inputValue && !customers.includes(inputValue)) {
@@ -206,9 +213,10 @@ export default function NewInvoiceForm() {
     }
     setOpen(false);
   };
+  
 
   return (
-    <div className="pb-24 py-6 font-archivo ">
+    <div className="pb-24 py-6 bg-white font-archivo ">
       <div className="px-4 mb-8">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-1 flex gap-2">
@@ -242,7 +250,7 @@ export default function NewInvoiceForm() {
           <div>
             <Label
               htmlFor="customer"
-              className="text-sm -mb-1 ml-1 font-medium"
+              className="text-sm -mb-1 ml-1 text-neutral-1100 font-medium"
             >
               Customer <span className="text-red-500 -ml-1">*</span>
             </Label>
@@ -256,7 +264,7 @@ export default function NewInvoiceForm() {
             >
               <SelectTrigger
                 id="customer"
-                className="mt-1.5 h-8.5! w-120 flex items-center gap-2"
+                className="mt-1.5 h-8! w-120 border-neutral-450 flex items-center gap-2"
               >
                 {selectedCustomer ? (
                   <div className="flex items-center gap-2">
@@ -369,21 +377,22 @@ export default function NewInvoiceForm() {
 
             <div className="relative mt-1.5 w-95">
               <Input
+                type="text"
                 value={invoiceNumber}
                 onChange={(e) => setInvoiceNumber(e.target.value)}
                 disabled={!isManual && mode === "auto"}
-                className={`pr-10 focus-visible:ring-0 w-95 h-8 border bg-white text-neutral-1100 border-neutral-450 rounded-sm text-sm
+                className={`pr-10 focus-visible:ring-0 w-95 h-8 border bg-white text-neutral-1100 border-neutral-500 rounded-sm text-sm
                       ${
                         !isManual && mode === "auto"
-                          ? "bg-white cursor-not-allowed"
-                          : ""
+                          ? "bg-white cursor-not-allowed  "
+                          : "border border-neutral-450"
                       }`}
               />
 
               <Button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="absolute right-0.5 top-1/2 -translate-y-1/2 flex items-center justify-center
+                className="absolute right-1 top-1/2  -translate-y-1/2 flex items-center justify-center
                      w-6.5 h-6.5 rounded-sm  bg-neutral-100"
               >
                 <CustomizeViewIcon className="w-4 h-4" />
@@ -526,53 +535,39 @@ export default function NewInvoiceForm() {
             </Dialog>
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="flex items-center px-4  gap-6">
           <div>
-            <Label htmlFor="invoice-date" className="text-sm font-medium">
-              Invoice Date <span className="text-red-500">*</span>
+            <Label htmlFor="invoice-date" className="text-sm text-neutral-1100 font-medium">
+               Date <span className="text-red-500 -ml-1">*</span>
             </Label>
             <Popover>
               <PopoverTrigger asChild>
                 <Button
                   id="invoice-date"
                   variant="outline"
-                  className="mt-1.5 w-full justify-between"
+                  className="mt-1.5 w-61.5 h-8 border-neutral-450 text-neutral-1100 text-sm rounded-sm justify-between"
                 >
                   {date ? format(date, "dd MMM yyyy") : "Select date"}
-                  <CalendarIcon className="h-4 w-4 text-gray-400" />
+                 <div className="bg-neutral-100 w-6 h-6 flex items-center -mr-3 justify-center rounded-xs">
+                   <CalendarIcon className="h-4 w-4 " />
+                 </div>
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0">
+              <PopoverContent className="w-auto bg-white placeholder:font-archivo  border-neutral-250 p-0">
                 <Calendar
                   mode="single"
                   selected={date}
                   onSelect={setDate}
                   initialFocus
+                  className="font-archivo"
                 />
               </PopoverContent>
             </Popover>
           </div>
-          <div>
-            <Label htmlFor="payment-terms" className="text-sm font-medium">
-              Payment Terms
-            </Label>
-            <div className="relative mt-1.5">
-              <Select defaultValue="due-on-receipt">
-                <SelectTrigger id="payment-terms">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="due-on-receipt">Due on Receipt</SelectItem>
-                  <SelectItem value="net-15">Net 15</SelectItem>
-                  <SelectItem value="net-30">Net 30</SelectItem>
-                  <SelectItem value="net-60">Net 60</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
+          
 
           <div>
-            <Label htmlFor="due-date" className="text-sm font-medium">
+            <Label htmlFor="due-date" className="text-sm text-neutral-1100 ml-1 font-medium">
               Due Date
             </Label>
 
@@ -581,210 +576,236 @@ export default function NewInvoiceForm() {
                 <Button
                   id="due-date"
                   variant="outline"
-                  className="mt-1.5 w-full justify-between"
+                  className="mt-1.5 w-61.5! h-8 border-neutral-450 rounded-sm text-neutral-1100 justify-between"
                 >
                   {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
-                  <CalendarIcon className="h-4 w-4 text-gray-400" />
+                 <div className="bg-neutral-100 w-6 h-6 flex items-center -mr-3 justify-center rounded-xs">
+                   <CalendarIcon className="h-4 w-4 " />
+                 </div>
                 </Button>
               </PopoverTrigger>
 
-              <PopoverContent className="w-auto p-0">
+              <PopoverContent className="w-auto bg-white border-neutral-250 p-0">
                 <Calendar
                   mode="single"
                   selected={dueDate}
                   onSelect={setDueDate}
                   initialFocus
+                  className="font-archivo"
                 />
               </PopoverContent>
             </Popover>
           </div>
         </div>
         <div className="bg-neutral-100 py-6 space-y-4 -mb-7 px-4 w-full h-full font-archivo">
-          {/* Dates & Payment Terms */}
-
-          {/* Subject */}
-
+          
           {/* Items Table */}
-          <div className="space-y-4 px-4">
+          <div className="space-y-4 ">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-gray-900">
+              <h3 className="text-lg font-semibold text-neutral-1100">
                 Item Table
               </h3>
               <div className="flex items-center gap-3">
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-blue-600 hover:text-blue-700"
+                  className="text-purple-700 font-semibold hover:text-purple-600"
                 >
-                  <Scan className="h-4 w-4 mr-1.5" />
+                  <ScanIcon className="h-4 w-4 " />
                   Scan Item
                 </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="text-blue-600 hover:text-blue-700"
-                >
-                  <Plus className="h-4 w-4 mr-1.5" />
-                  Add Items in Bulk
-                </Button>
+                
               </div>
             </div>
 
-            <div className="border rounded-lg overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead className="bg-gray-50 border-b">
-                    <tr>
-                      <th className="px-4 py-3 w-8"></th>
-                      <th className="px-4 py-3 min-w-[300px]">
-                        Items/Services
-                      </th>
-                      <th className="px-4 py-3 w-32">Quantity</th>
-                      <th className="px-4 py-3 w-32">Unit Price</th>
-                      <th className="px-4 py-3 w-40">Tax %</th>
-                      <th className="px-4 py-3 w-40">Discount</th>
-                      <th className="px-4 py-3 w-32 text-right">Total</th>
-                      <th className="px-4 py-3 w-8"></th>
-                    </tr>
-                  </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
-                    {items.map((item, index) => (
-                      <tr key={item.id} className="hover:bg-gray-50">
-                        <td className="px-4 py-3">
-                          <button className="text-gray-400 hover:text-gray-600 cursor-move">
-                            <GripVertical className="h-4 w-4" />
-                          </button>
-                        </td>
-                        <td className="px-4 py-3">
-                          <div className="space-y-2">
-                            <Select>
-                              <SelectTrigger className="w-full">
-                                <SelectValue placeholder="Type or click to select an item or service" />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="item1">Item 1</SelectItem>
-                                <SelectItem value="item2">Item 2</SelectItem>
-                              </SelectContent>
-                            </Select>
-                            <Textarea
-                              placeholder="Optional text for clarity"
-                              className="min-h-[60px] text-sm resize-none"
-                              value={item.optionalText}
-                              onChange={(e) => {
-                                const newItems = [...items];
-                                newItems[index].optionalText = e.target.value;
-                                setItems(newItems);
-                              }}
-                            />
-                          </div>
-                        </td>
-                        <td className="px-4 py-3">
-                          <Input
-                            type="text"
-                            value={item.quantity}
-                            onChange={(e) => {
-                              const newItems = [...items];
-                              newItems[index].quantity = e.target.value;
-                              setItems(newItems);
-                            }}
-                            className="text-right"
-                          />
-                        </td>
-                        <td className="px-4 py-3">
-                          <Input
-                            type="text"
-                            value={item.unitPrice}
-                            onChange={(e) => {
-                              const newItems = [...items];
-                              newItems[index].unitPrice = e.target.value;
-                              setItems(newItems);
-                            }}
-                            className="text-right"
-                          />
-                        </td>
-                        <td className="px-4 py-3">
-                          <Select
-                            value={item.taxRate}
-                            onValueChange={(value) => {
-                              const newItems = [...items];
-                              newItems[index].taxRate = value;
-                              setItems(newItems);
-                            }}
-                          >
-                            <SelectTrigger>
-                              <SelectValue placeholder="Select a tax" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="0">0%</SelectItem>
-                              <SelectItem value="5">5%</SelectItem>
-                              <SelectItem value="10">10%</SelectItem>
-                              <SelectItem value="15">15%</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </td>
-                        <td className="px-4 py-3">
-                          <div className="flex items-center gap-1">
-                            <Input
-                              type="text"
-                              value={item.discount}
-                              onChange={(e) => {
-                                const newItems = [...items];
-                                newItems[index].discount = e.target.value;
-                                setItems(newItems);
-                              }}
-                              className="text-right"
-                            />
-                            <Select
-                              value={item.discountType}
-                              onValueChange={(value) => {
-                                const newItems = [...items];
-                                newItems[index].discountType = value;
-                                setItems(newItems);
-                              }}
-                            >
-                              <SelectTrigger className="w-16">
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="%">%</SelectItem>
-                                <SelectItem value="fixed">$</SelectItem>
-                              </SelectContent>
-                            </Select>
-                          </div>
-                        </td>
-                        <td className="px-4 py-3">
-                          <div className="text-right font-medium">
-                            {item.total.toFixed(2)}
-                          </div>
-                        </td>
-                        <td className="px-4 py-3">
-                          <div className="flex flex-col gap-1">
-                            <button
-                              onClick={() => removeRow(item.id)}
-                              className="text-red-500 hover:text-red-700"
-                            >
-                              <X className="h-4 w-4" />
-                            </button>
-                            <button className="text-gray-400 hover:text-gray-600">
-                              <span className="text-lg leading-none">⋮</span>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+            <div className=" rounded-lg overflow-hidden">
+             <div className="overflow-x-auto">
+  <table className="w-full">
+    <thead className="bg-neutral-150 rounded-tl-lg rounded-tr-lg">
+      <tr>
+        <th className=" py-3 w-6 "></th>
+        <th className="px-4  w-96">Items/Services</th>
+        <th className="px-4 py-3 w-28.5">Quantity</th>
+        <th className="px-4 py-3 w-28.5">Unit Price</th>
+        <th className="px-4 py-3 w-28.5">Tax %</th>
+        <th className="px-4 py-3 w-28.5">Discount</th>
+        <th className="px-4 py-3 w-28.5 text-right">Total</th>
+        <th className="px-4 py-3 w-8"></th>
+      </tr>
+    </thead>
+    <tbody className=" divide-y divide-gray-200">
+      {items.map((item, index) => {
+        // --- TOTAL CALCULATION ---
+        const quantity = Number(item.quantity) || 0;
+        const unitPrice = Number(item.unitPrice) || 0;
+        const discountValue = Number(item.amount) || 0;
+        const taxRate = Number(item.taxRate) || 0;
 
-              <div className="border-t bg-white px-4 py-3 flex items-center gap-3">
+        let total = quantity * unitPrice;
+        total += (total * taxRate) / 100;
+        if (item.discount === "%") total -= (total * discountValue) / 100;
+
+        return (
+          <tr key={item.id}>
+            <td className="max-w-0 h-0 pb-15  pr-3 ">
+              <Button className="text-gray-400 max-w-0! hover:text-gray-600 cursor-move">
+                <CustomIcon className="h-8! " />
+              </Button>
+            </td>
+
+            {/* Item / Service Select + Textarea */}
+            <td className="py-1.5">
+              <div className="space-y-2">
+                <Select
+                  value={item.name || ""}
+                  onValueChange={(value) => {
+                    const newItems = [...items];
+                    newItems[index].name = value;
+                    setItems(newItems);
+                  }}
+                >
+                  <SelectTrigger className="w-full border-neutral-300 bg-white rounded-tr-none text-neutral-1100 placeholder:text-neutral-500 text-sm rounded-br-none rounded-bl-none mb-0">
+                    <SelectValue placeholder="Type or click to select an item or service" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border-neutral-250">
+                    <SelectItem value="item1" className="hover:bg-neutral-100">Item 1</SelectItem>
+                    <SelectItem value="item2" className="hover:bg-neutral-100">Item 2</SelectItem>
+                  </SelectContent>
+                </Select>
+
+                <Textarea
+                  placeholder="Optional text for clarity"
+                  name={`items[${index}].optionalText`}
+                  value={item.optionalText || ""}
+                  onChange={(e) => {
+                    const newItems = [...items];
+                    newItems[index].optionalText = e.target.value;
+                    setItems(newItems);
+                  }}
+                  className="min-h-[60px] border-t-0 bg-white border-neutral-300 focus-visible:ring-0 text-neutral-1100 placeholder:text-neutral-500 rounded-sm rounded-br-none rounded-tl-none rounded-tr-none text-sm"
+                />
+              </div>
+            </td>
+
+            {/* Quantity */}
+            <td className="py-1.5">
+              <Textarea
+                name={`items[${index}].quantity`}
+                value={item.quantity}
+                onChange={(e) => {
+                  const cleaned = e.target.value.replace(/[^0-9.]/g, "");
+                  const finalValue = cleaned.split(".").length > 2 ? cleaned.replace(/\.+$/, "") : cleaned;
+                  const newItems = [...items];
+                  newItems[index].quantity = finalValue;
+                  setItems(newItems);
+                }}
+                className="text-right h-24 w-full bg-white border-l-0 border-neutral-300 focus-visible:ring-0 rounded-none resize-none pt-2 placeholder:text-neutral-500 text-neutral-1100"
+              />
+            </td>
+
+            {/* Unit Price */}
+            <td className="py-1.5">
+              <Textarea
+                name={`items[${index}].unitPrice`}
+                value={item.unitPrice}
+                onChange={(e) => {
+                  const cleaned = e.target.value.replace(/[^0-9.]/g, "");
+                  const finalValue = cleaned.split(".").length > 2 ? cleaned.replace(/\.+$/, "") : cleaned;
+                  const newItems = [...items];
+                  newItems[index].unitPrice = finalValue;
+                  setItems(newItems);
+                }}
+                className="text-right h-24 w-full border-l-0 bg-white border-neutral-300 focus-visible:ring-0 rounded-none pt-2 placeholder:text-neutral-500 text-neutral-1100 resize-none"
+              />
+            </td>
+
+            {/* Tax % */}
+            <td className="py-1.5">
+              <Select
+                value={item.taxRate || "0"}
+                onValueChange={(value) => {
+                  const newItems = [...items];
+                  newItems[index].taxRate = value;
+                  setItems(newItems);
+                }}
+              >
+                <SelectTrigger className="w-full h-24! bg-white border-l-0 border-neutral-300 rounded-none focus-visible:ring-0 text-neutral-1100 placeholder:text-neutral-500 items-end justify-normal gap-5 pr-4 flex-col">
+                  <SelectValue placeholder="Select a tax" className="text-sm font-medium text-neutral-500" />
+                </SelectTrigger>
+                <SelectContent className="bg-white border-neutral-250">
+                  <SelectItem value="0" className="hover:bg-neutral-100">0%</SelectItem>
+                  <SelectItem value="5" className="hover:bg-neutral-100">5%</SelectItem>
+                  <SelectItem value="10" className="hover:bg-neutral-100">10%</SelectItem>
+                  <SelectItem value="15" className="hover:bg-neutral-100">15%</SelectItem>
+                </SelectContent>
+              </Select>
+            </td>
+
+            {/* Discount % */}
+            <td className="py-1.5">
+              <div className="relative w-full border bg-white border-neutral-300 h-24 border-l-0 flex flex-col items-end overflow-visible">
+                <Input
+                  type="number"
+                  value={item.amount || ""}
+                  onChange={(e) => {
+                    const updated = [...items];
+                    updated[index].amount = e.target.value;
+                    setItems(updated);
+                  }}
+                  placeholder="0.00"
+                  className="text-neutral-1100 border-none shadow-none focus-visible:ring-0 text-right pr-2 text-sm py-1 font-medium w-full outline-none bg-transparent"
+                />
+
+                <Select
+                  value={item.discount || "%"}
+                  onValueChange={(value) => {
+                    const updated = [...items];
+                    updated[index].discount = value;
+                    setItems(updated);
+                  }}
+                >
+                  <SelectTrigger className="mt-2 w-12.5 h-10 bg-neutral-150 rounded-sm flex items-center justify-between px-2 mr-2 text-neutral-900 text-xs shadow-none border-none focus:ring-0">
+                    <SelectValue placeholder="%" />
+                  </SelectTrigger>
+                  <SelectContent align="end" side="bottom" className="bg-white border-none shadow-lg rounded-md text-sm w-20">
+                    <SelectItem value="%">%</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </td>
+
+            {/* Total */}
+            <td className=" py-1.5">
+              <div className="border h-24 border-neutral-300 bg-white rounded-tr-sm rounded-br-sm border-l-0 pt-2 pr-4">
+
+              <div className="text-right font-medium">{total.toFixed(2)}</div>
+              </div>
+            </td>
+
+            {/* Actions */}
+            <td className="w-0 px-1 py-3">
+              <div className="flex flex-col -mt-12 gap-1">
+                <Button onClick={() => removeRow(item.id)} className="text-red-500 w-0 hover:text-red-700">
+                  <X className="h-4 w-4" />
+                </Button>
+               
+              </div>
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+
+
+
+              <div className="  px-4 py-3 flex items-center gap-3">
                 <Button onClick={addRow} variant="outline" size="sm">
                   <Plus className="h-4 w-4 mr-1.5" />
                   Add Row
                 </Button>
-                <Button variant="outline" size="sm">
-                  <Plus className="h-4 w-4 mr-1.5" />
-                  Add Section Title
-                </Button>
+                
               </div>
             </div>
           </div>
@@ -1051,7 +1072,7 @@ export default function NewInvoiceForm() {
       </div>
 
       {/* Footer */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg">
+      <div className="fixed bottom-0 w-full bg-white border-t border-gray-200 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Button className="bg-purple-600 hover:bg-purple-700 text-white px-6">
