@@ -48,10 +48,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${archivo.variable} ${geistMono.variable} antialiased bg-neutral-100`}
+        className={`${geistSans.variable} ${archivo.variable} ${geistMono.variable} bg-neutral-100 antialiased`}
       >
-        <div className="flex h-screen overflow-hidden ">
-          <aside className="hidden xl:block relative">
+        <div className="flex h-screen overflow-hidden">
+          <aside className="relative hidden xl:block">
             <Sidebar />
           </aside>
 
@@ -60,8 +60,8 @@ export default function RootLayout({ children }) {
               <Header />
             </header>
 
-            <main className="flex-1 overflow-y-auto focus:outline-none ">
-              <div className="min-h-full p-1">{children}</div>
+            <main className="flex-1 overflow-y-auto focus:outline-none">
+              <div className="min-h-full">{children}</div>
             </main>
           </div>
         </div>
