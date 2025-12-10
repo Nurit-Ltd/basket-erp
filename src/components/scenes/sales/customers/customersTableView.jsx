@@ -26,10 +26,6 @@ const CustomersTableView = ({ className }) => {
       label: "Inactive",
       value: "inactive",
     },
-    {
-      label: "Add View",
-      value: "addView",
-    },
   ];
 
   const [activeView, setActiveView] = useState("all");
@@ -37,25 +33,31 @@ const CustomersTableView = ({ className }) => {
   return (
     <div className={cn("flex max-w-full", className)}>
       {CustomersTableViewOptions.map((item) => (
-        <div key={item.value}>
-          <Button
-            className={cn(
-              "px-4 py-2 rounded-none bg-transparent border-b-2 duration-300 text-sm font-semibold leading-[1.15em] font-archivo flex items-center gap-1 rounded-t-sm",
-              activeView === item.value
-                ? "border-purple-700 text-neutral-1100"
-                : "hover:border-neutral-300/14 border-transparent text-neutral-700"
-            )}
-            onClick={() => setActiveView(item.value)}
-          >
-            {item.value === "addView" && <Plus />} {item.label}
-            {item?.qty && (
-              <span className="px-1 py-0.5 bg-neutral-200/6 text-[10px] font-medium rounded-sm">
-                {item.qty}
-              </span>
-            )}
-          </Button>
-        </div>
+        <Button
+          key={item.value}
+          className={cn(
+            "font-archivo flex items-center gap-1 rounded-none rounded-t-sm border-b-2 bg-transparent px-4 py-2 text-sm leading-[1.15em] font-semibold duration-300",
+            activeView === item.value
+              ? "text-neutral-1100 border-purple-700"
+              : "hover:border-neutral-1100/14 hover:text-neutral-1100 border-transparent text-neutral-700",
+          )}
+          onClick={() => setActiveView(item.value)}
+        >
+          {item.value === "addView" && <Plus />} {item.label}
+          {item?.qty && (
+            <span className="bg-neutral-1100/6 rounded-sm px-1 py-0.5 text-[10px] font-medium">
+              {item.qty}
+            </span>
+          )}
+        </Button>
       ))}
+      <Button
+        className={cn(
+          "font-archivo hover:border-neutral-1100/14 hover:text-neutral-1100 flex items-center gap-1 rounded-none rounded-t-sm border-b-2 border-transparent bg-transparent px-4 py-2 text-sm leading-[1.15em] font-semibold text-neutral-700 duration-300",
+        )}
+      >
+        <Plus /> Add View
+      </Button>
     </div>
   );
 };

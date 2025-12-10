@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /*  Font family */
+  --font-archivo: "Archivo", sans-serif;
+  /* Colors */
+  --color-purple-900: #352680; /* Purple-900 */
+  --color-purple-600: #8270db; /* Purple-600 */
+  --color-purple-700: #6e5dc6; /* Purple-700 */
+  --color-purple-800: #5e4db2; /* Purple-800 */
+  --color-purple-300: #b8acf6; /* Purple-300 */
+  --color-purple-100: #eeebfa; /* Purple-100 */
+  --color-neutral-1100: #091e42; /* Neutral-1100 */
+  --color-neutral-400: #a9b2c4; /* Neutral-400 */
+  --color-neutral-500: #7d8ba2; /* Neutral-500 */
+  --color-neutral-100: #f5f7fa; /* Neutral-100 */
+  --color-neutral-150: #091e4208; /* Neutral-150 */
+  --color-neutral-200: #091e42; /* Neutral-200 */
+  --color-neutral-450: #091e424f; /* Neutral-400/30 */
+  --color-neutral-700: #5b6b86; /* Neutral-700 */
+  --color-teal-600: #2898bd; /* Teal-600 */
+  --color-red-800: #ae0336; /* Red-800 */
+  --color-red-600: #ce0037; /* Red-600 */
+  --color-green-800: #216e4e; /* Green-800 */
+  --color-neutral-300: #091e42; /* Neutral-300 */
+  --color-neutral-350: #091e4224; /* Neutral-350 */
+  --color-neutral-250: #091e420f; /* Neutral-250 */
+  --color-magenta-500: #da62ac; /* Magenta-500 */
+}
+
+.sidebar-search-input {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.sidebar-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.sidebar-search-input:focus {
+  color: rgba(255, 255, 255, 1);
+}
+
+.sidebar-search-input:focus::placeholder {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+/* Hide scrollbar for Chrome, Safari and Edge */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for Firefox */
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+/* Hide scrollbar for IE, Edge (old) */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+}
+
+/* Box Shadows */
+.BoxShadowOne {
+  box-shadow: 0px 24px 10px 0px #091e42;
+}
+
+.BoxShadowTwo {
+  box-shadow: 0px 12px 10px 0px #091e42;
+}
+
+.BoxShadowThree {
+  box-shadow: 0px 6px 10px 0px #091e42;
+}
+
+/* Backdrop Blur */
+.BoxShadowBlur {
+  backdrop-filter: blur(64px);
+  -webkit-backdrop-filter: blur(64px);
+}
+.BackdropBlur64 {
+  backdrop-filter: blur(64px);
+  -webkit-backdrop-filter: blur(64px); /* for Safari */
+}
+button {
+  cursor: pointer;
+}

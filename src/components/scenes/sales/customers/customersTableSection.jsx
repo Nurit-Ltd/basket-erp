@@ -1,9 +1,21 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import {
+  ArrowSwapIcon,
+  DropdownEditIcon,
+  DropdownMailIcon,
+  DropdownTrashIcon,
+} from "@/components/shared/svg";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
-import { Funnel, Plus, Search, EllipsisVertical } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -12,22 +24,20 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Badge } from "@/components/ui/badge";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  ArrowSwapIcon,
-  DropdownEditIcon,
-  DropdownMailIcon,
-  DropdownPrintIcon,
-  DropdownTrashIcon,
-} from "@/components/shared/svg";
 import { customersData } from "@/data/customers.data";
+import {
+  Download,
+  EllipsisVertical,
+  Funnel,
+  Mail,
+  MessageCircle,
+  Plus,
+  Search,
+  TagIcon,
+  Trash2,
+  X,
+} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 
 const CustomersTableSection = () => {
   const [selectedCustomers, setSelectedCustomers] = useState([]);
@@ -35,26 +45,28 @@ const CustomersTableSection = () => {
 
   const toggleSelection = (id) => {
     setSelectedCustomers((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+      prev.includes(id)
+        ? prev.filter((customerId) => customerId !== id)
+        : [...prev, id],
     );
   };
 
   const filtered = useMemo(() => {
     if (!searchQuery) return customersData;
-    const q = searchQuery.toLowerCase();
+    const normalizedQuery = searchQuery.toLowerCase();
     return customersData.filter(
-      (c) =>
-        c.Id.toLowerCase().includes(q) ||
-        c.name.toLowerCase().includes(q) ||
-        c.email.toLowerCase().includes(q) ||
-        c.phone.toLowerCase().includes(q),
+      (customer) =>
+        customer.Id.toLowerCase().includes(normalizedQuery) ||
+        customer.name.toLowerCase().includes(normalizedQuery) ||
+        customer.email.toLowerCase().includes(normalizedQuery) ||
+        customer.phone.toLowerCase().includes(normalizedQuery),
     );
   }, [searchQuery]);
 
   const allSelected = useMemo(
     () =>
       filtered.length > 0 &&
-      filtered.every((c) => selectedCustomers.includes(c.Id)),
+      filtered.every((customer) => selectedCustomers.includes(customer.Id)),
     [filtered, selectedCustomers],
   );
 
@@ -62,7 +74,7 @@ const CustomersTableSection = () => {
     if (allSelected) {
       setSelectedCustomers([]);
     } else {
-      setSelectedCustomers(filtered.map((c) => c.Id));
+      setSelectedCustomers(filtered.map((customer) => customer.Id));
     }
   };
 
@@ -84,52 +96,109 @@ const CustomersTableSection = () => {
     return "bg-neutral-700";
   };
 
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === "Escape" && selectedCustomers.length > 0) {
+        setSelectedCustomers([]);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedCustomers.length]);
+
   return (
     <div className="px-5">
-      {/* Search, Filter & Add Button */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
-          {/* Search */}
+      {/* Action bar */}
 
-          <form className="relative" onSubmit={(e) => e.preventDefault()}>
-            <Input
-              placeholder="Search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="font-archivo text-neutral-1100 h-8 w-full max-w-[200px] rounded-sm border border-neutral-200/6 bg-white pr-9 text-sm tracking-[0.02em] placeholder:text-neutral-500 focus:ring-1 focus:ring-purple-900"
-            />
-
-            <Button className="absolute top-1 right-1 bottom-1 h-6 w-6 rounded-xs bg-neutral-100 px-0 py-0">
-              <Search size={16} />
+      <div>
+        {selectedCustomers.length === 0 ? (
+          <div className="flex w-full items-center justify-between gap-2">
+            <div className="flex items-center gap-3">
+              <form className="relative" onSubmit={(e) => e.preventDefault()}>
+                <Input
+                  placeholder="Search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="font-archivo text-neutral-1100 h-8 w-full max-w-[200px] rounded-sm border border-neutral-200/6 bg-white pr-9 text-sm tracking-[0.02em] placeholder:text-neutral-500 focus:ring-1 focus:ring-purple-900"
+                />
+                <Button className="absolute top-1 right-1 bottom-1 h-6 w-6 rounded-xs bg-neutral-100 px-0 py-0">
+                  <Search size={16} />
+                </Button>
+              </form>
+              <span className="bg-neutral-1100/6 h-6 w-px" />
+              <Button className="font-archivo hover:bg-neutral-1100/14 bg-neutral-1100/3 h-8 gap-1 rounded-sm px-5 py-2 font-semibold duration-300">
+                <Funnel size={16} />{" "}
+                <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
+                  Filter
+                </span>
+              </Button>
+            </div>
+            <Button className="font-archivo h-8 rounded-sm bg-purple-800 px-3 py-2 text-sm tracking-[0.02em] text-white duration-300 hover:bg-purple-900">
+              <span className="flex items-center gap-1">
+                <Plus size={16} />
+                <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-white after:content-['']">
+                  Add New
+                </span>
+              </span>
             </Button>
-          </form>
-
-          {/* Divider */}
-          <span className="h-6 w-px bg-neutral-200/6" />
-
-          <Button className="font-archivo h-8 gap-1 rounded-sm bg-neutral-100/3 px-5 py-2 font-semibold duration-300 hover:bg-neutral-300/14">
-            <Funnel size={16} />{" "}
-            <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
-              Filter
-            </span>
-          </Button>
-        </div>
-
-        <Button className="font-archivo h-8 rounded-sm bg-purple-800 px-3 py-2 text-sm tracking-[0.02em] text-white duration-300 hover:bg-purple-900">
-          <span className="flex items-center gap-1">
-            <Plus size={16} />
-            <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-white after:content-['']">
-              Add New
-            </span>
-          </span>
-        </Button>
+          </div>
+        ) : (
+          <div className="flex w-full items-center justify-between gap-2">
+            <div className="flex items-center gap-4">
+              <div className="flex gap-2">
+                <Button className="font-archivo text-neutral-1100 hover:border-neutral-1100/31 border-neutral-1100/14 h-8 rounded-sm border bg-transparent px-3 py-2 text-sm tracking-[0.02em] duration-300 hover:bg-neutral-200/6">
+                  <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
+                    Change Status
+                  </span>
+                </Button>
+                <div className="border-neutral-1100/14 *:hover:bg-neutral-1100/6 *:border-neutral-1100/14 flex h-8 overflow-hidden rounded-sm border *:*:h-auto *:h-full *:*:w-4 *:w-8 *:rounded-none *:text-purple-950 **:duration-300 *:not-last:border-r *:hover:text-purple-700">
+                  <Button>
+                    <TagIcon />
+                  </Button>
+                  <Button>
+                    <Download />
+                  </Button>
+                  <Button>
+                    <MessageCircle />
+                  </Button>
+                  <Button>
+                    <Mail />
+                  </Button>
+                </div>
+              </div>
+              <span className="bg-neutral-1100/6 h-6 w-px" />
+              <Button className="rounded-none bg-transparent !px-0 pl-0 text-red-700 hover:bg-transparent">
+                <Trash2 />{" "}
+                <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
+                  Delete
+                </span>
+              </Button>
+              <span className="bg-neutral-1100/6 h-6 w-px" />
+              <div className="font-archivo text-neutral-1100 flex items-center gap-1 tracking-[0.02em]">
+                <div className="flex h-6 items-center justify-center rounded-full bg-purple-200 px-1.5 text-xs">
+                  {selectedCustomers.length}
+                </div>{" "}
+                <span className="text-sm leading-none">Selected</span>
+              </div>
+            </div>
+            <Button
+              className="rounded-none bg-transparent !px-0 pl-0 text-red-700 hover:bg-transparent"
+              onClick={() => setSelectedCustomers([])}
+            >
+              <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
+                Esc
+              </span>
+              <X />
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* Customers Table */}
 
-      <div className="mt-4 hidden overflow-hidden md:block">
+      <div className="mt-4 overflow-hidden">
         <Table className="font-archivo">
-          <TableHeader>
+          <TableHeader className="flex flex-col">
             <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
               <TableHead className="w-12 px-2 py-1">
                 <Checkbox
@@ -200,62 +269,68 @@ const CustomersTableSection = () => {
             </TableRow>
           </TableHeader>
 
-          <TableBody>
-            {filtered.map((c) => (
+          <TableBody className="flex flex-col gap-0.5 pt-1">
+            {filtered.map((customer) => (
               <TableRow
-                key={c.Id}
-                className="group hover:bg-neutral-250 cursor-pointer border-none transition-colors"
+                key={customer.Id}
+                className={`group hover:bg-neutral-250 cursor-pointer rounded-md border-none transition-all duration-300 ${selectedCustomers.includes(customer.Id) ? " bg-purple-100" : "bg-transparent"}`}
               >
                 <TableCell className="w-12 px-2 py-4">
                   <Checkbox
-                    checked={selectedCustomers.includes(c.Id)}
-                    onChange={() => toggleSelection(c.Id)}
+                    checked={selectedCustomers.includes(customer.Id)}
+                    onChange={() => toggleSelection(customer.Id)}
                     className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                   />
                 </TableCell>
 
                 <TableCell className="min-w-32 px-2 py-4">
                   <span className="text-sm font-semibold text-purple-700">
-                    {truncateId(c.Id)}
+                    {truncateId(customer.Id)}
                   </span>
                 </TableCell>
 
                 <TableCell className="min-w-60 px-2 py-4">
                   <div className="flex flex-col gap-0.5">
                     <span className="text-sm font-semibold text-purple-700">
-                      {c.name}
+                      {customer.name}
                     </span>
-                    <span className="text-[10px] font-medium text-neutral-700 capitalize">
-                      {c.type}
+                    <span className="text-[10px] font-medium text-neutral-700 uppercase">
+                      {customer.type}
                     </span>
                   </div>
                 </TableCell>
 
                 <TableCell className="min-w-50 px-2 py-4">
-                  <span className="text-neutral-1100 text-sm">{c.phone}</span>
+                  <span className="text-neutral-1100 text-sm">
+                    {customer.phone}
+                  </span>
                 </TableCell>
 
                 <TableCell className="min-w-60 px-2 py-4">
-                  <span className="text-neutral-1100 text-sm">{c.email}</span>
+                  <span className="text-neutral-1100 text-sm">
+                    {customer.email}
+                  </span>
                 </TableCell>
 
                 <TableCell className="min-w-50 px-2 py-4">
                   <Badge
-                    className={`flex w-fit items-center gap-1 rounded-sm border-0 px-2 py-1 text-xs shadow-none ${statusBadge(c.status)}`}
+                    className={`flex w-fit items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none ${statusBadge(customer.status)}`}
                   >
                     <span
-                      className={`h-1.5 w-1.5 rounded-sm ${statusDot(c.status)}`}
+                      className={`h-1.5 w-1.5 rounded-sm ${statusDot(customer.status)}`}
                     />
-                    {c.status}
+                    {customer.status}
                   </Badge>
                 </TableCell>
 
                 <TableCell className="min-w-40 px-2 py-4">
-                  <span className="text-neutral-1100 text-sm">{c.source}</span>
+                  <span className="text-neutral-1100 text-sm">
+                    {customer.source}
+                  </span>
                 </TableCell>
 
-                <TableCell className="min-w-60 py-4 pr-12 text-right">
-                  {c.totalReceivablesAmount}
+                <TableCell className="text-neutral-1100 min-w-60 py-4 pr-12 text-right text-base">
+                  {customer.totalReceivablesAmount}
                 </TableCell>
                 <TableCell className="w-12 px-2 py-4">
                   <div className="opacity-0 transition-opacity group-hover:opacity-100">
@@ -271,19 +346,23 @@ const CustomersTableSection = () => {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent
                         align="end"
-                        className="border-neutral-250 w-50 border-4 bg-white text-sm font-semibold"
+                        className="border-neutral-250 w-50 border-4 bg-white text-sm font-semibold **:hover:bg-purple-100"
                       >
-                        <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                          <DropdownEditIcon /> Edit
+                        <DropdownMenuItem className="group">
+                          <DropdownEditIcon className="group-hover:text-purple-700" />{" "}
+                          Edit
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                          <DropdownMailIcon /> Email
+                        <DropdownMenuItem className="group">
+                          <DropdownMailIcon className="group-hover:[&_path]:fill-purple-700" />{" "}
+                          Send Email
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                          <DropdownPrintIcon /> Print
+                        <DropdownMenuItem className="group">
+                          <DropdownMailIcon className="group-hover:[&_path]:fill-purple-700" />{" "}
+                          Send SMS
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                          <DropdownTrashIcon /> Delete
+                        <DropdownMenuItem className="group">
+                          <DropdownTrashIcon className="group-hover:[&_path]:fill-purple-700" />{" "}
+                          Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
