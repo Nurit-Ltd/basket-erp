@@ -56,6 +56,9 @@ import {
   BreadcrumbItem,
   BreadcrumbLink,
 } from "@/components/ui/breadcrumb";
+import PaymentList from "./paymet-list";
+import ReceivePaymentModal from "./receive-payment-modal";
+import { initialPayments } from "@/data/initial-payments-data";
 
 export default function NewInvoiceForm() {
   const [items, setItems] = useState([
@@ -132,6 +135,8 @@ export default function NewInvoiceForm() {
   const [openIndex, setOpenIndex] = useState(null);
   const fileInputRef = useRef(null);
   const [files, setFiles] = useState([]);
+  const [showModal, setShowModal] = useState(false);
+  const [payments, setPayments] = useState(initialPayments);
 
   const addCustomer = () => {
     if (inputValue && !customers.includes(inputValue)) {
@@ -216,6 +221,25 @@ export default function NewInvoiceForm() {
 
   const removeFile = (index) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const handleSavePayment = (paymentData) => {
+    const newPayment = {
+      id: String(payments.length + 1),
+      payment_id: paymentData.paymentId,
+      customer_name: "Ahsan Habib",
+      customer_id: "CST5566221145",
+      invoice_number: "INV55112233...54",
+      amount: parseFloat(paymentData.amount),
+      date: paymentData.date,
+      deposit_to: paymentData.depositTo,
+      reference: paymentData.reference,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+
+    setPayments([newPayment, ...payments]);
+    setShowModal(false);
   };
 
   return (
@@ -1087,6 +1111,19 @@ export default function NewInvoiceForm() {
           </div>
 
           <div className="bg-neutral-150 my-6 h-px w-full"></div>
+
+          <div className="">
+            <PaymentList
+              payments={payments}
+              onReceivePayment={() => setShowModal(true)}
+            />
+            {showModal && (
+              <ReceivePaymentModal
+                onClose={() => setShowModal(false)}
+                onSave={handleSavePayment}
+              />
+            )}
+          </div>
         </div>
       </div>
 
