@@ -1,3 +1,9 @@
+import {
+  BankIcon,
+  CalendarIcon,
+  CreateNewPlusIcon,
+  ShowLink,
+} from "@/components/shared/svg";
 import { Button } from "@/components/ui/button";
 import { Calendar, CreditCard, ExternalLink } from "lucide-react";
 import Link from "next/link";
@@ -17,43 +23,48 @@ export default function PaymentList({ payments, onReceivePayment }) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="">
       <div className="space-y-4">
         {payments.map((payment) => (
-          <div
-            key={payment.id}
-            className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm"
-          >
-            <div className="flex items-start justify-between">
+          <div key={payment.id} className="rounded-lg bg-neutral-200 p-6">
+            <div className="flex items-center justify-between">
               <div className="space-y-2">
-                <div className="flex items-center gap-2">
+                <div className="group flex items-center gap-1">
                   <Link
                     href="#"
-                    className="text-lg font-medium text-indigo-600 hover:underline"
+                    className="group-hover:text-purple-1000 text-sm font-semibold text-purple-700 duration-500"
                   >
-                    {payment.payment_id}
+                    <span className="relative">
+                      {payment.payment_id}
+                      <span className="group-hover:bg-purple-1000 absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
+                    </span>
                   </Link>
-                  <ExternalLink className="h-4 w-4 text-indigo-600" />
+
+                  <ShowLink className="group-hover:text-purple-1000 h-4 w-4 cursor-pointer text-purple-700 duration-500" />
                 </div>
 
-                <div className="text-gray-600">
+                <div className="text-neutral-700">
                   Reference : {payment.reference}
                 </div>
 
-                <div className="flex items-center gap-6 text-sm text-gray-600">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-gray-400" />
-                    <span>{formatDate(payment.date)}</span>
+                <div className="flex items-center gap-6 text-sm">
+                  <div className="flex items-center gap-1">
+                    <CalendarIcon className="h-3.5 w-3.5 text-neutral-500" />
+                    <span className="text-neutral-1100">
+                      {formatDate(payment.date)}
+                    </span>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <CreditCard className="h-4 w-4 text-gray-400" />
-                    <span>{payment.deposit_to}</span>
+                  <div className="flex items-center gap-1">
+                    <BankIcon className="h-3.5 w-3.5" />
+                    <span className="text-neutral-1100">
+                      {payment.deposit_to}
+                    </span>
                   </div>
                 </div>
               </div>
 
-              <div className="text-2xl font-semibold text-gray-900">
+              <div className="text-neutral-1100 font-archivo text-xl font-semibold">
                 {formatAmount(payment.amount)}
               </div>
             </div>
@@ -62,10 +73,15 @@ export default function PaymentList({ payments, onReceivePayment }) {
 
         <Button
           onClick={onReceivePayment}
-          className="mt-6 inline-flex items-center gap-2 rounded-lg border-2 border-indigo-600 bg-white px-6 py-3 font-medium text-indigo-600 transition-colors hover:bg-indigo-50"
+          className="inline-flex items-center gap-1 rounded-sm border border-purple-600 px-6 py-3 font-semibold text-purple-700 transition-colors hover:bg-purple-100"
         >
-          <span className="text-xl">+</span>
-          Receive Payment
+          <span>
+            <CreateNewPlusIcon className="h-4 w-4 text-purple-700" />
+          </span>
+          <span className="relative">
+            Receive Payment
+            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
+          </span>
         </Button>
       </div>
     </div>

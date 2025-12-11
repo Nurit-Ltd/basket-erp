@@ -20,6 +20,7 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { CalendarIcon, CrossIcon } from "@/components/shared/svg";
 import { format } from "date-fns";
+import { Label } from "@/components/ui/label";
 
 const AddFiltersPage = () => {
   const [showFilter, setShowFilter] = React.useState(true);
@@ -70,42 +71,46 @@ const AddFiltersPage = () => {
 
   const handleCancel = () => {
     console.log("Cancelled");
-    setShowFilter(false); // Hide the filter panel on cancel
+    setShowFilter(false);
   };
 
   const handleApplyFilter = () => {
     console.log("Applied filters:", filters);
-    setShowFilter(false); // Hide the filter panel after applying
+    setShowFilter(false);
   };
 
-  if (!showFilter) return null; // Hide component if showFilter is false
+  if (!showFilter) return null;
 
   return (
-    <div className="w-full max-w-127.5 mx-auto border-4 rounded-lg border-neutral-250 font-archivo">
+    <div className="border-neutral-250 font-archivo mx-auto w-full max-w-127.5 rounded-lg border-4">
       {/* Header */}
-      <div className="flex items-center bg-neutral-100 rounded-lg px-4 py-6 h-8 justify-between">
+      <div className="flex h-8 items-center justify-between rounded-lg bg-neutral-100 px-4 py-6">
         <div className="flex flex-row items-center justify-between">
-          <h2 className="text-sm font-bold text-neutral-1100">Filter</h2>
+          <h2 className="text-neutral-1100 text-sm font-bold">Filter</h2>
         </div>
         <div
-          className="w-8 h-8 flex items-center justify-center cursor-pointer"
+          className="flex h-8 w-8 cursor-pointer items-center justify-center"
           onClick={() => setShowFilter(false)}
         >
-          <CrossIcon className="w-4 h-4" />
+          <CrossIcon className="h-4 w-4" />
         </div>
       </div>
 
-      <div className="space-y-8 py-4 bg-white rounded-tl-lg rounded-tr-lg px-4">
+      <div className="space-y-8 rounded-tl-lg rounded-tr-lg bg-white px-4 py-4">
         {/* Status */}
         <div className="space-y-2">
-          <h3 className="text-sm text-neutral-1100 font-medium">Status</h3>
+          <h3 className="text-neutral-1100 text-sm font-medium">Status</h3>
           <div className="flex flex-wrap gap-4">
             {[
               { key: "draft", label: "Draft", color: "bg-neutral-500" },
               { key: "due", label: "Due", color: "bg-blue-600" },
               { key: "overdue", label: "Overdue", color: "bg-yellow-400" },
               { key: "paid", label: "Paid", color: "bg-green-800" },
-              { key: "partiallyPaid", label: "Partially Paid", color: "bg-orange-600" },
+              {
+                key: "partiallyPaid",
+                label: "Partially Paid",
+                color: "bg-orange-600",
+              },
             ].map(({ key, label, color }) => (
               <div key={key} className="flex items-center space-x-2">
                 <Checkbox
@@ -113,23 +118,23 @@ const AddFiltersPage = () => {
                   checked={filters.status[key]}
                   onCheckedChange={() => handleStatusChange(key)}
                 />
-                <label
+                <Label
                   htmlFor={key}
-                  className="flex items-center gap-1 text-sm text-neutral-1100 font-medium cursor-pointer"
+                  className="text-neutral-1100 flex cursor-pointer items-center gap-1 text-sm font-medium"
                 >
-                  <span className={`w-1.5 h-1.5 rounded-full ${color}`} />
+                  <span className={`h-1.5 w-1.5 rounded-full ${color}`} />
                   {label}
-                </label>
+                </Label>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-neutral-250 w-full h-px px-4 my-4"></div>
+        <div className="bg-neutral-250 my-4 h-px w-full px-4"></div>
 
         {/* Invoice Date */}
-        <div className="space-y-1 mb-6">
-          <h3 className="text-sm font-medium pl-2 text-neutral-1100">
+        <div className="mb-6 space-y-1">
+          <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
             Invoice Date
           </h3>
           <Popover>
@@ -137,39 +142,42 @@ const AddFiltersPage = () => {
               <div className="relative cursor-pointer">
                 <Input
                   readOnly
-                  
                   placeholder="DD MMM, YYYY  -  DD MMM, YYYY"
                   value={
                     filters.invoiceDate.from && filters.invoiceDate.to
                       ? `${format(filters.invoiceDate.from, "dd MMM, yyyy")} - ${format(
                           filters.invoiceDate.to,
-                          "dd MMM, yyyy"
+                          "dd MMM, yyyy",
                         )}`
                       : ""
                   }
-                  className="pr-12 placeholder:text-neutral-500 border cursor-pointer focus-visible:ring-0 border-neutral-450 rounded-sm h-8 text-sm"
+                  className="border-neutral-450 h-8 cursor-pointer rounded-sm border pr-12 text-sm placeholder:text-neutral-500 focus-visible:ring-0"
                 />
-                <div className="w-6 h-6 bg-neutral-100 flex items-center absolute right-1 top-1/2 -translate-y-1/2 justify-center rounded-xs">
+                <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                   <CalendarIcon className="h-4 w-4 text-gray-500" />
                 </div>
               </div>
             </PopoverTrigger>
-            <PopoverContent className="w-auto border-neutral-250 bg-white p-0">
+            <PopoverContent className="border-neutral-250 w-auto bg-white p-0">
               <Calendar
                 mode="range"
                 selected={filters.invoiceDate}
-                onSelect={(range) => setFilters((prev) => ({ ...prev, invoiceDate: range }))}
+                onSelect={(range) =>
+                  setFilters((prev) => ({ ...prev, invoiceDate: range }))
+                }
                 numberOfMonths={2}
               />
             </PopoverContent>
           </Popover>
         </div>
 
-        <div className="bg-neutral-250 w-full h-px px-4 my-4"></div>
+        <div className="bg-neutral-250 my-4 h-px w-full px-4"></div>
 
         {/* Due Date */}
-        <div className="space-y-1 mb-6">
-          <h3 className="text-sm font-medium pl-2 text-neutral-1100">Due Date</h3>
+        <div className="mb-6 space-y-1">
+          <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
+            Due Date
+          </h3>
           <Popover>
             <PopoverTrigger asChild>
               <div className="relative cursor-pointer">
@@ -180,41 +188,47 @@ const AddFiltersPage = () => {
                     filters.dueDate.from && filters.dueDate.to
                       ? `${format(filters.dueDate.from, "dd MMM, yyyy")} - ${format(
                           filters.dueDate.to,
-                          "dd MMM, yyyy"
+                          "dd MMM, yyyy",
                         )}`
                       : ""
                   }
-                  className="pr-12 border placeholder:text-neutral-500 cursor-pointer focus-visible:ring-0 border-neutral-450 rounded-sm h-8 text-sm"
+                  className="border-neutral-450 h-8 cursor-pointer rounded-sm border pr-12 text-sm placeholder:text-neutral-500 focus-visible:ring-0"
                 />
-                <div className="w-6 h-6 bg-neutral-100 flex items-center absolute right-1 top-1/2 -translate-y-1/2 justify-center rounded-xs">
+                <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                   <CalendarIcon className="h-4 w-4 text-gray-500" />
                 </div>
               </div>
             </PopoverTrigger>
-            <PopoverContent className="w-auto border-neutral-250 bg-white p-0">
+            <PopoverContent className="border-neutral-250 w-auto bg-white p-0">
               <Calendar
                 mode="range"
                 selected={filters.dueDate}
-                onSelect={(range) => setFilters((prev) => ({ ...prev, dueDate: range }))}
+                onSelect={(range) =>
+                  setFilters((prev) => ({ ...prev, dueDate: range }))
+                }
                 numberOfMonths={2}
               />
             </PopoverContent>
           </Popover>
         </div>
 
-        <div className="bg-neutral-250 w-full h-px px-4 my-2"></div>
+        <div className="bg-neutral-250 my-2 h-px w-full px-4"></div>
 
         {/* Sales Person */}
-        <div className="space-y-1 mb-5">
-          <h3 className="text-sm font-medium pl-2 text-neutral-1100">Sales Person</h3>
+        <div className="mb-5 space-y-1">
+          <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
+            Sales Person
+          </h3>
           <Select
             value={filters.salesPerson}
-            onValueChange={(value) => setFilters((prev) => ({ ...prev, salesPerson: value }))}
+            onValueChange={(value) =>
+              setFilters((prev) => ({ ...prev, salesPerson: value }))
+            }
           >
-            <SelectTrigger className="h-8 text-sm w-full border-neutral-450">
+            <SelectTrigger className="border-neutral-450 h-8 w-full text-sm">
               <SelectValue placeholder="Select a salesperson" />
             </SelectTrigger>
-            <SelectContent className="bg-white border-neutral-250">
+            <SelectContent className="border-neutral-250 bg-white">
               <SelectItem value="john">John Doe</SelectItem>
               <SelectItem value="jane">Jane Smith</SelectItem>
               <SelectItem value="bob">Bob Johnson</SelectItem>
@@ -222,25 +236,28 @@ const AddFiltersPage = () => {
           </Select>
         </div>
 
-        <div className="bg-neutral-250 w-full h-px px-4 my-2"></div>
+        <div className="bg-neutral-250 my-2 h-px w-full px-4"></div>
 
         {/* Source */}
         <div className="space-y-4">
-          <h3 className="text-sm font-medium pl-2 text-neutral-1100">Source</h3>
+          <h3 className="text-neutral-1100 pl-2 text-sm font-medium">Source</h3>
           <div className="flex flex-wrap gap-0.5">
             {["system", "facebook", "woocommerce"].map((src) => (
-              <div key={src} className="flex items-center bg-neutral-100 rounded-sm px-3 py-2 space-x-2">
+              <div
+                key={src}
+                className="flex items-center space-x-2 rounded-sm bg-neutral-100 px-3 py-2"
+              >
                 <Checkbox
                   id={src}
                   checked={filters.source[src]}
                   onCheckedChange={() => handleSourceChange(src)}
                 />
-                <label
+                <Label
                   htmlFor={src}
-                  className="text-sm font-medium text-neutral-1100 cursor-pointer capitalize"
+                  className="text-neutral-1100 cursor-pointer text-sm font-medium capitalize"
                 >
                   {src}
-                </label>
+                </Label>
               </div>
             ))}
           </div>
@@ -248,26 +265,26 @@ const AddFiltersPage = () => {
       </div>
 
       {/* Footer */}
-      <div className="bg-white w-full">
-        <div className="flex justify-end border-neutral-250 py-3 mx-4 border-t bg-white gap-2">
+      <div className="w-full bg-white">
+        <div className="border-neutral-250 mx-4 flex justify-end gap-2 border-t bg-white py-3">
           <Button
             variant="ghost"
             onClick={handleCancel}
-            className="text-sm text-neutral-1100 bg-neutral-100 hover:bg-neutral-250 px-3 py-2 font-semibold w-24"
+            className="text-neutral-1100 hover:bg-neutral-250 w-24 bg-neutral-100 px-3 py-2 text-sm font-semibold"
           >
             <span className="relative">
               Cancel
-              <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100"></span>
+              <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
             </span>
           </Button>
 
           <Button
             onClick={handleApplyFilter}
-            className="bg-purple-800 hover:bg-purple-600 text-white text-sm font-semibold px-4 w-25.5"
+            className="w-25.5 bg-purple-800 px-4 text-sm font-semibold text-white hover:bg-purple-600"
           >
             <span className="relative">
               Apply Filter
-              <span className="absolute left-0 bottom-0.5 w-3 h-px bg-white"></span>
+              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
             </span>
           </Button>
         </div>

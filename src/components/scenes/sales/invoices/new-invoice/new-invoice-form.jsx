@@ -1098,12 +1098,12 @@ export default function NewInvoiceForm() {
                       {file.name}
                     </p>
 
-                    <button
+                    <Button
                       onClick={() => removeFile(index)}
                       className="text-gray-500 hover:text-red-500"
                     >
                       <X className="h-4 w-4" />
-                    </button>
+                    </Button>
                   </div>
                 ))}
               </div>
