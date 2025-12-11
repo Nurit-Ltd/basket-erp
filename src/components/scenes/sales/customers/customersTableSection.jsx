@@ -46,12 +46,14 @@ import {
 } from "@/components/shared/svg";
 import { cn } from "@/lib/utils";
 import { useEffect, useMemo, useState } from "react";
+import { BlockIcon, PowerIcon, TrashFillIcon } from "@/components/shared/svgs";
 
 const CustomersTableSection = () => {
   const [selectedCustomers, setSelectedCustomers] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(25);
+  const [sortConfig, setSortConfig] = useState(null);
 
   const toggleSelection = (id) => {
     setSelectedCustomers((prev) =>
@@ -73,11 +75,97 @@ const CustomersTableSection = () => {
     );
   }, [searchQuery]);
 
-  const totalItems = filtered.length;
+  const parseMoney = (value) => {
+    if (!value) return 0;
+    const numericValue = parseFloat(String(value).replace(/[^0-9.-]/g, ""));
+    return Number.isNaN(numericValue) ? 0 : numericValue;
+  };
+
+  const compareStrings = (firstString, secondString) =>
+    firstString.localeCompare(secondString, undefined, { sensitivity: "base" });
+
+  const statusWeightActiveFirst = (status) => {
+    const priorityMap = { Active: 0, Inactive: 1, Overdue: 2, Blocked: 3 };
+    return priorityMap[status] ?? 99;
+  };
+
+  const statusWeightInactiveFirst = (status) => {
+    const priorityMap = { Inactive: 0, Active: 1, Overdue: 2, Blocked: 3 };
+    return priorityMap[status] ?? 99;
+  };
+
+  const sorted = useMemo(() => {
+    const customersToSort = [...filtered];
+    if (!sortConfig) return customersToSort;
+    return customersToSort.sort((leftCustomer, rightCustomer) => {
+      switch (sortConfig.key) {
+        case "idDate": {
+          const leftCreatedDate = new Date(leftCustomer.createdDate);
+          const rightCreatedDate = new Date(rightCustomer.createdDate);
+          return sortConfig.direction === "desc"
+            ? rightCreatedDate - leftCreatedDate
+            : leftCreatedDate - rightCreatedDate;
+        }
+        case "name": {
+          const stringCompareResult = compareStrings(
+            leftCustomer.name,
+            rightCustomer.name,
+          );
+          return sortConfig.direction === "asc"
+            ? stringCompareResult
+            : -stringCompareResult;
+        }
+        case "statusActive": {
+          const leftStatusWeight = statusWeightActiveFirst(leftCustomer.status);
+          const rightStatusWeight = statusWeightActiveFirst(
+            rightCustomer.status,
+          );
+          if (leftStatusWeight !== rightStatusWeight)
+            return leftStatusWeight - rightStatusWeight;
+          return compareStrings(leftCustomer.name, rightCustomer.name);
+        }
+        case "statusInactive": {
+          const leftStatusWeight = statusWeightInactiveFirst(
+            leftCustomer.status,
+          );
+          const rightStatusWeight = statusWeightInactiveFirst(
+            rightCustomer.status,
+          );
+          if (leftStatusWeight !== rightStatusWeight)
+            return leftStatusWeight - rightStatusWeight;
+          return compareStrings(leftCustomer.name, rightCustomer.name);
+        }
+        case "source": {
+          const stringCompareResult = compareStrings(
+            leftCustomer.source,
+            rightCustomer.source,
+          );
+          return sortConfig.direction === "asc"
+            ? stringCompareResult
+            : -stringCompareResult;
+        }
+        case "receivables": {
+          const leftReceivablesAmount = parseMoney(
+            leftCustomer.totalReceivablesAmount,
+          );
+          const rightReceivablesAmount = parseMoney(
+            rightCustomer.totalReceivablesAmount,
+          );
+          return sortConfig.direction === "desc"
+            ? rightReceivablesAmount - leftReceivablesAmount
+            : leftReceivablesAmount - rightReceivablesAmount;
+        }
+        default:
+          return 0;
+      }
+    });
+  }, [filtered, sortConfig]);
+
+  const totalItems = sorted.length;
   const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
-  const paginatedCustomers = filtered.slice(startIndex, endIndex);
+  const paginatedCustomers = sorted.slice(startIndex, endIndex);
   const displayedStart = totalItems === 0 ? 0 : startIndex + 1;
   const displayedEnd =
     totalItems === 0
@@ -256,31 +344,135 @@ const CustomersTableSection = () => {
                   />
                 </TableHead>
                 {[
-                  { label: "ID #", min: "min-w-32", type: "newestOldest" },
-                  { label: "Customer", min: "min-w-60", type: "alpha" },
-                  { label: "Mobile", min: "min-w-50", type: "alpha" },
-                  { label: "Email", min: "min-w-60", type: "alpha" },
-                  { label: "Status", min: "min-w-50", type: "status" },
-                  { label: "Source", min: "min-w-40", type: "alpha" },
+                  {
+                    label: "ID #",
+                    min: "min-w-32",
+                    type: "newestOldest",
+                    sortable: true,
+                  },
+                  {
+                    label: "Customer",
+                    min: "min-w-60",
+                    type: "alpha",
+                    sortable: true,
+                  },
+                  {
+                    label: "Mobile",
+                    min: "min-w-50",
+                    type: null,
+                    sortable: false,
+                  },
+                  {
+                    label: "Email",
+                    min: "min-w-60",
+                    type: null,
+                    sortable: false,
+                  },
+                  {
+                    label: "Status",
+                    min: "min-w-50",
+                    type: "status",
+                    sortable: true,
+                  },
+                  {
+                    label: "Source",
+                    min: "min-w-40",
+                    type: "alpha",
+                    sortable: true,
+                  },
                   {
                     label: "Receivables",
                     min: "min-w-60",
                     right: true,
                     type: "highLow",
+                    sortable: true,
                   },
                 ].map((col) => {
-                  let items = [];
-                  if (col.type === "newestOldest")
-                    items = ["Newest First", "Oldest First"];
-                  else if (col.type === "status")
-                    items = [
-                      "Priority Based",
-                      "Alphabetical",
-                      "Remove Sorting",
-                    ];
-                  else if (col.type === "highLow")
-                    items = ["High to Low", "Low to High"];
-                  else if (col.type === "alpha") items = ["A to Z", "Z to A"];
+                  if (!col.sortable) {
+                    return (
+                      <TableHead
+                        key={col.label}
+                        className={`${col.min} group px-2 py-1`}
+                      >
+                        <div
+                          className={`group/data flex items-center gap-1 rounded py-1 pr-0 pl-2 ${col.right ? "justify-end" : ""}`}
+                        >
+                          <span
+                            className={`text-xs font-semibold text-neutral-700 ${col.right ? "text-right" : "flex-1"}`}
+                          >
+                            {col.label}
+                          </span>
+                        </div>
+                      </TableHead>
+                    );
+                  }
+
+                  const items = [];
+                  if (col.type === "newestOldest") {
+                    items.push({
+                      label: "Newest First",
+                      onClick: () => {
+                        setSortConfig({ key: "idDate", direction: "desc" });
+                        setCurrentPage(1);
+                      },
+                    });
+                    items.push({
+                      label: "Oldest First",
+                      onClick: () => {
+                        setSortConfig({ key: "idDate", direction: "asc" });
+                        setCurrentPage(1);
+                      },
+                    });
+                  } else if (col.type === "status") {
+                    items.push({
+                      label: "Active First",
+                      onClick: () => {
+                        setSortConfig({ key: "statusActive" });
+                        setCurrentPage(1);
+                      },
+                    });
+                    items.push({
+                      label: "Inactive First",
+                      onClick: () => {
+                        setSortConfig({ key: "statusInactive" });
+                        setCurrentPage(1);
+                      },
+                    });
+                  } else if (col.type === "highLow") {
+                    items.push({
+                      label: "High to Low",
+                      onClick: () => {
+                        setSortConfig({
+                          key: "receivables",
+                          direction: "desc",
+                        });
+                        setCurrentPage(1);
+                      },
+                    });
+                    items.push({
+                      label: "Low to High",
+                      onClick: () => {
+                        setSortConfig({ key: "receivables", direction: "asc" });
+                        setCurrentPage(1);
+                      },
+                    });
+                  } else if (col.type === "alpha") {
+                    const key = col.label === "Customer" ? "name" : "source";
+                    items.push({
+                      label: "A to Z",
+                      onClick: () => {
+                        setSortConfig({ key, direction: "asc" });
+                        setCurrentPage(1);
+                      },
+                    });
+                    items.push({
+                      label: "Z to A",
+                      onClick: () => {
+                        setSortConfig({ key, direction: "desc" });
+                        setCurrentPage(1);
+                      },
+                    });
+                  }
 
                   return (
                     <TableHead
@@ -307,11 +499,14 @@ const CustomersTableSection = () => {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent
                           align="end"
-                          className="border bg-white text-xs font-semibold"
+                          className="pop-shadow-sm border-neutral-1100/6 text-neutral-1100 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold **:cursor-pointer **:rounded-sm **:duration-300 **:hover:bg-purple-100"
                         >
                           {items.map((item) => (
-                            <DropdownMenuItem key={item}>
-                              {item}
+                            <DropdownMenuItem
+                              key={item.label}
+                              onClick={item.onClick}
+                            >
+                              {item.label}
                             </DropdownMenuItem>
                           ))}
                         </DropdownMenuContent>
@@ -319,7 +514,7 @@ const CustomersTableSection = () => {
                     </TableHead>
                   );
                 })}
-                <TableHead className="w-12" />
+                <TableHead className="w-full min-w-12" />
               </TableRow>
             </TableHeader>
 
@@ -338,7 +533,7 @@ const CustomersTableSection = () => {
                   </TableCell>
 
                   <TableCell className="min-w-32 px-2 py-4">
-                    <span className="text-sm font-semibold text-purple-700">
+                    <span className="text-sm font-semibold text-purple-700 uppercase">
                       {truncateId(customer.Id)}
                     </span>
                   </TableCell>
@@ -386,10 +581,10 @@ const CustomersTableSection = () => {
                   <TableCell className="text-neutral-1100 min-w-60 py-4 pr-12 text-right text-base">
                     {customer.totalReceivablesAmount}
                   </TableCell>
-                  <TableCell className="w-12 px-2 py-4">
-                    <div className="opacity-0 transition-opacity group-hover:opacity-100">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
+                  <TableCell className="w-full min-w-12 px-2 py-4">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <div className="flex w-full justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
                           <Button
                             variant="ghost"
                             size="icon"
@@ -397,30 +592,64 @@ const CustomersTableSection = () => {
                           >
                             <EllipsisVertical className="h-4 w-4 text-white" />
                           </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent
-                          align="end"
-                          className="border-neutral-250 w-50 border-4 bg-white text-sm font-semibold **:hover:bg-purple-100"
+                        </div>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent
+                        align="end"
+                        className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm leading-none font-semibold"
+                      >
+                        <DropdownMenuItem className="group cursor-pointer hover:bg-purple-100">
+                          <DropdownEditIcon /> Edit
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="group cursor-pointer hover:bg-purple-100">
+                          <DropdownMailIcon /> Send Email
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="group cursor-pointer hover:bg-purple-100">
+                          <DropdownMailIcon /> Send SMS
+                        </DropdownMenuItem>
+                        <hr className="border-neutral-1100/6 my-2" />
+                        <span className="text-[10px] font-medium text-neutral-700">
+                          Create New
+                        </span>
+                        <DropdownMenuItem className="group mt-1.5 cursor-pointer hover:bg-purple-100">
+                          <Plus /> Invoice
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="group cursor-pointer hover:bg-purple-100">
+                          <Plus /> Quotations
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="group cursor-pointer hover:bg-purple-100">
+                          <Plus /> Credit Note
+                        </DropdownMenuItem>
+
+                        <hr className="border-neutral-1100/6 my-2" />
+
+                        <DropdownMenuItem
+                          className={`group cursor-pointer ${customer.status === "Active" ? "text-red-700 hover:bg-red-100 " : "text-green-700 hover:bg-green-100"}`}
                         >
-                          <DropdownMenuItem className="group">
-                            <DropdownEditIcon className="group-hover:text-purple-700" />{" "}
-                            Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem className="group">
-                            <DropdownMailIcon className="group-hover:[&_path]:fill-purple-700" />{" "}
-                            Send Email
-                          </DropdownMenuItem>
-                          <DropdownMenuItem className="group">
-                            <DropdownMailIcon className="group-hover:[&_path]:fill-purple-700" />{" "}
-                            Send SMS
-                          </DropdownMenuItem>
-                          <DropdownMenuItem className="group">
-                            <DropdownTrashIcon className="group-hover:[&_path]:fill-purple-700" />{" "}
-                            Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
+                          <PowerIcon
+                            className={`h-auto !w-3 ${customer.status === "Active" ? "text-red-500" : "text-green-500"}`}
+                          />{" "}
+                          {customer.status === "Active"
+                            ? "Deactivate"
+                            : "Activate"}
+                        </DropdownMenuItem>
+
+                        <DropdownMenuItem
+                          className={`group cursor-pointer ${customer.status !== "Blocked" ? "text-red-700 hover:bg-red-100 " : "text-green-700 hover:bg-green-100"}`}
+                        >
+                          <BlockIcon
+                            className={`h-auto !w-3 ${customer.status !== "Blocked" ? "text-red-500" : "text-green-500"}`}
+                          />{" "}
+                          {customer.status === "Blocked" ? "Unblock" : "Block"}{" "}
+                          Customer
+                        </DropdownMenuItem>
+
+                        <DropdownMenuItem className="group cursor-pointer text-red-700 hover:bg-red-100">
+                          <TrashFillIcon className="h-auto !w-3 text-red-500" />{" "}
+                          Delete
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </TableCell>
                 </TableRow>
               ))}
@@ -473,7 +702,7 @@ const CustomersTableSection = () => {
             size="icon"
             onClick={() => handlePageChange(1)}
             disabled={currentPage === 1}
-            className="hover:bg-neutral-150 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
+            className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
           >
             <DoubleLeftIcon className="h-5 w-5" />
           </Button>
@@ -482,7 +711,7 @@ const CustomersTableSection = () => {
             size="icon"
             onClick={() => handlePageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="hover:bg-neutral-150 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
+            className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
           >
             <LeftIcon className="h-5 w-5" />
           </Button>
@@ -506,10 +735,10 @@ const CustomersTableSection = () => {
                 variant={isActive ? "secondary" : "default"}
                 onClick={() => handlePageChange(page)}
                 className={cn(
-                  "h-8 min-w-8 rounded px-3 text-sm font-semibold",
+                  "h-8 min-w-8 rounded border px-3 text-sm font-semibold transition-all duration-300",
                   isActive
-                    ? "text-neutral-1100 border border-neutral-400/30 bg-neutral-200/6 hover:bg-[rgba(9,30,66,0.08)]"
-                    : "text-neutral-1100 hover:bg-neutral-150 bg-transparent",
+                    ? "text-neutral-1100 bg-neutral-1100/14 border-neutral-400/30"
+                    : "text-neutral-1100 hover:bg-neutral-1100/6 border-transparent bg-transparent",
                 )}
               >
                 {page}

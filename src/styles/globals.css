@@ -191,3 +191,13 @@ body {
 button {
   cursor: pointer;
 }
+
+/* Shadows */
+
+.pop-shadow-sm {
+  box-shadow:
+    0 6px 16px 0 rgba(9, 30, 66, 0.06),
+    0 12px 32px 0 rgba(9, 30, 66, 0.06),
+    0 24px 64px 0 rgba(9, 30, 66, 0.06);
+  backdrop-filter: blur(32px);
+}
