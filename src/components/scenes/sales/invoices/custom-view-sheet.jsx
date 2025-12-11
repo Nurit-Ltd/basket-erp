@@ -44,10 +44,10 @@ const CustomViewSheet = () => {
   const [searchText, setSearchText] = useState("");
 
   const [availableColumns, setAvailableColumns] = useState(
-    initialAvailableColumns
+    initialAvailableColumns,
   );
   const [selectedColumns, setSelectedColumns] = useState(
-    initialSelectedColumns
+    initialSelectedColumns,
   );
   const [selectedUsers, setSelectedUsers] = useState(initialSelectedUsers);
 
@@ -73,8 +73,8 @@ const CustomViewSheet = () => {
   const toggleColumnEnabled = (columnId) => {
     setSelectedColumns(
       selectedColumns.map((col) =>
-        col.id === columnId ? { ...col, enabled: !col.enabled } : col
-      )
+        col.id === columnId ? { ...col, enabled: !col.enabled } : col,
+      ),
     );
   };
 
@@ -85,36 +85,36 @@ const CustomViewSheet = () => {
   const filteredUsers = allUsersList.filter((user) =>
     (user.name + (user.email || "") + (user.phone || ""))
       .toLowerCase()
-      .includes(searchText.toLowerCase())
+      .includes(searchText.toLowerCase()),
   );
 
   const filteredAvailableColumns = availableColumns.filter((col) =>
-    col.label.toLowerCase().includes(searchQuery.toLowerCase())
+    col.label.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   return (
-    <div className="w-full h-auto overflow-auto  font-archivo ">
-      <div className="flex items-center px-6 py-4 justify-between  ">
-        <h2 className="text-xl font-semibold text-neutral-1100">
+    <div className="font-archivo h-auto w-full overflow-auto">
+      <div className="flex items-center justify-between px-6 py-4">
+        <h2 className="text-neutral-1100 text-xl font-semibold">
           View Customization
         </h2>
       </div>
 
-      <div className=" space-y-6 mt-6">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="mt-4 px-6 ">
-              <h3 className="text-sm font-medium text-neutral-1100 mb-1">
+      <div className="mt-6 space-y-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="space-y-6 lg:col-span-2">
+            <div className="mt-4 px-6">
+              <h3 className="text-neutral-1100 mb-1 text-sm font-medium">
                 Table columns preferences
               </h3>
-              <p className="text-sm text-neutral-700 mb-4">
+              <p className="mb-4 text-sm text-neutral-700">
                 Show only the columns you need. Toggle them on/off and rearrange
                 by dragging.
               </p>
 
               <div className="relative">
-                <div className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md bg-neutral-100 flex items-center justify-center pointer-events-none">
-                  <SearchIcon className="w-4 h-4 text-neutral-500  cursor-pointer" />
+                <div className="pointer-events-none absolute top-1/2 right-2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md bg-neutral-100">
+                  <SearchIcon className="h-4 w-4 cursor-pointer text-neutral-500" />
                 </div>
 
                 <Input
@@ -122,26 +122,26 @@ const CustomViewSheet = () => {
                   placeholder="Search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className=" pl-5 bg-white rounded-t-lg h-8 rounded-b-none border-b-0 focus-visible:ring-0 border-neutral-250 placeholder:font-archivo placeholder:text-neutral-500"
+                  className="border-neutral-250 placeholder:font-archivo h-8 rounded-t-lg rounded-b-none border-b-0 bg-white pl-5 placeholder:text-neutral-500 focus-visible:ring-0"
                 />
               </div>
 
               <div className="grid grid-cols-2">
                 <div>
-                  <div className="border border-neutral-250 border-r-0 rounded-tl-none rounded-bl-lg bg-neutral-50">
-                    <h4 className="text-sm font-medium text-neutral-1100 bg-neutral-100 rounded-t-lg  h-8.5 px-6 py-2  border-b border-neutral-250">
+                  <div className="border-neutral-250 rounded-tl-none rounded-bl-lg border border-r-0 bg-neutral-50">
+                    <h4 className="text-neutral-1100 border-neutral-250 h-8.5 rounded-t-lg border-b bg-neutral-100 px-6 py-2 text-sm font-medium">
                       Available Columns
                     </h4>
                     {filteredAvailableColumns.map((column) => (
                       <div
                         key={column.id}
-                        className="flex items-center justify-between h-8.5 px-6 py-2  bg-neutral-150 transition-colors"
+                        className="bg-neutral-150 flex h-8.5 items-center justify-between px-6 py-2 transition-colors"
                       >
-                        <span className="text-sm text-neutral-1100">
+                        <span className="text-neutral-1100 text-sm">
                           {column.label}
                         </span>
                         <Switch
-                          className="border border-neutral-450 cursor-pointer bg-white "
+                          className="border-neutral-450 cursor-pointer border bg-white"
                           checked={false}
                           onCheckedChange={() => toggleColumn(column.id, true)}
                         />
@@ -151,27 +151,27 @@ const CustomViewSheet = () => {
                 </div>
 
                 <div>
-                  <div className="border border-neutral-250 rounded-tr-none rounded-br-lg  bg-neutral-50">
-                    <h4 className="text-sm font-medium text-neutral-1100 bg-neutral-100 rounded-t-lg h-8.5 px-6 py-2  border-b border-neutral-250">
+                  <div className="border-neutral-250 rounded-tr-none rounded-br-lg border bg-neutral-50">
+                    <h4 className="text-neutral-1100 border-neutral-250 h-8.5 rounded-t-lg border-b bg-neutral-100 px-6 py-2 text-sm font-medium">
                       Selected Columns
                     </h4>
                     {selectedColumns.map((column) => (
                       <div
                         key={column.id}
-                        className="flex items-center justify-between  h-8.5 px-6 py-2  bg-neutral-150 transition-colors"
+                        className="bg-neutral-150 flex h-8.5 items-center justify-between px-6 py-2 transition-colors"
                       >
                         <div className="flex items-center gap-2">
-                          <DottedGridIcon className="h-6 w-8 " />
-                          <span className="text-sm text-neutral-1100">
+                          <DottedGridIcon className="h-6 w-8" />
+                          <span className="text-neutral-1100 text-sm">
                             {column.label}
                           </span>
                         </div>
 
                         {column.locked ? (
-                          <SideBarLockIcon className="text-neutral-400 w-4 h-4" />
+                          <SideBarLockIcon className="h-4 w-4 text-neutral-400" />
                         ) : (
                           <Switch
-                            className="border-neutral-450 bg-white cursor-pointer border"
+                            className="border-neutral-450 cursor-pointer border bg-white"
                             checked={column.enabled}
                             onCheckedChange={() =>
                               toggleColumnEnabled(column.id)
@@ -185,82 +185,70 @@ const CustomViewSheet = () => {
               </div>
             </div>
 
-            <div className="w-full h-px ml-6 bg-neutral-250 my-4"></div>
+            <div className="bg-neutral-250 my-4 ml-6 h-px w-full"></div>
 
             <div className="px-6">
-              <h3 className="text-base font-medium text-neutral-1100 mb-1">
+              <h3 className="text-neutral-1100 mb-1 text-base font-medium">
                 Define condition
               </h3>
 
-              <p className="text-sm text-neutral-700 mb-4">
+              <p className="mb-4 text-sm text-neutral-700">
                 Create your own filter rules for this custom view, or reuse a
                 preset.
               </p>
 
-              <div className="border border-neutral-250 rounded-lg rounded-bl-none rounded-br-none border-b-0 px-4 py-4 bg-neutral-100">
+              <div className="border-neutral-250 rounded-lg rounded-br-none rounded-bl-none border border-b-0 bg-neutral-100 px-4 py-4">
                 <RadioGroup
                   value={conditionType}
                   onValueChange={setConditionType}
-                  className="flex items-center pb-4 gap-4"
+                  className="flex items-center gap-4 pb-4"
                 >
                   <div className="bg-neutral-150 flex items-center gap-2 rounded-lg">
                     <div
-                      className={`
-            flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer transition
-            ${
-              conditionType === "custom"
-                ? "bg-white shadow-sm"
-                : "bg-transparent"
-            }
-          `}
+                      className={`flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 transition ${
+                        conditionType === "custom"
+                          ? "bg-white shadow-sm"
+                          : "bg-transparent"
+                      } `}
                       onClick={() => setConditionType("custom")}
                     >
                       <RadioGroupItem
                         value="custom"
                         id="custom"
-                        className="data-[state=checked]:border-purple-700 data-[state=unchecked]:border-neutral-450 data-[state=checked]:bg-white w-4 h-4"
+                        className="data-[state=unchecked]:border-neutral-450 h-4 w-4 data-[state=checked]:border-purple-700 data-[state=checked]:bg-white"
                       />
                       <Label
                         htmlFor="custom"
-                        className={`
-              text-xs font-semibold cursor-pointer
-              ${
-                conditionType === "custom"
-                  ? "text-neutral-1100"
-                  : "text-neutral-700"
-              }
-            `}
+                        className={`cursor-pointer text-xs font-semibold ${
+                          conditionType === "custom"
+                            ? "text-neutral-1100"
+                            : "text-neutral-700"
+                        } `}
                       >
                         Custom Condition
                       </Label>
                     </div>
 
                     <div
-                      className={`
-            w-40 flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer transition
-            ${
-              conditionType === "preset"
-                ? "bg-white shadow-sm"
-                : "bg-transparent"
-            }
-          `}
+                      className={`flex w-40 cursor-pointer items-center gap-2 rounded-lg px-3 py-2 transition ${
+                        conditionType === "preset"
+                          ? "bg-white shadow-sm"
+                          : "bg-transparent"
+                      } `}
                       onClick={() => setConditionType("preset")}
                     >
                       <RadioGroupItem
                         value="preset"
                         id="preset"
-                        className="data-[state=checked]:border-purple-700 data-[state=unchecked]:border-neutral-450 data-[state=checked]:bg-white w-4 h-4"
+                        className="data-[state=unchecked]:border-neutral-450 h-4 w-4 data-[state=checked]:border-purple-700 data-[state=checked]:bg-white"
                       />
                       <Label
                         htmlFor="preset"
-                        className={`
-              text-xs font-semibold cursor-pointer
-              ${
-                conditionType === "preset"
-                  ? "text-neutral-1100"
-                  : "text-neutral-700"
-              }
-            `}
+                        className={`cursor-pointer text-xs font-semibold ${
+                          conditionType === "preset"
+                            ? "text-neutral-1100"
+                            : "text-neutral-700"
+                        } `}
                       >
                         Select From Preset
                       </Label>
@@ -269,13 +257,13 @@ const CustomViewSheet = () => {
                 </RadioGroup>
 
                 {conditionType === "preset" && (
-                  <div className="flex items-center  h-10 px-2">
+                  <div className="flex h-10 items-center px-2">
                     <Select>
-                      <SelectTrigger className="flex-1 bg-white !h-8 rounded-sm max-w-50 border-neutral-450">
+                      <SelectTrigger className="border-neutral-450 h-8! max-w-50 flex-1 rounded-sm bg-white">
                         <SelectValue placeholder="Select a preset" />
                       </SelectTrigger>
 
-                      <SelectContent className="bg-white border-neutral-250">
+                      <SelectContent className="border-neutral-250 bg-white">
                         <SelectItem value="preset1">Preset 1</SelectItem>
                         <SelectItem value="preset2">Preset 2</SelectItem>
                         <SelectItem value="preset3">Preset 3</SelectItem>
@@ -286,19 +274,19 @@ const CustomViewSheet = () => {
 
                 {conditionType === "custom" && (
                   <>
-                    <div className="flex items-center mb-4 bg-white rounded-lg h-10 px-2">
+                    <div className="mb-4 flex h-10 items-center rounded-lg bg-white px-2">
                       <DottedGridIcon className="h-8 w-6 text-neutral-500" />
 
                       <div className="flex items-center">
-                        <span className="w-12 border border-neutral-150 text-sm text-gray-600 h-8 py-1.5 pl-2 rounded-tl-sm rounded-bl-sm bg-neutral-150">
+                        <span className="border-neutral-150 bg-neutral-150 h-8 w-12 rounded-tl-sm rounded-bl-sm border py-1.5 pl-2 text-sm text-gray-600">
                           1
                         </span>
 
                         <Select>
-                          <SelectTrigger className="flex-1 bg-white !h-8 rounded-none w-50 border-neutral-450 border-r-0">
+                          <SelectTrigger className="border-neutral-450 h-8! w-50 flex-1 rounded-none border-r-0 bg-white">
                             <SelectValue placeholder="Select Field" />
                           </SelectTrigger>
-                          <SelectContent className="bg-white border-neutral-250">
+                          <SelectContent className="border-neutral-250 bg-white">
                             <SelectItem value="customer">Customer</SelectItem>
                             <SelectItem value="status">Status</SelectItem>
                             <SelectItem value="amount">Amount</SelectItem>
@@ -307,10 +295,10 @@ const CustomViewSheet = () => {
                       </div>
 
                       <Select>
-                        <SelectTrigger className="bg-white border-neutral-450 rounded-none !h-8 w-50 border-r-0">
+                        <SelectTrigger className="border-neutral-450 h-8! w-50 rounded-none border-r-0 bg-white">
                           <SelectValue placeholder="Select Comparator" />
                         </SelectTrigger>
-                        <SelectContent className="bg-white border-neutral-250">
+                        <SelectContent className="border-neutral-250 bg-white">
                           <SelectItem value="equals">Equals</SelectItem>
                           <SelectItem value="contains">Contains</SelectItem>
                           <SelectItem value="greater">Greater than</SelectItem>
@@ -319,7 +307,7 @@ const CustomViewSheet = () => {
 
                       <Input
                         type="text"
-                        className="flex-1 bg-white border-neutral-450 w-159 focus-visible:ring-0 h-8 rounded-tr-sm rounded-tl-none rounded-bl-none rounded-br-sm"
+                        className="border-neutral-450 h-8 w-159 flex-1 rounded-tl-none rounded-tr-sm rounded-br-sm rounded-bl-none bg-white focus-visible:ring-0"
                       />
 
                       <Button
@@ -333,7 +321,7 @@ const CustomViewSheet = () => {
                       <Button
                         size="icon"
                         variant="ghost"
-                        className="text-red-600 hover:text-red-700 cursor-pointer hover:bg-red-50"
+                        className="cursor-pointer text-red-600 hover:bg-red-50 hover:text-red-700"
                       >
                         <DefineConditionTrashIcon className="h-5 w-5" />
                       </Button>
@@ -341,48 +329,48 @@ const CustomViewSheet = () => {
 
                     <Button
                       variant="ghost"
-                      className="text-purple-700 cursor-pointer flex items-center gap-1 p-0 h-auto font-semibold text-sm hover:text-purple-600"
+                      className="flex h-auto cursor-pointer items-center gap-1 p-0 text-sm font-semibold text-purple-700 hover:text-purple-600"
                     >
-                      <AddConditionPlusIcon className="w-4 h-4" />
+                      <AddConditionPlusIcon className="h-4 w-4" />
                       <span className="relative">
                         Add Condition
-                        <span className="absolute left-0 bottom-0.5 w-3 h-px bg-purple-700"></span>
+                        <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
                       </span>
                     </Button>
                   </>
                 )}
               </div>
 
-              <div className="bg-neutral-150 border rounded-bl-lg rounded-br-lg border-neutral-250 px-4 py-1">
-                <div className="flex items-center justify-between text-sm text-neutral-350">
+              <div className="bg-neutral-150 border-neutral-250 rounded-br-lg rounded-bl-lg border px-4 py-1">
+                <div className="text-neutral-350 flex items-center justify-between text-sm">
                   <span>Condition Pattern</span>
                   <Button variant="ghost" size="sm" className="cursor-pointer">
-                    <CoditionalPatternIcon className="h-4 w-4 -mr-2" />
+                    <CoditionalPatternIcon className="-mr-2 h-4 w-4" />
                   </Button>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="space-y-6 mt-6">
-            <div className="border-l border-neutral-250 h-full  px-5">
-              <div className="flex items-start gap-1 mb-4">
-                <div className="rounded-full duration-500 ease-in-out w-7 h-7 flex items-center justify-center cursor-pointer hover:bg-purple-100">
+          <div className="mt-6 space-y-6">
+            <div className="border-neutral-250 h-full border-l px-5">
+              <div className="mb-4 flex items-start gap-1">
+                <div className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full duration-500 ease-in-out hover:bg-purple-100">
                   <Checkbox
                     id="save-preset"
                     checked={saveAsPreset}
                     onCheckedChange={(checked) => setSaveAsPreset(!!checked)}
-                    className=" w-4 h-4 "
+                    className="h-4 w-4"
                   />
                 </div>
                 <div className="mt-1">
                   <Label
                     htmlFor="save-preset"
-                    className="text-sm font-medium text-neutral-1100 cursor-pointer"
+                    className="text-neutral-1100 cursor-pointer text-sm font-medium"
                   >
                     Save view as preset
                   </Label>
-                  <p className="text-sm text-neutral-700 mt-1">
+                  <p className="mt-1 text-sm text-neutral-700">
                     Give your custom view a name to save it. Saved views will
                     appear in the tabs above the list table.
                   </p>
@@ -394,52 +382,52 @@ const CustomViewSheet = () => {
                   <div>
                     <Label
                       htmlFor="preset-name"
-                      className="text-sm font-medium text-neutral-1100 pl-1 flex items-center gap-1"
+                      className="text-neutral-1100 flex items-center gap-1 pl-1 text-sm font-medium"
                     >
-                      Preset Name <span className="text-red-500 ">*</span>
+                      Preset Name <span className="text-red-500">*</span>
                     </Label>
                     <Input
                       id="preset-name"
                       type="text"
                       value={presetName}
                       onChange={(e) => setPresetName(e.target.value)}
-                      className="mt-1 bg-white focus-visible:ring-0 border-neutral-450"
+                      className="border-neutral-450 mt-1 bg-white focus-visible:ring-0"
                     />
                   </div>
 
                   <div>
-                    <Label className="text-sm font-medium text-neutral-1100 flex items-center gap-1">
+                    <Label className="text-neutral-1100 flex items-center gap-1 text-sm font-medium">
                       Share With <span className="text-red-500">*</span>
                     </Label>
 
                     <RadioGroup
                       value={shareWith}
                       onValueChange={(value) => setShareWith(value)}
-                      className="mt-2 space-y-2 flex items-center"
+                      className="mt-2 flex items-center space-y-2"
                     >
                       <div className="flex items-center space-x-2">
                         <RadioGroupItem
                           value="me"
                           id="only-me"
-                          className="data-[state=checked]:border-purple-700 data-[state=unchecked]:border-neutral-450  data-[state=checked]:bg-white w-4 h-4"
+                          className="data-[state=unchecked]:border-neutral-450 h-4 w-4 data-[state=checked]:border-purple-700 data-[state=checked]:bg-white"
                         />
                         <Label
                           htmlFor="only-me"
-                          className="text-sm text-neutral-700 font-medium  cursor-pointer"
+                          className="cursor-pointer text-sm font-medium text-neutral-700"
                         >
                           Only Me
                         </Label>
                       </div>
 
-                      <div className="flex items-center space-x-2 mb-1.5">
+                      <div className="mb-1.5 flex items-center space-x-2">
                         <RadioGroupItem
                           value="everyone"
                           id="everyone"
-                          className="data-[state=checked]:border-purple-700 data-[state=unchecked]:border-neutral-450  data-[state=checked]:bg-white w-4 h-4"
+                          className="data-[state=unchecked]:border-neutral-450 h-4 w-4 data-[state=checked]:border-purple-700 data-[state=checked]:bg-white"
                         />
                         <Label
                           htmlFor="everyone"
-                          className="text-sm text-neutral-700 font-medium cursor-pointer"
+                          className="cursor-pointer text-sm font-medium text-neutral-700"
                         >
                           Everyone
                         </Label>
@@ -449,11 +437,11 @@ const CustomViewSheet = () => {
                         <RadioGroupItem
                           value="selected"
                           id="selected-users"
-                          className="data-[state=checked]:border-purple-700 data-[state=unchecked]:border-neutral-450  data-[state=checked]:bg-white w-4 h-4"
+                          className="data-[state=unchecked]:border-neutral-450 h-4 w-4 data-[state=checked]:border-purple-700 data-[state=checked]:bg-white"
                         />
                         <Label
                           htmlFor="selected-users"
-                          className="text-sm text-neutral-700 font-medium cursor-pointer"
+                          className="cursor-pointer text-sm font-medium text-neutral-700"
                         >
                           Selected Users
                         </Label>
@@ -468,16 +456,16 @@ const CustomViewSheet = () => {
                             value={searchText}
                             onChange={(e) => setSearchText(e.target.value)}
                             placeholder="Search user by name, email or phone number"
-                            className=" w-full pl-3 pr-12 h-8 border focus-visible:ring-0 border-neutral-450 rounded-lg rounded-bl-none rounded-br-none placeholder:text-neutral-500 bg-white focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-purple-600 transition "
+                            className="border-neutral-450 h-8 w-full rounded-lg rounded-br-none rounded-bl-none border bg-white pr-12 pl-3 transition placeholder:text-neutral-500 focus:border-purple-600 focus:ring-2 focus:ring-purple-600 focus:outline-none focus-visible:ring-0"
                           />
 
-                          <div className="absolute right-1 top-1/2 -translate-y-1/2 h-6.5 w-6.5 rounded-xs bg-neutral-100 flex items-center justify-center">
+                          <div className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                             <ShareWithUserIcon className="h-4 w-4 text-gray-400" />
                           </div>
                         </div>
 
                         {searchText.length > 0 && filteredUsers.length > 0 && (
-                          <div className="bg-neutral-100 border border-neutral-450 rounded-lg  shadow-md p-2 space-y-1">
+                          <div className="border-neutral-450 space-y-1 rounded-lg border bg-neutral-100 p-2 shadow-md">
                             {filteredUsers.map((user) => (
                               <div
                                 key={user.id}
@@ -489,13 +477,13 @@ const CustomViewSheet = () => {
                                   }
                                   setSearchText("");
                                 }}
-                                className="flex items-center gap-2 p-2 rounded cursor-pointer hover:bg-gray-100"
+                                className="flex cursor-pointer items-center gap-2 rounded p-2 hover:bg-gray-100"
                               >
-                                <span className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-xs">
+                                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-100 text-xs">
                                   {user.avatar}
                                 </span>
 
-                                <span className="text-sm text-neutral-1100 font-medium">
+                                <span className="text-neutral-1100 text-sm font-medium">
                                   {user.name}
                                 </span>
                               </div>
@@ -503,24 +491,24 @@ const CustomViewSheet = () => {
                           </div>
                         )}
 
-                        <div className="flex flex-wrap gap-2 border border-neutral-450 h-auto py-2 rounded-lg px-2 -mt-2 border-t-0 rounded-tl-none rounded-tr-none">
+                        <div className="border-neutral-450 -mt-2 flex h-auto flex-wrap gap-2 rounded-lg rounded-tl-none rounded-tr-none border border-t-0 px-2 py-2">
                           {selectedUsers.map((user, index) => (
                             <div
                               key={`${user.id}-${index}`}
-                              className="flex items-center gap-2 bg-neutral-250 h-6 rounded-full pl-1 pr-1 py-1"
+                              className="bg-neutral-250 flex h-6 items-center gap-2 rounded-full py-1 pr-1 pl-1"
                             >
-                              <span className="w-5 h-5 rounded-full bg-orange-100 flex items-center justify-center text-xs">
+                              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-100 text-xs">
                                 {user.avatar}
                               </span>
 
-                              <span className="text-sm text-neutral-1100 font-medium">
+                              <span className="text-neutral-1100 text-sm font-medium">
                                 {user.name}
                               </span>
 
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-5 w-5 rounded-full text-red-500 hover:text-red-700 bg-red-100 hover:bg-red-200 cursor-pointer"
+                                className="h-5 w-5 cursor-pointer rounded-full bg-red-100 text-red-500 hover:bg-red-200 hover:text-red-700"
                                 onClick={() => removeUser(user.id)}
                               >
                                 <CrossIcon className="h-3 w-3" />
@@ -538,33 +526,33 @@ const CustomViewSheet = () => {
         </div>
       </div>
 
-      <div className="flex mt-5 items-center px-4 h-20  justify-between py-4 mb-0 border border-neutral-250 bg-neutral-100">
+      <div className="border-neutral-250 mt-5 mb-0 flex h-20 items-center justify-between border bg-neutral-100 px-4 py-4">
         <Button
           variant="text"
-          className="text-red-600 p-0 cursor-pointer  h-auto font-semibold text-sm hover:text-red-700"
+          className="h-auto cursor-pointer p-0 text-sm font-semibold text-red-600 hover:text-red-700"
         >
           <X className="h-4 w-4" />
           <span className="relative flex items-center gap-1">
             Clear Changes
-            <span className="absolute left-0 bottom-0.5 w-3 h-px bg-red-600"></span>
+            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-red-600"></span>
           </span>
         </Button>
 
         <div className="flex gap-3">
           <Button
             variant="outline"
-            className="border-none cursor-pointer font-semibold bg-neutral-150"
+            className="bg-neutral-150 cursor-pointer border-none font-semibold"
           >
             <span className="relative">
               Cancel
-              <span className="absolute left-0 bottom-0.5 w-3 h-px bg-neutral-1100"></span>
+              <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
             </span>
           </Button>
-          <Button className="bg-purple-800 text-white cursor-pointer font-semibold  hover:bg-purple-600">
-            <SaveCheckIcon className="w-4 h-4" />
-            <span className="relative flex ">
+          <Button className="cursor-pointer bg-purple-800 font-semibold text-white hover:bg-purple-600">
+            <SaveCheckIcon className="h-4 w-4" />
+            <span className="relative flex">
               Save & Apply
-              <span className="absolute left-0 bottom-0.5 w-3 h-px bg-white"></span>
+              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
             </span>
           </Button>
         </div>
