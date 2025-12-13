@@ -41,6 +41,7 @@ import { useMemo, useState } from "react";
 
 import AddFiltersPage from "@/components/scenes/sales/invoices/add-filter-modal";
 import Link from "next/link";
+import InvoiceSheet from "./invoice-table-sheet";
 
 const InvoicesTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
@@ -48,6 +49,8 @@ const InvoicesTable = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [showSearch, setShowSearch] = useState(false);
+  const [selectedInvoice, setSelectedInvoice] = useState(null);
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   const tabs = [
     "All Invoices",
@@ -62,6 +65,11 @@ const InvoicesTable = () => {
     setSelectedInvoices((prev) =>
       prev.includes(id) ? prev.filter((inv) => inv !== id) : [...prev, id],
     );
+  };
+
+  const handleRowClick = (invoice) => {
+    setSelectedInvoice(invoice);
+    setIsSheetOpen(true);
   };
 
   const filteredInvoices = useMemo(() => {
@@ -102,6 +110,7 @@ const InvoicesTable = () => {
 
   return (
     <div>
+      {/* Tabs */}
       <div className="scrollbar-hide -mt-4 flex w-full items-center gap-0 overflow-x-auto px-4 md:w-[45%]">
         {tabs.map((tab, index) => (
           <Button
@@ -125,79 +134,29 @@ const InvoicesTable = () => {
             ) : (
               <>
                 {tab}
-
-                {index === 0 && (
-                  <span
-                    className={cn(
-                      "rounded bg-[rgba(9,30,66,0.06)] px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase",
-                      selectedTab === tab
-                        ? "text-neutral-1100"
-                        : "text-neutral-700",
-                    )}
-                  >
-                    21
-                  </span>
-                )}
-                {index === 1 && (
-                  <span
-                    className={cn(
-                      "rounded bg-[rgba(9,30,66,0.06)] px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase",
-                      selectedTab === tab
-                        ? "text-neutral-1100"
-                        : "text-neutral-700",
-                    )}
-                  >
-                    1
-                  </span>
-                )}
-                {index === 2 && (
-                  <span
-                    className={cn(
-                      "rounded bg-[rgba(9,30,66,0.06)] px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase",
-                      selectedTab === tab
-                        ? "text-neutral-1100"
-                        : "text-neutral-700",
-                    )}
-                  >
-                    3
-                  </span>
-                )}
-                {index === 3 && (
-                  <span
-                    className={cn(
-                      "rounded bg-[rgba(9,30,66,0.06)] px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase",
-                      selectedTab === tab
-                        ? "text-neutral-1100"
-                        : "text-neutral-700",
-                    )}
-                  >
-                    3
-                  </span>
-                )}
-                {index === 4 && (
-                  <span
-                    className={cn(
-                      "rounded bg-[rgba(9,30,66,0.06)] px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase",
-                      selectedTab === tab
-                        ? "text-neutral-1100"
-                        : "text-neutral-700",
-                    )}
-                  >
-                    5
-                  </span>
-                )}
+                <span
+                  className={cn(
+                    "rounded bg-[rgba(9,30,66,0.06)] px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase",
+                    selectedTab === tab
+                      ? "text-neutral-1100"
+                      : "text-neutral-700",
+                  )}
+                >
+                  {index + 1}
+                </span>
               </>
             )}
           </Button>
         ))}
       </div>
+
+      {/* Table + filters */}
       <div className="border-neutral-250 border-t bg-neutral-100 py-4">
         <div className="px-4">
           <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-0">
             <div className="flex w-full flex-col gap-4">
               <div className="flex w-full flex-col">
                 <div className="mb-6 grid grid-cols-1 gap-2 md:grid-cols-4">
-                  {/* Stat Card - Total Invoices */}
                   <div className="border-neutral-250 flex items-start justify-between rounded-lg border bg-white">
                     <div className="pt-4 pl-4">
                       <p className="text-xs text-neutral-700">Total Invoices</p>
@@ -215,7 +174,7 @@ const InvoicesTable = () => {
 
                       <DropdownMenuContent
                         align="end"
-                        className="font-archivo border-neutral-250 w-36 border bg-white"
+                        className="font-archivo border-neutral-250 w-36 border-4 bg-white"
                       >
                         <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
                           View Details
@@ -227,7 +186,6 @@ const InvoicesTable = () => {
                     </DropdownMenu>
                   </div>
 
-                  {/* --- OTHER CARDS --- */}
                   <div className="border-neutral-250 flex items-start justify-between rounded-lg border bg-white">
                     <div className="pt-4 pl-4">
                       <p className="text-xs text-neutral-700">Total Amount</p>
@@ -237,14 +195,14 @@ const InvoicesTable = () => {
                     </div>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button className="group mt-0.5 mr-0.5 rounded hover:bg-neutral-100 focus-visible:ring-0">
-                          <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-neutral-400" />
+                        <Button className="group hover:bg-neutral-250 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
+                          <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-purple-700" />
                         </Button>
                       </DropdownMenuTrigger>
 
                       <DropdownMenuContent
                         align="end"
-                        className="font-archivo border-neutral-250 w-36 border bg-white"
+                        className="font-archivo border-neutral-250 w-36 border-4 bg-white"
                       >
                         <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
                           View Details
@@ -265,14 +223,14 @@ const InvoicesTable = () => {
                     </div>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button className="group mt-0.5 mr-0.5 rounded hover:bg-neutral-100 focus-visible:ring-0">
-                          <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-neutral-400" />
+                        <Button className="group hover:bg-neutral-250 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
+                          <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-purple-700" />
                         </Button>
                       </DropdownMenuTrigger>
 
                       <DropdownMenuContent
                         align="end"
-                        className="font-archivo border-neutral-250 w-36 border bg-white"
+                        className="font-archivo border-neutral-250 w-36 border-4 bg-white"
                       >
                         <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
                           View Details
@@ -293,14 +251,14 @@ const InvoicesTable = () => {
                     </div>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button className="group mt-0.5 mr-0.5 rounded hover:bg-neutral-100 focus-visible:ring-0">
-                          <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-neutral-400" />
+                        <Button className="group hover:bg-neutral-250 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
+                          <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-purple-700" />
                         </Button>
                       </DropdownMenuTrigger>
 
                       <DropdownMenuContent
                         align="end"
-                        className="font-archivo border-neutral-250 w-36 border bg-white"
+                        className="font-archivo border-neutral-250 w-36 border-4 bg-white"
                       >
                         <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
                           View Details
@@ -389,6 +347,7 @@ const InvoicesTable = () => {
             </div>
           </div>
 
+          {/* Table */}
           <div className="hidden overflow-hidden md:block">
             <Table>
               <TableHeader>
@@ -414,7 +373,7 @@ const InvoicesTable = () => {
                             variant="ghost"
                             className="hover:bg-neutral-250 -mr-1 h-8 w-8 p-0 opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100"
                           >
-                            <ArrowSwapIcon className="h-5 w-5" />
+                            <ArrowSwapIcon className="text-neutral-1100 h-5 w-5" />
                           </Button>
                         </DropdownMenuTrigger>
 
@@ -492,7 +451,7 @@ const InvoicesTable = () => {
                                 variant="ghost"
                                 className="hover:bg-neutral-250 mr-1 h-8 w-8 p-0 opacity-0 transition-opacity group-hover:opacity-100 group-data-[state=open]:opacity-100"
                               >
-                                <ArrowSwapIcon className="h-5 w-5" />
+                                <ArrowSwapIcon className="text-neutral-1100 h-5 w-5" />
                               </Button>
                             </DropdownMenuTrigger>
 
@@ -541,153 +500,170 @@ const InvoicesTable = () => {
               </TableHeader>
 
               <TableBody>
-                {paginatedInvoices.map((invoice) => (
-                  <TableRow
-                    key={invoice.id}
-                    className="group hover:bg-neutral-250 border-none transition-colors"
-                  >
-                    {/* Checkbox + ID */}
-                    <TableCell className="min-w-32 px-2 py-4">
-                      <div className="flex items-center gap-2">
-                        <Checkbox
-                          checked={selectedInvoices.includes(invoice.id)}
-                          onChange={() => toggleInvoiceSelection(invoice.id)}
-                          className="border-neutral-450 h-4 w-4 rounded"
-                        />
-                        <span className="text-sm font-semibold text-purple-700">
-                          {invoice.id}
-                        </span>
-                      </div>
-                    </TableCell>
-
-                    {/* Customer */}
-                    <TableCell className="min-w-50 px-2 py-4">
-                      <div className="flex flex-col gap-0.5">
-                        <span className="text-sm font-semibold text-purple-700">
-                          {invoice.customer}
-                        </span>
-                        <span className="text-[10px] font-medium text-neutral-700">
-                          {invoice.platform}
-                        </span>
-                      </div>
-                    </TableCell>
-
-                    {/* Date */}
-                    <TableCell className="min-w-60 px-2 py-4">
-                      <span className="text-neutral-1100 text-sm">
-                        {invoice.date}
-                      </span>
-                    </TableCell>
-
-                    {/* Status */}
-                    <TableCell className="min-w-60 px-2 py-4">
-                      <div className="flex items-center gap-2">
-                        <Badge
-                          className={cn(
-                            "flex items-center gap-1 border-0 px-2 py-1 text-sm font-normal shadow-none",
-                            invoice.statusColor,
-                          )}
-                        >
-                          <span
-                            className={cn(
-                              "h-1.5 w-1.5 rounded-full",
-                              invoice.dotColor,
-                            )}
+                {paginatedInvoices.map((invoice) => {
+                  const isChecked = selectedInvoices.includes(invoice.id);
+                  return (
+                    <TableRow
+                      key={invoice.id}
+                      onClick={() => handleRowClick(invoice)}
+                      className={cn(
+                        "group cursor-pointer border-none transition-colors duration-300",
+                        isChecked ? "bg-purple-100" : "hover:bg-neutral-250",
+                      )}
+                    >
+                      {/* Checkbox + ID */}
+                      <TableCell className="min-w-32 px-2 py-4">
+                        <div className="flex items-center gap-2">
+                          <Checkbox
+                            checked={isChecked}
+                            onChange={(e) => {
+                              e.stopPropagation(); // prevent row click
+                              toggleInvoiceSelection(invoice.id);
+                            }}
+                            className="border-neutral-450 h-4 w-4 rounded"
                           />
-                          {invoice.status}
-                        </Badge>
-                        {invoice.status2 && (
+                          <span className="block max-w-[12ch] truncate text-sm font-semibold text-purple-700">
+                            {invoice.id}
+                          </span>
+                        </div>
+                      </TableCell>
+
+                      {/* Customer */}
+                      <TableCell className="min-w-50 px-2 py-4">
+                        <div className="flex flex-col gap-0.5">
+                          <span className="text-sm font-semibold text-purple-700">
+                            {invoice.customer}
+                          </span>
+                          <span className="text-[10px] font-medium text-neutral-700">
+                            {invoice.platform}
+                          </span>
+                        </div>
+                      </TableCell>
+
+                      {/* Date */}
+                      <TableCell className="min-w-60 px-2 py-4">
+                        <span className="text-neutral-1100 text-sm">
+                          {invoice.date}
+                        </span>
+                      </TableCell>
+
+                      {/* Status */}
+                      <TableCell className="min-w-60 px-2 py-4">
+                        <div className="flex items-center gap-2">
                           <Badge
                             className={cn(
                               "flex items-center gap-1 border-0 px-2 py-1 text-sm font-normal shadow-none",
-                              invoice.status2Color,
+                              invoice.statusColor,
                             )}
                           >
                             <span
                               className={cn(
                                 "h-1.5 w-1.5 rounded-full",
-                                invoice.dot2Color,
+                                invoice.dotColor,
                               )}
                             />
-                            {invoice.status2}
+                            {invoice.status}
                           </Badge>
-                        )}
-                      </div>
-                    </TableCell>
 
-                    {/* Amount */}
-                    <TableCell className="min-w-50 py-4 pr-12 text-right">
-                      ${Number(invoice.amount ?? 0).toLocaleString()}
-                    </TableCell>
-
-                    {/* Paid */}
-                    <TableCell className="min-w-50 py-4 pr-12 text-right">
-                      ${Number(invoice.paid ?? 0).toLocaleString()}
-                    </TableCell>
-
-                    {/* Due */}
-                    <TableCell className="min-w-50 py-4 pr-12 text-right">
-                      ${Number(invoice.due ?? 0).toLocaleString()}
-                    </TableCell>
-
-                    {/* Actions */}
-                    <TableCell className="w-12 px-2 py-4">
-                      <div className="opacity-0 transition-opacity group-hover:opacity-100">
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="h-8 w-8 rounded-full bg-purple-800"
+                          {invoice.status2 && (
+                            <Badge
+                              className={cn(
+                                "flex items-center gap-1 border-0 px-2 py-1 text-sm font-normal shadow-none",
+                                invoice.status2Color,
+                              )}
                             >
-                              <EllipsisVertical className="h-4 w-4 text-white" />
-                            </Button>
-                          </DropdownMenuTrigger>
+                              <span
+                                className={cn(
+                                  "h-1.5 w-1.5 rounded-full",
+                                  invoice.dot2Color,
+                                )}
+                              />
+                              {invoice.status2}
+                            </Badge>
+                          )}
+                        </div>
+                      </TableCell>
 
-                          <DropdownMenuContent
-                            align="end"
-                            className="border-neutral-250 w-57.5 border-4 bg-white text-sm font-semibold"
-                          >
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                              <DropdownEditIcon /> Edit
-                            </DropdownMenuItem>
+                      {/* Amount */}
+                      <TableCell className="min-w-50 py-4 pr-12 text-right">
+                        ${Number(invoice.amount ?? 0).toLocaleString()}
+                      </TableCell>
 
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                              <DropdownRecordPaymentIcon /> Receive Payment
-                            </DropdownMenuItem>
+                      {/* Paid */}
+                      <TableCell className="min-w-50 py-4 pr-12 text-right">
+                        ${Number(invoice.paid ?? 0).toLocaleString()}
+                      </TableCell>
 
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                              <ArrowSwapIcon /> Convert to Credit Note
-                            </DropdownMenuItem>
-                            <div className="bg-neutral-250 my-1 h-px" />
+                      {/* Due */}
+                      <TableCell className="min-w-50 py-4 pr-12 text-right">
+                        ${Number(invoice.due ?? 0).toLocaleString()}
+                      </TableCell>
 
-                            <DropdownMenuItem className="hover:bg-neutral-250 mt-1 flex cursor-pointer gap-2">
-                              <DropdownMailIcon /> Send Email
-                            </DropdownMenuItem>
+                      {/* Actions */}
+                      <TableCell className="w-12 px-2 py-4">
+                        <div className="opacity-0 transition-opacity group-hover:opacity-100">
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-8 w-8 rounded-full bg-purple-800"
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <EllipsisVertical className="h-4 w-4 text-white" />
+                              </Button>
+                            </DropdownMenuTrigger>
 
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer items-center justify-between">
-                              <span className="flex items-center gap-2">
-                                <DropdownMailIcon /> Send SMS
-                              </span>
-                            </DropdownMenuItem>
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                              <DropdownPrintIcon /> Print
-                            </DropdownMenuItem>
-                            <div className="bg-neutral-250 my-1 h-px" />
+                            <DropdownMenuContent
+                              align="end"
+                              className="border-neutral-250 w-57.5 border-4 bg-white text-sm font-semibold"
+                            >
+                              <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                                <DropdownEditIcon /> Edit
+                              </DropdownMenuItem>
 
-                            <DropdownMenuItem className="flex cursor-pointer gap-2 pt-2 text-red-700 hover:bg-red-100">
-                              <DropdownTrashIcon /> Delete
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                              <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                                <DropdownRecordPaymentIcon /> Receive Payment
+                              </DropdownMenuItem>
+
+                              <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                                <ArrowSwapIcon /> Convert to Credit Note
+                              </DropdownMenuItem>
+
+                              <div className="bg-neutral-250 my-1 h-px" />
+
+                              <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                                <DropdownMailIcon /> Send Email
+                              </DropdownMenuItem>
+
+                              <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer justify-between">
+                                <span className="flex items-center gap-2">
+                                  <DropdownMailIcon /> Send SMS
+                                </span>
+                              </DropdownMenuItem>
+
+                              <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                                <DropdownPrintIcon /> Print
+                              </DropdownMenuItem>
+
+                              <div className="bg-neutral-250 my-1 h-px" />
+
+                              <DropdownMenuItem className="flex cursor-pointer gap-2 pt-2 text-red-700 hover:bg-red-100">
+                                <DropdownTrashIcon /> Delete
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </Table>
           </div>
         </div>
+
+        {/* Pagination */}
         <div className="sticky bottom-0 left-0 w-full">
           <div className="mt-4 flex items-center justify-between gap-2 border-t border-[rgba(9,30,66,0.06)] bg-neutral-100 px-6 py-2 shadow-[0px_-24px_16px_0px_rgba(9,30,66,0.03),0px_-12px_8px_0px_rgba(9,30,66,0.03),0px_-6px_4px_0px_rgba(9,30,66,0.03)]">
             <div className="flex items-center gap-2">
@@ -797,6 +773,14 @@ const InvoicesTable = () => {
           </div>
         </div>
       </div>
+
+      {isSheetOpen && (
+        <InvoiceSheet
+          invoice={selectedInvoice}
+          isOpen={isSheetOpen}
+          onClose={() => setIsSheetOpen(false)}
+        />
+      )}
     </div>
   );
 };
