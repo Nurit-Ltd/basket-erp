@@ -41,6 +41,7 @@ import { useMemo, useState } from "react";
 
 import AddFiltersPage from "@/components/scenes/sales/invoices/add-filter-modal";
 import Link from "next/link";
+import InvoiceSheet from "./invoice-table-sheet";
 
 const InvoicesTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
@@ -48,6 +49,8 @@ const InvoicesTable = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [showSearch, setShowSearch] = useState(false);
+  const [selectedInvoice, setSelectedInvoice] = useState(null);
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   const tabs = [
     "All Invoices",
@@ -62,6 +65,11 @@ const InvoicesTable = () => {
     setSelectedInvoices((prev) =>
       prev.includes(id) ? prev.filter((inv) => inv !== id) : [...prev, id],
     );
+  };
+
+  const handleRowClick = (invoice) => {
+    setSelectedInvoice(invoice);
+    setIsSheetOpen(true);
   };
 
   const filteredInvoices = useMemo(() => {
@@ -102,6 +110,7 @@ const InvoicesTable = () => {
 
   return (
     <div>
+      {/* Tabs */}
       <div className="scrollbar-hide -mt-4 flex w-full items-center gap-0 overflow-x-auto px-4 md:w-[45%]">
         {tabs.map((tab, index) => (
           <Button
@@ -125,72 +134,23 @@ const InvoicesTable = () => {
             ) : (
               <>
                 {tab}
-
-                {index === 0 && (
-                  <span
-                    className={cn(
-                      "rounded bg-[rgba(9,30,66,0.06)] px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase",
-                      selectedTab === tab
-                        ? "text-neutral-1100"
-                        : "text-neutral-700",
-                    )}
-                  >
-                    21
-                  </span>
-                )}
-                {index === 1 && (
-                  <span
-                    className={cn(
-                      "rounded bg-[rgba(9,30,66,0.06)] px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase",
-                      selectedTab === tab
-                        ? "text-neutral-1100"
-                        : "text-neutral-700",
-                    )}
-                  >
-                    1
-                  </span>
-                )}
-                {index === 2 && (
-                  <span
-                    className={cn(
-                      "rounded bg-[rgba(9,30,66,0.06)] px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase",
-                      selectedTab === tab
-                        ? "text-neutral-1100"
-                        : "text-neutral-700",
-                    )}
-                  >
-                    3
-                  </span>
-                )}
-                {index === 3 && (
-                  <span
-                    className={cn(
-                      "rounded bg-[rgba(9,30,66,0.06)] px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase",
-                      selectedTab === tab
-                        ? "text-neutral-1100"
-                        : "text-neutral-700",
-                    )}
-                  >
-                    3
-                  </span>
-                )}
-                {index === 4 && (
-                  <span
-                    className={cn(
-                      "rounded bg-[rgba(9,30,66,0.06)] px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase",
-                      selectedTab === tab
-                        ? "text-neutral-1100"
-                        : "text-neutral-700",
-                    )}
-                  >
-                    5
-                  </span>
-                )}
+                <span
+                  className={cn(
+                    "rounded bg-[rgba(9,30,66,0.06)] px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase",
+                    selectedTab === tab
+                      ? "text-neutral-1100"
+                      : "text-neutral-700",
+                  )}
+                >
+                  {index + 1}
+                </span>
               </>
             )}
           </Button>
         ))}
       </div>
+
+      {/* Table + filters */}
       <div className="border-neutral-250 border-t bg-neutral-100 py-4">
         <div className="px-4">
           <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-0">
@@ -387,6 +347,7 @@ const InvoicesTable = () => {
             </div>
           </div>
 
+          {/* Table */}
           <div className="hidden overflow-hidden md:block">
             <Table>
               <TableHeader>
@@ -541,12 +502,12 @@ const InvoicesTable = () => {
               <TableBody>
                 {paginatedInvoices.map((invoice) => {
                   const isChecked = selectedInvoices.includes(invoice.id);
-
                   return (
                     <TableRow
                       key={invoice.id}
+                      onClick={() => handleRowClick(invoice)}
                       className={cn(
-                        "group border-none transition-colors duration-300",
+                        "group cursor-pointer border-none transition-colors duration-300",
                         isChecked ? "bg-purple-100" : "hover:bg-neutral-250",
                       )}
                     >
@@ -555,10 +516,13 @@ const InvoicesTable = () => {
                         <div className="flex items-center gap-2">
                           <Checkbox
                             checked={isChecked}
-                            onChange={() => toggleInvoiceSelection(invoice.id)}
+                            onChange={(e) => {
+                              e.stopPropagation(); // prevent row click
+                              toggleInvoiceSelection(invoice.id);
+                            }}
                             className="border-neutral-450 h-4 w-4 rounded"
                           />
-                          <span className="text-sm font-semibold text-purple-700">
+                          <span className="block max-w-[12ch] truncate text-sm font-semibold text-purple-700">
                             {invoice.id}
                           </span>
                         </div>
@@ -644,6 +608,7 @@ const InvoicesTable = () => {
                                 variant="ghost"
                                 size="icon"
                                 className="h-8 w-8 rounded-full bg-purple-800"
+                                onClick={(e) => e.stopPropagation()}
                               >
                                 <EllipsisVertical className="h-4 w-4 text-white" />
                               </Button>
@@ -697,6 +662,8 @@ const InvoicesTable = () => {
             </Table>
           </div>
         </div>
+
+        {/* Pagination */}
         <div className="sticky bottom-0 left-0 w-full">
           <div className="mt-4 flex items-center justify-between gap-2 border-t border-[rgba(9,30,66,0.06)] bg-neutral-100 px-6 py-2 shadow-[0px_-24px_16px_0px_rgba(9,30,66,0.03),0px_-12px_8px_0px_rgba(9,30,66,0.03),0px_-6px_4px_0px_rgba(9,30,66,0.03)]">
             <div className="flex items-center gap-2">
@@ -806,6 +773,14 @@ const InvoicesTable = () => {
           </div>
         </div>
       </div>
+
+      {isSheetOpen && (
+        <InvoiceSheet
+          invoice={selectedInvoice}
+          isOpen={isSheetOpen}
+          onClose={() => setIsSheetOpen(false)}
+        />
+      )}
     </div>
   );
 };

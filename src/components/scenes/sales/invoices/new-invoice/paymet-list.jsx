@@ -5,7 +5,7 @@ import {
   ShowLink,
 } from "@/components/shared/svg";
 import { Button } from "@/components/ui/button";
-import { Calendar, CreditCard, ExternalLink } from "lucide-react";
+
 import Link from "next/link";
 
 export default function PaymentList({ payments, onReceivePayment }) {
