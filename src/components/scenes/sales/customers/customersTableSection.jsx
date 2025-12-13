@@ -300,7 +300,7 @@ const CustomersTableSection = () => {
                   </div>
                 </div>
                 <span className="bg-neutral-1100/6 h-6 w-px" />
-                <Button className="rounded-none bg-transparent !px-0 pl-0 text-red-700 hover:bg-transparent">
+                <Button className="h-8 rounded-none bg-transparent !px-0 pl-0 text-red-700 hover:bg-transparent">
                   <Trash2 />{" "}
                   <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
                     Delete
@@ -315,7 +315,7 @@ const CustomersTableSection = () => {
                 </div>
               </div>
               <Button
-                className="rounded-none bg-transparent !px-0 pl-0 text-red-700 hover:bg-transparent"
+                className="h-8 rounded-none bg-transparent !px-0 pl-0 text-red-700 hover:bg-transparent"
                 onClick={() => setSelectedCustomers([])}
               >
                 <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
