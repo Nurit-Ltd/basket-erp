@@ -234,16 +234,22 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
                 <Button
                   type="button"
                   onClick={onClose}
-                  className="bg-neutral-150 w-24 py-3 text-sm font-semibold text-gray-700"
+                  className="bg-neutral-150 text-neutral-1100 w-24 py-3 text-sm font-semibold"
                 >
-                  Cancel
+                  <span className="relative">
+                    Cancel
+                    <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+                  </span>
                 </Button>
                 <Button
                   type="submit"
                   className="flex w-24 items-center gap-1 rounded-sm bg-purple-800 py-3 text-sm font-semibold text-white"
                 >
                   <SaveCheckIcon className="h-4 w-4" />
-                  Save
+                  <span className="relative">
+                    Save
+                    <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+                  </span>
                 </Button>
               </div>
             </div>

@@ -19,7 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { X, Plus, Upload, Settings, ChevronDown } from "lucide-react";
+import { X, Plus, Settings, ChevronDown } from "lucide-react";
 
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
@@ -65,6 +65,7 @@ import {
   ContactPersons,
   CustomerList,
 } from "@/data/invoice-form-data";
+import Link from "next/link";
 
 export default function NewInvoiceForm() {
   const [items, setItems] = useState(InitialItems);
@@ -201,9 +202,8 @@ export default function NewInvoiceForm() {
   };
 
   return (
-    <div className="font-archivo bg-neutral-50 py-6 pb-24">
+    <div className="font-archivo bg-neutral-50 pt-6">
       <div className="mb-8 px-4">
-        {/* Breadcrumb */}
         <Breadcrumb className="mb-1 flex gap-2">
           <BreadcrumbItem>
             <BreadcrumbLink
@@ -224,14 +224,12 @@ export default function NewInvoiceForm() {
           </BreadcrumbItem>
         </Breadcrumb>
 
-        {/* Page Title */}
         <h1 className="text-neutral-1100 text-2xl font-semibold">
           Create New Invoice
         </h1>
       </div>
       <div className="flex flex-col items-start 2xl:flex-row">
         <div className="space-y-6">
-          {/* Customer Select */}
           <div className="flex w-full items-center gap-1 px-4">
             <div>
               <Label
@@ -351,7 +349,7 @@ export default function NewInvoiceForm() {
               </Select>
             </div>
             <Button className="mt-5.5 flex h-8 w-8 items-center justify-center rounded-sm border border-purple-600">
-              <CustomerPlusIcon className="h-4 w-4" />
+              <CustomerPlusIcon className="h-4 w-4 text-purple-700" />
             </Button>
           </div>
 
@@ -379,11 +377,10 @@ export default function NewInvoiceForm() {
                   onClick={() => setOpen(true)}
                   className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-sm bg-neutral-100"
                 >
-                  <CustomizeViewIcon className="h-4 w-4" />
+                  <CustomizeViewIcon className="text-neutral-1100 h-4 w-4" />
                 </Button>
               </div>
 
-              {/* Modal */}
               <Dialog open={open} onOpenChange={setOpen}>
                 <DialogContent className="font-archivo border-neutral-250 min-w-163 rounded-lg border-4 bg-white">
                   <DialogHeader>
@@ -398,14 +395,12 @@ export default function NewInvoiceForm() {
                     <span>Are you sure about changing this setting?</span>
                   </p>
 
-                  {/* Radio Group */}
                   <div className=" ">
                     <RadioGroup
                       className="my-0 gap-0"
                       value={mode}
                       onValueChange={(v) => setMode(v)}
                     >
-                      {/* Auto-Generating Option */}
                       <div
                         className={`bg-neutral-150 w-full cursor-pointer rounded-lg transition-all duration-300 ${
                           mode === "auto" ? "" : ""
@@ -413,7 +408,6 @@ export default function NewInvoiceForm() {
                         onClick={() => setMode("auto")}
                       >
                         <div className="flex items-center gap-3 px-4 py-3">
-                          {/* Custom Radio */}
                           <div className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:bg-purple-100">
                             <div
                               className={`flex h-4 w-4 items-center justify-center rounded-full border ${
@@ -433,11 +427,9 @@ export default function NewInvoiceForm() {
                           </span>
                         </div>
 
-                        {/* Auto Number Inputs */}
                         {mode === "auto" && (
                           <div className="animate-in fade-in slide-in-from-top-1 space-y-4 px-5 pb-5 duration-150">
                             <div className="flex items-center gap-4 px-6">
-                              {/* Prefix Input */}
                               <div className="flex flex-col">
                                 <Label className="text-neutral-1100 text-sm font-medium">
                                   Prefix
@@ -449,7 +441,6 @@ export default function NewInvoiceForm() {
                                 />
                               </div>
 
-                              {/* Next Number Input */}
                               <div className="flex flex-col">
                                 <Label className="text-neutral-1100 text-sm font-medium">
                                   Next Number
@@ -467,7 +458,6 @@ export default function NewInvoiceForm() {
                         )}
                       </div>
 
-                      {/* Manual Option */}
                       <div
                         className={`bg-neutral-150 mt-1 h-12 w-full cursor-pointer rounded-lg px-4 py-2.5 transition-all duration-300 ${
                           mode === "manual" ? "" : ""
@@ -476,7 +466,6 @@ export default function NewInvoiceForm() {
                       >
                         <div className="flex items-center gap-2">
                           <div className="relative">
-                            {/* Custom Radio */}
                             <div className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full duration-500 ease-in-out hover:bg-purple-100">
                               <div
                                 className={`flex h-4 w-4 items-center justify-center rounded-full border ${
@@ -500,21 +489,26 @@ export default function NewInvoiceForm() {
                     </RadioGroup>
                   </div>
 
-                  {/* Footer */}
                   <DialogFooter className="mt-4 flex justify-end gap-3">
                     <Button
                       variant="ghost"
                       onClick={() => setOpen(false)}
-                      className="text-neutral-700 underline hover:no-underline"
+                      className="bg-neutral-150 text-neutral-1100 w-24 py-3 text-sm font-semibold"
                     >
-                      Cancel
+                      <span className="relative">
+                        Cancel
+                        <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+                      </span>
                     </Button>
 
                     <Button
                       onClick={handleSave}
-                      className="bg-[#6846F6] text-white hover:bg-[#5736D9]"
+                      className="bg-purple-700 text-white"
                     >
-                      Save & Apply
+                      <span className="relative">
+                        Save & Apply
+                        <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+                      </span>
                     </Button>
                   </DialogFooter>
                 </DialogContent>
@@ -589,9 +583,8 @@ export default function NewInvoiceForm() {
             </div>
           </div>
           <div className="font-archivo -mb-7 h-full w-full space-y-4 bg-neutral-100 px-4 py-6">
-            {/* Items Table */}
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="mb-0 flex items-center justify-between">
                 <h3 className="text-neutral-1100 text-lg font-semibold">
                   Item Table
                 </h3>
@@ -602,7 +595,10 @@ export default function NewInvoiceForm() {
                     className="font-semibold text-purple-700 hover:text-purple-600"
                   >
                     <ScanIcon className="h-4 w-4" />
-                    Scan Item
+                    <span className="relative">
+                      Scan Item
+                      <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
+                    </span>
                   </Button>
                 </div>
               </div>
@@ -636,7 +632,6 @@ export default function NewInvoiceForm() {
                     </thead>
                     <tbody className="divide-y divide-gray-200">
                       {items.map((item, index) => {
-                        // --- TOTAL CALCULATION ---
                         const quantity = Number(item.quantity) || 0;
                         const unitPrice = Number(item.unitPrice) || 0;
                         const discountValue = Number(item.amount) || 0;
@@ -655,7 +650,6 @@ export default function NewInvoiceForm() {
                               </Button>
                             </td>
 
-                            {/* Item / Service Select + Textarea */}
                             <td className="py-1.5">
                               <div className="space-y-2">
                                 <Select
@@ -870,10 +864,8 @@ export default function NewInvoiceForm() {
               </div>
             </div>
 
-            {/* Attachments, Contact Persons, Sales Person */}
             <div className="flex items-center justify-between">
               <div className="mt-41 space-y-6">
-                {/* Sales Person */}
                 <div>
                   <div className="mb-3 flex items-center gap-2">
                     <Label className="text-neutral-1100 -mb-3 ml-1 text-sm font-medium">
@@ -882,7 +874,7 @@ export default function NewInvoiceForm() {
                   </div>
                   <Select>
                     <SelectTrigger className="border-neutral-450 h-8 w-95 bg-white">
-                      <SelectValue placeholder="Select or add Salesperson" />
+                      <SelectValue placeholder="" />
                     </SelectTrigger>
                     <SelectContent className="border-none bg-white">
                       <SelectItem value="person1">Sales Person 1</SelectItem>
@@ -899,7 +891,6 @@ export default function NewInvoiceForm() {
                 </div>
               </div>
 
-              {/* Summary */}
               <div className="border-neutral-150 w-full max-w-[516px] rounded-lg border">
                 <div className="rounded-lg bg-gray-50">
                   <h3 className="text-neutral-1100 mb-4 px-6 pt-5 pb-2 text-lg font-semibold">
@@ -916,7 +907,6 @@ export default function NewInvoiceForm() {
                   <div className="text-neutral-1100 flex items-center px-6 py-2">
                     <span className="w-50 text-sm">Discount</span>
                     <div className="flex items-center">
-                      {/* LEFT INPUT */}
                       <Input
                         type="text"
                         value={summaryDiscount}
@@ -940,7 +930,6 @@ export default function NewInvoiceForm() {
                         </SelectContent>
                       </Select>
 
-                      {/* FINAL AMOUNT */}
                       <span className="ml-2 w-25.5 text-right text-sm">
                         0.00
                       </span>
@@ -952,7 +941,6 @@ export default function NewInvoiceForm() {
                       Shipping Charges
                     </span>
                     <div className="flex items-center">
-                      {/* LEFT INPUT */}
                       <Input
                         type="text"
                         value={shippingCharges}
@@ -976,7 +964,6 @@ export default function NewInvoiceForm() {
                         </SelectContent>
                       </Select>
 
-                      {/* FINAL AMOUNT */}
                       <span className="text-neutral-1100 ml-2 w-25.5 text-right text-sm">
                         0.00
                       </span>
@@ -990,7 +977,7 @@ export default function NewInvoiceForm() {
                         placeholder="Adjustment"
                         className="border-neutral-450 text-neutral-1100 placeholder:text-neutral-1100 h-8 w-32 rounded-sm text-sm focus-visible:ring-0"
                       />
-                      <Button className="bg-neutral-150 h-8 w-8 rounded-sm text-gray-400 hover:text-gray-600">
+                      <Button className="bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-sm hover:text-gray-600">
                         <AdjustmentInfoIcon className="h-4 w-4" />
                       </Button>
                     </div>
@@ -1025,7 +1012,6 @@ export default function NewInvoiceForm() {
                 Attach File(s) to Invoice
               </Label>
 
-              {/* Upload Box */}
               <div
                 className="group border-neutral-450 mx-auto h-24 cursor-pointer rounded-lg border-2 border-dashed bg-white py-2 text-center transition-colors hover:border-neutral-500 hover:bg-purple-100"
                 onDragOver={(e) => e.preventDefault()}
@@ -1062,7 +1048,6 @@ export default function NewInvoiceForm() {
                 </p>
               </div>
 
-              {/* Previews */}
               {files.length > 0 && (
                 <div className="mt-4 space-y-2">
                   {files.map((file, index) => (
@@ -1105,84 +1090,89 @@ export default function NewInvoiceForm() {
 
         <div className="bg-neutral-150 mt-6 h-228.5 w-full rounded-2xl p-1.5 2xl:mt-0 2xl:w-140">
           <div className="">
-            {/* Configure Button */}
-            <div className="mb-2 flex justify-end">
-              <Button
-                variant="ghost"
-                className="gap-1 text-base font-normal text-blue-400 shadow-none hover:bg-transparent hover:text-blue-300"
-              >
-                <CustomizeViewIcon className="h-4 w-4 text-purple-700" />
-                <span className="font-semibold text-purple-700">
-                  <span className="relative">
-                    Configure
-                    <span className="absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
+            <div className="flex items-center justify-between">
+              <h1 className="px-4 text-base font-semibold">Preview</h1>
+              <div className="mb-2 flex justify-end">
+                <Button
+                  variant="ghost"
+                  className="gap-1 text-base font-normal text-blue-400 shadow-none hover:bg-transparent hover:text-blue-300"
+                >
+                  <CustomizeViewIcon className="h-4 w-4 text-purple-700" />
+                  <span className="font-semibold text-purple-700">
+                    <span className="relative">
+                      Configure
+                      <span className="absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
+                    </span>
                   </span>
-                </span>
-              </Button>
+                </Button>
+              </div>
             </div>
 
-            {/* White Card */}
             <Card className="h-214.5 w-full rounded-3xl border-none bg-white shadow-none" />
           </div>
         </div>
       </div>
 
-      {/* Footer */}
-      <div className="fixed bottom-0 w-full border-t border-gray-200 bg-white shadow-lg">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
-          <div className="flex items-center gap-2">
-            <Button className="bg-purple-600 px-6 text-white hover:bg-purple-700">
-              Save Invoice
-            </Button>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button className="rounded-l-none rounded-r-md border-l border-purple-700 bg-purple-600 px-3 text-white hover:bg-purple-700">
-                  <ChevronDown className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start">
-                <DropdownMenuItem>Save as New</DropdownMenuItem>
-                <DropdownMenuItem>Save as Template</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+      <div className="sticky bottom-0 z-50 mt-10 h-20 min-w-full border-t border-gray-200 bg-white pt-1.5 shadow-lg">
+        <div className="flex items-center justify-between px-6 py-4">
+          {/* Left section: Customize Form link and Settings */}
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 text-sm">
+              <span className="text-neutral-700">Need more fields?</span>
+              <Link
+                href="#"
+                className="font-semibold text-purple-600 hover:text-purple-700"
+              >
+                <span className="relative">
+                  Customize Form
+                  <span className="absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
+                </span>
+              </Link>
+            </div>
+            <div className="bg-neutral-250 h-4 w-px"></div>
 
-            <Button variant="outline" className="text-gray-700">
-              <span className="mr-1.5">📄</span>Save as Draft
-            </Button>
-            <Button variant="outline" className="text-gray-700">
-              Preview
-            </Button>
-            <Button
-              variant="outline"
-              className="text-red-500 hover:bg-red-50 hover:text-red-600"
-            >
-              <X className="mr-1.5 h-4 w-4" /> Cancel
+            <Button className="-ml-3 flex items-center gap-2 text-sm text-purple-700">
+              <CustomizeViewIcon className="h-4 w-4 text-purple-700" />
+              <span>
+                <span className="relative">
+                  Settings
+                  <span className="absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
+                </span>
+              </span>
             </Button>
           </div>
 
-          <div className="flex items-center gap-6">
-            <Button variant="outline" className="gap-2 text-gray-700">
-              <Settings className="h-4 w-4" /> Customization
+          {/* Right section: Cancel and Save Invoice buttons */}
+          <div className="flex items-center gap-3">
+            <Button
+              variant="ghost"
+              className="bg-neutral-150 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+            >
+              <span className="relative">
+                Cancel
+                <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+              </span>
             </Button>
 
-            <div className="border-l border-gray-200 pl-6 text-right">
-              <div className="text-sm font-medium text-gray-600">
-                Total Amount:{" "}
-                <span className="font-semibold text-gray-900">
-                  {calculateTotal().toFixed(2)}
+            <div className="flex items-center gap-0.5">
+              <Button className="rounded-sm rounded-r-none bg-purple-800 px-6 py-2 text-white hover:bg-purple-500">
+                <span className="relative">
+                  Save Invoice
+                  <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
                 </span>
-              </div>
-              <div className="text-sm text-gray-500">
-                Total Quantity:{" "}
-                <span className="text-gray-900">
-                  {items
-                    .reduce(
-                      (sum, item) => sum + parseFloat(item.quantity || 0),
-                      0,
-                    )
-                    .toFixed(2)}
-                </span>
-              </div>
+              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button className="rounded-sm rounded-l-none border-l border-purple-700 bg-purple-800 px-3 py-2 text-white hover:bg-purple-500">
+                    <ChevronDown className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem>Save as New</DropdownMenuItem>
+                  <DropdownMenuItem>Save as Template</DropdownMenuItem>
+                  <DropdownMenuItem>Save and Send</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
         </div>

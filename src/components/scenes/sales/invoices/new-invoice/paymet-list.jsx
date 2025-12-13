@@ -56,7 +56,7 @@ export default function PaymentList({ payments, onReceivePayment }) {
                   </div>
 
                   <div className="flex items-center gap-1">
-                    <BankIcon className="h-3.5 w-3.5" />
+                    <BankIcon className="h-3.5 w-3.5 text-neutral-500" />
                     <span className="text-neutral-1100">
                       {payment.deposit_to}
                     </span>
