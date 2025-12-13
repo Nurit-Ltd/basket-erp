@@ -60,60 +60,17 @@ import PaymentList from "./paymet-list";
 import ReceivePaymentModal from "./receive-payment-modal";
 import { initialPayments } from "@/data/initial-payments-data";
 import { Card } from "@/components/ui/card";
+import {
+  InitialItems,
+  ContactPersons,
+  CustomerList,
+} from "@/data/invoice-form-data";
 
 export default function NewInvoiceForm() {
-  const [items, setItems] = useState([
-    {
-      id: "1",
-      description: "",
-      optionalText: "",
-      quantity: "0.00",
-      unitPrice: "0.00",
-      taxRate: "",
-      discount: "0.00",
-      discountType: "%",
-      total: 0.0,
-    },
-  ]);
+  const [items, setItems] = useState(InitialItems);
+  const [contactPersons, setContactPersons] = useState(ContactPersons);
 
-  const [contactPersons, setContactPersons] = useState([
-    "Faiz Ahmed Jaal",
-    "Aisha Islam Nishi",
-    "Hridoy Chandra Das",
-    "Ahsan Habib",
-    "Shukanto Bhaacharjo",
-  ]);
-  const allContacts = [
-    "Faiz Ahmed Jaal",
-    "Aisha Islam Nishi",
-    "Hridoy Chandra Das",
-    "Ahsan Habib",
-    "Shukanto Bhaacharjo",
-  ];
-  const customerList = [
-    {
-      id: "1",
-      name: "Elison Tylor",
-      phone: "+972153897",
-      email: "elison@gmail.com",
-      image: "/invoices/new-invoice/elison.png",
-    },
-    {
-      id: "2",
-      name: "Owl Inc.",
-      phone: "+975158964",
-      email: "info@owl.com",
-      image: "/invoices/new-invoice/owl.png",
-    },
-    {
-      id: "3",
-      name: "US Coal International",
-      phone: "+975168745",
-      email: "coalint@mail.com",
-      image: "/invoices/new-invoice/coal.png",
-    },
-  ];
-
+  const customerList = CustomerList;
   const [summaryDiscount, setSummaryDiscount] = useState("0.00");
   const [summaryDiscountType, setSummaryDiscountType] = useState("%");
   const [shippingCharges, setShippingCharges] = useState("0.00");
