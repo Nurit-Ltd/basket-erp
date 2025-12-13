@@ -1,0 +1,28 @@
+export const initialPayments = [
+  {
+    id: "1",
+    payment_id: "PMT-202500001",
+    customer_name: "Ahsan Habib",
+    customer_id: "CST5566221145",
+    invoice_number: "INV55112233...54",
+    amount: 500,
+    date: "2025-12-11",
+    deposit_to: "Bank (125425695234)",
+    reference: "Initial payment",
+    created_at: "2025-12-11",
+    updated_at: "2025-12-11",
+  },
+  {
+    id: "2",
+    payment_id: "PMT-202500002",
+    customer_name: "Ahsan Habib",
+    customer_id: "CST5566221145",
+    invoice_number: "INV55112233...55",
+    amount: 750,
+    date: "2025-12-10",
+    deposit_to: "bKash (01718965124)",
+    reference: "Second payment",
+    created_at: "2025-12-10",
+    updated_at: "2025-12-10",
+  },
+];
