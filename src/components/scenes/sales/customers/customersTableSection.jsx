@@ -2,10 +2,15 @@
 
 import {
   ArrowSwapIcon,
+  DoubleLeftIcon,
+  DoubleRightIcon,
   DropdownEditIcon,
   DropdownMailIcon,
-  DropdownTrashIcon,
+  LeftIcon,
+  RightIcon,
+  SidebarChevronDown,
 } from "@/components/shared/svg";
+import { BlockIcon, PowerIcon, TrashFillIcon } from "@/components/shared/svgs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -25,6 +30,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { customersData } from "@/data/customers.data";
+import { cn } from "@/lib/utils";
 import {
   Download,
   EllipsisVertical,
@@ -37,16 +43,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import {
-  DoubleLeftIcon,
-  DoubleRightIcon,
-  LeftIcon,
-  RightIcon,
-  SidebarChevronDown,
-} from "@/components/shared/svg";
-import { cn } from "@/lib/utils";
 import { useEffect, useMemo, useState } from "react";
-import { BlockIcon, PowerIcon, TrashFillIcon } from "@/components/shared/svgs";
 
 const CustomersTableSection = () => {
   const [selectedCustomers, setSelectedCustomers] = useState([]);

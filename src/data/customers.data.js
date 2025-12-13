@@ -15,6 +15,7 @@ export const customersData = [
     creditNoteAmount: "$ 150",
     createdDate: "2023-03-12",
     lastPurchaseDate: "2024-11-20",
+    tags: ["VIP", "Preferred", "New", "Returning"],
   },
   {
     Id: "CST-00002",
@@ -32,6 +33,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2022-10-05",
     lastPurchaseDate: "2025-01-18",
+    tags: ["Preferred", "HighValue", "Returning", "Loyal"],
   },
   {
     Id: "CST-00003",
@@ -49,6 +51,7 @@ export const customersData = [
     creditNoteAmount: "$ 120",
     createdDate: "2023-07-22",
     lastPurchaseDate: "2024-06-11",
+    tags: ["Dormant", "Returning", "Preferred", "Loyal"],
   },
   {
     Id: "CST-00004",
@@ -66,6 +69,7 @@ export const customersData = [
     creditNoteAmount: "$ 300",
     createdDate: "2024-02-14",
     lastPurchaseDate: "2025-09-08",
+    tags: ["HighRisk", "Preferred", "Returning", "VIP"],
   },
   {
     Id: "CST-00005",
@@ -83,6 +87,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-01-09",
     lastPurchaseDate: "2023-12-22",
+    tags: ["Dormant", "Loyal", "Returning", "Preferred"],
   },
   {
     Id: "CST-00006",
@@ -100,6 +105,7 @@ export const customersData = [
     creditNoteAmount: "$ 250",
     createdDate: "2022-11-28",
     lastPurchaseDate: "2025-06-03",
+    tags: ["Preferred", "HighValue", "VIP", "Loyal"],
   },
   {
     Id: "CST-00007",
@@ -117,6 +123,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-05-17",
     lastPurchaseDate: "2024-12-01",
+    tags: ["New", "Returning", "Preferred", "VIP"],
   },
   {
     Id: "CST-00008",
@@ -134,6 +141,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-09-10",
     lastPurchaseDate: "2025-05-29",
+    tags: ["Preferred", "VIP", "Loyal", "Returning"],
   },
   {
     Id: "CST-00009",
@@ -151,6 +159,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-02-03",
     lastPurchaseDate: "2024-10-15",
+    tags: ["Preferred", "Loyal", "Returning", "VIP"],
   },
   {
     Id: "CST-00010",
@@ -168,6 +177,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2024-03-19",
     lastPurchaseDate: "2025-11-02",
+    tags: ["HighRisk", "Preferred", "Returning", "Loyal"],
   },
   {
     Id: "CST-00011",
@@ -185,6 +195,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-06-08",
     lastPurchaseDate: "2024-04-22",
+    tags: ["Dormant", "Returning", "Preferred", "Loyal"],
   },
   {
     Id: "CST-00012",
@@ -202,6 +213,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2022-12-11",
     lastPurchaseDate: "2025-07-14",
+    tags: ["Preferred", "VIP", "Returning", "Loyal"],
   },
   {
     Id: "CST-00013",
@@ -219,6 +231,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-01-28",
     lastPurchaseDate: "2024-09-09",
+    tags: ["VIP", "Preferred", "Loyal", "Returning"],
   },
   {
     Id: "CST-00014",
@@ -236,6 +249,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2024-05-02",
     lastPurchaseDate: "2025-10-28",
+    tags: ["Preferred", "HighValue", "Returning", "VIP"],
   },
   {
     Id: "CST-00015",
@@ -253,6 +267,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-08-16",
     lastPurchaseDate: "2025-03-04",
+    tags: ["Loyal", "Preferred", "Returning", "VIP"],
   },
   {
     Id: "CST-00016",
@@ -270,6 +285,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-02-20",
     lastPurchaseDate: "2023-11-11",
+    tags: ["HighRisk", "Dormant", "Preferred", "Loyal"],
   },
   {
     Id: "CST-00017",
@@ -287,6 +303,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-04-09",
     lastPurchaseDate: "2024-08-23",
+    tags: ["New", "Preferred", "Returning", "VIP"],
   },
   {
     Id: "CST-00018",
@@ -304,6 +321,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2022-09-21",
     lastPurchaseDate: "2025-07-18",
+    tags: ["Preferred", "VIP", "Returning", "HighValue"],
   },
   {
     Id: "CST-00019",
@@ -321,6 +339,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2024-01-12",
     lastPurchaseDate: "2025-11-27",
+    tags: ["Preferred", "HighRisk", "Returning", "VIP"],
   },
   {
     Id: "CST-00020",
@@ -338,6 +357,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-05-01",
     lastPurchaseDate: "2025-04-19",
+    tags: ["New", "Preferred", "Returning", "Loyal"],
   },
   {
     Id: "CST-00021",
@@ -355,6 +375,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-07-07",
     lastPurchaseDate: "2024-05-16",
+    tags: ["Returning", "Preferred", "Loyal", "Dormant"],
   },
   {
     Id: "CST-00022",
@@ -372,6 +393,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2022-12-30",
     lastPurchaseDate: "2023-10-14",
+    tags: ["Dormant", "Preferred", "Loyal", "Returning"],
   },
   {
     Id: "CST-00023",
@@ -389,6 +411,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-03-23",
     lastPurchaseDate: "2024-12-09",
+    tags: ["Preferred", "Returning", "VIP", "Loyal"],
   },
   {
     Id: "CST-00024",
@@ -406,6 +429,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-06-19",
     lastPurchaseDate: "2024-07-30",
+    tags: ["New", "Preferred", "Returning", "VIP"],
   },
   {
     Id: "CST-00025",
@@ -423,6 +447,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2022-11-03",
     lastPurchaseDate: "2025-02-12",
+    tags: ["Loyal", "Preferred", "VIP", "Returning"],
   },
   {
     Id: "CST-00026",
@@ -440,6 +465,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2024-04-25",
     lastPurchaseDate: "2025-11-21",
+    tags: ["HighValue", "Preferred", "VIP", "Returning"],
   },
   {
     Id: "CST-00027",
@@ -457,6 +483,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-08-02",
     lastPurchaseDate: "2025-08-10",
+    tags: ["Preferred", "VIP", "Returning", "Loyal"],
   },
   {
     Id: "CST-00028",
@@ -474,6 +501,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-02-26",
     lastPurchaseDate: "2024-10-06",
+    tags: ["New", "Preferred", "Returning", "Dormant"],
   },
   {
     Id: "CST-00029",
@@ -491,6 +519,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-03-15",
     lastPurchaseDate: "2023-12-30",
+    tags: ["Dormant", "Preferred", "Loyal", "Returning"],
   },
   {
     Id: "CST-00030",
@@ -508,6 +537,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2022-10-29",
     lastPurchaseDate: "2025-06-25",
+    tags: ["Preferred", "VIP", "Returning", "HighValue"],
   },
   {
     Id: "CST-00031",
@@ -525,6 +555,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-04-03",
     lastPurchaseDate: "2024-09-21",
+    tags: ["Returning", "Preferred", "New", "VIP"],
   },
   {
     Id: "CST-00032",
@@ -542,6 +573,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-08-30",
     lastPurchaseDate: "2025-07-09",
+    tags: ["Preferred", "VIP", "Returning", "HighValue"],
   },
   {
     Id: "CST-00033",
@@ -559,6 +591,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2024-02-08",
     lastPurchaseDate: "2025-10-03",
+    tags: ["HighRisk", "Preferred", "Returning", "VIP"],
   },
   {
     Id: "CST-00034",
@@ -576,6 +609,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2022-09-14",
     lastPurchaseDate: "2025-03-22",
+    tags: ["Preferred", "VIP", "Returning", "HighValue"],
   },
   {
     Id: "CST-00035",
@@ -593,6 +627,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-03-11",
     lastPurchaseDate: "2024-08-07",
+    tags: ["New", "Preferred", "Returning", "Loyal"],
   },
   {
     Id: "CST-00036",
@@ -610,6 +645,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-07-01",
     lastPurchaseDate: "2025-06-12",
+    tags: ["VIP", "Preferred", "HighValue", "Returning"],
   },
   {
     Id: "CST-00037",
@@ -627,6 +663,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-02-01",
     lastPurchaseDate: "2023-09-20",
+    tags: ["Dormant", "Preferred", "Returning", "Loyal"],
   },
   {
     Id: "CST-00038",
@@ -644,6 +681,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2022-10-18",
     lastPurchaseDate: "2025-04-05",
+    tags: ["Preferred", "VIP", "Returning", "Loyal"],
   },
   {
     Id: "CST-00039",
@@ -661,6 +699,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-06-03",
     lastPurchaseDate: "2024-09-02",
+    tags: ["Returning", "Preferred", "Loyal", "New"],
   },
   {
     Id: "CST-00040",
@@ -678,6 +717,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2024-03-07",
     lastPurchaseDate: "2025-10-17",
+    tags: ["HighRisk", "Preferred", "Returning", "VIP"],
   },
   {
     Id: "CST-00041",
@@ -695,6 +735,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-01-19",
     lastPurchaseDate: "2025-05-08",
+    tags: ["New", "Preferred", "Returning", "VIP"],
   },
   {
     Id: "CST-00042",
@@ -712,6 +753,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-06-26",
     lastPurchaseDate: "2024-08-25",
+    tags: ["Dormant", "Preferred", "Returning", "Loyal"],
   },
   {
     Id: "CST-00043",
@@ -729,6 +771,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-02-12",
     lastPurchaseDate: "2023-09-14",
+    tags: ["HighRisk", "Preferred", "Returning", "VIP"],
   },
   {
     Id: "CST-00044",
@@ -746,6 +789,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2022-09-09",
     lastPurchaseDate: "2025-03-31",
+    tags: ["Preferred", "VIP", "Returning", "HighValue"],
   },
   {
     Id: "CST-00045",
@@ -763,6 +807,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-05-25",
     lastPurchaseDate: "2024-10-01",
+    tags: ["Returning", "Preferred", "VIP", "New"],
   },
   {
     Id: "CST-00046",
@@ -780,6 +825,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-07-29",
     lastPurchaseDate: "2025-06-20",
+    tags: ["Preferred", "VIP", "Returning", "HighValue"],
   },
   {
     Id: "CST-00047",
@@ -797,6 +843,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2024-01-31",
     lastPurchaseDate: "2025-09-26",
+    tags: ["HighRisk", "Preferred", "Returning", "VIP"],
   },
   {
     Id: "CST-00048",
@@ -814,6 +861,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2022-10-12",
     lastPurchaseDate: "2025-04-27",
+    tags: ["VIP", "Preferred", "HighValue", "Returning"],
   },
   {
     Id: "CST-00049",
@@ -831,6 +879,7 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2023-04-17",
     lastPurchaseDate: "2024-08-15",
+    tags: ["Dormant", "Preferred", "Returning", "Loyal"],
   },
   {
     Id: "CST-00050",
@@ -848,5 +897,6 @@ export const customersData = [
     creditNoteAmount: "$ 0",
     createdDate: "2022-09-01",
     lastPurchaseDate: "2025-10-12",
+    tags: ["Preferred", "VIP", "Returning", "HighValue"],
   },
 ];
