@@ -31,8 +31,10 @@ import {
   EllipsisVertical,
   FilterIcon,
   LeftIcon,
+  MailIcon,
   MarkAcceptedIcon,
   MarkDeclinedIcon,
+  PrintIcon,
   RightIcon,
   SearchIcon,
   SidebarChevronDown,
@@ -193,7 +195,7 @@ const QuotationsTable = () => {
                       <DropdownMenuContent
                         align="start"
                         side="bottom"
-                        className="min-w-124.5 border-none bg-transparent px-0 py-0 shadow-none"
+                        className="pop-shadow-sm min-w-124.5 border-none bg-transparent px-0 py-0"
                       >
                         <QuotaionsFilter />
                       </DropdownMenuContent>
@@ -346,7 +348,7 @@ const QuotationsTable = () => {
                             {col.type === "status" ? (
                               <DropdownMenuContent
                                 align="end"
-                                className="border-neutral-250 w-50 rounded-xl border-4 bg-white shadow-lg"
+                                className="border-neutral-250 pop-shadow-sm w-50 rounded-xl border-4 bg-white shadow-lg"
                               >
                                 <DropdownMenuItem className="text-neutral-1100 rounded-md text-sm font-semibold hover:bg-neutral-100">
                                   Priority Based
@@ -494,7 +496,7 @@ const QuotationsTable = () => {
 
                             <DropdownMenuContent
                               align="end"
-                              className="border-neutral-250 w-57.5 border-4 bg-white text-sm font-semibold"
+                              className="border-neutral-250 pop-shadow-sm w-57.5 border-4 bg-white text-sm font-semibold"
                             >
                               <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
                                 <DropdownEditIcon className="text-neutral-500" />
@@ -514,19 +516,19 @@ const QuotationsTable = () => {
                               <div className="bg-neutral-250 my-1 h-px" />
 
                               <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                                <DropdownMailIcon className="text-neutral-500!" />
+                                <MailIcon className="text-neutral-500!" />
                                 Send Email
                               </DropdownMenuItem>
 
                               <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer justify-between">
                                 <span className="flex items-center gap-2">
-                                  <DropdownMailIcon className="text-neutral-500" />
+                                  <MailIcon className="text-neutral-500" />
                                   Send SMS
                                 </span>
                               </DropdownMenuItem>
 
                               <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                                <DropdownPrintIcon className="text-neutral-500" />
+                                <PrintIcon className="text-neutral-500" />
                                 Print
                               </DropdownMenuItem>
 

@@ -42,7 +42,7 @@ const QuotationsTableCard = () => {
 
               <DropdownMenuContent
                 align="end"
-                className="font-archivo border-neutral-250 w-36 border-4 bg-white"
+                className="font-archivo pop-shadow-sm border-neutral-250 w-36 border-4 bg-white"
               >
                 <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
                   View Details
