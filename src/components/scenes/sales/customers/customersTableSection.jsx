@@ -1,5 +1,6 @@
 "use client";
 
+import ModalBase from "@/components/shared/modalBase";
 import {
   ArrowSwapIcon,
   DoubleLeftIcon,
@@ -44,6 +45,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import AddTagsModal from "./addTagsModal";
 
 const CustomersTableSection = () => {
   const [selectedCustomers, setSelectedCustomers] = useState([]);
@@ -51,6 +53,7 @@ const CustomersTableSection = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [sortConfig, setSortConfig] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const toggleSelection = (id) => {
     setSelectedCustomers((prev) =>
@@ -285,7 +288,7 @@ const CustomersTableSection = () => {
                     </span>
                   </Button>
                   <div className="border-neutral-1100/14 *:hover:bg-neutral-1100/6 *:border-neutral-1100/14 flex h-8 overflow-hidden rounded-sm border *:*:h-auto *:h-full *:*:w-4 *:w-8 *:rounded-none *:text-purple-950 **:duration-300 *:not-last:border-r *:hover:text-purple-700">
-                    <Button>
+                    <Button onClick={() => setIsModalOpen(true)}>
                       <TagIcon />
                     </Button>
                     <Button>
@@ -519,7 +522,7 @@ const CustomersTableSection = () => {
               {paginatedCustomers.map((customer) => (
                 <TableRow
                   key={customer.Id}
-                  className={`group hover:bg-neutral-250 cursor-pointer rounded-md border-none transition-all duration-300 ${selectedCustomers.includes(customer.Id) ? " bg-purple-100" : "bg-transparent"}`}
+                  className={`group cursor-pointer rounded-md border-none transition-all duration-300 ${selectedCustomers.includes(customer.Id) ? " bg-purple-100" : "hover:bg-neutral-250 bg-transparent"}`}
                 >
                   <TableCell className="w-12 px-2 py-4">
                     <Checkbox
@@ -762,6 +765,15 @@ const CustomersTableSection = () => {
           </Button>
         </div>
       </div>
+      <ModalBase
+        from="right"
+        alignX="left"
+        alignY="center"
+        isModalOpen={isModalOpen}
+        setIsModalOpen={setIsModalOpen}
+      >
+        <AddTagsModal />
+      </ModalBase>
     </>
   );
 };
