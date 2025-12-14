@@ -8,7 +8,6 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import {
   Table,
@@ -28,7 +27,6 @@ import {
   DropdownEditIcon,
   DropdownMailIcon,
   DropdownPrintIcon,
-  DropdownRecordPaymentIcon,
   DropdownTrashIcon,
   EllipsisVertical,
   FilterIcon,
@@ -43,7 +41,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
-import AddFiltersPage from "../invoices/add-filter-modal";
+
 import QuotationsTableCard from "./quotations-table-card";
 import QuotaionsFilter from "./quotations-filter";
 
@@ -62,9 +60,8 @@ const QuotationsTable = () => {
   ];
   const [itemsPerPage, setItemsPerPage] = useState(25);
 
-  const [currentPage, setCurrentPage] = useState(1); // ✅ define first
+  const [currentPage, setCurrentPage] = useState(1);
 
-  // State for selected tab
   const [selectedTab, setSelectedTab] = useState("All Invoices");
 
   const filteredQuotations = quotationsData.filter((quotation) => {
@@ -119,11 +116,10 @@ const QuotationsTable = () => {
   return (
     <div className="">
       <div className="bg-white">
-        {/* Tabs */}
         <div className="scrollbar-hide -mt-6 flex w-full items-center gap-0 overflow-x-auto bg-white px-4">
           {tabs.map((tab, index) => (
             <Button
-              key={`${tab.label}-${index}`} // unique key for duplicates
+              key={`${tab.label}-${index}`}
               onClick={() => {
                 setSelectedTab(tab.label);
                 setCurrentPage(1);
