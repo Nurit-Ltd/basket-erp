@@ -766,9 +766,9 @@ const CustomersTableSection = () => {
         </div>
       </div>
       <ModalBase
-        from="right"
-        alignX="left"
-        alignY="center"
+        from="top"
+        alignX="right"
+        alignY="top"
         isModalOpen={isModalOpen}
         setIsModalOpen={setIsModalOpen}
       >
