@@ -19,7 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { X, Plus, ChevronDown } from "lucide-react";
+import { X, Plus, ChevronDown, ChevronsUpDown, Check } from "lucide-react";
 
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
@@ -41,6 +41,7 @@ import {
   PrintIcon,
   ScanIcon,
   SearchIcon,
+  SidebarChevronDown,
   SmsIcon,
   UploadCircleIcon,
   UploadCircleIconHover,
@@ -68,6 +69,15 @@ import {
   CustomerList,
 } from "@/data/invoice-form-data";
 import Link from "next/link";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import { cn } from "@/lib/utils";
 
 export default function NewQuotationPage() {
   const [items, setItems] = useState(InitialItems);
@@ -97,6 +107,9 @@ export default function NewQuotationPage() {
   const [files, setFiles] = useState([]);
   const [showModal, setShowModal] = useState(false);
 
+  const [value, setValue] = useState("");
+  const [openD, setOpenD] = useState(false);
+
   const addCustomer = () => {
     if (inputValue && !customers.includes(inputValue)) {
       setCustomers([...customers, inputValue]);
@@ -104,7 +117,10 @@ export default function NewQuotationPage() {
       setInputValue("");
     }
   };
-
+  const itemOptions = [
+    { value: "item1", label: "Item 1" },
+    { value: "item2", label: "Item 2" },
+  ];
   const addRow = () => {
     setItems([
       ...items,
@@ -171,6 +187,13 @@ export default function NewQuotationPage() {
 
   const removeFile = (index) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
+  };
+  const handleSelect = (currentValue) => {
+    setValue(currentValue === value ? "" : currentValue);
+    const newItems = [...items];
+    newItems[index].name = currentValue;
+    setItems(newItems);
+    setOpenD(false);
   };
 
   return (
@@ -634,33 +657,57 @@ export default function NewQuotationPage() {
 
                             <td className="py-1.5">
                               <div className="space-y-2">
-                                <Select
-                                  value={item.name || ""}
-                                  onValueChange={(value) => {
-                                    const newItems = [...items];
-                                    newItems[index].name = value;
-                                    setItems(newItems);
-                                  }}
-                                >
-                                  <SelectTrigger className="text-neutral-1100 mb-0 w-full rounded-tr-none rounded-br-none rounded-bl-none border-neutral-300 bg-white text-sm placeholder:text-neutral-500">
-                                    <SelectValue placeholder="Type or click to select an item or service" />
-                                  </SelectTrigger>
-                                  <SelectContent className="border-neutral-250 bg-white">
-                                    <SelectItem
-                                      value="item1"
-                                      className="hover:bg-neutral-100"
+                                <Popover openD={openD} onOpenChange={setOpenD}>
+                                  <PopoverTrigger asChild>
+                                    <Button
+                                      variant="outline"
+                                      role="combobox"
+                                      aria-expanded={openD}
+                                      className="mb-0 h-9 w-full justify-between rounded-tr-none rounded-br-none rounded-bl-none border-neutral-300 bg-white text-sm text-neutral-500"
                                     >
-                                      Item 1
-                                    </SelectItem>
-                                    <SelectItem
-                                      value="item2"
-                                      className="hover:bg-neutral-100"
-                                    >
-                                      Item 2
-                                    </SelectItem>
-                                  </SelectContent>
-                                </Select>
-
+                                      {value
+                                        ? itemOptions.find(
+                                            (opt) => opt.value === value,
+                                          )?.label
+                                        : "Type or click to select an item or service"}
+                                      <div className="bg-neutral-250 -mr-2 flex h-6.5 w-6.5 items-center justify-center rounded-xs">
+                                        <SidebarChevronDown className="text-neutral-1100 size-4" />
+                                      </div>
+                                    </Button>
+                                  </PopoverTrigger>
+                                  <PopoverContent className="text-neutral-1100 pop-shadow-sm min-w-full border-none bg-white p-0">
+                                    <Command>
+                                      <CommandInput
+                                        placeholder="Search item..."
+                                        className="h-9"
+                                      />
+                                      <CommandList>
+                                        <CommandEmpty className="">
+                                          No item found.
+                                        </CommandEmpty>
+                                        <CommandGroup>
+                                          {itemOptions.map((opt) => (
+                                            <CommandItem
+                                              key={opt.value}
+                                              value={opt.value}
+                                              onSelect={handleSelect}
+                                            >
+                                              {opt.label}
+                                              <Check
+                                                className={cn(
+                                                  "ml-auto",
+                                                  value === opt.value
+                                                    ? "opacity-100"
+                                                    : "opacity-0",
+                                                )}
+                                              />
+                                            </CommandItem>
+                                          ))}
+                                        </CommandGroup>
+                                      </CommandList>
+                                    </Command>
+                                  </PopoverContent>
+                                </Popover>
                                 <Textarea
                                   placeholder="Optional text for clarity"
                                   name={`items[${index}].optionalText`}
