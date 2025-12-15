@@ -235,312 +235,208 @@ const QuotationsTable = () => {
                 </Link>
               </div>
             </div>
-            <Table>
-              <TableHeader className="">
-                <TableRow className="border-neutral-250 border-b bg-transparent">
-                  <TableHead className="flex min-w-32 items-center justify-start gap-4 px-2 py-2">
-                    <div className="mt-3.5">
-                      <Checkbox
-                        checked={selected.length === quotationsData.length}
-                        onCheckedChange={toggleAll}
-                        className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
-                      />
-                    </div>
 
-                    <div className="group -mb-2 flex min-w-32 items-center gap-1 overflow-hidden rounded px-2 py-1 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100">
-                      <span className="flex-1 text-xs leading-3 font-semibold tracking-[0.24px] text-neutral-700">
-                        ID #
-                      </span>
+            <Table className="font-archivo overflow-hidden">
+              <TableHeader className="flex flex-col">
+                <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
+                  {/* Select all */}
+                  <TableHead className="w-12 px-2 py-1 align-middle">
+                    <Checkbox
+                      checked={selected.length === quotationsData.length}
+                      onCheckedChange={toggleAll}
+                      className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                    />
+                  </TableHead>
 
+                  {[
+                    { label: "ID #", min: "min-w-32" },
+                    { label: "Customer", min: "min-w-60" },
+                    { label: "Date", min: "min-w-60" },
+                    { label: "Valid Until", min: "min-w-60" },
+                    { label: "Amount", min: "min-w-50", right: true },
+                    { label: "Status", min: "min-w-50" },
+                    { label: "Invoice", min: "min-w-32" },
+                  ].map((col) => (
+                    <TableHead
+                      key={col.label}
+                      className={`${col.min} group px-2 py-1 align-middle`}
+                    >
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            className="hover:bg-neutral-250 -mr-1 h-8 w-8 p-0 opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100"
+                          <div
+                            className={`group/data flex items-center gap-1 rounded-md py-1 pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100 ${col.right ? "justify-end" : ""}`}
                           >
-                            <ArrowSwapIcon className="text-neutral-1100 h-5 w-5" />
-                          </Button>
+                            <span
+                              className={`text-xs font-semibold tracking-[0.24px] text-neutral-700 ${col.right ? "text-right" : "flex-1"}`}
+                            >
+                              {col.label}
+                            </span>
+                            <Button
+                              variant="ghost"
+                              className="mr-1 h-8 w-8 p-0 opacity-0 transition-opacity group-hover:opacity-100 group-data-[state=open]:opacity-100 hover:bg-purple-200"
+                            >
+                              <ArrowSwapIcon className="text-neutral-1100 h-5 w-5" />
+                            </Button>
+                          </div>
                         </DropdownMenuTrigger>
-
                         <DropdownMenuContent
                           align="end"
-                          className="border-neutral-250 w-50 rounded-lg border-4 bg-white text-xs font-semibold"
+                          className="pop-shadow-sm border-neutral-1100/6 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
                         >
-                          <DropdownMenuItem className="hover:bg-neutral-250">
-                            Newest First
-                          </DropdownMenuItem>
-                          <DropdownMenuItem className="hover:bg-neutral-250">
-                            Oldest First
-                          </DropdownMenuItem>
+                          <DropdownMenuItem>Newest First</DropdownMenuItem>
+                          <DropdownMenuItem>Oldest First</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
-                    </div>
-                  </TableHead>
-                  {[
-                    {
-                      label: "Customer",
-                      min: "min-w-50",
-                      type: "newestOldest",
-                    },
-                    { label: "Date", min: "min-w-60", type: "newestOldest" },
+                    </TableHead>
+                  ))}
 
-                    {
-                      label: "Valid Until",
-                      min: "min-w-60",
-                      right: false,
-                      type: "highLow",
-                    },
-                    {
-                      label: "Amount",
-                      min: "min-w-50",
-                      right: true,
-                      type: "highLow",
-                    },
-                    {
-                      label: "Status",
-                      min: "min-w-40",
-                      right: false,
-                      type: "highLow",
-                    },
-                    {
-                      label: "Invoice",
-                      min: "min-w-32",
-                      right: false,
-                      type: "highLow",
-                    },
-                  ].map((col) => {
-                    let items = [];
-                    if (col.type === "newestOldest")
-                      items = ["Newest First", "Oldest First"];
-                    else if (col.type === "status")
-                      items = [
-                        "Priority Based",
-                        "Alphabetical",
-                        "Remove Sorting",
-                      ];
-                    else if (col.type === "highLow")
-                      items = ["High to Low", "Low to High"];
-
-                    return (
-                      <TableHead
-                        key={col.label}
-                        className={`${col.min} group px-2 py-1`}
-                      >
-                        <div
-                          className={`group/data flex items-center gap-1 rounded py-1 pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100 ${col.right ? "justify-end" : ""} `}
-                        >
-                          <span
-                            className={`text-xs font-semibold text-neutral-700 ${col.right ? "text-right" : "flex-1"} `}
-                          >
-                            {col.label}
-                          </span>
-
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button
-                                variant="ghost"
-                                className="hover:bg-neutral-250 mr-1 h-8 w-8 p-0 opacity-0 transition-opacity group-hover:opacity-100 group-data-[state=open]:opacity-100"
-                              >
-                                <ArrowSwapIcon className="text-neutral-1100 h-5 w-5" />
-                              </Button>
-                            </DropdownMenuTrigger>
-
-                            {col.type === "status" ? (
-                              <DropdownMenuContent
-                                align="end"
-                                className="border-neutral-250 pop-shadow-sm w-50 rounded-xl border-4 bg-white shadow-lg"
-                              >
-                                <DropdownMenuItem className="text-neutral-1100 rounded-md text-sm font-semibold hover:bg-neutral-100">
-                                  Priority Based
-                                </DropdownMenuItem>
-
-                                <DropdownMenuItem className="text-neutral-1100 rounded-md text-sm font-semibold hover:bg-neutral-100">
-                                  Alphabetical
-                                </DropdownMenuItem>
-
-                                <div className="bg-neutral-250 my-1 h-px" />
-
-                                <DropdownMenuItem className="rounded-md text-sm font-semibold text-red-600 hover:bg-red-100">
-                                  Remove Sorting
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            ) : (
-                              <DropdownMenuContent
-                                align="end"
-                                className="border-neutral-250 w-50 rounded-lg border-4 bg-white text-xs font-semibold"
-                              >
-                                {items.map((item) => (
-                                  <DropdownMenuItem
-                                    className="hover:bg-neutral-250"
-                                    key={item}
-                                  >
-                                    {item}
-                                  </DropdownMenuItem>
-                                ))}
-                              </DropdownMenuContent>
-                            )}
-                          </DropdownMenu>
-                        </div>
-                      </TableHead>
-                    );
-                  })}
-
-                  <TableHead className="w-12 px-2 py-1" />
+                  <TableHead className="w-full min-w-12" />
                 </TableRow>
               </TableHeader>
 
-              <TableBody className="">
+              <TableBody className="flex flex-col gap-0.5 pt-1">
                 {quotationsData.map((quotation) => {
                   const isChecked = selected.includes(quotation.id);
-
                   return (
                     <TableRow
                       key={quotation.id}
                       className={cn(
-                        "group cursor-pointer border-none transition-colors",
-                        isChecked ? "bg-purple-100" : "hover:bg-neutral-250",
+                        "group cursor-pointer rounded-md border-none transition-all duration-300",
+                        isChecked
+                          ? "bg-purple-100"
+                          : "hover:bg-neutral-250 bg-transparent",
                       )}
                     >
-                      {/* Checkbox + ID */}
-                      <TableCell className="min-w-32 px-2 py-4">
-                        <div className="flex items-center gap-4">
-                          <Checkbox
-                            checked={isChecked}
-                            onCheckedChange={(checked) =>
-                              toggleOne(quotation.id, checked)
-                            }
-                            className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
-                            onClick={(e) => e.stopPropagation()}
-                          />
+                      {/* Checkbox */}
+                      <TableCell className="w-12 px-2 py-4 align-middle">
+                        <Checkbox
+                          checked={isChecked}
+                          onCheckedChange={(checked) =>
+                            toggleOne(quotation.id, checked)
+                          }
+                          onClick={(e) => e.stopPropagation()}
+                          className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                        />
+                      </TableCell>
 
-                          <span className="truncate text-sm font-semibold text-purple-700">
-                            {quotation.id}
-                          </span>
-                        </div>
+                      {/* ID */}
+                      <TableCell className="min-w-32 px-2 py-4 align-middle">
+                        <span className="text-sm font-semibold text-purple-700 uppercase">
+                          {quotation.id}
+                        </span>
                       </TableCell>
 
                       {/* Customer */}
-                      <TableCell className="min-w-50 px-2 py-4">
+                      <TableCell className="min-w-60 px-2 py-4 align-middle">
                         <div className="flex flex-col gap-0.5">
                           <span className="text-sm font-semibold text-purple-700">
                             {quotation.customer}
                           </span>
-                          <span className="text-[10px] font-medium text-neutral-700">
+                          <span className="text-[10px] font-medium tracking-wide text-neutral-700 uppercase">
                             {quotation.platform}
                           </span>
                         </div>
                       </TableCell>
 
                       {/* Date */}
-                      <TableCell className="min-w-60 px-2 py-4">
+                      <TableCell className="min-w-60 px-2 py-4 align-middle">
                         <span className="text-neutral-1100 text-sm">
                           {quotation.date}
                         </span>
                       </TableCell>
 
                       {/* Valid Until */}
-                      <TableCell className="min-w-60 px-2 py-4">
+                      <TableCell className="min-w-60 px-2 py-4 align-middle">
                         <span className="text-neutral-1100 text-sm">
                           {quotation.validUntil}
                         </span>
                       </TableCell>
 
                       {/* Amount */}
-                      <TableCell className="text-neutral-1100 min-w-50 py-4 pr-12 text-right">
+                      <TableCell className="text-neutral-1100 min-w-50 py-4 pr-12 text-right align-middle text-base">
                         ${Number(quotation.amount).toLocaleString()}
                       </TableCell>
 
                       {/* Status */}
-                      <TableCell className="min-w-60 px-2 py-4">
+                      <TableCell className="min-w-50 px-2 py-4 align-middle">
                         <div className="flex items-center gap-2">
-                          {Array.isArray(quotation.status) &&
-                            quotation.status.map((statusItem, i) => (
-                              <Badge
-                                key={i}
+                          {quotation.status.map((s, i) => (
+                            <Badge
+                              key={i}
+                              className={cn(
+                                "flex w-fit items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none",
+                                s.badgeClass,
+                              )}
+                            >
+                              <span
                                 className={cn(
-                                  "flex items-center gap-1 border-0 px-2 py-1 text-sm font-normal shadow-none",
-                                  statusItem.badgeClass,
+                                  "h-1.5 w-1.5 rounded-sm",
+                                  s.dotClass,
                                 )}
-                              >
-                                <span
-                                  className={cn(
-                                    "h-1.5 w-1.5 rounded-full",
-                                    statusItem.dotClass,
-                                  )}
-                                />
-                                {statusItem.label}
-                              </Badge>
-                            ))}
+                              />
+                              {s.label}
+                            </Badge>
+                          ))}
                         </div>
                       </TableCell>
 
                       {/* Invoice */}
-                      <TableCell className="min-w-32 px-2 py-4 text-sm font-semibold text-purple-700">
+                      <TableCell className="min-w-32 px-2 py-4 align-middle text-sm font-semibold text-purple-700">
                         {quotation.invoice}
                       </TableCell>
 
                       {/* Actions */}
-                      <TableCell className="w-12 px-2 py-4">
-                        <div className="opacity-0 transition-opacity group-hover:opacity-100">
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
+                      <TableCell className="w-full min-w-12 px-2 py-4 align-middle">
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <div className="flex w-full justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
                               <Button
                                 variant="ghost"
                                 size="icon"
                                 className="h-8 w-8 rounded-full bg-purple-800"
-                                onClick={(e) => e.stopPropagation()}
                               >
                                 <EllipsisVertical className="h-4 w-4 text-white" />
                               </Button>
-                            </DropdownMenuTrigger>
-
-                            <DropdownMenuContent
-                              align="end"
-                              className="border-neutral-250 pop-shadow-sm w-57.5 border-4 bg-white text-sm font-semibold"
-                            >
-                              <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                                <DropdownEditIcon className="text-neutral-500" />
-                                Edit
-                              </DropdownMenuItem>
-
-                              <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                                <MarkAcceptedIcon className="text-neutral-500" />
-                                Mark as Accepted
-                              </DropdownMenuItem>
-
-                              <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                                <MarkDeclinedIcon className="text-neutral-500" />
-                                Mark as Declined
-                              </DropdownMenuItem>
-
-                              <div className="bg-neutral-250 my-1 h-px" />
-
-                              <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                                <MailIcon className="text-neutral-500!" />
-                                Send Email
-                              </DropdownMenuItem>
-
-                              <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer justify-between">
-                                <span className="flex items-center gap-2">
-                                  <MailIcon className="text-neutral-500" />
-                                  Send SMS
-                                </span>
-                              </DropdownMenuItem>
-
-                              <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
-                                <PrintIcon className="text-neutral-500" />
-                                Print
-                              </DropdownMenuItem>
-
-                              <div className="bg-neutral-250 my-1 h-px" />
-
-                              <DropdownMenuItem className="flex cursor-pointer gap-2 pt-2 text-red-700 hover:bg-red-100">
-                                <DropdownTrashIcon className="text-red-500" />
-                                Delete
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </div>
+                            </div>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent
+                            align="end"
+                            className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
+                          >
+                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                              <DropdownEditIcon className="text-neutral-500" />
+                              Edit
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                              <MarkAcceptedIcon className="text-neutral-500" />
+                              Mark as Accepted
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                              <MarkDeclinedIcon className="text-neutral-500" />
+                              Mark as Declined
+                            </DropdownMenuItem>
+                            <div className="bg-neutral-250 my-1 h-px" />
+                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                              <MailIcon className="text-neutral-500!" /> Send
+                              Email
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer justify-between">
+                              <span className="flex items-center gap-2">
+                                <MailIcon className="text-neutral-500" /> Send
+                                SMS
+                              </span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                              <PrintIcon className="text-neutral-500" />
+                              Print
+                            </DropdownMenuItem>
+                            <div className="bg-neutral-250 my-1 h-px" />
+                            <DropdownMenuItem className="flex cursor-pointer gap-2 pt-2 text-red-700 hover:bg-red-100">
+                              <DropdownTrashIcon className="text-red-500" />
+                              Delete
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       </TableCell>
                     </TableRow>
                   );
