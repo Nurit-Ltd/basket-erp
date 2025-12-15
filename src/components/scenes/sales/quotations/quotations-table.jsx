@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { quotationsData } from "@/data/quotation-table-data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -40,7 +40,7 @@ import {
   SidebarChevronDown,
 } from "@/components/shared/svg";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Plus } from "lucide-react";
+import { Download, Mail, MessageCircle, Plus, TagIcon, X } from "lucide-react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 
@@ -50,6 +50,7 @@ import QuotaionsFilter from "./quotations-filter";
 const QuotationsTable = () => {
   const [selected, setSelected] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const tabs = [
     { label: "All Invoices", count: 21 },
     { label: "Pending", count: 3 },
@@ -114,7 +115,16 @@ const QuotationsTable = () => {
     }
     return pages;
   };
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === "Escape" && selected.length > 0) {
+        setSelected([]);
+      }
+    };
 
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected.length]);
   return (
     <div className="">
       <div className="bg-white">
@@ -163,80 +173,121 @@ const QuotationsTable = () => {
         <QuotationsTableCard />
         <div className="px-4">
           <div className="hidden overflow-hidden md:block">
-            <div className="relative flex items-center justify-between">
-              <div>
-                <div className="flex items-center gap-3">
-                  <div className="border-neutral-250 hidden h-8 w-full items-center gap-2 rounded border bg-white px-2 md:w-50 2xl:flex">
-                    <Input
-                      type="text"
-                      placeholder="Search"
-                      className="placeholder:font-archivo h-8 flex-1 rounded-none border-0 text-sm shadow-none placeholder:text-neutral-500 focus-visible:ring-0 focus-visible:ring-offset-0"
-                    />
-                    <div className="-mr-1.5 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
-                      <SearchIcon className="text-neutral-1100 h-4 w-4" />
-                    </div>
-                  </div>
-                  <div className="bg-neutral-250 h-6 w-px"></div>
-                  <div className="flex items-center gap-2 border-t border-neutral-100 py-3">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          variant="outline"
-                          className="bg-neutral-150 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 text-sm font-semibold shadow-none"
-                        >
-                          <FilterIcon className="h-4 w-4" />
-                          <span className="relative">
-                            Filter
-                            <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                          </span>
-                        </Button>
-                      </DropdownMenuTrigger>
-
-                      <DropdownMenuContent
-                        align="start"
-                        side="bottom"
-                        className="pop-shadow-sm min-w-124.5 border-none bg-transparent px-0 py-0"
-                      >
-                        <QuotaionsFilter />
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </div>
-
-                  <Button
-                    onClick={() => setShowSearch(!showSearch)}
-                    className="flex items-center rounded-full p-2 transition hover:bg-gray-100 2xl:hidden"
-                  >
-                    <SearchIcon className="text-neutral-1100 h-5 w-5" />
-                  </Button>
-
-                  {showSearch && (
-                    <div className="absolute top-10 right-0 left-0 z-50 flex h-8 w-full items-center gap-2 rounded border border-neutral-400/30 bg-white px-2 shadow-sm md:hidden">
-                      <SearchIcon className="text-neutral-1100 h-4 w-4" />
+            <div className="mb-2">
+              {selected.length === 0 ? (
+                <div className="flex w-full items-center justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <div className="border-neutral-250 hidden h-8 w-full items-center gap-2 rounded border bg-white px-2 md:w-50 2xl:flex">
                       <Input
-                        autoFocus
                         type="text"
-                        placeholder="Search..."
-                        className="h-auto flex-1 border-0 text-sm shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                        placeholder="Search"
+                        className="placeholder:font-archivo h-8 flex-1 rounded-none border-0 text-sm shadow-none placeholder:text-neutral-500 focus-visible:ring-0 focus-visible:ring-offset-0"
                       />
+                      <div className="-mr-1.5 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
+                        <SearchIcon className="text-neutral-1100 h-4 w-4" />
+                      </div>
                     </div>
-                  )}
-                </div>
-              </div>
+                    <div className="bg-neutral-250 h-6 w-px"></div>
+                    <div className="flex items-center gap-2 border-t border-neutral-100 py-3">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            variant="outline"
+                            className="bg-neutral-150 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 text-sm font-semibold shadow-none"
+                          >
+                            <FilterIcon className="h-4 w-4" />
+                            <span className="relative">
+                              Filter
+                              <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+                            </span>
+                          </Button>
+                        </DropdownMenuTrigger>
 
-              <div className="flex items-center gap-0">
-                <Link href="/sales/quotations/new-quotations">
-                  <Button className="flex h-8 items-center gap-2 bg-purple-800 px-4 text-sm font-semibold text-white hover:bg-purple-800/90">
-                    <CreateNewPlusIcon className="text-white" />
-                    <span className="relative">
-                      Add New
-                      <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+                        <DropdownMenuContent
+                          align="start"
+                          side="bottom"
+                          className="pop-shadow-sm min-w-124.5 border-none bg-transparent px-0 py-0"
+                        >
+                          <QuotaionsFilter />
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
+
+                    <Button
+                      onClick={() => setShowSearch(!showSearch)}
+                      className="flex items-center rounded-full p-2 transition hover:bg-gray-100 2xl:hidden"
+                    >
+                      <SearchIcon className="text-neutral-1100 h-5 w-5" />
+                    </Button>
+
+                    {showSearch && (
+                      <div className="absolute top-10 right-0 left-0 z-50 flex h-8 w-full items-center gap-2 rounded border border-neutral-400/30 bg-white px-2 shadow-sm md:hidden">
+                        <SearchIcon className="text-neutral-1100 h-4 w-4" />
+                        <Input
+                          autoFocus
+                          type="text"
+                          placeholder="Search..."
+                          className="h-auto flex-1 border-0 text-sm shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                        />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-0">
+                    <Link href="/sales/quotations/new-quotations">
+                      <Button className="flex h-8 items-center gap-2 bg-purple-800 px-4 text-sm font-semibold text-white hover:bg-purple-800/90">
+                        <CreateNewPlusIcon className="text-white" />
+                        <span className="relative">
+                          Add New
+                          <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+                        </span>
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <div className="mt-4 flex w-full items-center justify-between gap-2 pb-2">
+                  <div className="flex items-center gap-4">
+                    <Button className="font-archivo text-neutral-1100 hover:border-neutral-1100/31 border-neutral-1100/14 h-8 rounded-sm border bg-transparent px-3 py-2 text-sm tracking-[0.02em] duration-300 hover:bg-neutral-200/6">
+                      <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
+                        Change Status
+                      </span>
+                    </Button>
+                    <div className="border-neutral-1100/14 *:hover:bg-neutral-1100/6 *:border-neutral-1100/14 flex h-8 overflow-hidden rounded-sm border *:*:h-auto *:h-full *:*:w-4 *:w-8 *:rounded-none *:text-purple-950 **:duration-300 *:not-last:border-r *:hover:text-purple-700">
+                      <Button onClick={() => setIsModalOpen(true)}>
+                        <TagIcon />
+                      </Button>
+                      <Button>
+                        <Download />
+                      </Button>
+                      <Button>
+                        <MessageCircle />
+                      </Button>
+                      <Button>
+                        <Mail />
+                      </Button>
+                    </div>
+                    <span className="bg-neutral-1100/6 h-6 w-px" />
+                    <div className="font-archivo text-neutral-1100 flex items-center gap-1 tracking-[0.02em]">
+                      <div className="flex h-6 items-center justify-center rounded-full bg-purple-200 px-1.5 text-xs">
+                        {selected.length}
+                      </div>
+                      <span className="text-sm leading-none">Selected</span>
+                    </div>
+                  </div>
+                  <Button
+                    className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent"
+                    onClick={() => setSelected([])}
+                  >
+                    <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
+                      Esc
                     </span>
+                    <X />
                   </Button>
-                </Link>
-              </div>
+                </div>
+              )}
             </div>
 
-            <Table className="font-archivo overflow-hidden">
+            <Table className="font-archivo -mt-2 overflow-hidden">
               <TableHeader className="flex flex-col">
                 <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
                   {/* Select all */}
