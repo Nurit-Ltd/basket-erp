@@ -201,3 +201,77 @@ button {
     0 24px 64px 0 rgba(9, 30, 66, 0.06);
   backdrop-filter: blur(32px);
 }
+
+@keyframes modal-in-top {
+  from {
+    transform: translateY(-100%);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in-bottom {
+  from {
+    transform: translateY(100%);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-modal-in-top {
+  animation: modal-in-top 300ms ease-out;
+  will-change: transform, opacity;
+}
+.animate-modal-in-bottom {
+  animation: modal-in-bottom 300ms ease-out;
+  will-change: transform, opacity;
+}
+.animate-modal-in-left {
+  animation: modal-in-left 300ms ease-out;
+  will-change: transform, opacity;
+}
+.animate-modal-in-right {
+  animation: modal-in-right 300ms ease-out;
+  will-change: transform, opacity;
+}
+.animate-modal-in-fade {
+  animation: modal-in-fade 300ms ease-out;
+  will-change: opacity;
+}

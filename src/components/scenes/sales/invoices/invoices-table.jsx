@@ -48,6 +48,24 @@ import ModalBase from "@/components/shared/modalBase";
 import Link from "next/link";
 import InvoiceDetailsModal from "./invoiceDetailsModal";
 
+const statusBadge = (status) => {
+  if (status === "Due") return "bg-blue-100 text-blue-800";
+  if (status === "Paid") return "bg-green-100 text-green-800";
+  if (status === "Draft") return "bg-neutral-1100/6 text-neutral-700";
+  if (status === "Partially Paid") return "bg-orange-100 text-orange-800";
+  if (status === "Overdue") return "bg-yellow-100 text-yellow-800";
+  return "bg-neutral-150 text-neutral-700";
+};
+
+const statusDot = (status) => {
+  if (status === "Due") return "bg-blue-600";
+  if (status === "Paid") return "bg-green-600";
+  if (status === "Draft") return "bg-neutral-500";
+  if (status === "Partially Paid") return "bg-orange-600";
+  if (status === "Overdue") return "bg-yellow-600";
+  return "bg-neutral-700";
+};
+
 const InvoicesTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
   const [selectedInvoices, setSelectedInvoices] = useState([]);
@@ -81,7 +99,10 @@ const InvoicesTable = () => {
   const filteredInvoices = useMemo(() => {
     return invoices.filter((invoice) => {
       if (selectedTab === "All Invoices") return true;
-      return invoice.status.toLowerCase() === selectedTab.toLowerCase();
+      const statuses = Array.isArray(invoice.statuses) ? invoice.statuses : [];
+      return statuses.some(
+        (s) => s?.toLowerCase() === selectedTab.toLowerCase(),
+      );
     });
   }, [selectedTab]);
 
@@ -580,37 +601,26 @@ const InvoicesTable = () => {
                       {/* Status */}
                       <TableCell className="min-w-60 px-2 py-4 align-middle">
                         <div className="flex items-center gap-2">
-                          <Badge
-                            className={cn(
-                              "flex items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none",
-                              invoice.statusColor,
-                            )}
-                          >
-                            <span
-                              className={cn(
-                                "h-1.5 w-1.5 rounded-sm",
-                                invoice.dotColor,
-                              )}
-                            />
-                            {invoice.status}
-                          </Badge>
-
-                          {invoice.status2 && (
+                          {(Array.isArray(invoice.statuses)
+                            ? invoice.statuses
+                            : []
+                          ).map((s) => (
                             <Badge
+                              key={s}
                               className={cn(
                                 "flex items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none",
-                                invoice.status2Color,
+                                statusBadge(s),
                               )}
                             >
                               <span
                                 className={cn(
                                   "h-1.5 w-1.5 rounded-sm",
-                                  invoice.dot2Color,
+                                  statusDot(s),
                                 )}
                               />
-                              {invoice.status2}
+                              {s}
                             </Badge>
-                          )}
+                          ))}
                         </div>
                       </TableCell>
 
@@ -801,11 +811,13 @@ const InvoicesTable = () => {
         from="right"
         maxWidth="max-w-210"
       >
-        <InvoiceDetailsModal
-          invoice={selectedInvoice}
-          isOpen={isInvoiceDetailsOpen}
-          onClose={() => setIsInvoiceDetailsOpen(false)}
-        />
+        {({ close }) => (
+          <InvoiceDetailsModal
+            invoice={selectedInvoice}
+            isOpen={isInvoiceDetailsOpen}
+            onClose={close}
+          />
+        )}
       </ModalBase>
     </div>
   );
