@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/select";
 
 export default function ReceivePaymentModal({ onClose, onSave }) {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     paymentId: `PMT-${new Date().getFullYear()}${String(
       Math.floor(Math.random() * 100000),
     ).padStart(5, "0")}`,
@@ -33,7 +33,7 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
     amount: "",
     depositTo: "",
     reference: "",
-  });
+  }));
 
   const depositAccounts = [
     "Bank (125425695234)",

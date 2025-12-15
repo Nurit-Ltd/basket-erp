@@ -4,12 +4,12 @@ import { useEffect } from "react";
 
 const ModalBase = ({
   from,
-  align,
   alignX,
   alignY,
   isModalOpen,
   setIsModalOpen,
   children,
+  maxWidth,
 }) => {
   const effectiveAlignX = alignX || align || "center";
   const effectiveAlignY = alignY || "center";
@@ -194,7 +194,7 @@ const ModalBase = ({
         <div className="relative h-full w-full">
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`absolute ${handleTransition(from, effectiveAlignX, effectiveAlignY)} transition-all duration-300`}
+            className={`absolute ${handleTransition(from, effectiveAlignX, effectiveAlignY)} ${maxWidth ? `${maxWidth} w-full` : ""} transition-all duration-300`}
           >
             {children}
           </div>
