@@ -19,7 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { X, Plus, Settings, ChevronDown } from "lucide-react";
+import { X, Plus, Settings, ChevronDown, Check } from "lucide-react";
 
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
@@ -39,6 +39,7 @@ import {
   PhoneSmallIcon,
   ScanIcon,
   SearchIcon,
+  SidebarChevronDown,
   UploadCircleIcon,
   UploadCircleIconHover,
 } from "@/components/shared/svg";
@@ -66,10 +67,18 @@ import {
   CustomerList,
 } from "@/data/invoice-form-data";
 import Link from "next/link";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import { cn } from "@/lib/utils";
 
 export default function NewInvoiceForm() {
   const [items, setItems] = useState(InitialItems);
-  const [contactPersons, setContactPersons] = useState(ContactPersons);
 
   const customerList = CustomerList;
   const [summaryDiscount, setSummaryDiscount] = useState("0.00");
@@ -96,7 +105,8 @@ export default function NewInvoiceForm() {
   const [files, setFiles] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [payments, setPayments] = useState(initialPayments);
-
+  const [openD, setOpenD] = useState(false);
+  const [value, setValue] = useState("");
   const addCustomer = () => {
     if (inputValue && !customers.includes(inputValue)) {
       setCustomers([...customers, inputValue]);
@@ -104,6 +114,11 @@ export default function NewInvoiceForm() {
       setInputValue("");
     }
   };
+  const itemOptions = [
+    { value: "item1", label: "Item 1" },
+    { value: "item2", label: "Item 2" },
+    { value: "item3", label: "Item 3" },
+  ];
 
   const addRow = () => {
     setItems([
@@ -124,15 +139,6 @@ export default function NewInvoiceForm() {
 
   const removeRow = (id) => {
     setItems(items.filter((item) => item.id !== id));
-  };
-
-  const removeContactPerson = (name) => {
-    setContactPersons(contactPersons.filter((person) => person !== name));
-  };
-  const addContactPerson = (name) => {
-    if (!contactPersons.includes(name)) {
-      setContactPersons([...contactPersons, name]);
-    }
   };
 
   const calculateSubTotal = () => {
@@ -200,7 +206,13 @@ export default function NewInvoiceForm() {
     setPayments([newPayment, ...payments]);
     setShowModal(false);
   };
-
+  const handleSelect = (currentValue, rowIndex) => {
+    setValue(currentValue);
+    const newItems = [...items];
+    newItems[rowIndex].name = currentValue;
+    setItems(newItems);
+    setOpenD(false);
+  };
   return (
     <div className="font-archivo bg-neutral-50 pt-6">
       <div className="mb-8 px-4">
@@ -528,7 +540,7 @@ export default function NewInvoiceForm() {
                   <Button
                     id="invoice-date"
                     variant="outline"
-                    className="border-neutral-450 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm text-sm"
+                    className="border-neutral-450 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm bg-white text-sm"
                   >
                     {date ? format(date, "dd MMM yyyy") : "Select date"}
                     <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
@@ -561,7 +573,7 @@ export default function NewInvoiceForm() {
                   <Button
                     id="due-date"
                     variant="outline"
-                    className="border-neutral-450 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm"
+                    className="border-neutral-450 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm bg-white"
                   >
                     {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
                     <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
@@ -652,32 +664,59 @@ export default function NewInvoiceForm() {
 
                             <td className="py-1.5">
                               <div className="space-y-2">
-                                <Select
-                                  value={item.name || ""}
-                                  onValueChange={(value) => {
-                                    const newItems = [...items];
-                                    newItems[index].name = value;
-                                    setItems(newItems);
-                                  }}
-                                >
-                                  <SelectTrigger className="text-neutral-1100 mb-0 w-full rounded-tr-none rounded-br-none rounded-bl-none border-neutral-300 bg-white text-sm placeholder:text-neutral-500">
-                                    <SelectValue placeholder="Type or click to select an item or service" />
-                                  </SelectTrigger>
-                                  <SelectContent className="border-neutral-250 bg-white">
-                                    <SelectItem
-                                      value="item1"
-                                      className="hover:bg-neutral-100"
+                                <Popover open={openD} onOpenChange={setOpenD}>
+                                  <PopoverTrigger asChild>
+                                    <Button
+                                      variant="outline"
+                                      role="combobox"
+                                      aria-expanded={openD}
+                                      className="mb-0 h-9 w-full justify-between rounded-tr-none rounded-br-none rounded-bl-none border-neutral-300 bg-white text-sm text-neutral-500"
                                     >
-                                      Item 1
-                                    </SelectItem>
-                                    <SelectItem
-                                      value="item2"
-                                      className="hover:bg-neutral-100"
-                                    >
-                                      Item 2
-                                    </SelectItem>
-                                  </SelectContent>
-                                </Select>
+                                      {value
+                                        ? itemOptions.find(
+                                            (opt) => opt.value === value,
+                                          )?.label
+                                        : "Type or click to select an item or service"}
+                                      <div className="bg-neutral-250 -mr-2 flex h-6.5 w-6.5 items-center justify-center rounded-xs">
+                                        <SidebarChevronDown className="text-neutral-1100 size-4" />
+                                      </div>
+                                    </Button>
+                                  </PopoverTrigger>
+                                  <PopoverContent className="text-neutral-1100 pop-shadow-sm min-w-full border-none bg-white p-0">
+                                    <Command>
+                                      <CommandInput
+                                        placeholder="Search item..."
+                                        className="h-9"
+                                      />
+                                      <CommandList>
+                                        <CommandEmpty>
+                                          No item found.
+                                        </CommandEmpty>
+                                        <CommandGroup>
+                                          {itemOptions.map((opt) => (
+                                            <CommandItem
+                                              key={opt.value}
+                                              value={opt.value}
+                                              onSelect={() =>
+                                                handleSelect(opt.value, index)
+                                              }
+                                            >
+                                              {opt.label}
+                                              <Check
+                                                className={cn(
+                                                  "ml-auto",
+                                                  value === opt.value
+                                                    ? "opacity-100"
+                                                    : "opacity-0",
+                                                )}
+                                              />
+                                            </CommandItem>
+                                          ))}
+                                        </CommandGroup>
+                                      </CommandList>
+                                    </Command>
+                                  </PopoverContent>
+                                </Popover>
 
                                 <Textarea
                                   placeholder="Optional text for clarity"
@@ -1113,7 +1152,7 @@ export default function NewInvoiceForm() {
         </div>
       </div>
 
-      <div className="sticky bottom-0 z-50 mt-10 h-20 min-w-full border-t border-gray-200 bg-white pt-1.5 shadow-lg">
+      <div className="sticky bottom-0 mt-10 h-20 min-w-full border-t border-gray-200 bg-white pt-1.5 shadow-lg">
         <div className="flex items-center justify-between px-6 py-4">
           {/* Left section: Customize Form link and Settings */}
           <div className="flex items-center gap-3">
