@@ -44,8 +44,27 @@ import {
 import { useEffect, useMemo, useState } from "react";
 
 import AddFiltersPage from "@/components/scenes/sales/invoices/add-filter-modal";
+import ModalBase from "@/components/shared/modalBase";
 import Link from "next/link";
-import InvoiceSheet from "./invoice-table-sheet";
+import InvoiceDetailsModal from "./invoiceDetailsModal";
+
+const statusBadge = (status) => {
+  if (status === "Due") return "bg-blue-100 text-blue-800";
+  if (status === "Paid") return "bg-green-100 text-green-800";
+  if (status === "Draft") return "bg-neutral-1100/6 text-neutral-700";
+  if (status === "Partially Paid") return "bg-orange-100 text-orange-800";
+  if (status === "Overdue") return "bg-yellow-100 text-yellow-800";
+  return "bg-neutral-150 text-neutral-700";
+};
+
+const statusDot = (status) => {
+  if (status === "Due") return "bg-blue-600";
+  if (status === "Paid") return "bg-green-600";
+  if (status === "Draft") return "bg-neutral-500";
+  if (status === "Partially Paid") return "bg-orange-600";
+  if (status === "Overdue") return "bg-yellow-600";
+  return "bg-neutral-700";
+};
 
 const InvoicesTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
@@ -54,7 +73,7 @@ const InvoicesTable = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [showSearch, setShowSearch] = useState(false);
   const [selectedInvoice, setSelectedInvoice] = useState(null);
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isInvoiceDetailsOpen, setIsInvoiceDetailsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const tabs = [
@@ -74,13 +93,16 @@ const InvoicesTable = () => {
 
   const handleRowClick = (invoice) => {
     setSelectedInvoice(invoice);
-    setIsSheetOpen(true);
+    setIsInvoiceDetailsOpen(true);
   };
 
   const filteredInvoices = useMemo(() => {
     return invoices.filter((invoice) => {
       if (selectedTab === "All Invoices") return true;
-      return invoice.status.toLowerCase() === selectedTab.toLowerCase();
+      const statuses = Array.isArray(invoice.statuses) ? invoice.statuses : [];
+      return statuses.some(
+        (s) => s?.toLowerCase() === selectedTab.toLowerCase(),
+      );
     });
   }, [selectedTab]);
 
@@ -301,7 +323,7 @@ const InvoicesTable = () => {
                           </div>
                         </div>
                         <div className="bg-neutral-250 h-6 w-px"></div>
-                        <div className="flex items-center gap-2 border-t border-neutral-100 py-3">
+                        <div className="flex items-center gap-2 border-t border-neutral-100">
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <Button
@@ -319,7 +341,7 @@ const InvoicesTable = () => {
                             <DropdownMenuContent
                               align="start"
                               side="bottom"
-                              className="min-w-124.5 border-none bg-transparent px-0 py-0 shadow-none"
+                              className="min-w-124.5 border-none bg-white px-0 py-0 shadow-none"
                             >
                               <AddFiltersPage />
                             </DropdownMenuContent>
@@ -579,37 +601,26 @@ const InvoicesTable = () => {
                       {/* Status */}
                       <TableCell className="min-w-60 px-2 py-4 align-middle">
                         <div className="flex items-center gap-2">
-                          <Badge
-                            className={cn(
-                              "flex items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none",
-                              invoice.statusColor,
-                            )}
-                          >
-                            <span
-                              className={cn(
-                                "h-1.5 w-1.5 rounded-sm",
-                                invoice.dotColor,
-                              )}
-                            />
-                            {invoice.status}
-                          </Badge>
-
-                          {invoice.status2 && (
+                          {(Array.isArray(invoice.statuses)
+                            ? invoice.statuses
+                            : []
+                          ).map((s) => (
                             <Badge
+                              key={s}
                               className={cn(
                                 "flex items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none",
-                                invoice.status2Color,
+                                statusBadge(s),
                               )}
                             >
                               <span
                                 className={cn(
                                   "h-1.5 w-1.5 rounded-sm",
-                                  invoice.dot2Color,
+                                  statusDot(s),
                                 )}
                               />
-                              {invoice.status2}
+                              {s}
                             </Badge>
-                          )}
+                          ))}
                         </div>
                       </TableCell>
 
@@ -792,13 +803,22 @@ const InvoicesTable = () => {
         </div>
       </div>
 
-      {isSheetOpen && (
-        <InvoiceSheet
-          invoice={selectedInvoice}
-          isOpen={isSheetOpen}
-          onClose={() => setIsSheetOpen(false)}
-        />
-      )}
+      <ModalBase
+        isModalOpen={isInvoiceDetailsOpen}
+        setIsModalOpen={setIsInvoiceDetailsOpen}
+        alignX="right"
+        alignY="top"
+        from="right"
+        maxWidth="max-w-210"
+      >
+        {({ close }) => (
+          <InvoiceDetailsModal
+            invoice={selectedInvoice}
+            isOpen={isInvoiceDetailsOpen}
+            onClose={close}
+          />
+        )}
+      </ModalBase>
     </div>
   );
 };

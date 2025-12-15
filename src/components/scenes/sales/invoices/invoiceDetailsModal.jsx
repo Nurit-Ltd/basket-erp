@@ -35,7 +35,16 @@ import {
   WooIcon,
 } from "@/components/shared/svg";
 
-const InvoiceDetailsModal = ({ invoice, isOpen, onClose }) => {
+const statusBadge = (status) => {
+  if (status === "Due") return "bg-blue-100 text-blue-800";
+  if (status === "Paid") return "bg-green-100 text-green-800";
+  if (status === "Draft") return "bg-neutral-1100/6 text-neutral-700";
+  if (status === "Partially Paid") return "bg-orange-100 text-orange-800";
+  if (status === "Overdue") return "bg-yellow-100 text-yellow-800";
+  return "bg-neutral-150 text-neutral-700";
+};
+
+const InvoiceDetailsModal = ({ invoice, onClose }) => {
   if (!invoice) return null;
 
   return (
@@ -50,12 +59,17 @@ const InvoiceDetailsModal = ({ invoice, isOpen, onClose }) => {
                   {invoice.id}
                 </h1>
                 <div className="text-muted-foreground flex items-center gap-1 text-sm">
-                  <Badge
-                    variant="secondary"
-                    className="rounded-sm bg-blue-100 text-blue-700 hover:bg-blue-100"
-                  >
-                    {invoice.status}
-                  </Badge>
+                  {(Array.isArray(invoice.statuses)
+                    ? invoice.statuses
+                    : []
+                  ).map((s) => (
+                    <Badge
+                      key={s}
+                      className={`rounded-sm px-2 py-1 shadow-none ${statusBadge(s)}`}
+                    >
+                      {s}
+                    </Badge>
+                  ))}
                   <div className="bg-neutral-150 flex items-center rounded-sm px-2 py-1 text-xs text-neutral-700">
                     <span>{invoice.customer} -</span>
                     <span className="ml-1">
