@@ -25,6 +25,7 @@ import {
   DoubleLeftIcon,
   DoubleRightIcon,
   DropdownEditIcon,
+  DropdownTrashIcon,
   EllipsisVertical,
   FilterIcon,
   LeftIcon,
