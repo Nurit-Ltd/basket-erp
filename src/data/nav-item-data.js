@@ -77,17 +77,12 @@ export const navigation = [
       { name: "Quotations", icon: FileText, href: "/sales/quotations" },
       { name: "Orders", icon: CreditCard, href: "/sales/orders" },
       { name: "Invoices", icon: Receipt, href: "/sales/invoices" },
-     
       { name: "Payments", icon: DollarSign, href: "/sales/payments" },
       { name: "Returns", icon: RotateCcw, href: "/sales/returns" },
       { name: "Credit Notes", icon: FileCheck, href: "/sales/credit-notes" },
-      
-     
-      
-     
-     
+
       { name: "Reports", icon: TrendingUp, href: "/sales/reports" },
-      { name: "Configuration", icon: Settings, href: "/sales/configuration"},
+      { name: "Configuration", icon: Settings, href: "/sales/configuration" },
     ],
   },
   {
@@ -119,11 +114,34 @@ export const navigation = [
         hasDropdown: true,
         children: [
           { name: "Invoices", icon: Receipt, href: "/finance/sales/invoices" },
-          { name: "Customer Payments", icon: CreditCard, href: "/finance/sales/payments" },
-          { name: "Customer List", icon: Users, href: "/finance/sales/customers" },
-          { name: "Recurring Invoices", icon: RefreshCw, href: "/finance/sales/recurring", locked: true },
-          { name: "Customer Deposits", icon: DollarSign, href: "/finance/sales/deposits", locked: true },
-          { name: "Credit Notes & Refunds", icon: FileCheck, href: "/finance/sales/credit-notes", locked: true },
+          {
+            name: "Customer Payments",
+            icon: CreditCard,
+            href: "/finance/sales/payments",
+          },
+          {
+            name: "Customer List",
+            icon: Users,
+            href: "/finance/sales/customers",
+          },
+          {
+            name: "Recurring Invoices",
+            icon: RefreshCw,
+            href: "/finance/sales/recurring",
+            locked: true,
+          },
+          {
+            name: "Customer Deposits",
+            icon: DollarSign,
+            href: "/finance/sales/deposits",
+            locked: true,
+          },
+          {
+            name: "Credit Notes & Refunds",
+            icon: FileCheck,
+            href: "/finance/sales/credit-notes",
+            locked: true,
+          },
         ],
       },
       {
@@ -169,11 +187,36 @@ export const navigation = [
         children: [],
       },
       { name: "Taxes", icon: Receipt, href: "/finance/taxes", locked: true },
-      { name: "Assets Management", icon: Briefcase, href: "/finance/assets", locked: true },
-      { name: "Payroll & People", icon: Users, href: "/finance/payroll", locked: true },
-      { name: "Projects & Jobs", icon: Briefcase, href: "/finance/projects", locked: true },
-      { name: "Budgeting & Forecasting", icon: TrendingUp, href: "/finance/budgeting", locked: true },
-      { name: "Integrations", icon: Plug, href: "/finance/integrations", locked: true },
+      {
+        name: "Assets Management",
+        icon: Briefcase,
+        href: "/finance/assets",
+        locked: true,
+      },
+      {
+        name: "Payroll & People",
+        icon: Users,
+        href: "/finance/payroll",
+        locked: true,
+      },
+      {
+        name: "Projects & Jobs",
+        icon: Briefcase,
+        href: "/finance/projects",
+        locked: true,
+      },
+      {
+        name: "Budgeting & Forecasting",
+        icon: TrendingUp,
+        href: "/finance/budgeting",
+        locked: true,
+      },
+      {
+        name: "Integrations",
+        icon: Plug,
+        href: "/finance/integrations",
+        locked: true,
+      },
     ],
   },
   {
@@ -183,7 +226,11 @@ export const navigation = [
     hasDropdown: true,
     children: [
       { name: "Users", icon: Users, href: "/user-management/users" },
-      { name: "Roles & Permissions", icon: Lock, href: "/user-management/roles" },
+      {
+        name: "Roles & Permissions",
+        icon: Lock,
+        href: "/user-management/roles",
+      },
       { name: "Team Members", icon: UserPlus, href: "/user-management/team" },
     ],
   },
@@ -209,7 +256,11 @@ export const navigation = [
     children: [
       { name: "Analytics", icon: BarChart3, href: "/reports/analytics" },
       { name: "Sales Reports", icon: TrendingUp, href: "/reports/sales" },
-      { name: "Financial Reports", icon: DollarSign, href: "/reports/financial" },
+      {
+        name: "Financial Reports",
+        icon: DollarSign,
+        href: "/reports/financial",
+      },
       { name: "Inventory Reports", icon: Package, href: "/reports/inventory" },
     ],
   },
@@ -262,18 +313,12 @@ export const moduleMenus = {
     { id: "Quotations", name: "Quotations", type: "menu" },
     { id: "Orders", name: "Orders", type: "menu" },
     { id: "Invoices", name: "Invoices", type: "menu" },
-   
+
     { id: "Payments", name: "Payments", type: "menu" },
     { type: "divider" },
     { id: "Returns", name: "Returns", type: "menu" },
     { id: "Credit Notes", name: "Credit Notes", type: "menu" },
-   
-   
-   
-    
-    
-   
-   
+
     { type: "divider" },
     { id: "Reports", name: "Reports", type: "menu" },
     { id: "Configuration", name: "Configuration", type: "menu" },
@@ -288,69 +333,112 @@ export const moduleMenus = {
         { id: "Invoices", name: "Invoices", type: "submenu" },
         { id: "Customer Payments", name: "Customer Payments", type: "submenu" },
         { id: "Customer List", name: "Customer List", type: "submenu" },
-        { id: "Recurring Invoices", name: "Recurring Invoices", type: "submenu", locked: true },
-        { id: "Customer Deposits", name: "Customer Deposits", type: "submenu", locked: true },
-        { id: "Credit Notes & Refunds", name: "Credit Notes & Refunds", type: "submenu", locked: true },
+        {
+          id: "Recurring Invoices",
+          name: "Recurring Invoices",
+          type: "submenu",
+          locked: true,
+        },
+        {
+          id: "Customer Deposits",
+          name: "Customer Deposits",
+          type: "submenu",
+          locked: true,
+        },
+        {
+          id: "Credit Notes & Refunds",
+          name: "Credit Notes & Refunds",
+          type: "submenu",
+          locked: true,
+        },
       ],
     },
     { id: "Purchases", name: "Purchases", type: "parent", children: [] },
     { id: "Expenses", name: "Expenses", type: "parent", children: [] },
-    { id: "Core Accounting", name: "Core Accounting", type: "parent", children: [] },
-    { id: "Banking & Cash", name: "Banking & Cash", type: "parent", children: [] },
+    {
+      id: "Core Accounting",
+      name: "Core Accounting",
+      type: "parent",
+      children: [],
+    },
+    {
+      id: "Banking & Cash",
+      name: "Banking & Cash",
+      type: "parent",
+      children: [],
+    },
     { id: "Reports", name: "Reports", type: "parent", children: [] },
     { id: "Settings", name: "Settings - ACC", type: "parent", children: [] },
     { id: "Taxes", name: "Taxes", type: "menu", locked: true },
-    { id: "Assets Management", name: "Assets Management", type: "menu", locked: true },
-    { id: "Payroll & People", name: "Payroll & People", type: "menu", locked: true },
-    { id: "Projects & Jobs", name: "Projects & Jobs", type: "menu", locked: true },
-    { id: "Budgeting & Forecasting", name: "Budgeting & Forecasting", type: "menu", locked: true },
+    {
+      id: "Assets Management",
+      name: "Assets Management",
+      type: "menu",
+      locked: true,
+    },
+    {
+      id: "Payroll & People",
+      name: "Payroll & People",
+      type: "menu",
+      locked: true,
+    },
+    {
+      id: "Projects & Jobs",
+      name: "Projects & Jobs",
+      type: "menu",
+      locked: true,
+    },
+    {
+      id: "Budgeting & Forecasting",
+      name: "Budgeting & Forecasting",
+      type: "menu",
+      locked: true,
+    },
     { id: "Integrations", name: "Integrations", type: "menu", locked: true },
   ],
 };
 
-
 export const getMenuHref = (module, menuId) => {
   const hrefMap = {
     Home: {
-      "Dashboard": "/",
-      "Updates": "/updates",
+      Dashboard: "/",
+      Updates: "/updates",
       "Get Basket Support": "/support",
     },
     Sales: {
-      "Overview": "/sales/overview",
-      "Quotations": "/sales/quotations",
+      Overview: "/sales/overview",
+      Quotations: "/sales/quotations",
       "Sales Order": "/sales/orders",
-      "Invoices": "/sales/invoices",
-      "POS": "/sales/pos",
-      "Shipping": "/sales/shipping",
-      "Payments": "/sales/payments",
+      Invoices: "/sales/invoices",
+      Orders: "/sales/orders",
+
+      Payments: "/sales/payments",
       "Sales Return": "/sales/returns",
       "Credit Notes": "/sales/credit-notes",
-      "Subscriptions": "/sales/subscriptions",
-      "Rentals": "/sales/rentals",
-      "Products & Services": "/sales/products",
-      "Customers": "/sales/customers",
-      "Sales Team": "/sales/team",
-      "Reports": "/sales/reports",
-      "Configuration": "/sales/configuration",
+
+      Customers: "/sales/customers",
+
+      Reports: "/sales/reports",
+      Returns: "/sales/returns",
+      Configuration: "/sales/configuration",
     },
     Finance: {
-      "Overview": "/finance/overview",
-      "Sales": "/finance/sales",
-      "Purchases": "/finance/purchases",
-      "Expenses": "/finance/expenses",
+      Overview: "/finance/overview",
+      Sales: "/finance/sales",
+      Purchases: "/finance/purchases",
+      Expenses: "/finance/expenses",
       "Core Accounting": "/finance/accounting",
       "Banking & Cash": "/finance/banking",
-      "Reports": "/finance/reports",
-      "Settings": "/finance/settings",
-      "Taxes": "/finance/taxes",
+      Reports: "/finance/reports",
+      Settings: "/finance/settings",
+      Taxes: "/finance/taxes",
       "Assets Management": "/finance/assets",
       "Payroll & People": "/finance/payroll",
       "Projects & Jobs": "/finance/projects",
       "Budgeting & Forecasting": "/finance/budgeting",
-      "Integrations": "/finance/integrations",
-      
-      "Invoices": "/finance/sales/invoices",
+      Integrations: "/finance/integrations",
+
+      Invoices: "/finance/sales/invoices",
       "Customer Payments": "/finance/sales/payments",
       "Customer List": "/finance/sales/customers",
       "Recurring Invoices": "/finance/sales/recurring",
@@ -358,35 +446,35 @@ export const getMenuHref = (module, menuId) => {
       "Credit Notes & Refunds": "/finance/sales/credit-notes",
     },
     Inventory: {
-      "Overview": "/inventory/overview",
-      "Products": "/inventory/products",
+      Overview: "/inventory/overview",
+      Products: "/inventory/products",
       "Stock Levels": "/inventory/stock",
-      "Categories": "/inventory/categories",
+      Categories: "/inventory/categories",
     },
     Purchase: {
-      "Overview": "/purchase/overview",
+      Overview: "/purchase/overview",
       "Purchase Orders": "/purchase/orders",
-      "Suppliers": "/purchase/suppliers",
-      "Receipts": "/purchase/receipts",
-      "Bills": "/purchase/bills",
-      "Payments": "/purchase/payments",
-      "Reports": "/purchase/reports",
+      Suppliers: "/purchase/suppliers",
+      Receipts: "/purchase/receipts",
+      Bills: "/purchase/bills",
+      Payments: "/purchase/payments",
+      Reports: "/purchase/reports",
     },
     "User Management": {
-      "Users": "/user-management/users",
+      Users: "/user-management/users",
       "Roles & Permissions": "/user-management/roles",
       "Team Members": "/user-management/team",
     },
     CRM: {
-      "Overview": "/crm/overview",
-      "Leads": "/crm/leads",
-      "Contacts": "/crm/contacts",
-      "Opportunities": "/crm/opportunities",
-      "Activities": "/crm/activities",
-      "Reports": "/crm/reports",
+      Overview: "/crm/overview",
+      Leads: "/crm/leads",
+      Contacts: "/crm/contacts",
+      Opportunities: "/crm/opportunities",
+      Activities: "/crm/activities",
+      Reports: "/crm/reports",
     },
     Reports: {
-      "Analytics": "/reports/analytics",
+      Analytics: "/reports/analytics",
       "Sales Reports": "/reports/sales",
       "Financial Reports": "/reports/financial",
       "Inventory Reports": "/reports/inventory",
@@ -395,7 +483,6 @@ export const getMenuHref = (module, menuId) => {
 
   return hrefMap[module]?.[menuId] || "#";
 };
-
 
 export const dropdownItems = [
   { icon: Users, label: "My Profile", href: "/settings/profile" },
