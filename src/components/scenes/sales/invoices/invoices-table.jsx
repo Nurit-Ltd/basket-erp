@@ -44,8 +44,9 @@ import {
 import { useEffect, useMemo, useState } from "react";
 
 import AddFiltersPage from "@/components/scenes/sales/invoices/add-filter-modal";
+import ModalBase from "@/components/shared/modalBase";
 import Link from "next/link";
-import InvoiceSheet from "./invoice-table-sheet";
+import InvoiceDetailsModal from "./invoiceDetailsModal";
 
 const InvoicesTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
@@ -54,7 +55,7 @@ const InvoicesTable = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [showSearch, setShowSearch] = useState(false);
   const [selectedInvoice, setSelectedInvoice] = useState(null);
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isInvoiceDetailsOpen, setIsInvoiceDetailsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const tabs = [
@@ -74,7 +75,7 @@ const InvoicesTable = () => {
 
   const handleRowClick = (invoice) => {
     setSelectedInvoice(invoice);
-    setIsSheetOpen(true);
+    setIsInvoiceDetailsOpen(true);
   };
 
   const filteredInvoices = useMemo(() => {
@@ -301,7 +302,7 @@ const InvoicesTable = () => {
                           </div>
                         </div>
                         <div className="bg-neutral-250 h-6 w-px"></div>
-                        <div className="flex items-center gap-2 border-t border-neutral-100 py-3">
+                        <div className="flex items-center gap-2 border-t border-neutral-100">
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <Button
@@ -319,7 +320,7 @@ const InvoicesTable = () => {
                             <DropdownMenuContent
                               align="start"
                               side="bottom"
-                              className="min-w-124.5 border-none bg-transparent px-0 py-0 shadow-none"
+                              className="min-w-124.5 border-none bg-white px-0 py-0 shadow-none"
                             >
                               <AddFiltersPage />
                             </DropdownMenuContent>
@@ -792,13 +793,20 @@ const InvoicesTable = () => {
         </div>
       </div>
 
-      {isSheetOpen && (
-        <InvoiceSheet
+      <ModalBase
+        isModalOpen={isInvoiceDetailsOpen}
+        setIsModalOpen={setIsInvoiceDetailsOpen}
+        alignX="right"
+        alignY="top"
+        from="right"
+        maxWidth="max-w-210"
+      >
+        <InvoiceDetailsModal
           invoice={selectedInvoice}
-          isOpen={isSheetOpen}
-          onClose={() => setIsSheetOpen(false)}
+          isOpen={isInvoiceDetailsOpen}
+          onClose={() => setIsInvoiceDetailsOpen(false)}
         />
-      )}
+      </ModalBase>
     </div>
   );
 };
