@@ -540,7 +540,7 @@ export default function NewInvoiceForm() {
                   <Button
                     id="invoice-date"
                     variant="outline"
-                    className="border-neutral-450 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm text-sm"
+                    className="border-neutral-450 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm bg-white text-sm"
                   >
                     {date ? format(date, "dd MMM yyyy") : "Select date"}
                     <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
@@ -573,7 +573,7 @@ export default function NewInvoiceForm() {
                   <Button
                     id="due-date"
                     variant="outline"
-                    className="border-neutral-450 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm"
+                    className="border-neutral-450 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm bg-white"
                   >
                     {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
                     <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
