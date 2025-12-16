@@ -44,7 +44,7 @@ import Link from "next/link";
 import { Input } from "@/components/ui/input";
 
 import OrdersTableCard from "./orders-table-card";
-import OrdersFilter from "./order-filter";
+import OrdersFilter from "./orders-filter";
 
 const OrdersTable = () => {
   const [selected, setSelected] = useState([]);
@@ -257,7 +257,7 @@ const OrdersTable = () => {
                     )}
                   </div>
                   <div className="flex items-center gap-0">
-                    <Link href="/sales/orders/new-order">
+                    <Link href="/sales/orders/new-orders">
                       <Button className="flex h-8 items-center gap-2 bg-purple-800 px-4 text-sm font-semibold text-white hover:bg-purple-800/90">
                         <CreateNewPlusIcon className="text-white" />
                         <span className="relative">
