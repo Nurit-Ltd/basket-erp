@@ -30,8 +30,6 @@ import {
   FilterIcon,
   LeftIcon,
   MailIcon,
-  MarkAcceptedIcon,
-  MarkDeclinedIcon,
   PrintIcon,
   RightIcon,
   SearchIcon,
@@ -189,7 +187,7 @@ const PaymentsTable = () => {
                         <DropdownMenuTrigger asChild>
                           <Button
                             variant="outline"
-                            className="bg-neutral-150 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 text-sm font-semibold shadow-none"
+                            className="bg-neutral-150 text-neutral-1100 hover:bg-neutral-250 h-8 w-24 rounded-sm border-none px-3 text-sm font-semibold shadow-none"
                           >
                             <FilterIcon className="h-4 w-4" />
                             <span className="relative">
@@ -283,7 +281,7 @@ const PaymentsTable = () => {
               )}
             </div>
 
-            <Table className="font-archivo -mt-2 overflow-hidden">
+            <Table className="font-archivo overflow-hidden">
               <TableHeader className="flex flex-col">
                 <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
                   {/* Select all */}
