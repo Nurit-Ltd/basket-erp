@@ -5,19 +5,13 @@ export const ordersData = [
     phone: "01711223344",
     platform: "System",
     date: "15 Sep 2025",
-    validUntil: "Draft",
+
     amount: 12000,
     paid: "$0",
     due: "$0",
     shipping: "Pathao",
     paymentMethod: "COD",
-    status: [
-      {
-        label: "Draft",
-        badgeClass: "bg-gray-100 text-gray-800",
-        dotClass: "bg-gray-800",
-      },
-    ],
+    statuses: ["Draft"],
   },
   {
     id: "ORD-00009",
@@ -25,19 +19,13 @@ export const ordersData = [
     phone: "01856687788",
     platform: "Facebook",
     date: "15 Sep 2025",
-    validUntil: "Pending",
+
     amount: 1500,
     paid: "$0",
     due: "$0",
     shipping: "Own Delivery",
     paymentMethod: "COD",
-    status: [
-      {
-        label: "Pending",
-        badgeClass: "bg-yellow-100 text-yellow-800",
-        dotClass: "bg-yellow-800",
-      },
-    ],
+    statuses: ["Pending"],
   },
   {
     id: "ORD-00008",
@@ -45,24 +33,13 @@ export const ordersData = [
     phone: "01798877768",
     platform: "WooCommerce",
     date: "15 Sep 2025",
-    validUntil: "Confirmed / Partially Paid",
+
     amount: 500,
     paid: "$100",
     due: "$400",
     shipping: "Pathao",
     paymentMethod: "COD",
-    status: [
-      {
-        label: "Confirmed",
-        badgeClass: "bg-teal-100 text-teal-800",
-        dotClass: "bg-teal-600",
-      },
-      {
-        label: "Partially Paid",
-        badgeClass: "bg-yellow-100 text-yellow-800",
-        dotClass: "bg-yellow-800",
-      },
-    ],
+    statuses: ["Confirmed", "Partially Paid"],
   },
   {
     id: "ORD-00007",
@@ -70,24 +47,13 @@ export const ordersData = [
     phone: "01822889944",
     platform: "Facebook",
     date: "15 Sep 2025",
-    validUntil: "Shipping / Partially Paid",
+
     amount: 1200,
     paid: "$100",
     due: "$1100",
     shipping: "Redx",
     paymentMethod: "COD",
-    status: [
-      {
-        label: "Shipping",
-        badgeClass: "bg-blue-100 text-blue-800",
-        dotClass: "bg-blue-800",
-      },
-      {
-        label: "Partially Paid",
-        badgeClass: "bg-yellow-100 text-yellow-800",
-        dotClass: "bg-yellow-800",
-      },
-    ],
+    statuses: ["Shipping", "Partially Paid"],
   },
   {
     id: "ORD-00006",
@@ -95,24 +61,13 @@ export const ordersData = [
     phone: "01856687788",
     platform: "System",
     date: "15 Sep 2025",
-    validUntil: "Delivered / Partially Paid",
+
     amount: 5500,
     paid: "$100",
     due: "$5400",
     shipping: "Redx",
     paymentMethod: "COD",
-    status: [
-      {
-        label: "Delivered",
-        badgeClass: "bg-green-100 text-green-800",
-        dotClass: "bg-green-600",
-      },
-      {
-        label: "Partially Paid",
-        badgeClass: "bg-yellow-100 text-yellow-800",
-        dotClass: "bg-yellow-800",
-      },
-    ],
+    statuses: ["Delivered", "Partially Paid"],
   },
   {
     id: "ORD-00005",
@@ -120,19 +75,13 @@ export const ordersData = [
     phone: "01855667788",
     platform: "Facebook",
     date: "15 Sep 2025",
-    validUntil: "Cancelled",
+
     amount: 3000,
     paid: "$0",
     due: "$0",
     shipping: "Pathao",
     paymentMethod: "COD",
-    status: [
-      {
-        label: "Cancelled",
-        badgeClass: "bg-orenge-100 text-orenge-800",
-        dotClass: "bg-orenge-600",
-      },
-    ],
+    statuses: ["Cancelled"],
   },
   {
     id: "ORD-00004",
@@ -140,24 +89,13 @@ export const ordersData = [
     phone: "01799887766",
     platform: "WooCommerce",
     date: "15 Sep 2025",
-    validUntil: "Returned / Partially Paid",
+
     amount: 2000,
     paid: "$100",
     due: "$0",
     shipping: "Redx",
     paymentMethod: "COD",
-    status: [
-      {
-        label: "Returned",
-        badgeClass: "bg-red-100 text-red-800",
-        dotClass: "bg-red-600",
-      },
-      {
-        label: "Partially Paid",
-        badgeClass: "bg-yellow-100 text-yellow-800",
-        dotClass: "bg-yellow-800",
-      },
-    ],
+    statuses: ["Returned ", "Partially Paid"],
   },
   {
     id: "ORD-00003",
@@ -165,24 +103,13 @@ export const ordersData = [
     phone: "01622889944",
     platform: "Shopify",
     date: "15 Sep 2025",
-    validUntil: "Delivered /  Paid",
+
     amount: 2000,
     paid: "$100",
     due: "$0",
     shipping: "Redx",
     paymentMethod: "COD",
-    status: [
-      {
-        label: "Delivered",
-        badgeClass: "bg-green-100 text-green-800",
-        dotClass: "bg-green-600",
-      },
-      {
-        label: " Paid",
-        badgeClass: "bg-green-100 text-green-800",
-        dotClass: "bg-green-800",
-      },
-    ],
+    statuses: ["Delivered", "Paid"],
   },
   {
     id: "ORD-00002",
@@ -190,24 +117,13 @@ export const ordersData = [
     phone: "01855667788",
     platform: "WooCommerce",
     date: "15 Sep 2025",
-    validUntil: "Delivered /  Paid",
+
     amount: 2800,
     paid: "$2800",
     due: "$0",
     shipping: "Redx",
     paymentMethod: "COD",
-    status: [
-      {
-        label: "Delivered",
-        badgeClass: "bg-green-100 text-green-800",
-        dotClass: "bg-green-600",
-      },
-      {
-        label: " Paid",
-        badgeClass: "bg-green-100 text-green-800",
-        dotClass: "bg-green-800",
-      },
-    ],
+    statuses: ["Delivered", "Paid"],
   },
   {
     id: "ORD-00001",
@@ -215,23 +131,12 @@ export const ordersData = [
     phone: "01799887766",
     platform: "WooCommerce",
     date: "15 Sep 2025",
-    validUntil: "Returned /  Refunded",
+
     amount: 750,
     paid: "$0",
     due: "$0",
     shipping: "Own Delivery",
     paymentMethod: "COD",
-    status: [
-      {
-        label: "Returned",
-        badgeClass: "bg-red-100 text-red-800",
-        dotClass: "bg-red-600",
-      },
-      {
-        label: " Refunded",
-        badgeClass: "bg-neutral-100/3 text-neutral-700",
-        dotClass: "bg-neutral-500",
-      },
-    ],
+    statuses: ["Returned", "Refunded"],
   },
 ];
