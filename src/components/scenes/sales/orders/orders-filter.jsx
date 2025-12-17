@@ -83,7 +83,7 @@ const OrderFilter = () => {
   if (!showFilter) return null;
 
   return (
-    <div className="scrollbar-hide border-neutral-250 font-archivo mx-auto w-full max-w-156 overflow-y-auto rounded-lg border-4">
+    <div className="scrollbar-hide border-neutral-1100/6 font-archivo mx-auto w-full max-w-156 overflow-y-auto rounded-lg border-4">
       <div className="flex h-8 items-center justify-between rounded-lg bg-neutral-100 px-4 py-6">
         <div className="flex flex-row items-center justify-between">
           <h2 className="text-neutral-1100 text-sm font-bold">Filter</h2>
@@ -121,7 +121,7 @@ const OrderFilter = () => {
                   id={key}
                   checked={filters.status[key]}
                   onCheckedChange={() => handleStatusChange(key)}
-                  className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                  className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                 />
                 <Label
                   htmlFor={key}
@@ -134,7 +134,7 @@ const OrderFilter = () => {
             ))}
           </div>
         </div>
-        <div className="bg-neutral-250 h-px w-full px-4"></div>
+        <div className="bg-neutral-1100/6 h-px w-full px-4"></div>
         <div className="space-y-2">
           <h3 className="text-neutral-1100 text-sm font-medium">Channel</h3>
           <div className="grid grid-cols-4 gap-3">
@@ -149,7 +149,7 @@ const OrderFilter = () => {
                   id={key}
                   checked={filters.status[key]}
                   onCheckedChange={() => handleStatusChange(key)}
-                  className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                  className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                 />
                 <Label
                   htmlFor={key}
@@ -161,7 +161,7 @@ const OrderFilter = () => {
             ))}
           </div>
         </div>
-        <div className="bg-neutral-250 h-px w-full px-4"></div>
+        <div className="bg-neutral-1100/6 h-px w-full px-4"></div>
         <div className="mb-6 space-y-1">
           <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
             Order Date
@@ -180,14 +180,14 @@ const OrderFilter = () => {
                         )}`
                       : ""
                   }
-                  className="border-neutral-450 h-8 cursor-pointer rounded-sm border pr-12 text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                  className="border-neutral-1100/31 h-8 cursor-pointer rounded-sm border pr-12 text-sm placeholder:text-neutral-500 focus-visible:ring-0"
                 />
                 <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                   <CalendarIcon className="h-4 w-4 text-gray-500" />
                 </div>
               </div>
             </PopoverTrigger>
-            <PopoverContent className="border-neutral-250 w-auto bg-white p-0">
+            <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">
               <Calendar
                 mode="range"
                 selected={filters.invoiceDate}
@@ -199,16 +199,16 @@ const OrderFilter = () => {
             </PopoverContent>
           </Popover>
         </div>
-        <div className="bg-neutral-250 my-4 h-px w-full px-4"></div>
+        <div className="bg-neutral-1100/6 my-4 h-px w-full px-4"></div>
         <div className="mb-5 space-y-1">
           <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
             Courier
           </h3>
           <Select>
-            <SelectTrigger className="border-neutral-450 h-8 w-full text-sm">
+            <SelectTrigger className="border-neutral-1100/31 h-8 w-full text-sm">
               <SelectValue placeholder="Select a Courier" />
             </SelectTrigger>
-            <SelectContent className="border-neutral-250 text-neutral-1100 bg-white">
+            <SelectContent className="border-neutral-1100/6 text-neutral-1100 bg-white">
               <SelectItem value="john">item 1</SelectItem>
               <SelectItem value="jane">item 2</SelectItem>
               <SelectItem value="bob">item 3</SelectItem>
@@ -221,7 +221,7 @@ const OrderFilter = () => {
             id="cod"
             checked={cod}
             onCheckedChange={setCod}
-            className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+            className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
           />
           <Label
             htmlFor="cod"
@@ -230,7 +230,7 @@ const OrderFilter = () => {
             Cash on Delivery
           </Label>
         </div>
-        <div className="bg-neutral-250 -mt-4 mb-4 h-px w-full px-4"></div>
+        <div className="bg-neutral-1100/6 -mt-4 mb-4 h-px w-full px-4"></div>
         <div className="mb-5 space-y-1">
           <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
             Sales Person
@@ -241,10 +241,10 @@ const OrderFilter = () => {
               setFilters((prev) => ({ ...prev, salesPerson: value }))
             }
           >
-            <SelectTrigger className="border-neutral-450 h-8 w-full text-sm">
+            <SelectTrigger className="border-neutral-1100/31 h-8 w-full text-sm">
               <SelectValue placeholder="Select a salesperson" />
             </SelectTrigger>
-            <SelectContent className="border-neutral-250 bg-white">
+            <SelectContent className="border-neutral-1100/6 bg-white">
               <SelectItem value="john">John Doe</SelectItem>
               <SelectItem value="jane">Jane Smith</SelectItem>
               <SelectItem value="bob">Bob Johnson</SelectItem>
@@ -252,17 +252,17 @@ const OrderFilter = () => {
           </Select>
         </div>
 
-        <div className="bg-neutral-250 my-4 h-px w-full px-4"></div>
+        <div className="bg-neutral-1100/6 my-4 h-px w-full px-4"></div>
 
         <div className="space-y-1">
           <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
             Items Including
           </h3>
           <Select>
-            <SelectTrigger className="border-neutral-450 h-8 w-full text-sm">
+            <SelectTrigger className="border-neutral-1100/31 h-8 w-full text-sm">
               <SelectValue placeholder="Select a salesperson" />
             </SelectTrigger>
-            <SelectContent className="border-neutral-250 bg-white">
+            <SelectContent className="border-neutral-1100/6 bg-white">
               <SelectItem value="john">John Doe</SelectItem>
               <SelectItem value="jane">Jane Smith</SelectItem>
               <SelectItem value="bob">Bob Johnson</SelectItem>
@@ -272,11 +272,11 @@ const OrderFilter = () => {
       </div>
 
       <div className="w-full bg-white">
-        <div className="border-neutral-250 mx-4 flex justify-end gap-2 border-t bg-white py-3">
+        <div className="border-neutral-1100/6 mx-4 flex justify-end gap-2 border-t bg-white py-3">
           <Button
             variant="ghost"
             onClick={handleCancel}
-            className="text-neutral-1100 hover:bg-neutral-250 w-24 bg-neutral-100 px-3 py-2 text-sm font-semibold"
+            className="text-neutral-1100 hover:bg-neutral-1100/6 w-24 bg-neutral-100 px-3 py-2 text-sm font-semibold"
           >
             <span className="relative">
               Cancel

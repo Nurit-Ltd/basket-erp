@@ -44,9 +44,7 @@ import {
   UserIcon,
 } from "@/components/shared/svgs";
 import { formatFileSize, getFileType } from "@/lib/utils";
-import { Document, Page, pdfjs } from "react-pdf";
-
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+import Image from "next/image";
 
 const statusBadge = (status) => {
   if (status === "Due") return "bg-blue-100 text-blue-800";
@@ -54,7 +52,7 @@ const statusBadge = (status) => {
   if (status === "Draft") return "bg-neutral-1100/6 text-neutral-700";
   if (status === "Partially Paid") return "bg-orange-100 text-orange-800";
   if (status === "Overdue") return "bg-yellow-100 text-yellow-800";
-  return "bg-neutral-150 text-neutral-700";
+  return "bg-neutral-1100/3 text-neutral-700";
 };
 
 const InvoiceDetailsModal = ({ invoice, onClose }) => {
@@ -63,7 +61,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
   return (
     <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-none bg-white p-0 shadow-none">
       <div className="flex-1 overflow-y-auto rounded-tl-xl">
-        <div className="space-y-6">
+        <div>
           {/* Header Section */}
           <div className="bg-neutral-100 px-6 py-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
@@ -83,7 +81,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                       {s}
                     </Badge>
                   ))}
-                  <div className="bg-neutral-150 flex items-center rounded-sm px-2 py-1 text-xs text-neutral-700">
+                  <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs text-neutral-700">
                     <span>{invoice.customer} -</span>
                     <span className="ml-1">
                       {invoice.id.length > 10
@@ -91,7 +89,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                         : invoice.id}
                     </span>
                   </div>
-                  <span className="bg-neutral-150 rounded-sm px-2 py-1 text-xs text-neutral-700">
+                  <span className="bg-neutral-1100/3 rounded-sm px-2 py-1 text-xs text-neutral-700">
                     {invoice.date}
                   </span>
                 </div>
@@ -99,20 +97,20 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
               <div className="flex items-center gap-1">
                 <Button
                   variant="outline"
-                  className="bg-neutral-150 text-neutral-1100 h-8 gap-2 border-none font-semibold focus-visible:ring-0"
+                  className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold focus-visible:ring-0"
                 >
                   <span className="relative">
                     Change Status
                     <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
                   </span>
                 </Button>
-                <Button className="bg-neutral-150 h-8 w-8 rounded-sm">
+                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm">
                   <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="bg-neutral-150 h-8 w-8"
+                  className="bg-neutral-1100/3 h-8 w-8"
                 >
                   <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
@@ -121,21 +119,21 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
           </div>
 
           {/* Info Cards */}
-          <div className="-mt-4 flex items-center gap-1 px-2">
-            <Card className="justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
+          <div className="mt-2 flex items-center gap-1 px-2">
+            <Card className="shrink-0 justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
               <p className="text-xs text-neutral-700">Issue Date</p>
               <p className="text-neutral-1100 mt-2 text-2xl font-light">
                 {invoice.date}
               </p>
             </Card>
-            <Card className="justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
+            <Card className="shrink-0 justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
               <p className="text-xs text-neutral-700">Due Date</p>
               <p className="text-neutral-1100 mt-2 text-2xl font-light">
                 {/* Due date logic could go here, for now keeping placeholder or using invoice date */}
                 {invoice.date}
               </p>
             </Card>
-            <Card className="w-106 justify-center gap-0 rounded-lg border-none bg-purple-100 px-6 py-4 text-purple-700 shadow-none">
+            <Card className="w-full justify-center gap-0 rounded-lg border-none bg-purple-100 px-6 py-4 text-purple-700 shadow-none">
               <p className="text-xs">Due Amount</p>
               <p className="mt-2 text-2xl font-light">
                 ${Number(invoice.due ?? 0).toLocaleString()}
@@ -144,7 +142,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
           </div>
 
           {/* Tabs */}
-          <Tabs defaultValue="item-details" className="">
+          <Tabs defaultValue="item-details" className="mt-6">
             {/* Tab Buttons */}
             <div className="border-neutral-1100/6 border-b px-2">
               <TabsList className="flex items-center justify-center rounded-none bg-transparent p-0">
@@ -239,7 +237,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
               <div className="px-6 py-4 pb-7">
                 <div className="flex justify-end px-5">
                   <div className="w-full max-w-md space-y-3">
-                    <div className="border-neutral-250 flex justify-between border-b pb-2 text-sm">
+                    <div className="border-neutral-1100/6 flex justify-between border-b pb-2 text-sm">
                       <span className="text-neutral-1100 text-sm font-bold">
                         Sub Total
                       </span>
@@ -269,7 +267,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                       <span>Paid</span>
                       <span>{invoice.paid}</span>
                     </div>
-                    <div className="border-neutral-250 flex justify-between border-t pt-3 text-base font-semibold">
+                    <div className="border-neutral-1100/6 flex justify-between border-t pt-3 text-base font-semibold">
                       <span className="font-bold text-blue-700">
                         Total (BDT)
                       </span>
@@ -325,7 +323,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                   <hr className="border-neutral-1100/6" />
 
                   {/* CUSTOMER PROFILE */}
-                  <div className="items-start gap-6 space-y-6 *:grid-cols-[128px_1fr]">
+                  <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
                     {/* Name */}
                     <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
@@ -354,7 +352,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                         <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Customer Type</span>
                       </div>
-                      <Badge className="text-neutral-1100 bg-neutral-150 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                      <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
                         {invoice.customerDetails?.type || "N/A"}
                       </Badge>
                     </div>
@@ -375,7 +373,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                                 ? "bg-yellow-100 text-yellow-800"
                                 : invoice.customerDetails?.status === "Blocked"
                                   ? "bg-red-100 text-red-800"
-                                  : "bg-neutral-150 text-neutral-900"
+                                  : "bg-neutral-1100/3 text-neutral-900"
                         }`}
                       >
                         <span
@@ -563,23 +561,34 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                   <p className="text-neutral-1100 text-sm font-medium tracking-[0.02em]">
                     Attachments
                   </p>
-                  <div className="mt-2 grid grid-cols-3 gap-4">
+                  <div className="mt-2 grid grid-cols-3 gap-1">
                     {(invoice.attachments || []).map((attachment) => {
                       const fileType = getFileType(attachment.name);
                       return (
-                        <Link
+                        <a
                           href={attachment.url}
                           target="_blank"
+                          rel="noopener noreferrer"
                           key={attachment.id}
-                          className="border-neutral-1100/6 hover:bg-neutral-1100/3 flex cursor-pointer items-center gap-3 overflow-hidden rounded-sm border bg-transparent px-2 py-1 text-sm font-medium duration-300 hover:border-purple-600"
+                          className="border-neutral-1100/6 hover:bg-neutral-1100/3 flex cursor-pointer items-center gap-3 overflow-hidden rounded-sm border bg-transparent text-sm font-medium duration-300 hover:border-purple-600"
                         >
-                          <div className="h-10 w-10 flex-shrink-0 overflow-hidden rounded-sm">
+                          <div className="h-16 w-16 shrink-0 overflow-hidden">
                             {fileType === "image" ? (
-                              <img
+                              <Image
                                 src={attachment.url}
                                 alt={attachment.name}
+                                width={64}
+                                height={64}
+                                unoptimized
                                 className="h-full w-full object-cover"
                               />
+                            ) : fileType === "pdf" ? (
+                              <div className="flex h-full w-full flex-col items-center justify-center bg-purple-100">
+                                <FileIcon className="h-5 w-5 text-purple-600" />
+                                <span className="mt-1 text-[10px] font-bold text-purple-600">
+                                  PDF
+                                </span>
+                              </div>
                             ) : (
                               <div className="flex h-full w-full items-center justify-center bg-neutral-200">
                                 <FileIcon className="h-6 w-6 text-neutral-500" />
@@ -598,7 +607,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                               {formatFileSize(attachment.size)}
                             </span>
                           </div>
-                        </Link>
+                        </a>
                       );
                     })}
                   </div>
@@ -610,11 +619,11 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
           {/* Footer Buttons */}
         </div>
       </div>
-      <div className="border-neutral-250 -mt-4 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
+      <div className="border-neutral-1100/6 -mt-4 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
         <Button
           onClick={onClose}
           variant="ghost"
-          className="bg-neutral-150 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+          className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
         >
           <span className="relative">
             Cancel

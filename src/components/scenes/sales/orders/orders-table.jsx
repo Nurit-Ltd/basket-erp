@@ -61,7 +61,7 @@ const OrdersTable = () => {
   ];
 
   const statusBadge = (status) => {
-    if (status === "Draft") return "bg-neutral-150 text-neutral-700";
+    if (status === "Draft") return "bg-neutral-1100/3 text-neutral-700";
     if (status === "Pending") return "bg-yellow-300 text-neutral-1100";
     if (status === "Confirmed") return "bg-teal-100 text-teal-800";
     if (status === "Partially Paid") return "bg-yellow-100 text-yellow-800";
@@ -70,7 +70,7 @@ const OrdersTable = () => {
     if (status === "Cancelled") return "bg-orange-100 text-orange-800";
     if (status === "Returned") return "bg-red-100 text-red-800";
     if (status === "Paid") return "bg-green-100 text-green-800";
-    return "bg-neutral-150 text-neutral-700";
+    return "bg-neutral-1100/3 text-neutral-700";
   };
 
   const statusDot = (status) => {
@@ -193,7 +193,7 @@ const OrdersTable = () => {
           ))}
         </div>
       </div>
-      <div className="border-neutral-250 border-t py-4">
+      <div className="border-neutral-1100/6 border-t py-4">
         <OrdersTableCard />
         <div className="px-4">
           <div className="hidden overflow-hidden md:block">
@@ -201,7 +201,7 @@ const OrdersTable = () => {
               {selected.length === 0 ? (
                 <div className="flex w-full items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <div className="border-neutral-250 hidden h-8 w-full items-center gap-2 rounded border bg-white px-2 md:w-50 2xl:flex">
+                    <div className="border-neutral-1100/6 hidden h-8 w-full items-center gap-2 rounded border bg-white px-2 md:w-50 2xl:flex">
                       <Input
                         type="text"
                         placeholder="Search"
@@ -211,13 +211,13 @@ const OrdersTable = () => {
                         <SearchIcon className="text-neutral-1100 h-4 w-4" />
                       </div>
                     </div>
-                    <div className="bg-neutral-250 h-6 w-px"></div>
+                    <div className="bg-neutral-1100/6 h-6 w-px"></div>
                     <div className="flex items-center gap-2 border-t border-neutral-100 py-3">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button
                             variant="outline"
-                            className="bg-neutral-150 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 text-sm font-semibold shadow-none"
+                            className="bg-neutral-1100/3 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 text-sm font-semibold shadow-none"
                           >
                             <FilterIcon className="h-4 w-4" />
                             <span className="relative">
@@ -319,7 +319,7 @@ const OrdersTable = () => {
                     <Checkbox
                       checked={selected.length === ordersData.length}
                       onCheckedChange={toggleAll}
-                      className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                      className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                     />
                   </TableHead>
 
@@ -363,10 +363,10 @@ const OrdersTable = () => {
                         >
                           {col.label === "Customer" ? (
                             <>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 A – Z
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 Z – A
                               </DropdownMenuItem>
                             </>
@@ -374,19 +374,19 @@ const OrdersTable = () => {
                             col.label === "Paid" ||
                             col.label === "Due" ? (
                             <>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 High to Low
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 Low to High
                               </DropdownMenuItem>
                             </>
                           ) : col.label === "Status" ? (
                             <>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 Priority Based
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-neutral-250 border-neutral-250 border-b pb-2">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6 border-neutral-1100/6 border-b pb-2">
                                 Alphabetical
                               </DropdownMenuItem>
                               <DropdownMenuItem className="text-red-700 hover:bg-red-100">
@@ -395,10 +395,10 @@ const OrdersTable = () => {
                             </>
                           ) : (
                             <>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 Newest First
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 Oldest First
                               </DropdownMenuItem>
                             </>
@@ -421,7 +421,7 @@ const OrdersTable = () => {
                         "group cursor-pointer rounded-md border-none transition-all duration-300",
                         isChecked
                           ? "bg-purple-100"
-                          : "hover:bg-neutral-250 bg-transparent",
+                          : "hover:bg-neutral-1100/6 bg-transparent",
                       )}
                     >
                       {/* Checkbox */}
@@ -432,7 +432,7 @@ const OrdersTable = () => {
                             toggleOne(order.id, checked)
                           }
                           onClick={(e) => e.stopPropagation()}
-                          className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                          className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                         />
                       </TableCell>
 
@@ -510,7 +510,7 @@ const OrdersTable = () => {
                       <TableCell className="min-w-40 px-2 py-4 align-middle text-sm font-semibold text-purple-700">
                         <div className="flex items-center justify-between">
                           <span> {order.shipping}</span>
-                          <span className="bg-neutral-150 flex items-center gap-1 rounded-sm px-1 py-1 text-[10px] font-normal text-neutral-700">
+                          <span className="bg-neutral-1100/3 flex items-center gap-1 rounded-sm px-1 py-1 text-[10px] font-normal text-neutral-700">
                             <CodIcon className="h-3 w-3 text-neutral-700" />
                             {order.paymentMethod}
                           </span>
@@ -535,34 +535,34 @@ const OrdersTable = () => {
                             align="end"
                             className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
                           >
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                            <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer gap-2">
                               <DropdownEditIcon className="text-neutral-500" />
                               Edit
                             </DropdownMenuItem>
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                            <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer gap-2">
                               <MarkAcceptedIcon className="text-neutral-500" />
                               Mark as Accepted
                             </DropdownMenuItem>
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                            <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer gap-2">
                               <MarkDeclinedIcon className="text-neutral-500" />
                               Mark as Declined
                             </DropdownMenuItem>
-                            <div className="bg-neutral-250 my-1 h-px" />
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                            <div className="bg-neutral-1100/6 my-1 h-px" />
+                            <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer gap-2">
                               <MailIcon className="text-neutral-500!" /> Send
                               Email
                             </DropdownMenuItem>
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer justify-between">
+                            <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer justify-between">
                               <span className="flex items-center gap-2">
                                 <MailIcon className="text-neutral-500" /> Send
                                 SMS
                               </span>
                             </DropdownMenuItem>
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                            <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer gap-2">
                               <PrintIcon className="text-neutral-500" />
                               Print
                             </DropdownMenuItem>
-                            <div className="bg-neutral-250 my-1 h-px" />
+                            <div className="bg-neutral-1100/6 my-1 h-px" />
                             <DropdownMenuItem className="flex cursor-pointer gap-2 pt-2 text-red-700 hover:bg-red-100">
                               <DropdownTrashIcon className="text-red-500" />
                               Delete
@@ -593,7 +593,7 @@ const OrdersTable = () => {
                   }}
                   className="text-neutral-1100 h-auto w-full border-0 p-0 text-center text-sm font-normal focus-visible:ring-0 focus-visible:ring-offset-0"
                 />
-                <div className="bg-neutral-150 p-1">
+                <div className="bg-neutral-1100/3 p-1">
                   <SidebarChevronDown className="text-neutral-1100 h-4 w-4" />
                 </div>
               </div>
@@ -622,7 +622,7 @@ const OrdersTable = () => {
                 size="icon"
                 onClick={() => handlePageChange(1)}
                 disabled={currentPage === 1}
-                className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+                className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
               >
                 <DoubleLeftIcon className="h-5 w-5" />
               </Button>
@@ -631,7 +631,7 @@ const OrdersTable = () => {
                 size="icon"
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+                className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
               >
                 <LeftIcon className="h-5 w-5" />
               </Button>
@@ -658,7 +658,7 @@ const OrdersTable = () => {
                       "h-8 min-w-8 rounded px-3 text-sm font-semibold",
                       isActive
                         ? "text-neutral-1100 border border-neutral-400/30 bg-neutral-200/6 hover:bg-[rgba(9,30,66,0.08)]"
-                        : "text-neutral-1100 hover:bg-neutral-150 bg-transparent",
+                        : "text-neutral-1100 hover:bg-neutral-1100/3 bg-transparent",
                     )}
                   >
                     {page}
@@ -670,7 +670,7 @@ const OrdersTable = () => {
                 size="icon"
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+                className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
               >
                 <RightIcon className="h-5 w-5" />
               </Button>
@@ -679,7 +679,7 @@ const OrdersTable = () => {
                 size="icon"
                 onClick={() => handlePageChange(totalPages)}
                 disabled={currentPage === totalPages}
-                className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+                className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
               >
                 <DoubleRightIcon className="h-5 w-5" />
               </Button>

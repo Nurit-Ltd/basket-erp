@@ -66,7 +66,7 @@ const CreditNotesTable = () => {
     if (status === "Not Claimed") return "bg-yellow-100 text-yellow-800";
     if (status === "Claimed") return "bg-blue-100 text-blue-800";
 
-    return "bg-neutral-150 text-neutral-700";
+    return "bg-neutral-1100/3 text-neutral-700";
   };
 
   const statusDot = (status) => {
@@ -184,7 +184,7 @@ const CreditNotesTable = () => {
           ))}
         </div>
       </div>
-      <div className="border-neutral-250 border-t py-4">
+      <div className="border-neutral-1100/6 border-t py-4">
         <CreditNotesTableCard />
         <div className="px-4">
           <div className="hidden overflow-hidden md:block">
@@ -192,7 +192,7 @@ const CreditNotesTable = () => {
               {selected.length === 0 ? (
                 <div className="flex w-full items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <div className="border-neutral-250 hidden h-8 w-full items-center gap-2 rounded border bg-white px-2 md:w-50 2xl:flex">
+                    <div className="border-neutral-1100/6 hidden h-8 w-full items-center gap-2 rounded border bg-white px-2 md:w-50 2xl:flex">
                       <Input
                         type="text"
                         placeholder="Search"
@@ -202,13 +202,13 @@ const CreditNotesTable = () => {
                         <SearchIcon className="text-neutral-1100 h-4 w-4" />
                       </div>
                     </div>
-                    <div className="bg-neutral-250 h-6 w-px"></div>
+                    <div className="bg-neutral-1100/6 h-6 w-px"></div>
                     <div className="flex items-center gap-2 border-t border-neutral-100 py-3">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button
                             variant="outline"
-                            className="bg-neutral-150 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 text-sm font-semibold shadow-none"
+                            className="bg-neutral-1100/3 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 text-sm font-semibold shadow-none"
                           >
                             <FilterIcon className="h-4 w-4" />
                             <span className="relative">
@@ -298,7 +298,7 @@ const CreditNotesTable = () => {
                     <Checkbox
                       checked={selected.length === creditNotesTableData.length}
                       onCheckedChange={toggleAll}
-                      className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                      className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                     />
                   </TableHead>
 
@@ -365,10 +365,10 @@ const CreditNotesTable = () => {
                         >
                           {col.label === "Customer" ? (
                             <>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 A – Z
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 Z – A
                               </DropdownMenuItem>
                             </>
@@ -376,19 +376,19 @@ const CreditNotesTable = () => {
                             col.key === "used" ||
                             col.key === "remaining" ? (
                             <>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 High to Low
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 Low to High
                               </DropdownMenuItem>
                             </>
                           ) : (
                             <>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 Newest First
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 Oldest First
                               </DropdownMenuItem>
                             </>
@@ -412,7 +412,7 @@ const CreditNotesTable = () => {
                         "group cursor-pointer rounded-md border-none transition-all duration-300",
                         isChecked
                           ? "bg-purple-100"
-                          : "hover:bg-neutral-250 bg-transparent",
+                          : "hover:bg-neutral-1100/6 bg-transparent",
                       )}
                     >
                       {/* Checkbox */}
@@ -423,7 +423,7 @@ const CreditNotesTable = () => {
                             toggleOne(returns.id, checked)
                           }
                           onClick={(e) => e.stopPropagation()}
-                          className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                          className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                         />
                       </TableCell>
 
@@ -523,31 +523,31 @@ const CreditNotesTable = () => {
                             align="end"
                             className="pop-shadow-sm border-neutral-1100/6 w-60 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
                           >
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                            <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer gap-2">
                               <AllocateIcon className="text-neutral-500" />
                               Allocate to Invoice
                             </DropdownMenuItem>
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                            <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer gap-2">
                               <WalletUserIcon className="text-neutral-500" />
                               Apply for Refund
                             </DropdownMenuItem>
 
-                            <div className="bg-neutral-250 my-1 h-px" />
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                            <div className="bg-neutral-1100/6 my-1 h-px" />
+                            <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer gap-2">
                               <MailIcon className="text-neutral-500!" /> Send
                               Email
                             </DropdownMenuItem>
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer justify-between">
+                            <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer justify-between">
                               <span className="flex items-center gap-2">
                                 <MailIcon className="text-neutral-500" /> Send
                                 SMS
                               </span>
                             </DropdownMenuItem>
-                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                            <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer gap-2">
                               <PrintIcon className="text-neutral-500" />
                               Print
                             </DropdownMenuItem>
-                            <div className="bg-neutral-250 my-1 h-px" />
+                            <div className="bg-neutral-1100/6 my-1 h-px" />
                             <DropdownMenuItem className="flex cursor-pointer gap-2 pt-2 text-red-700 hover:bg-red-100">
                               <DropdownTrashIcon className="text-red-500" />
                               Delete
@@ -578,7 +578,7 @@ const CreditNotesTable = () => {
                   }}
                   className="text-neutral-1100 h-auto w-full border-0 p-0 text-center text-sm font-normal focus-visible:ring-0 focus-visible:ring-offset-0"
                 />
-                <div className="bg-neutral-150 p-1">
+                <div className="bg-neutral-1100/3 p-1">
                   <SidebarChevronDown className="text-neutral-1100 h-4 w-4" />
                 </div>
               </div>
@@ -607,7 +607,7 @@ const CreditNotesTable = () => {
                 size="icon"
                 onClick={() => handlePageChange(1)}
                 disabled={currentPage === 1}
-                className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+                className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
               >
                 <DoubleLeftIcon className="h-5 w-5" />
               </Button>
@@ -616,7 +616,7 @@ const CreditNotesTable = () => {
                 size="icon"
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+                className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
               >
                 <LeftIcon className="h-5 w-5" />
               </Button>
@@ -643,7 +643,7 @@ const CreditNotesTable = () => {
                       "h-8 min-w-8 rounded px-3 text-sm font-semibold",
                       isActive
                         ? "text-neutral-1100 border border-neutral-400/30 bg-neutral-200/6 hover:bg-[rgba(9,30,66,0.08)]"
-                        : "text-neutral-1100 hover:bg-neutral-150 bg-transparent",
+                        : "text-neutral-1100 hover:bg-neutral-1100/3 bg-transparent",
                     )}
                   >
                     {page}
@@ -655,7 +655,7 @@ const CreditNotesTable = () => {
                 size="icon"
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+                className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
               >
                 <RightIcon className="h-5 w-5" />
               </Button>
@@ -664,7 +664,7 @@ const CreditNotesTable = () => {
                 size="icon"
                 onClick={() => handlePageChange(totalPages)}
                 disabled={currentPage === totalPages}
-                className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+                className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
               >
                 <DoubleRightIcon className="h-5 w-5" />
               </Button>

@@ -68,7 +68,7 @@ const statusBadge = (status) => {
   if (status === "Draft") return "bg-neutral-1100/6 text-neutral-700";
   if (status === "Partially Paid") return "bg-orange-100 text-orange-800";
   if (status === "Overdue") return "bg-yellow-100 text-yellow-800";
-  return "bg-neutral-150 text-neutral-700";
+  return "bg-neutral-1100/3 text-neutral-700";
 };
 
 const statusDot = (status) => {
@@ -202,13 +202,13 @@ const InvoicesTable = () => {
       </div>
 
       {/* Table + filters */}
-      <div className="border-neutral-250 border-t bg-neutral-100 py-4">
+      <div className="border-neutral-1100/6 border-t bg-neutral-100 py-4">
         <div className="px-4">
           <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-0">
             <div className="flex w-full flex-col gap-4">
               <div className="flex w-full flex-col">
                 <div className="mb-6 grid grid-cols-1 gap-2 md:grid-cols-4">
-                  <div className="border-neutral-250 flex items-start justify-between rounded-lg border bg-white">
+                  <div className="border-neutral-1100/6 flex items-start justify-between rounded-lg border bg-white">
                     <div className="pt-4 pl-4">
                       <p className="text-xs text-neutral-700">Total Invoices</p>
                       <p className="text-neutral-1100 mt-2 mb-4 text-2xl font-light">
@@ -225,19 +225,19 @@ const InvoicesTable = () => {
 
                       <DropdownMenuContent
                         align="end"
-                        className="font-archivo border-neutral-250 w-36 border-4 bg-white"
+                        className="font-archivo border-neutral-1100/6 w-36 border-4 bg-white"
                       >
-                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
+                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
                           View Details
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
+                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
                           Refresh
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </div>
 
-                  <div className="border-neutral-250 flex items-start justify-between rounded-lg border bg-white">
+                  <div className="border-neutral-1100/6 flex items-start justify-between rounded-lg border bg-white">
                     <div className="pt-4 pl-4">
                       <p className="text-xs text-neutral-700">Total Amount</p>
                       <p className="text-neutral-1100 mt-2 mb-4 text-2xl font-light">
@@ -246,26 +246,26 @@ const InvoicesTable = () => {
                     </div>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button className="group hover:bg-neutral-250 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
+                        <Button className="group hover:bg-neutral-1100/6 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
                           <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-purple-700" />
                         </Button>
                       </DropdownMenuTrigger>
 
                       <DropdownMenuContent
                         align="end"
-                        className="font-archivo border-neutral-250 w-36 border-4 bg-white"
+                        className="font-archivo border-neutral-1100/6 w-36 border-4 bg-white"
                       >
-                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
+                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
                           View Details
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
+                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
                           Refresh
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </div>
 
-                  <div className="border-neutral-250 flex items-start justify-between rounded-lg border bg-white">
+                  <div className="border-neutral-1100/6 flex items-start justify-between rounded-lg border bg-white">
                     <div className="pt-4 pl-4">
                       <p className="text-xs text-neutral-700">Total Paid</p>
                       <p className="text-neutral-1100 mt-2 mb-4 text-2xl font-light">
@@ -274,26 +274,26 @@ const InvoicesTable = () => {
                     </div>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button className="group hover:bg-neutral-250 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
+                        <Button className="group hover:bg-neutral-1100/6 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
                           <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-purple-700" />
                         </Button>
                       </DropdownMenuTrigger>
 
                       <DropdownMenuContent
                         align="end"
-                        className="font-archivo border-neutral-250 w-36 border-4 bg-white"
+                        className="font-archivo border-neutral-1100/6 w-36 border-4 bg-white"
                       >
-                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
+                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
                           View Details
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
+                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
                           Refresh
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </div>
 
-                  <div className="border-neutral-250 flex items-start justify-between rounded-lg border bg-white">
+                  <div className="border-neutral-1100/6 flex items-start justify-between rounded-lg border bg-white">
                     <div className="pt-4 pl-4">
                       <p className="text-xs text-neutral-700">Total Due</p>
                       <p className="text-neutral-1100 mt-2 mb-4 text-2xl font-light">
@@ -302,19 +302,19 @@ const InvoicesTable = () => {
                     </div>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button className="group hover:bg-neutral-250 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
+                        <Button className="group hover:bg-neutral-1100/6 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
                           <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-purple-700" />
                         </Button>
                       </DropdownMenuTrigger>
 
                       <DropdownMenuContent
                         align="end"
-                        className="font-archivo border-neutral-250 w-36 border-4 bg-white"
+                        className="font-archivo border-neutral-1100/6 w-36 border-4 bg-white"
                       >
-                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
+                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
                           View Details
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
+                        <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
                           Refresh
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -326,7 +326,7 @@ const InvoicesTable = () => {
                   {selectedInvoices.length === 0 ? (
                     <div className="flex w-full items-center justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <div className="border-neutral-250 hidden h-8 w-full items-center gap-2 rounded border bg-white px-2 md:w-50 2xl:flex">
+                        <div className="border-neutral-1100/6 hidden h-8 w-full items-center gap-2 rounded border bg-white px-2 md:w-50 2xl:flex">
                           <Input
                             type="text"
                             placeholder="Search"
@@ -336,13 +336,13 @@ const InvoicesTable = () => {
                             <SearchIcon className="text-neutral-1100 h-4 w-4" />
                           </div>
                         </div>
-                        <div className="bg-neutral-250 h-6 w-px"></div>
+                        <div className="bg-neutral-1100/6 h-6 w-px"></div>
                         <div className="flex items-center gap-2 border-t border-neutral-100">
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <Button
                                 variant="outline"
-                                className="bg-neutral-150 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 text-sm font-semibold shadow-none"
+                                className="bg-neutral-1100/3 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 text-sm font-semibold shadow-none"
                               >
                                 <FilterIcon className="h-4 w-4" />
                                 <span className="relative">
@@ -484,7 +484,7 @@ const InvoicesTable = () => {
                           );
                         }
                       }}
-                      className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                      className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                     />
                   </TableHead>
 
@@ -531,10 +531,10 @@ const InvoicesTable = () => {
                         >
                           {col.label === "Status" ? (
                             <>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 Priority Based
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-neutral-250 border-neutral-250 border-b pb-2">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6 border-neutral-1100/6 border-b pb-2">
                                 Alphabetical
                               </DropdownMenuItem>
                               <DropdownMenuItem className="text-red-700 hover:bg-red-100">
@@ -543,10 +543,10 @@ const InvoicesTable = () => {
                             </>
                           ) : (
                             <>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 Newest First
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-neutral-250">
+                              <DropdownMenuItem className="hover:bg-neutral-1100/6">
                                 Oldest First
                               </DropdownMenuItem>
                             </>
@@ -572,7 +572,7 @@ const InvoicesTable = () => {
                         "group cursor-pointer rounded-md border-none transition-all duration-300",
                         isChecked
                           ? "bg-purple-100"
-                          : "hover:bg-neutral-250 bg-transparent",
+                          : "hover:bg-neutral-1100/6 bg-transparent",
                       )}
                     >
                       {/* Checkbox + ID */}
@@ -586,7 +586,7 @@ const InvoicesTable = () => {
                             e.stopPropagation();
                             toggleInvoiceSelection(invoice.id);
                           }}
-                          className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                          className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                         />
                       </TableCell>
 
@@ -728,7 +728,7 @@ const InvoicesTable = () => {
                   }}
                   className="text-neutral-1100 h-auto w-full border-0 p-0 text-center text-sm font-normal focus-visible:ring-0 focus-visible:ring-offset-0"
                 />
-                <div className="bg-neutral-150 p-1">
+                <div className="bg-neutral-1100/3 p-1">
                   <SidebarChevronDown className="text-neutral-1100 h-4 w-4" />
                 </div>
               </div>
@@ -757,7 +757,7 @@ const InvoicesTable = () => {
                 size="icon"
                 onClick={() => handlePageChange(1)}
                 disabled={currentPage === 1}
-                className="hover:bg-neutral-150 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
+                className="hover:bg-neutral-1100/3 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
               >
                 <DoubleLeftIcon className="h-5 w-5" />
               </Button>
@@ -766,7 +766,7 @@ const InvoicesTable = () => {
                 size="icon"
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="hover:bg-neutral-150 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
+                className="hover:bg-neutral-1100/3 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
               >
                 <LeftIcon className="h-5 w-5" />
               </Button>
@@ -793,7 +793,7 @@ const InvoicesTable = () => {
                       "h-8 min-w-8 rounded px-3 text-sm font-semibold",
                       isActive
                         ? "text-neutral-1100 border border-neutral-400/30 bg-neutral-200/6 hover:bg-[rgba(9,30,66,0.08)]"
-                        : "text-neutral-1100 hover:bg-neutral-150 bg-transparent",
+                        : "text-neutral-1100 hover:bg-neutral-1100/3 bg-transparent",
                     )}
                   >
                     {page}
@@ -805,7 +805,7 @@ const InvoicesTable = () => {
                 size="icon"
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="hover:bg-neutral-150 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
+                className="hover:bg-neutral-1100/3 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
               >
                 <RightIcon className="h-5 w-5" />
               </Button>
@@ -814,7 +814,7 @@ const InvoicesTable = () => {
                 size="icon"
                 onClick={() => handlePageChange(totalPages)}
                 disabled={currentPage === totalPages}
-                className="hover:bg-neutral-150 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
+                className="hover:bg-neutral-1100/3 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
               >
                 <DoubleRightIcon className="h-5 w-5" />
               </Button>

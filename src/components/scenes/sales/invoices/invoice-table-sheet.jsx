@@ -57,7 +57,7 @@ export default function InvoiceSheet({ invoice, isOpen, onClose }) {
                     >
                       {invoice.status}
                     </Badge>
-                    <div className="bg-neutral-150 flex items-center rounded-sm px-2 py-1 text-xs text-neutral-700">
+                    <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs text-neutral-700">
                       <span>{invoice.customer} -</span>
                       <span className="ml-1">
                         {invoice.id.length > 10
@@ -65,7 +65,7 @@ export default function InvoiceSheet({ invoice, isOpen, onClose }) {
                           : invoice.id}
                       </span>
                     </div>
-                    <span className="bg-neutral-150 rounded-sm px-2 py-1 text-xs text-neutral-700">
+                    <span className="bg-neutral-1100/3 rounded-sm px-2 py-1 text-xs text-neutral-700">
                       {invoice.date}
                     </span>
                   </div>
@@ -73,20 +73,20 @@ export default function InvoiceSheet({ invoice, isOpen, onClose }) {
                 <div className="flex items-center gap-1">
                   <Button
                     variant="outline"
-                    className="bg-neutral-150 text-neutral-1100 h-8 gap-2 border-none font-semibold focus-visible:ring-0"
+                    className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold focus-visible:ring-0"
                   >
                     <span className="relative">
                       Change Status
                       <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
                     </span>
                   </Button>
-                  <Button className="bg-neutral-150 h-8 w-8 rounded-sm">
+                  <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm">
                     <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
                   </Button>
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="bg-neutral-150 h-8 w-8"
+                    className="bg-neutral-1100/3 h-8 w-8"
                   >
                     <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
                   </Button>
@@ -228,7 +228,7 @@ export default function InvoiceSheet({ invoice, isOpen, onClose }) {
                 <div className="px-6 py-4 pb-7">
                   <div className="flex justify-end px-5">
                     <div className="w-full max-w-md space-y-3">
-                      <div className="border-neutral-250 flex justify-between border-b pb-2 text-sm">
+                      <div className="border-neutral-1100/6 flex justify-between border-b pb-2 text-sm">
                         <span className="text-neutral-1100 text-sm font-bold">
                           Sub Total
                         </span>
@@ -258,7 +258,7 @@ export default function InvoiceSheet({ invoice, isOpen, onClose }) {
                         <span>Paid</span>
                         <span>{invoice.paid}</span>
                       </div>
-                      <div className="border-neutral-250 flex justify-between border-t pt-3 text-base font-semibold">
+                      <div className="border-neutral-1100/6 flex justify-between border-t pt-3 text-base font-semibold">
                         <span className="font-bold text-blue-700">
                           Total (BDT)
                         </span>
@@ -312,7 +312,7 @@ export default function InvoiceSheet({ invoice, isOpen, onClose }) {
                     </div>
 
                     {/* DIVIDER */}
-                    <div className="bg-neutral-250 h-px w-full" />
+                    <div className="bg-neutral-1100/6 h-px w-full" />
 
                     {/* CUSTOMER PROFILE */}
                     <div className="space-y-6">
@@ -344,7 +344,7 @@ export default function InvoiceSheet({ invoice, isOpen, onClose }) {
                           <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-700" />
                           <span className="text-sm">Customer Type</span>
                         </div>
-                        <Badge className="text-neutral-1100 bg-neutral-150 h-6 w-fit rounded-sm px-2 text-sm">
+                        <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm">
                           Individual
                         </Badge>
                       </div>
@@ -409,7 +409,7 @@ export default function InvoiceSheet({ invoice, isOpen, onClose }) {
                           {["VIP", "Wholesale", "Facebook"].map((tag) => (
                             <Badge
                               key={tag}
-                              className="text-neutral-1100 bg-neutral-150 text-;sm h-6 rounded-sm px-2 font-medium"
+                              className="text-neutral-1100 bg-neutral-1100/3 text-;sm h-6 rounded-sm px-2 font-medium"
                             >
                               {tag}
                             </Badge>
@@ -444,11 +444,11 @@ export default function InvoiceSheet({ invoice, isOpen, onClose }) {
             {/* Footer Buttons */}
           </div>
         </div>
-        <div className="border-neutral-250 -mt-4 flex justify-end gap-3 border-t bg-neutral-100 px-6 py-4">
+        <div className="border-neutral-1100/6 -mt-4 flex justify-end gap-3 border-t bg-neutral-100 px-6 py-4">
           <Button
             onClick={onClose}
             variant="ghost"
-            className="bg-neutral-150 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+            className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
           >
             <span className="relative">
               Cancel

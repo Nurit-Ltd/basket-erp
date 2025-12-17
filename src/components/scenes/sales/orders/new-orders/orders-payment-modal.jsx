@@ -65,7 +65,7 @@ export default function OrdersPaymentModal({ onClose, onSave }) {
       onClick={onClose}
     >
       <div
-        className="scrollbar-hide border-neutral-250 w-xl overflow-y-auto rounded-lg border-4 bg-white"
+        className="scrollbar-hide border-neutral-1100/6 w-xl overflow-y-auto rounded-lg border-4 bg-white"
         onClick={(e) => e.stopPropagation()}
       >
         <div>
@@ -120,7 +120,7 @@ export default function OrdersPaymentModal({ onClose, onSave }) {
                     type="text"
                     value={formData.paymentId}
                     readOnly
-                    className="text-neutral-1100 border-neutral-450 h-8 w-full rounded-sm border bg-white px-4 py-4 text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
+                    className="text-neutral-1100 border-neutral-1100/31 h-8 w-full rounded-sm border bg-white px-4 py-4 text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
                   />
                   <Button
                     type="button"
@@ -140,7 +140,7 @@ export default function OrdersPaymentModal({ onClose, onSave }) {
                 <Popover>
                   <PopoverTrigger asChild>
                     <div className="relative">
-                      <Button className="border-neutral-450 text-neutral-1100 flex h-8 w-full items-center justify-between rounded-sm border px-4 py-4 text-left text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0">
+                      <Button className="border-neutral-1100/31 text-neutral-1100 flex h-8 w-full items-center justify-between rounded-sm border px-4 py-4 text-left text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0">
                         {formData.date
                           ? format(formData.date, "PPP")
                           : "Select date"}
@@ -174,7 +174,7 @@ export default function OrdersPaymentModal({ onClose, onSave }) {
                 onChange={(e) =>
                   setFormData({ ...formData, amount: e.target.value })
                 }
-                className="border-neutral-450 h-8 w-full rounded-sm border px-4 py-4 text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
+                className="border-neutral-1100/31 h-8 w-full rounded-sm border px-4 py-4 text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
                 placeholder="0"
                 required
               />
@@ -192,7 +192,7 @@ export default function OrdersPaymentModal({ onClose, onSave }) {
                     setFormData({ ...formData, depositTo: value })
                   }
                 >
-                  <SelectTrigger className="border-neutral-450 h-8 w-full rounded-sm border bg-white px-4 py-4 text-left text-sm focus:border-indigo-500 focus:ring-0">
+                  <SelectTrigger className="border-neutral-1100/31 h-8 w-full rounded-sm border bg-white px-4 py-4 text-left text-sm focus:border-indigo-500 focus:ring-0">
                     <SelectValue placeholder="Select deposit account" />
                   </SelectTrigger>
                   <SelectContent className="max-h-60 overflow-auto border-none bg-white">
@@ -223,18 +223,18 @@ export default function OrdersPaymentModal({ onClose, onSave }) {
                 onChange={(e) =>
                   setFormData({ ...formData, reference: e.target.value })
                 }
-                className="border-neutral-450 h-16 w-full rounded-sm border px-4 py-4 text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
+                className="border-neutral-1100/31 h-16 w-full rounded-sm border px-4 py-4 text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
                 rows={4}
               />
             </div>
 
             {/* Actions (moved inside form) */}
-            <div className="border-neutral-250 mt-6 border-t bg-neutral-100">
+            <div className="border-neutral-1100/6 mt-6 border-t bg-neutral-100">
               <div className="mb-0 flex h-20 justify-end gap-2 px-6 pt-5">
                 <Button
                   type="button"
                   onClick={onClose}
-                  className="bg-neutral-150 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+                  className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
                 >
                   <span className="relative">
                     Cancel

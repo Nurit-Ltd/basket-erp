@@ -260,7 +260,7 @@ export default function NewInvoiceForm() {
               >
                 <SelectTrigger
                   id="customer"
-                  className="border-neutral-450 mt-1.5 flex h-8! w-120 items-center gap-2"
+                  className="border-neutral-1100/31 mt-1.5 flex h-8! w-120 items-center gap-2"
                 >
                   {selectedCustomer ? (
                     <div className="flex items-center gap-2">
@@ -291,20 +291,23 @@ export default function NewInvoiceForm() {
 
                 <SelectContent
                   align="start"
-                  className="border-neutral-250 w-138 rounded-lg border-4 bg-white"
+                  className="border-neutral-1100/6 w-138 rounded-lg border-4 bg-white"
                 >
                   <SelectGroup>
-                    <div className="bg-neutral-250 border-neutral-250 -mt-1 border-b">
+                    <div className="bg-neutral-1100/6 border-neutral-1100/6 -mt-1 border-b">
                       <div className="flex items-center gap-1 px-1 py-2">
-                        <div className="border-neutral-450 flex h-8 items-center rounded-sm border px-2">
-                          <SearchIcon size={16} className="text-neutral-450" />
+                        <div className="border-neutral-1100/31 flex h-8 items-center rounded-sm border px-2">
+                          <SearchIcon
+                            size={16}
+                            className="text-neutral-1100/31"
+                          />
 
                           <Input
                             type="text"
                             placeholder="Search"
                             value={inputValue}
                             onChange={(e) => setInputValue(e.target.value)}
-                            className="placeholder:text-neutral-450 h-8 w-94 border-none shadow-none focus-visible:ring-0"
+                            className="placeholder:text-neutral-1100/31 h-8 w-94 border-none shadow-none focus-visible:ring-0"
                           />
                         </div>
 
@@ -380,7 +383,7 @@ export default function NewInvoiceForm() {
                   className={`text-neutral-1100 h-8 w-95 rounded-sm border border-neutral-500 bg-white pr-10 text-sm focus-visible:ring-0 ${
                     !isManual && mode === "auto"
                       ? "cursor-not-allowed bg-white "
-                      : "border-neutral-450 border"
+                      : "border-neutral-1100/31 border"
                   }`}
                 />
 
@@ -394,7 +397,7 @@ export default function NewInvoiceForm() {
               </div>
 
               <Dialog open={open} onOpenChange={setOpen}>
-                <DialogContent className="font-archivo border-neutral-250 min-w-163 rounded-lg border-4 bg-white">
+                <DialogContent className="font-archivo border-neutral-1100/6 min-w-163 rounded-lg border-4 bg-white">
                   <DialogHeader>
                     <DialogTitle className="text-neutral-1100 mb-4 text-xl font-semibold">
                       Configure Invoice Number Preferences
@@ -414,7 +417,7 @@ export default function NewInvoiceForm() {
                       onValueChange={(v) => setMode(v)}
                     >
                       <div
-                        className={`bg-neutral-150 w-full cursor-pointer rounded-lg transition-all duration-300 ${
+                        className={`bg-neutral-1100/3 w-full cursor-pointer rounded-lg transition-all duration-300 ${
                           mode === "auto" ? "" : ""
                         }`}
                         onClick={() => setMode("auto")}
@@ -425,7 +428,7 @@ export default function NewInvoiceForm() {
                               className={`flex h-4 w-4 items-center justify-center rounded-full border ${
                                 mode === "auto"
                                   ? "border-purple-700"
-                                  : "border-neutral-450"
+                                  : "border-neutral-1100/31"
                               }`}
                             >
                               {mode === "auto" && (
@@ -449,7 +452,7 @@ export default function NewInvoiceForm() {
                                 <Input
                                   value={prefix}
                                   onChange={(e) => setPrefix(e.target.value)}
-                                  className="border-neutral-450 mt-1 h-8 w-32 rounded-sm border bg-white text-sm focus-visible:ring-0"
+                                  className="border-neutral-1100/31 mt-1 h-8 w-32 rounded-sm border bg-white text-sm focus-visible:ring-0"
                                 />
                               </div>
 
@@ -462,7 +465,7 @@ export default function NewInvoiceForm() {
                                   onChange={(e) =>
                                     setNextNumber(e.target.value)
                                   }
-                                  className="border-neutral-450 mt-1 h-8 w-64 rounded-sm border bg-white text-sm focus-visible:ring-0"
+                                  className="border-neutral-1100/31 mt-1 h-8 w-64 rounded-sm border bg-white text-sm focus-visible:ring-0"
                                 />
                               </div>
                             </div>
@@ -471,7 +474,7 @@ export default function NewInvoiceForm() {
                       </div>
 
                       <div
-                        className={`bg-neutral-150 mt-1 h-12 w-full cursor-pointer rounded-lg px-4 py-2.5 transition-all duration-300 ${
+                        className={`bg-neutral-1100/3 mt-1 h-12 w-full cursor-pointer rounded-lg px-4 py-2.5 transition-all duration-300 ${
                           mode === "manual" ? "" : ""
                         }`}
                         onClick={() => setMode("manual")}
@@ -483,7 +486,7 @@ export default function NewInvoiceForm() {
                                 className={`flex h-4 w-4 items-center justify-center rounded-full border ${
                                   mode === "manual"
                                     ? "border-purple-700 bg-white"
-                                    : "border-neutral-450 bg-white"
+                                    : "border-neutral-1100/31 bg-white"
                                 }`}
                               >
                                 {mode === "manual" && (
@@ -505,7 +508,7 @@ export default function NewInvoiceForm() {
                     <Button
                       variant="ghost"
                       onClick={() => setOpen(false)}
-                      className="bg-neutral-150 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+                      className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
                     >
                       <span className="relative">
                         Cancel
@@ -540,7 +543,7 @@ export default function NewInvoiceForm() {
                   <Button
                     id="invoice-date"
                     variant="outline"
-                    className="border-neutral-450 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm bg-white text-sm"
+                    className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm bg-white text-sm"
                   >
                     {date ? format(date, "dd MMM yyyy") : "Select date"}
                     <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
@@ -548,7 +551,7 @@ export default function NewInvoiceForm() {
                     </div>
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="placeholder:font-archivo border-neutral-250 w-auto bg-white p-0">
+                <PopoverContent className="placeholder:font-archivo border-neutral-1100/6 w-auto bg-white p-0">
                   <Calendar
                     mode="single"
                     selected={date}
@@ -573,7 +576,7 @@ export default function NewInvoiceForm() {
                   <Button
                     id="due-date"
                     variant="outline"
-                    className="border-neutral-450 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm bg-white"
+                    className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm bg-white"
                   >
                     {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
                     <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
@@ -582,7 +585,7 @@ export default function NewInvoiceForm() {
                   </Button>
                 </PopoverTrigger>
 
-                <PopoverContent className="border-neutral-250 w-auto bg-white p-0">
+                <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">
                   <Calendar
                     mode="single"
                     selected={dueDate}
@@ -618,7 +621,7 @@ export default function NewInvoiceForm() {
               <div className="overflow-hidden rounded-lg">
                 <div className="overflow-x-auto">
                   <table className="w-full">
-                    <thead className="bg-neutral-150 rounded-tl-lg rounded-tr-lg">
+                    <thead className="bg-neutral-1100/3 rounded-tl-lg rounded-tr-lg">
                       <tr>
                         <th className="w-6 py-3"></th>
                         <th className="text-neutral-1100 flex w-96 justify-start px-4 py-3.5 text-sm font-medium">
@@ -677,7 +680,7 @@ export default function NewInvoiceForm() {
                                             (opt) => opt.value === value,
                                           )?.label
                                         : "Type or click to select an item or service"}
-                                      <div className="bg-neutral-250 -mr-2 flex h-6.5 w-6.5 items-center justify-center rounded-xs">
+                                      <div className="bg-neutral-1100/6 -mr-2 flex h-6.5 w-6.5 items-center justify-center rounded-xs">
                                         <SidebarChevronDown className="text-neutral-1100 size-4" />
                                       </div>
                                     </Button>
@@ -793,7 +796,7 @@ export default function NewInvoiceForm() {
                                     className="text-sm font-medium text-neutral-500"
                                   />
                                 </SelectTrigger>
-                                <SelectContent className="border-neutral-250 bg-white">
+                                <SelectContent className="border-neutral-1100/6 bg-white">
                                   <SelectItem
                                     value="0"
                                     className="hover:bg-neutral-100"
@@ -845,7 +848,7 @@ export default function NewInvoiceForm() {
                                     setItems(updated);
                                   }}
                                 >
-                                  <SelectTrigger className="bg-neutral-150 mt-2 mr-2 flex h-10 w-12.5 items-center justify-between rounded-sm border-none px-2 text-xs text-neutral-900 shadow-none focus:ring-0">
+                                  <SelectTrigger className="bg-neutral-1100/3 mt-2 mr-2 flex h-10 w-12.5 items-center justify-between rounded-sm border-none px-2 text-xs text-neutral-900 shadow-none focus:ring-0">
                                     <SelectValue placeholder="%" />
                                   </SelectTrigger>
                                   <SelectContent
@@ -912,7 +915,7 @@ export default function NewInvoiceForm() {
                     </Label>
                   </div>
                   <Select>
-                    <SelectTrigger className="border-neutral-450 h-8 w-95 bg-white">
+                    <SelectTrigger className="border-neutral-1100/31 h-8 w-95 bg-white">
                       <SelectValue placeholder="" />
                     </SelectTrigger>
                     <SelectContent className="border-none bg-white">
@@ -926,11 +929,11 @@ export default function NewInvoiceForm() {
                   <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
                     Customer Notes
                   </Label>
-                  <Textarea className="border-neutral-450 h-16 w-95 rounded-sm border bg-white focus-visible:ring-0" />
+                  <Textarea className="border-neutral-1100/31 h-16 w-95 rounded-sm border bg-white focus-visible:ring-0" />
                 </div>
               </div>
 
-              <div className="border-neutral-150 w-full max-w-[516px] rounded-lg border">
+              <div className="border-neutral-1100/3 w-full max-w-[516px] rounded-lg border">
                 <div className="rounded-lg bg-gray-50">
                   <h3 className="text-neutral-1100 mb-4 px-6 pt-5 pb-2 text-lg font-semibold">
                     Summary
@@ -950,14 +953,14 @@ export default function NewInvoiceForm() {
                         type="text"
                         value={summaryDiscount}
                         onChange={(e) => setSummaryDiscount(e.target.value)}
-                        className="border-neutral-450 h-8 w-21.5 rounded-sm rounded-r-none border-r-0 text-left text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                        className="border-neutral-1100/31 h-8 w-21.5 rounded-sm rounded-r-none border-r-0 text-left text-sm placeholder:text-neutral-500 focus-visible:ring-0"
                       />
 
                       <Select
                         value={summaryDiscountType}
                         onValueChange={(value) => setSummaryDiscountType(value)}
                       >
-                        <SelectTrigger className="text-neutral-1100 border-neutral-450 flex h-8! w-16 items-center justify-between rounded-sm rounded-l-none border-l-0 bg-neutral-200 text-sm">
+                        <SelectTrigger className="text-neutral-1100 border-neutral-1100/31 flex h-8! w-16 items-center justify-between rounded-sm rounded-l-none border-l-0 bg-neutral-200 text-sm">
                           <div className="flex items-center gap-1">
                             <SelectValue placeholder="%" />
                           </div>
@@ -984,14 +987,14 @@ export default function NewInvoiceForm() {
                         type="text"
                         value={shippingCharges}
                         onChange={(e) => setShippingCharges(e.target.value)}
-                        className="border-neutral-450 h-8 w-21.5 rounded-sm rounded-r-none border-r-0 text-left text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                        className="border-neutral-1100/31 h-8 w-21.5 rounded-sm rounded-r-none border-r-0 text-left text-sm placeholder:text-neutral-500 focus-visible:ring-0"
                       />
 
                       <Select
                         value={shippingChargesType}
                         onValueChange={(value) => setShippingChargesType(value)}
                       >
-                        <SelectTrigger className="text-neutral-1100 border-neutral-450 flex h-8! w-16 items-center justify-between rounded-sm rounded-l-none border-l-0 bg-neutral-200 text-sm">
+                        <SelectTrigger className="text-neutral-1100 border-neutral-1100/31 flex h-8! w-16 items-center justify-between rounded-sm rounded-l-none border-l-0 bg-neutral-200 text-sm">
                           <div className="flex items-center gap-1">
                             <SelectValue placeholder="%" />
                           </div>
@@ -1014,9 +1017,9 @@ export default function NewInvoiceForm() {
                       <Input
                         type="text"
                         placeholder="Adjustment"
-                        className="border-neutral-450 text-neutral-1100 placeholder:text-neutral-1100 h-8 w-32 rounded-sm text-sm focus-visible:ring-0"
+                        className="border-neutral-1100/31 text-neutral-1100 placeholder:text-neutral-1100 h-8 w-32 rounded-sm text-sm focus-visible:ring-0"
                       />
-                      <Button className="bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-sm hover:text-gray-600">
+                      <Button className="bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-sm hover:text-gray-600">
                         <AdjustmentInfoIcon className="h-4 w-4" />
                       </Button>
                     </div>
@@ -1025,7 +1028,7 @@ export default function NewInvoiceForm() {
                         type="text"
                         value={adjustment}
                         onChange={(e) => setAdjustment(e.target.value)}
-                        className="border-neutral-450 h-8 w-44 text-right text-sm focus-visible:ring-0"
+                        className="border-neutral-1100/31 h-8 w-44 text-right text-sm focus-visible:ring-0"
                       />
                       <span className="text-neutral-1100 w-19 text-right text-sm">
                         0.00
@@ -1052,7 +1055,7 @@ export default function NewInvoiceForm() {
               </Label>
 
               <div
-                className="group border-neutral-450 mx-auto h-24 cursor-pointer rounded-lg border-2 border-dashed bg-white py-2 text-center transition-colors hover:border-neutral-500 hover:bg-purple-100"
+                className="group border-neutral-1100/31 mx-auto h-24 cursor-pointer rounded-lg border-2 border-dashed bg-white py-2 text-center transition-colors hover:border-neutral-500 hover:bg-purple-100"
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current.click()}
@@ -1092,7 +1095,7 @@ export default function NewInvoiceForm() {
                   {files.map((file, index) => (
                     <div
                       key={index}
-                      className="border-neutral-450 flex items-center justify-between rounded-lg border bg-white px-3 py-2"
+                      className="border-neutral-1100/31 flex items-center justify-between rounded-lg border bg-white px-3 py-2"
                     >
                       <p className="text-neutral-1100 max-w-[80%] truncate text-sm">
                         {file.name}
@@ -1110,7 +1113,7 @@ export default function NewInvoiceForm() {
               )}
             </div>
 
-            <div className="bg-neutral-150 my-6 h-px w-full"></div>
+            <div className="bg-neutral-1100/3 my-6 h-px w-full"></div>
 
             <div className="">
               <PaymentList
@@ -1127,7 +1130,7 @@ export default function NewInvoiceForm() {
           </div>
         </div>
 
-        <div className="bg-neutral-150 mt-6 h-228.5 w-full rounded-2xl p-1.5 2xl:mt-0 2xl:w-140">
+        <div className="bg-neutral-1100/3 mt-6 h-228.5 w-full rounded-2xl p-1.5 2xl:mt-0 2xl:w-140">
           <div className="">
             <div className="flex items-center justify-between">
               <h1 className="px-4 text-base font-semibold">Preview</h1>
@@ -1168,7 +1171,7 @@ export default function NewInvoiceForm() {
                 </span>
               </Link>
             </div>
-            <div className="bg-neutral-250 h-4 w-px"></div>
+            <div className="bg-neutral-1100/6 h-4 w-px"></div>
 
             <Button className="-ml-3 flex items-center gap-2 text-sm text-purple-700">
               <CustomizeViewIcon className="h-4 w-4 text-purple-700" />
@@ -1185,7 +1188,7 @@ export default function NewInvoiceForm() {
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"
-              className="bg-neutral-150 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+              className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
             >
               <span className="relative">
                 Cancel
