@@ -217,7 +217,7 @@ const CustomersTableSection = () => {
     if (status === "Inactive") return "bg-neutral-200/6 text-neutral-700";
     if (status === "Overdue") return "bg-yellow-100 text-yellow-800";
     if (status === "Blocked") return "bg-red-100 text-red-800";
-    return "bg-neutral-150 text-neutral-900";
+    return "bg-neutral-1100/3 text-neutral-900";
   };
 
   const statusDot = (status) => {
@@ -340,7 +340,7 @@ const CustomersTableSection = () => {
                   <Checkbox
                     checked={allSelected}
                     onChange={toggleAll}
-                    className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                    className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                   />
                 </TableHead>
                 {[
@@ -522,13 +522,13 @@ const CustomersTableSection = () => {
               {paginatedCustomers.map((customer) => (
                 <TableRow
                   key={customer.Id}
-                  className={`group cursor-pointer rounded-md border-none transition-all duration-300 ${selectedCustomers.includes(customer.Id) ? " bg-purple-100" : "hover:bg-neutral-250 bg-transparent"}`}
+                  className={`group cursor-pointer rounded-md border-none transition-all duration-300 ${selectedCustomers.includes(customer.Id) ? " bg-purple-100" : "hover:bg-neutral-1100/6 bg-transparent"}`}
                 >
                   <TableCell className="w-12 px-2 py-4">
                     <Checkbox
                       checked={selectedCustomers.includes(customer.Id)}
                       onChange={() => toggleSelection(customer.Id)}
-                      className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                      className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                     />
                   </TableCell>
 
@@ -671,7 +671,7 @@ const CustomersTableSection = () => {
               }}
               className="text-neutral-1100 h-auto w-full border-0 p-0 text-center text-sm font-normal focus-visible:ring-0 focus-visible:ring-offset-0"
             />
-            <div className="bg-neutral-150 p-1">
+            <div className="bg-neutral-1100/3 p-1">
               <SidebarChevronDown className="text-neutral-1100 h-4 w-4" />
             </div>
           </div>
@@ -702,7 +702,7 @@ const CustomersTableSection = () => {
             size="icon"
             onClick={() => handlePageChange(1)}
             disabled={currentPage === 1}
-            className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+            className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
           >
             <DoubleLeftIcon className="h-5 w-5" />
           </Button>
@@ -711,7 +711,7 @@ const CustomersTableSection = () => {
             size="icon"
             onClick={() => handlePageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+            className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
           >
             <LeftIcon className="h-5 w-5" />
           </Button>
@@ -750,7 +750,7 @@ const CustomersTableSection = () => {
             size="icon"
             onClick={() => handlePageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="hover:bg-neutral-150 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
+            className="hover:bg-neutral-1100/3 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
           >
             <RightIcon className="h-5 w-5" />
           </Button>
@@ -759,7 +759,7 @@ const CustomersTableSection = () => {
             size="icon"
             onClick={() => handlePageChange(totalPages)}
             disabled={currentPage === totalPages}
-            className="hover:bg-neutral-150 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
+            className="hover:bg-neutral-1100/3 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
           >
             <DoubleRightIcon className="h-5 w-5" />
           </Button>

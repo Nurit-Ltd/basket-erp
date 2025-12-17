@@ -156,7 +156,7 @@ export default function NewPaymentsForm() {
                 </Label>
               </div>
               <Select>
-                <SelectTrigger className="border-neutral-450 h-8 w-129 bg-white">
+                <SelectTrigger className="border-neutral-1100/31 h-8 w-129 bg-white">
                   <SelectValue placeholder="Select the customer who made the payment" />
                 </SelectTrigger>
                 <SelectContent className="border-none bg-white">
@@ -183,7 +183,7 @@ export default function NewPaymentsForm() {
                     className={`text-neutral-1100 h-8 w-95 rounded-sm border border-neutral-500 bg-white pr-10 text-sm focus-visible:ring-0 ${
                       !isManual && mode === "auto"
                         ? "cursor-not-allowed bg-white "
-                        : "border-neutral-450 border"
+                        : "border-neutral-1100/31 border"
                     }`}
                   />
 
@@ -197,7 +197,7 @@ export default function NewPaymentsForm() {
                 </div>
 
                 <Dialog open={open} onOpenChange={setOpen}>
-                  <DialogContent className="font-archivo border-neutral-250 min-w-163 rounded-lg border-4 bg-white">
+                  <DialogContent className="font-archivo border-neutral-1100/6 min-w-163 rounded-lg border-4 bg-white">
                     <DialogHeader>
                       <DialogTitle className="text-neutral-1100 mb-4 text-xl font-semibold">
                         Configure Invoice Number Preferences
@@ -217,7 +217,7 @@ export default function NewPaymentsForm() {
                         onValueChange={(v) => setMode(v)}
                       >
                         <div
-                          className={`bg-neutral-150 w-full cursor-pointer rounded-lg transition-all duration-300 ${
+                          className={`bg-neutral-1100/3 w-full cursor-pointer rounded-lg transition-all duration-300 ${
                             mode === "auto" ? "" : ""
                           }`}
                           onClick={() => setMode("auto")}
@@ -228,7 +228,7 @@ export default function NewPaymentsForm() {
                                 className={`flex h-4 w-4 items-center justify-center rounded-full border ${
                                   mode === "auto"
                                     ? "border-purple-700"
-                                    : "border-neutral-450"
+                                    : "border-neutral-1100/31"
                                 }`}
                               >
                                 {mode === "auto" && (
@@ -252,7 +252,7 @@ export default function NewPaymentsForm() {
                                   <Input
                                     value={prefix}
                                     onChange={(e) => setPrefix(e.target.value)}
-                                    className="border-neutral-450 mt-1 h-8 w-32 rounded-sm border bg-white text-sm focus-visible:ring-0"
+                                    className="border-neutral-1100/31 mt-1 h-8 w-32 rounded-sm border bg-white text-sm focus-visible:ring-0"
                                   />
                                 </div>
 
@@ -265,7 +265,7 @@ export default function NewPaymentsForm() {
                                     onChange={(e) =>
                                       setNextNumber(e.target.value)
                                     }
-                                    className="border-neutral-450 mt-1 h-8 w-64 rounded-sm border bg-white text-sm focus-visible:ring-0"
+                                    className="border-neutral-1100/31 mt-1 h-8 w-64 rounded-sm border bg-white text-sm focus-visible:ring-0"
                                   />
                                 </div>
                               </div>
@@ -274,7 +274,7 @@ export default function NewPaymentsForm() {
                         </div>
 
                         <div
-                          className={`bg-neutral-150 mt-1 h-12 w-full cursor-pointer rounded-lg px-4 py-2.5 transition-all duration-300 ${
+                          className={`bg-neutral-1100/3 mt-1 h-12 w-full cursor-pointer rounded-lg px-4 py-2.5 transition-all duration-300 ${
                             mode === "manual" ? "" : ""
                           }`}
                           onClick={() => setMode("manual")}
@@ -286,7 +286,7 @@ export default function NewPaymentsForm() {
                                   className={`flex h-4 w-4 items-center justify-center rounded-full border ${
                                     mode === "manual"
                                       ? "border-purple-700 bg-white"
-                                      : "border-neutral-450 bg-white"
+                                      : "border-neutral-1100/31 bg-white"
                                   }`}
                                 >
                                   {mode === "manual" && (
@@ -308,7 +308,7 @@ export default function NewPaymentsForm() {
                       <Button
                         variant="ghost"
                         onClick={() => setOpen(false)}
-                        className="bg-neutral-150 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+                        className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
                       >
                         <span className="relative">
                           Cancel
@@ -342,7 +342,7 @@ export default function NewPaymentsForm() {
                     <Button
                       id="due-date"
                       variant="outline"
-                      className="border-neutral-450 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm bg-white"
+                      className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm bg-white"
                     >
                       {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
                       <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
@@ -351,7 +351,7 @@ export default function NewPaymentsForm() {
                     </Button>
                   </PopoverTrigger>
 
-                  <PopoverContent className="border-neutral-250 w-auto bg-white p-0">
+                  <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">
                     <Calendar
                       mode="single"
                       selected={dueDate}
@@ -374,7 +374,7 @@ export default function NewPaymentsForm() {
                 <Input
                   id="amount"
                   defaultValue="600"
-                  className="border-neutral-450 text-neutral-1100 h-8 w-95 rounded-sm bg-white focus-visible:ring-0"
+                  className="border-neutral-1100/31 text-neutral-1100 h-8 w-95 rounded-sm bg-white focus-visible:ring-0"
                 />
               </div>
               <div className="space-y-1">
@@ -387,7 +387,7 @@ export default function NewPaymentsForm() {
                 <Select>
                   <SelectTrigger
                     id="deposit"
-                    className="border-neutral-450 text-neutral-1100 h-8 w-129 rounded-sm bg-white"
+                    className="border-neutral-1100/31 text-neutral-1100 h-8 w-129 rounded-sm bg-white"
                   >
                     <SelectValue placeholder="Select deposit account" />
                   </SelectTrigger>
@@ -414,7 +414,7 @@ export default function NewPaymentsForm() {
                 </span>
               </Button>
             </div>
-            <div className="bg-neutral-250 my-6 h-px w-full"></div>
+            <div className="bg-neutral-1100/6 my-6 h-px w-full"></div>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
@@ -440,7 +440,7 @@ export default function NewPaymentsForm() {
               <div className="overflow-hidden rounded-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full">
-                    <thead className="bg-neutral-150">
+                    <thead className="bg-neutral-1100/3">
                       <tr>
                         <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
                           Date
@@ -490,7 +490,7 @@ export default function NewPaymentsForm() {
                                     e.target.value,
                                   )
                                 }
-                                className="border-neutral-450 text-neutral-1100 h-8 w-full max-w-47 rounded-sm bg-white focus-visible:ring-0"
+                                className="border-neutral-1100/31 text-neutral-1100 h-8 w-full max-w-47 rounded-sm bg-white focus-visible:ring-0"
                               />
                               <Button
                                 onClick={() => handlePayFull(index)}
@@ -552,7 +552,7 @@ export default function NewPaymentsForm() {
                 </div>
               </div>
             </div>
-            <div className="bg-neutral-250 my-4 h-px w-full"></div>
+            <div className="bg-neutral-1100/6 my-4 h-px w-full"></div>
             <div className="grid gap-6 py-2 pb-8 md:grid-cols-2">
               <div className="space-y-2">
                 <Label
@@ -563,7 +563,7 @@ export default function NewPaymentsForm() {
                 </Label>
                 <Textarea
                   id="reference"
-                  className="border-neutral-450 text-neutral-1100 h-16 w-123 bg-white focus-visible:ring-0"
+                  className="border-neutral-1100/31 text-neutral-1100 h-16 w-123 bg-white focus-visible:ring-0"
                 />
               </div>
 
@@ -576,14 +576,14 @@ export default function NewPaymentsForm() {
                 </Label>
                 <Textarea
                   id="internal-note"
-                  className="border-neutral-450 text-neutral-1100 h-16 w-123 bg-white focus-visible:ring-0"
+                  className="border-neutral-1100/31 text-neutral-1100 h-16 w-123 bg-white focus-visible:ring-0"
                 />
               </div>
             </div>
           </div>
         </div>
 
-        <div className="bg-neutral-150 mt-6 h-228.5 w-full rounded-2xl p-1.5 2xl:mt-0 2xl:w-140">
+        <div className="bg-neutral-1100/3 mt-6 h-228.5 w-full rounded-2xl p-1.5 2xl:mt-0 2xl:w-140">
           <div className="">
             <div className="flex items-center justify-between">
               <h1 className="px-4 text-base font-semibold">Preview</h1>
@@ -623,7 +623,7 @@ export default function NewPaymentsForm() {
                 </span>
               </Link>
             </div>
-            <div className="bg-neutral-250 h-4 w-px"></div>
+            <div className="bg-neutral-1100/6 h-4 w-px"></div>
 
             <Button className="-ml-3 flex items-center gap-2 text-sm text-purple-700">
               <CustomizeViewIcon className="h-4 w-4 text-purple-700" />
@@ -639,7 +639,7 @@ export default function NewPaymentsForm() {
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"
-              className="bg-neutral-150 hover:bg-neutral-250 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+              className="bg-neutral-1100/3 hover:bg-neutral-1100/6 text-neutral-1100 w-24 py-3 text-sm font-semibold"
             >
               <span className="relative">
                 Cancel

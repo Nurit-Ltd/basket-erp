@@ -56,7 +56,7 @@ function CommandInput({ className, ...props }) {
   return (
     <div
       data-slot="command-input-wrapper"
-      className="border-neutral-250 flex h-9 items-center gap-2 border-b px-3"
+      className="border-neutral-1100/6 flex h-9 items-center gap-2 border-b px-3"
     >
       <SearchIcon className="size-4 shrink-0 opacity-50" />
       <CommandPrimitive.Input

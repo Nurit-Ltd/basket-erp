@@ -82,7 +82,7 @@ const AddFiltersPage = () => {
   if (!showFilter) return null;
 
   return (
-    <div className="border-neutral-250 font-archivo mx-auto w-full max-w-127.5 rounded-lg border-4">
+    <div className="border-neutral-1100/6 font-archivo mx-auto w-full max-w-127.5 rounded-lg border-4">
       {/* Header */}
       <div className="flex h-8 items-center justify-between rounded-lg bg-neutral-100 px-4 py-6">
         <div className="flex flex-row items-center justify-between">
@@ -117,7 +117,7 @@ const AddFiltersPage = () => {
                   id={key}
                   checked={filters.status[key]}
                   onCheckedChange={() => handleStatusChange(key)}
-                  className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                  className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                 />
                 <Label
                   htmlFor={key}
@@ -131,7 +131,7 @@ const AddFiltersPage = () => {
           </div>
         </div>
 
-        <div className="bg-neutral-250 my-4 h-px w-full px-4"></div>
+        <div className="bg-neutral-1100/6 my-4 h-px w-full px-4"></div>
 
         {/* Invoice Date */}
         <div className="mb-6 space-y-1">
@@ -152,14 +152,14 @@ const AddFiltersPage = () => {
                         )}`
                       : ""
                   }
-                  className="border-neutral-450 h-8 cursor-pointer rounded-sm border pr-12 text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                  className="border-neutral-1100/31 h-8 cursor-pointer rounded-sm border pr-12 text-sm placeholder:text-neutral-500 focus-visible:ring-0"
                 />
                 <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                   <CalendarIcon className="h-4 w-4 text-gray-500" />
                 </div>
               </div>
             </PopoverTrigger>
-            <PopoverContent className="border-neutral-250 w-auto bg-white p-0">
+            <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">
               <Calendar
                 mode="range"
                 selected={filters.invoiceDate}
@@ -172,7 +172,7 @@ const AddFiltersPage = () => {
           </Popover>
         </div>
 
-        <div className="bg-neutral-250 my-4 h-px w-full px-4"></div>
+        <div className="bg-neutral-1100/6 my-4 h-px w-full px-4"></div>
 
         {/* Due Date */}
         <div className="mb-6 space-y-1">
@@ -193,14 +193,14 @@ const AddFiltersPage = () => {
                         )}`
                       : ""
                   }
-                  className="border-neutral-450 h-8 cursor-pointer rounded-sm border pr-12 text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                  className="border-neutral-1100/31 h-8 cursor-pointer rounded-sm border pr-12 text-sm placeholder:text-neutral-500 focus-visible:ring-0"
                 />
                 <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                   <CalendarIcon className="h-4 w-4 text-gray-500" />
                 </div>
               </div>
             </PopoverTrigger>
-            <PopoverContent className="border-neutral-250 w-auto bg-white p-0">
+            <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">
               <Calendar
                 mode="range"
                 selected={filters.dueDate}
@@ -213,7 +213,7 @@ const AddFiltersPage = () => {
           </Popover>
         </div>
 
-        <div className="bg-neutral-250 my-2 h-px w-full px-4"></div>
+        <div className="bg-neutral-1100/6 my-2 h-px w-full px-4"></div>
 
         {/* Sales Person */}
         <div className="mb-5 space-y-1">
@@ -226,10 +226,10 @@ const AddFiltersPage = () => {
               setFilters((prev) => ({ ...prev, salesPerson: value }))
             }
           >
-            <SelectTrigger className="border-neutral-450 h-8 w-full text-sm">
+            <SelectTrigger className="border-neutral-1100/31 h-8 w-full text-sm">
               <SelectValue placeholder="Select a salesperson" />
             </SelectTrigger>
-            <SelectContent className="border-neutral-250 bg-white">
+            <SelectContent className="border-neutral-1100/6 bg-white">
               <SelectItem value="john">John Doe</SelectItem>
               <SelectItem value="jane">Jane Smith</SelectItem>
               <SelectItem value="bob">Bob Johnson</SelectItem>
@@ -237,7 +237,7 @@ const AddFiltersPage = () => {
           </Select>
         </div>
 
-        <div className="bg-neutral-250 my-2 h-px w-full px-4"></div>
+        <div className="bg-neutral-1100/6 my-2 h-px w-full px-4"></div>
 
         {/* Source */}
         <div className="space-y-4">
@@ -267,11 +267,11 @@ const AddFiltersPage = () => {
 
       {/* Footer */}
       <div className="w-full bg-white">
-        <div className="border-neutral-250 mx-4 flex justify-end gap-2 border-t bg-white py-3">
+        <div className="border-neutral-1100/6 mx-4 flex justify-end gap-2 border-t bg-white py-3">
           <Button
             variant="ghost"
             onClick={handleCancel}
-            className="text-neutral-1100 hover:bg-neutral-250 w-24 bg-neutral-100 px-3 py-2 text-sm font-semibold"
+            className="text-neutral-1100 hover:bg-neutral-1100/6 w-24 bg-neutral-100 px-3 py-2 text-sm font-semibold"
           >
             <span className="relative">
               Cancel

@@ -46,14 +46,14 @@ const Sidebar = () => {
   const defaultExpanded = activeModule === "Finance" ? { Sales: true } : {};
 
   return (
-    <div className="fixed top-6 left-0 max-h-screen  w-73 hidden xl:flex flex-col text-white font-archivo">
-      <div className="w-9 h-9 relative -top-2 left-0 ml-2 flex items-center justify-center">
+    <div className="font-archivo fixed top-6 left-0 hidden max-h-screen w-73 flex-col text-white xl:flex">
+      <div className="relative -top-2 left-0 ml-2 flex h-9 w-9 items-center justify-center">
         <Image src="/logo.svg" width={36} height={36} alt="Basket Logo" />
       </div>
 
-      <div className="flex flex-1 -mt-11.5 relative">
+      <div className="relative -mt-11.5 flex flex-1">
         {/* Left Sidebar Icons */}
-        <div className="w-11 bg-neutral-200/6 rounded-l-2xl flex flex-col items-center h-fit mt-47 ml-2 relative">
+        <div className="relative mt-47 ml-2 flex h-fit w-11 flex-col items-center rounded-l-2xl bg-neutral-200/6">
           {modules.map((mod, index) => {
             const Icon = mod.icon;
             const active = activeModule === mod.id;
@@ -63,15 +63,15 @@ const Sidebar = () => {
                   onClick={() => {
                     const list = moduleMenus[mod.id] || [];
                     const first = list.find(
-                      (it) => it.type === "menu" && !it.locked
+                      (it) => it.type === "menu" && !it.locked,
                     );
                     const href = first ? getMenuHref(mod.id, first.id) : "/";
                     router.push(href);
                   }}
-                  className={`w-full p-3 cursor-pointer flex justify-center transition-all duration-300 h-11 ${
+                  className={`flex h-11 w-full cursor-pointer justify-center p-3 transition-all duration-300 ${
                     active
-                      ? "bg-purple-900  text-white relative z-10 rounded-l-2xl rounded-tr-none rounded-br-none"
-                      : "bg-transparent hover:bg-neutral-250 rounded-lg"
+                      ? "relative z-10 rounded-l-2xl rounded-tr-none rounded-br-none bg-purple-900 text-white"
+                      : "hover:bg-neutral-1100/6 rounded-lg bg-transparent"
                   }`}
                 >
                   <Icon
@@ -81,14 +81,14 @@ const Sidebar = () => {
 
                   {(active || index === 0) && (
                     <CurvyTriangleIcon
-                      className={`absolute top-0 right-0 -translate-y-full duration-300 transition-all select-none ${
+                      className={`absolute top-0 right-0 -translate-y-full transition-all duration-300 select-none ${
                         active ? "text-purple-900" : "text-neutral-200/6"
                       }`}
                     />
                   )}
                   {(active || index === modules.length - 1) && (
                     <CurvyTriangleIcon
-                      className={`absolute bottom-0 right-0 -scale-y-[1] translate-y-full duration-300 transition-all select-none ${
+                      className={`absolute right-0 bottom-0 translate-y-full -scale-y-[1] transition-all duration-300 select-none ${
                         active ? "text-purple-900" : "text-neutral-200/6"
                       }`}
                     />
@@ -100,25 +100,25 @@ const Sidebar = () => {
         </div>
 
         {/* Right Menu Section */}
-        <div className="flex flex-col w-60 rounded-2xl bg-purple-900 gap-16 h-[1064px]">
+        <div className="flex h-[1064px] w-60 flex-col gap-16 rounded-2xl bg-purple-900">
           {activeModule && (
-            <div className="flex flex-col gap-3 px-3 py-3 p-2">
+            <div className="flex flex-col gap-3 p-2 px-3 py-3">
               <div>
-                <h1 className="text-white text-xl font-bold">
+                <h1 className="text-xl font-bold text-white">
                   {moduleTitles[activeModule]}
                 </h1>
-                <p className="text-xs text-purple-300 leading-[1.5em] tracking-[0.02em]">
+                <p className="text-xs leading-[1.5em] tracking-[0.02em] text-purple-300">
                   {moduleDescriptions[activeModule]}
                 </p>
               </div>
 
               {/* Search */}
-              <div className="flex items-center gap-2 px-2 h-8 border border-white/10 rounded">
+              <div className="flex h-8 items-center gap-2 rounded border border-white/10 px-2">
                 <SidebarSearch size={16} className="text-white" />
                 <Input
                   type="text"
                   placeholder="Search"
-                  className="flex-1 bg-transparent shadow-none focus:border-none focus-visible:ring-0 border-none text-sm text-white placeholder:text-white/16"
+                  className="flex-1 border-none bg-transparent text-sm text-white shadow-none placeholder:text-white/16 focus:border-none focus-visible:ring-0"
                 />
               </div>
             </div>
@@ -127,13 +127,13 @@ const Sidebar = () => {
           {/* Menus */}
           {activeModule && (
             <div
-              className="flex flex-col pl-2 font-archivo font-medium gap-2 overflow-y-auto scrollbar-hide"
+              className="font-archivo scrollbar-hide flex flex-col gap-2 overflow-y-auto pl-2 font-medium"
               style={{ height: "calc(1064px - 200px)" }}
             >
               {moduleMenus[activeModule]?.map((item, index) => {
                 if (item.type === "divider")
                   return (
-                    <div key={`divider-${index}`} className="px-4 h-px my-2">
+                    <div key={`divider-${index}`} className="my-2 h-px px-4">
                       <div className="h-px bg-neutral-100/4" />
                     </div>
                   );
@@ -144,13 +144,13 @@ const Sidebar = () => {
                   return (
                     <div
                       key={`parent-${item.id}-${index}`}
-                      className={isExpanded ? "bg-white/4 rounded-lg w-58" : ""}
+                      className={isExpanded ? "w-58 rounded-lg bg-white/4" : ""}
                     >
                       <Button
                         onClick={() => toggleExpanded(item.id)}
-                        className="flex items-center cursor-pointer h-8 pl-2 gap-2  rounded-lg"
+                        className="flex h-8 cursor-pointer items-center gap-2 rounded-lg pl-2"
                       >
-                        <span className="flex-1 text-sm text-left">
+                        <span className="flex-1 text-left text-sm">
                           {item.name}
                         </span>
                         <SidebarChevronDown
@@ -174,22 +174,18 @@ const Sidebar = () => {
                               >
                                 <Button
                                   disabled={sub.locked}
-                                  className={`
-                                   relative flex  items-center h-8 pl-4 gap-2 rounded-lg w-full
-                                   ${
-                                     sub.locked
-                                       ? "opacity-60 cursor-not-allowed"
-                                       : ""
-                                   }
-                                   ${
-                                     isActive
-                                       ? "bg-transparent"
-                                       : "hover:pl-6 hover:bg-white/5 transition-all duration-300"
-                                   }
-                                    `}
+                                  className={`relative flex h-8 w-full items-center gap-2 rounded-lg pl-4 ${
+                                    sub.locked
+                                      ? "cursor-not-allowed opacity-60"
+                                      : ""
+                                  } ${
+                                    isActive
+                                      ? "bg-transparent"
+                                      : "transition-all duration-300 hover:bg-white/5 hover:pl-6"
+                                  } `}
                                 >
                                   <span
-                                    className={`flex-1  text-sm text-left ${
+                                    className={`flex-1 text-left text-sm ${
                                       sub.locked
                                         ? "text-purple-300"
                                         : "text-white"
@@ -200,7 +196,7 @@ const Sidebar = () => {
 
                                   {/* Active line after text */}
                                   {isActive && !sub.locked && (
-                                    <span className=" w-[80%] h-px bg-purple-300 rounded-full -ml-2 translate-x-4"></span>
+                                    <span className="-ml-2 h-px w-[80%] translate-x-4 rounded-full bg-purple-300"></span>
                                   )}
 
                                   {/* Lock icon */}
@@ -223,18 +219,14 @@ const Sidebar = () => {
                     <Link key={`menu-${item.id}-${index}`} href={href}>
                       <Button
                         disabled={item.locked}
-                        className={`
-                        flex items-center  h-8 pl-2 gap-2 rounded-lg w-full
-                         ${item.locked ? "cursor-not-allowed" : ""}
-                          ${
-                            isActive
-                              ? "bg-transparent"
-                              : "hover:pl-4 hover:bg-neutral-100/4 transition-all duration-300"
-                          }
-                          `}
+                        className={`flex h-8 w-full items-center gap-2 rounded-lg pl-2 ${item.locked ? "cursor-not-allowed" : ""} ${
+                          isActive
+                            ? "bg-transparent"
+                            : "transition-all duration-300 hover:bg-neutral-100/4 hover:pl-4"
+                        } `}
                       >
                         <span
-                          className={`flex-1 text-sm font-medium cursor-pointer text-left ${
+                          className={`flex-1 cursor-pointer text-left text-sm font-medium ${
                             item.locked ? "text-purple-300" : "text-white"
                           }`}
                         >
@@ -243,7 +235,7 @@ const Sidebar = () => {
 
                         {/* Right after text: active line */}
                         {isActive && !item.locked && (
-                          <span className="-ml-2 translate-x-4 bg-purple-300 rounded-full w-full h-px"></span>
+                          <span className="-ml-2 h-px w-full translate-x-4 rounded-full bg-purple-300"></span>
                         )}
 
                         {item.locked && <SideBarLockIcon size={12} />}

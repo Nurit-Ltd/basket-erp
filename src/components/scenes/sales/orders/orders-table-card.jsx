@@ -26,7 +26,7 @@ const OrdersTableCard = () => {
             <span className="text-neutral-1100 font-archivo text-2xl font-light">
               {item.number}
             </span>
-            <div className="bg-neutral-250 h-6 w-px"></div>
+            <div className="bg-neutral-1100/6 h-6 w-px"></div>
             <span className="text-neutral-1100 font-archivo text-2xl font-light">
               {item.value}
             </span>
@@ -35,19 +35,19 @@ const OrdersTableCard = () => {
           <div className="absolute top-0.5 right-3 h-8 w-8 rounded-sm bg-transparent">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="group hover:bg-neutral-250 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
+                <Button className="group hover:bg-neutral-1100/6 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
                   <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-purple-700" />
                 </Button>
               </DropdownMenuTrigger>
 
               <DropdownMenuContent
                 align="end"
-                className="font-archivo pop-shadow-sm border-neutral-250 w-36 border-4 bg-white"
+                className="font-archivo pop-shadow-sm border-neutral-1100/6 w-36 border-4 bg-white"
               >
-                <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
+                <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
                   View Details
                 </DropdownMenuItem>
-                <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-250 cursor-pointer px-3 py-2 text-xs">
+                <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
                   Refresh
                 </DropdownMenuItem>
               </DropdownMenuContent>
