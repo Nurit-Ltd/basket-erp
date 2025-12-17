@@ -576,7 +576,10 @@ const InvoicesTable = () => {
                       )}
                     >
                       {/* Checkbox + ID */}
-                      <TableCell className="w-12 px-2 py-4 align-middle">
+                      <TableCell
+                        className="w-12 px-2 py-4 align-middle"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         <Checkbox
                           checked={isChecked}
                           onChange={(e) => {
@@ -654,7 +657,10 @@ const InvoicesTable = () => {
                       </TableCell>
 
                       {/* Actions */}
-                      <TableCell className="w-full min-w-12 px-2 py-4 align-middle">
+                      <TableCell
+                        className="w-full min-w-12 px-2 py-4 align-middle"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <div className="flex w-full justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
