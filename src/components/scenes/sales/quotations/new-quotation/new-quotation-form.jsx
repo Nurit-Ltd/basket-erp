@@ -188,10 +188,10 @@ export default function NewQuotationPage() {
   const removeFile = (index) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
   };
-  const handleSelect = (currentValue) => {
-    setValue(currentValue === value ? "" : currentValue);
+  const handleSelect = (currentValue, rowIndex) => {
+    setValue(currentValue);
     const newItems = [...items];
-    newItems[index].name = currentValue;
+    newItems[rowIndex].name = currentValue;
     setItems(newItems);
     setOpenD(false);
   };
@@ -212,15 +212,15 @@ export default function NewQuotationPage() {
           <BreadcrumbItem>
             <BreadcrumbLink
               className="text-xs font-semibold text-neutral-500"
-              href="/sales/invoices"
+              href="/sales/quotations"
             >
-              Invoices
+              Quotations
             </BreadcrumbLink>
           </BreadcrumbItem>
         </Breadcrumb>
 
         <h1 className="text-neutral-1100 text-2xl font-semibold">
-          Create New Invoice
+          Create New Quotation
         </h1>
       </div>
       <div className="flex flex-col items-start 2xl:flex-row">
@@ -690,7 +690,9 @@ export default function NewQuotationPage() {
                                             <CommandItem
                                               key={opt.value}
                                               value={opt.value}
-                                              onSelect={handleSelect}
+                                              onSelect={() =>
+                                                handleSelect(opt.value, index)
+                                              }
                                             >
                                               {opt.label}
                                               <Check

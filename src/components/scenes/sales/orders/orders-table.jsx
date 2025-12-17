@@ -44,7 +44,7 @@ import Link from "next/link";
 import { Input } from "@/components/ui/input";
 
 import OrdersTableCard from "./orders-table-card";
-import OrdersFilter from "./order-filter";
+import OrdersFilter from "./orders-filter";
 
 const OrdersTable = () => {
   const [selected, setSelected] = useState([]);
@@ -59,6 +59,32 @@ const OrdersTable = () => {
     { label: "Refunded", count: 1 },
     { label: "Add View" },
   ];
+
+  const statusBadge = (status) => {
+    if (status === "Draft") return "bg-neutral-150 text-neutral-700";
+    if (status === "Pending") return "bg-yellow-300 text-neutral-1100";
+    if (status === "Confirmed") return "bg-teal-100 text-teal-800";
+    if (status === "Partially Paid") return "bg-yellow-100 text-yellow-800";
+    if (status === "Shipping") return "bg-blue-100 text-blue-800";
+    if (status === "Delivered") return "bg-green-100 text-green-800";
+    if (status === "Cancelled") return "bg-orange-100 text-orange-800";
+    if (status === "Returned") return "bg-red-100 text-red-800";
+    if (status === "Paid") return "bg-green-100 text-green-800";
+    return "bg-neutral-150 text-neutral-700";
+  };
+
+  const statusDot = (status) => {
+    if (status === "Draft") return "bg-neutral-500";
+    if (status === "Pending") return "bg-neutral-1100";
+    if (status === "Confirmed") return "bg-teal-600";
+    if (status === "Partially Paid") return "bg-yellow-400";
+    if (status === "Shipping") return "bg-blue-600";
+    if (status === "Delivered") return "bg-green-600";
+    if (status === "Cancelled") return "bg-orange-600";
+    if (status === "Returned") return "bg-red-600";
+    if (status === "Paid") return "bg-green-600";
+    return "bg-neutral-700";
+  };
   const [itemsPerPage, setItemsPerPage] = useState(25);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -231,7 +257,7 @@ const OrdersTable = () => {
                     )}
                   </div>
                   <div className="flex items-center gap-0">
-                    <Link href="/sales/orders/new-order">
+                    <Link href="/sales/orders/new-orders">
                       <Button className="flex h-8 items-center gap-2 bg-purple-800 px-4 text-sm font-semibold text-white hover:bg-purple-800/90">
                         <CreateNewPlusIcon className="text-white" />
                         <span className="relative">
@@ -285,7 +311,7 @@ const OrdersTable = () => {
               )}
             </div>
 
-            <Table className="font-archivo -mt-2 overflow-hidden">
+            <Table className="font-archivo overflow-hidden">
               <TableHeader className="flex flex-col">
                 <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
                   {/* Select all */}
@@ -303,7 +329,7 @@ const OrdersTable = () => {
                     { label: "Channel", min: "min-w-36.5" },
 
                     { label: "Order Date", min: "min-w-36.5" },
-                    { label: "Status", min: "min-w-50" },
+                    { label: "Status", min: "min-w-60" },
                     { label: "Amount", min: "min-w-36.5", right: true },
                     { label: "Paid", min: "min-w-36.5", right: true },
                     { label: "Due", min: "min-w-36.5", right: true },
@@ -333,10 +359,30 @@ const OrdersTable = () => {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent
                           align="end"
-                          className="pop-shadow-sm border-neutral-1100/6 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
+                          className="pop-shadow-sm border-neutral-1100/6 text-neutral-1100 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
                         >
-                          <DropdownMenuItem>Newest First</DropdownMenuItem>
-                          <DropdownMenuItem>Oldest First</DropdownMenuItem>
+                          {col.label === "Status" ? (
+                            <>
+                              <DropdownMenuItem className="hover:bg-neutral-250">
+                                Priority Based
+                              </DropdownMenuItem>
+                              <DropdownMenuItem className="hover:bg-neutral-250 border-neutral-250 border-b pb-2">
+                                Alphabetical
+                              </DropdownMenuItem>
+                              <DropdownMenuItem className="text-red-700 hover:bg-red-100">
+                                Remove Sorting
+                              </DropdownMenuItem>
+                            </>
+                          ) : (
+                            <>
+                              <DropdownMenuItem className="hover:bg-neutral-250">
+                                Newest First
+                              </DropdownMenuItem>
+                              <DropdownMenuItem className="hover:bg-neutral-250">
+                                Oldest First
+                              </DropdownMenuItem>
+                            </>
+                          )}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableHead>
@@ -384,7 +430,7 @@ const OrdersTable = () => {
                           <span className="text-sm font-semibold text-purple-700">
                             {order.customer}
                           </span>
-                          <span className="text-[10px] font-medium tracking-wide text-neutral-700 uppercase">
+                          <span className="text-xs font-medium tracking-wide text-neutral-700 uppercase">
                             {order.phone}
                           </span>
                         </div>
@@ -403,23 +449,26 @@ const OrdersTable = () => {
                         </span>
                       </TableCell>
                       {/* Status */}
-                      <TableCell className="min-w-50 px-2 py-4 align-middle">
+                      <TableCell className="min-w-60 px-2 py-4 align-middle">
                         <div className="flex items-center gap-2">
-                          {order.status.map((statusItem, index) => (
+                          {(Array.isArray(order.statuses)
+                            ? order.statuses
+                            : []
+                          ).map((s) => (
                             <Badge
-                              key={index}
+                              key={s}
                               className={cn(
                                 "flex items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none",
-                                statusItem.badgeClass,
+                                statusBadge(s),
                               )}
                             >
                               <span
                                 className={cn(
                                   "h-1.5 w-1.5 rounded-sm",
-                                  statusItem.dotClass,
+                                  statusDot(s),
                                 )}
                               />
-                              {statusItem.label}
+                              {s}
                             </Badge>
                           ))}
                         </div>
@@ -442,7 +491,7 @@ const OrdersTable = () => {
                       <TableCell className="min-w-40 px-2 py-4 align-middle text-sm font-semibold text-purple-700">
                         <div className="flex items-center justify-between">
                           <span> {order.shipping}</span>
-                          <span className="bg-neutral-150 flex items-center gap-1 rounded-sm px-1 py-1 text-[10px] text-neutral-700">
+                          <span className="bg-neutral-150 flex items-center gap-1 rounded-sm px-1 py-1 text-[10px] font-normal text-neutral-700">
                             <CodIcon className="h-3 w-3 text-neutral-700" />
                             {order.paymentMethod}
                           </span>
@@ -456,40 +505,47 @@ const OrdersTable = () => {
                             <div className="flex w-full justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
                               <Button
                                 variant="ghost"
-                                className="hover:bg-neutral-250 flex h-8 w-8 items-center justify-center rounded-full p-0 duration-300"
+                                size="icon"
+                                className="h-8 w-8 rounded-full bg-purple-800"
                               >
-                                <EllipsisVertical className="text-neutral-1100 h-4 w-4" />
+                                <EllipsisVertical className="h-4 w-4 text-white" />
                               </Button>
                             </div>
                           </DropdownMenuTrigger>
-
                           <DropdownMenuContent
                             align="end"
-                            className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1"
+                            className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
                           >
-                            <DropdownMenuItem className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold hover:bg-purple-100">
-                              <DropdownEditIcon className="text-neutral-1100 h-4 w-4" />
+                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                              <DropdownEditIcon className="text-neutral-500" />
                               Edit
                             </DropdownMenuItem>
-                            <DropdownMenuItem className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold hover:bg-purple-100">
-                              <PrintIcon className="text-neutral-1100 h-4 w-4" />
+                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                              <MarkAcceptedIcon className="text-neutral-500" />
+                              Mark as Accepted
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                              <MarkDeclinedIcon className="text-neutral-500" />
+                              Mark as Declined
+                            </DropdownMenuItem>
+                            <div className="bg-neutral-250 my-1 h-px" />
+                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                              <MailIcon className="text-neutral-500!" /> Send
+                              Email
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer justify-between">
+                              <span className="flex items-center gap-2">
+                                <MailIcon className="text-neutral-500" /> Send
+                                SMS
+                              </span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="hover:bg-neutral-250 flex cursor-pointer gap-2">
+                              <PrintIcon className="text-neutral-500" />
                               Print
                             </DropdownMenuItem>
-                            <DropdownMenuItem className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold hover:bg-purple-100">
-                              <MailIcon className="text-neutral-1100 h-4 w-4" />
-                              Send Email
-                            </DropdownMenuItem>
-                            <DropdownMenuItem className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold hover:bg-purple-100">
-                              <MarkAcceptedIcon className="text-neutral-1100 h-4 w-4" />
-                              Mark as Complete
-                            </DropdownMenuItem>
-                            <DropdownMenuItem className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold hover:bg-purple-100">
-                              <MarkDeclinedIcon className="text-neutral-1100 h-4 w-4" />
-                              Mark as Cancelled
-                            </DropdownMenuItem>
-                            <div className="my-1 h-px bg-[rgba(9,30,66,0.06)]" />
-                            <DropdownMenuItem className="flex items-center gap-2 rounded-md px-2 py-2 text-sm font-semibold text-red-600 hover:bg-red-50">
-                              <DropdownTrashIcon className="h-4 w-4" />
+                            <div className="bg-neutral-250 my-1 h-px" />
+                            <DropdownMenuItem className="flex cursor-pointer gap-2 pt-2 text-red-700 hover:bg-red-100">
+                              <DropdownTrashIcon className="text-red-500" />
                               Delete
                             </DropdownMenuItem>
                           </DropdownMenuContent>
@@ -503,102 +559,112 @@ const OrdersTable = () => {
           </div>
         </div>
 
-        {/* Pagination */}
-        <div className="border-neutral-250 mt-4 hidden items-center justify-between border-t px-4 pt-4 md:flex">
-          <div className="flex items-center gap-2">
-            <span className="font-archivo text-neutral-1100 text-sm tracking-[0.02em]">
-              Rows per page:
-            </span>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  className="font-archivo border-neutral-1100/6 hover:bg-neutral-250 flex h-8 w-16 items-center justify-between rounded-sm border bg-transparent px-2 text-sm font-semibold"
-                >
-                  {itemsPerPage}
+        <div className="sticky bottom-0 left-0 w-full">
+          <div className="mt-4 flex items-center justify-between gap-2 border-t border-[rgba(9,30,66,0.06)] bg-neutral-100 px-6 py-2 shadow-[0px_-24px_16px_0px_rgba(9,30,66,0.03),0px_-12px_8px_0px_rgba(9,30,66,0.03),0px_-6px_4px_0px_rgba(9,30,66,0.03)]">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-normal text-neutral-700">Show</span>
+              <div className="flex h-8 w-20 items-center rounded border border-neutral-400/30 bg-white px-1">
+                <Input
+                  type="number"
+                  value={itemsPerPage}
+                  onChange={(e) => {
+                    const value = parseInt(e.target.value) || 25;
+                    setItemsPerPage(Math.max(1, value));
+                    setCurrentPage(1);
+                  }}
+                  className="text-neutral-1100 h-auto w-full border-0 p-0 text-center text-sm font-normal focus-visible:ring-0 focus-visible:ring-offset-0"
+                />
+                <div className="bg-neutral-150 p-1">
                   <SidebarChevronDown className="text-neutral-1100 h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="start"
-                className="pop-shadow-sm border-neutral-1100/6 space-y-0.5 rounded-lg border-4 bg-white p-1"
+                </div>
+              </div>
+              <span className="text-xs font-normal text-neutral-700">
+                per page
+              </span>
+            </div>
+
+            <div className="flex-1 text-center">
+              <span className="text-xs font-normal text-neutral-700">
+                Showing
+                <span className="text-neutral-1100 px-1 font-bold">
+                  {startIndex + 1}
+                </span>
+                from
+                <span className="text-neutral-1100 px-1 font-bold">
+                  {totalItems}
+                </span>
+                results
+              </span>
+            </div>
+
+            <div className="flex items-center gap-0.5">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => handlePageChange(1)}
+                disabled={currentPage === 1}
+                className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
               >
-                {[10, 25, 50, 100].map((num) => (
-                  <DropdownMenuItem
-                    key={num}
-                    onClick={() => {
-                      setItemsPerPage(num);
-                      setCurrentPage(1);
-                    }}
-                    className="font-archivo cursor-pointer rounded-md px-3 py-2 text-sm font-semibold hover:bg-purple-100"
-                  >
-                    {num}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <span className="font-archivo text-neutral-1100 ml-4 text-sm tracking-[0.02em]">
-              {startIndex + 1}-{Math.min(endIndex, totalItems)} of {totalItems}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1">
-            <Button
-              onClick={() => handlePageChange(1)}
-              disabled={currentPage === 1}
-              className="hover:bg-neutral-250 flex h-8 w-8 items-center justify-center rounded-md bg-transparent p-0 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <DoubleLeftIcon className="text-neutral-1100 h-4 w-4" />
-            </Button>
-            <Button
-              onClick={() => handlePageChange(currentPage - 1)}
-              disabled={currentPage === 1}
-              className="hover:bg-neutral-250 flex h-8 w-8 items-center justify-center rounded-md bg-transparent p-0 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <LeftIcon className="text-neutral-1100 h-4 w-4" />
-            </Button>
-
-            {getPageNumbers().map((page, idx) => {
-              if (typeof page === "string") {
+                <DoubleLeftIcon className="h-5 w-5" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage === 1}
+                className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+              >
+                <LeftIcon className="h-5 w-5" />
+              </Button>
+              {getPageNumbers().map((page, index) => {
+                if (page === "ellipsis-start" || page === "ellipsis-end") {
+                  return (
+                    <div
+                      key={`ellipsis-${index}`}
+                      className="flex h-8 items-center justify-center px-3.5"
+                    >
+                      <span className="text-neutral-1100 text-sm font-semibold">
+                        ...
+                      </span>
+                    </div>
+                  );
+                }
+                const isActive = page === currentPage;
                 return (
-                  <span
-                    key={page + idx}
-                    className="font-archivo text-neutral-1100 flex h-8 w-8 items-center justify-center text-sm"
+                  <Button
+                    key={page}
+                    variant={isActive ? "secondary" : "default"}
+                    onClick={() => handlePageChange(page)}
+                    className={cn(
+                      "h-8 min-w-8 rounded px-3 text-sm font-semibold",
+                      isActive
+                        ? "text-neutral-1100 border border-neutral-400/30 bg-neutral-200/6 hover:bg-[rgba(9,30,66,0.08)]"
+                        : "text-neutral-1100 hover:bg-neutral-150 bg-transparent",
+                    )}
                   >
-                    ...
-                  </span>
+                    {page}
+                  </Button>
                 );
-              }
-              return (
-                <Button
-                  key={page}
-                  onClick={() => handlePageChange(page)}
-                  className={cn(
-                    "font-archivo h-8 w-8 rounded-md text-sm font-semibold",
-                    currentPage === page
-                      ? "bg-purple-100 text-purple-700 hover:bg-purple-200"
-                      : "hover:bg-neutral-250 text-neutral-1100 bg-transparent",
-                  )}
-                >
-                  {page}
-                </Button>
-              );
-            })}
-
-            <Button
-              onClick={() => handlePageChange(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className="hover:bg-neutral-250 flex h-8 w-8 items-center justify-center rounded-md bg-transparent p-0 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <RightIcon className="text-neutral-1100 h-4 w-4" />
-            </Button>
-            <Button
-              onClick={() => handlePageChange(totalPages)}
-              disabled={currentPage === totalPages}
-              className="hover:bg-neutral-250 flex h-8 w-8 items-center justify-center rounded-md bg-transparent p-0 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <DoubleRightIcon className="text-neutral-1100 h-4 w-4" />
-            </Button>
+              })}
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+              >
+                <RightIcon className="h-5 w-5" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => handlePageChange(totalPages)}
+                disabled={currentPage === totalPages}
+                className="hover:bg-neutral-150 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+              >
+                <DoubleRightIcon className="h-5 w-5" />
+              </Button>
+            </div>
           </div>
         </div>
       </div>

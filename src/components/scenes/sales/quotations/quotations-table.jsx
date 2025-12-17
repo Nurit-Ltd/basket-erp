@@ -285,7 +285,7 @@ const QuotationsTable = () => {
               )}
             </div>
 
-            <Table className="font-archivo -mt-2 overflow-hidden">
+            <Table className="font-archivo overflow-hidden">
               <TableHeader className="flex flex-col">
                 <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
                   {/* Select all */}

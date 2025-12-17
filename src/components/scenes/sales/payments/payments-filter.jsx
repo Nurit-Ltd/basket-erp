@@ -22,8 +22,9 @@ import { CalendarIcon, CrossIcon } from "@/components/shared/svg";
 import { format } from "date-fns";
 import { Label } from "@/components/ui/label";
 
-const OrderFilter = () => {
+const PaymentsFilter = () => {
   const [showFilter, setShowFilter] = React.useState(true);
+  const [cod, setCod] = React.useState(false);
 
   const [filters, setFilters] = React.useState({
     status: {
@@ -82,7 +83,7 @@ const OrderFilter = () => {
   if (!showFilter) return null;
 
   return (
-    <div className="border-neutral-250 font-archivo mx-auto w-full max-w-127.5 rounded-lg border-4">
+    <div className="scrollbar-hide border-neutral-250 font-archivo mx-auto w-full max-w-156 overflow-y-auto rounded-lg border-4">
       <div className="flex h-8 items-center justify-between rounded-lg bg-neutral-100 px-4 py-6">
         <div className="flex flex-row items-center justify-between">
           <h2 className="text-neutral-1100 text-sm font-bold">Filter</h2>
@@ -96,41 +97,9 @@ const OrderFilter = () => {
       </div>
 
       <div className="space-y-8 rounded-tl-lg rounded-tr-lg bg-white px-4 py-4">
-        <div className="space-y-2">
-          <h3 className="text-neutral-1100 text-sm font-medium">Status</h3>
-          <div className="grid grid-cols-3 gap-3">
-            {[
-              { key: "draft", label: "Draft", color: "bg-neutral-500" },
-              { key: "pending", label: "Pending", color: "bg-blue-600" },
-              { key: "expired", label: "Expired", color: "bg-yellow-400" },
-              { key: "accepted", label: "Accepted", color: "bg-green-600" },
-              { key: "declined", label: "Declined", color: "bg-orange-600" },
-              { key: "invoiced", label: "Invoiced", color: "bg-orange-600" },
-            ].map(({ key, label, color }) => (
-              <div key={key} className="flex items-center space-x-2">
-                <Checkbox
-                  id={key}
-                  checked={filters.status[key]}
-                  onCheckedChange={() => handleStatusChange(key)}
-                  className="border-neutral-450 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
-                />
-                <Label
-                  htmlFor={key}
-                  className="text-neutral-1100 flex cursor-pointer items-center gap-1 text-sm font-medium"
-                >
-                  <span className={`h-1.5 w-1.5 rounded-full ${color}`} />
-                  {label}
-                </Label>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="bg-neutral-250 h-px w-full px-4"></div>
-
         <div className="mb-6 space-y-1">
           <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
-            Quotation Date
+            Payment Date
           </h3>
           <Popover>
             <PopoverTrigger asChild>
@@ -165,61 +134,41 @@ const OrderFilter = () => {
             </PopoverContent>
           </Popover>
         </div>
-
-        <div className="bg-neutral-250 my-4 h-px w-full px-4"></div>
-
-        <div className="mb-6 space-y-1">
-          <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
-            Validity Date
-          </h3>
-          <Popover>
-            <PopoverTrigger asChild>
-              <div className="relative cursor-pointer">
-                <Input
-                  readOnly
-                  placeholder="DD MMM, YYYY  -  DD MMM, YYYY"
-                  value={
-                    filters.dueDate.from && filters.dueDate.to
-                      ? `${format(filters.dueDate.from, "dd MMM, yyyy")} - ${format(
-                          filters.dueDate.to,
-                          "dd MMM, yyyy",
-                        )}`
-                      : ""
-                  }
-                  className="border-neutral-450 h-8 cursor-pointer rounded-sm border pr-12 text-sm placeholder:text-neutral-500 focus-visible:ring-0"
-                />
-                <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
-                  <CalendarIcon className="h-4 w-4 text-gray-500" />
-                </div>
-              </div>
-            </PopoverTrigger>
-            <PopoverContent className="border-neutral-250 w-auto bg-white p-0">
-              <Calendar
-                mode="range"
-                selected={filters.dueDate}
-                onSelect={(range) =>
-                  setFilters((prev) => ({ ...prev, dueDate: range }))
-                }
-                numberOfMonths={2}
-              />
-            </PopoverContent>
-          </Popover>
+        <div className="-mt-4 flex items-center gap-2">
+          <Button className="text-purple-1000 h-8 bg-purple-100 font-semibold duration-500 hover:bg-purple-200">
+            <span className="relative">
+              Today
+              <span className="bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3"></span>
+            </span>
+          </Button>
+          <Button className="text-purple-1000 h-8 bg-purple-100 font-semibold duration-500 hover:bg-purple-200">
+            <span className="relative">
+              Yesterday
+              <span className="bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3"></span>
+            </span>
+          </Button>
+          <Button className="text-purple-1000 h-8 bg-purple-100 font-semibold duration-500 hover:bg-purple-200">
+            <span className="relative">
+              This Week
+              <span className="bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3"></span>
+            </span>
+          </Button>
+          <Button className="text-purple-1000 h-8 bg-purple-100 font-semibold duration-500 hover:bg-purple-200">
+            <span className="relative">
+              This Month
+              <span className="bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3"></span>
+            </span>
+          </Button>
         </div>
+        <div className="bg-neutral-250 -mt-3 h-px w-full px-4"></div>
 
-        <div className="bg-neutral-250 my-2 h-px w-full px-4"></div>
-
-        <div className="mb-5 space-y-1">
+        <div className="-mt-4 space-y-1">
           <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
-            Sales Person
+            Deposit To
           </h3>
-          <Select
-            value={filters.salesPerson}
-            onValueChange={(value) =>
-              setFilters((prev) => ({ ...prev, salesPerson: value }))
-            }
-          >
+          <Select>
             <SelectTrigger className="border-neutral-450 h-8 w-full text-sm">
-              <SelectValue placeholder="Select a salesperson" />
+              <SelectValue placeholder="Select an account" />
             </SelectTrigger>
             <SelectContent className="border-neutral-250 bg-white">
               <SelectItem value="john">John Doe</SelectItem>
@@ -228,8 +177,30 @@ const OrderFilter = () => {
             </SelectContent>
           </Select>
         </div>
-
-        <div className="bg-neutral-250 my-2 h-px w-full px-4"></div>
+        <div className="bg-neutral-250 -mt-3 h-px w-full px-4"></div>
+        <div className="-mt-4 space-y-2">
+          <h3 className="text-neutral-1100 pl-2 text-sm font-medium">Source</h3>
+          <div className="flex flex-wrap gap-0.5">
+            {["system", "facebook", "woocommerce"].map((src) => (
+              <div
+                key={src}
+                className="flex items-center space-x-2 rounded-sm bg-neutral-100 px-3 py-2"
+              >
+                <Checkbox
+                  id={src}
+                  checked={filters.source[src]}
+                  onCheckedChange={() => handleSourceChange(src)}
+                />
+                <Label
+                  htmlFor={src}
+                  className="text-neutral-1100 cursor-pointer text-sm font-medium capitalize"
+                >
+                  {src}
+                </Label>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="w-full bg-white">
@@ -260,4 +231,4 @@ const OrderFilter = () => {
   );
 };
 
-export default OrderFilter;
+export default PaymentsFilter;
