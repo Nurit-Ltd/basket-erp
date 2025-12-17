@@ -8,6 +8,7 @@ import {
   Calendar,
   ChevronRight,
   Edit,
+  ExternalLink,
   Globe,
   Hash,
   Home,
@@ -34,6 +35,8 @@ import {
   UserSmallIcon,
   WooIcon,
 } from "@/components/shared/svg";
+import Link from "next/link";
+import { CreditCardIcon } from "@/components/shared/svgs";
 
 const statusBadge = (status) => {
   if (status === "Due") return "bg-blue-100 text-blue-800";
@@ -121,36 +124,36 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                 10 Nov 2025
               </p>
             </Card>
-            <Card className="w-106 justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
-              <p className="text-xs text-neutral-700">Due Amount</p>
-              <p className="text-neutral-1100 mt-2 text-2xl font-light">
-                ${invoice.due}
-              </p>
+            <Card className="w-106 justify-center gap-0 rounded-lg border-none bg-purple-100 px-6 py-4 text-purple-700 shadow-none">
+              <p className="text-xs">Due Amount</p>
+              <p className="mt-2 text-2xl font-light">${invoice.due}</p>
             </Card>
           </div>
 
           {/* Tabs */}
-          <Tabs defaultValue="item-details" className="px-2">
+          <Tabs defaultValue="item-details" className="">
             {/* Tab Buttons */}
-            <TabsList className="flex items-center justify-center rounded-none bg-transparent p-0">
-              {[
-                { value: "item-details", label: "Item Details" },
-                { value: "customer", label: "Customer" },
-                { value: "payments", label: "Payments" },
-                { value: "others", label: "Others" },
-              ].map((tab) => (
-                <TabsTrigger
-                  key={tab.value}
-                  value={tab.value}
-                  className="text-muted-foreground data-[state=active]:text-neutral-1100 relative border-t-0 border-r-0 border-b border-l-0 px-4 py-4 text-center text-neutral-700 transition-all duration-200 data-[state=active]:rounded-none data-[state=active]:border-b-2 data-[state=active]:border-purple-700 data-[state=active]:font-semibold data-[state=active]:shadow-none"
-                >
-                  {tab.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
+            <div className="border-neutral-1100/6 border-b px-2">
+              <TabsList className="flex items-center justify-center rounded-none bg-transparent p-0">
+                {[
+                  { value: "item-details", label: "Item Details" },
+                  { value: "customer", label: "Customer" },
+                  { value: "payments", label: "Payments" },
+                  { value: "others", label: "Others" },
+                ].map((tab) => (
+                  <TabsTrigger
+                    key={tab.value}
+                    value={tab.value}
+                    className="data-[state=active]:text-neutral-1100 data-[state=inactive]:hover:border-neutral-1100/14 data-[state=inactive]:hover:text-neutral-1100 rounded-none border-t-0 border-r-0 border-b-2 border-l-0 px-4 py-2 text-center font-semibold text-neutral-700 transition-all duration-300 data-[state=active]:border-purple-700 data-[state=active]:shadow-none"
+                  >
+                    {tab.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </div>
 
             {/* Tab Content */}
-            <TabsContent value="item-details" className="">
+            <TabsContent value="item-details" className="px-2">
               <div className="">
                 <div className="rounded-lg bg-white">
                   {/* Table */}
@@ -179,60 +182,42 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                         </tr>
                       </thead>
                       <tbody className="">
-                        <tr className="rounded-sm bg-neutral-100">
-                          <td className="px-4 py-4">
-                            <div>
-                              <p className="text-neutral-1100 text-sm font-medium">
-                                Complete website development with Framer
-                              </p>
-                              <p className="text-xs text-neutral-700">
-                                SKU 5511224455695412
-                              </p>
-                            </div>
-                          </td>
-                          <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
-                            1
-                          </td>
-                          <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
-                            10,000
-                          </td>
-                          <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
-                            0
-                          </td>
-                          <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
-                            0
-                          </td>
-                          <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
-                            10,000
-                          </td>
-                        </tr>
-                        <tr className="rounded-sm bg-neutral-100">
-                          <td className="px-4 py-4">
-                            <div>
-                              <p className="text-neutral-1100 text-sm font-medium">
-                                Framer premium plan
-                              </p>
-                              <p className="text-xs text-neutral-700">
-                                SKU 5511224455695412
-                              </p>
-                            </div>
-                          </td>
-                          <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
-                            30
-                          </td>
-                          <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
-                            100
-                          </td>
-                          <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
-                            0
-                          </td>
-                          <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
-                            0
-                          </td>
-                          <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
-                            3,000
-                          </td>
-                        </tr>
+                        {(Array.isArray(invoice.purchaseList)
+                          ? invoice.purchaseList
+                          : []
+                        ).map((item, idx) => (
+                          <tr key={idx} className="rounded-sm bg-neutral-100">
+                            <td className="px-4 py-4">
+                              <div>
+                                <p className="text-neutral-1100 line-clamp-1 text-sm font-medium">
+                                  {item.itemName}
+                                </p>
+                                <p className="text-xs text-neutral-700">
+                                  SKU {item.sku}
+                                </p>
+                              </div>
+                            </td>
+                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                              {Number(item.quantity).toLocaleString()}
+                            </td>
+                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                              {Number(item.unitPrice).toLocaleString()}
+                            </td>
+                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                              {Number(item.taxRate).toLocaleString()}
+                            </td>
+                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                              {Number(item.discount ?? 0).toLocaleString()}
+                            </td>
+                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                              {Number(
+                                item.total ??
+                                  Number(item.quantity) *
+                                    Number(item.unitPrice),
+                              ).toLocaleString()}
+                            </td>
+                          </tr>
+                        ))}
                       </tbody>
                     </table>
                   </div>
@@ -276,7 +261,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                         Total (BDT)
                       </span>
                       <span className="font-bold text-blue-700">
-                        {invoice.total}
+                        {invoice.amount}
                       </span>
                     </div>
                   </div>
@@ -284,7 +269,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
               </div>
             </TabsContent>
 
-            <TabsContent value="customer" className="">
+            <TabsContent value="customer" className="px-2">
               <div className="px-6 py-4 font-medium text-neutral-700">
                 <div className="mx-auto max-w-6xl space-y-5">
                   {/* CONTACT INFO */}
@@ -357,7 +342,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                         <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Customer Type</span>
                       </div>
-                      <Badge className="text-neutral-1100 bg-neutral-150 h-6 w-fit rounded-sm px-2 text-sm">
+                      <Badge className="text-neutral-1100 bg-neutral-150 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
                         Individual
                       </Badge>
                     </div>
@@ -368,7 +353,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                         <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Status</span>
                       </div>
-                      <Badge className="flex h-6 w-fit items-center gap-2 rounded-sm bg-green-100 px-2 text-sm text-green-800">
+                      <Badge className="flex h-6 w-fit items-center gap-2 rounded-sm bg-green-100 px-2 text-sm text-green-800 shadow-none">
                         <span className="h-2 w-2 rounded-full bg-green-600" />
                         Active
                       </Badge>
@@ -416,13 +401,13 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     <div className="grid grid-cols-[220px_1fr] items-start gap-6">
                       <div className="flex items-center gap-2">
                         <TagSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                        <span className="text-sm">Tags</span>
+                        <span className="text-sm">Tags </span>
                       </div>
                       <div className="flex flex-wrap gap-1">
                         {["VIP", "Wholesale", "Facebook"].map((tag) => (
                           <Badge
                             key={tag}
-                            className="text-neutral-1100 bg-neutral-150 text-;sm h-6 rounded-sm px-2 font-medium"
+                            className="text-neutral-1100 bg-neutral-1100/3 rounded-sm px-2 py-1 text-sm leading-none font-medium shadow-none"
                           >
                             {tag}
                           </Badge>
@@ -434,8 +419,8 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
               </div>
             </TabsContent>
 
-            <TabsContent value="payments" className="">
-              <div className="flex h-120 justify-end px-4 py-4">
+            <TabsContent value="payments" className="px-2">
+              <div className="flex justify-end px-4 py-4">
                 <Button className="inline-flex items-center gap-1 rounded-sm border border-purple-600 px-6 py-3 font-semibold text-purple-700 transition-colors hover:bg-purple-100">
                   <span>
                     <CreateNewPlusIcon className="h-4 w-4 text-purple-700" />
@@ -445,6 +430,40 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
                   </span>
                 </Button>
+              </div>
+              <div className="flex w-full flex-col gap-1">
+                {invoice.payments.map((payment) => (
+                  <div
+                    key={payment.paymentId}
+                    className="flex items-center justify-between gap-2 rounded-sm bg-neutral-100 px-6 py-4"
+                  >
+                    <div className="">
+                      <Link
+                        href={`#`}
+                        className="leading-no hover:text-purple-1000 hover:after:bg-purple-1000 relative flex items-center gap-1 text-sm font-semibold text-purple-700 duration-300 after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-purple-700 after:duration-300 after:content-['']"
+                      >
+                        {payment.paymentId} <ExternalLink size={16} />
+                      </Link>
+
+                      <p className="mt-2 text-sm text-neutral-700">
+                        <span>Reference:</span> <span>{payment.reference}</span>
+                      </p>
+                      <div className="mt-4 flex items-center gap-3">
+                        <div className="text-neutral-1100 flex items-center gap-1 text-sm">
+                          <CalendarSmallIcon className="h-auto w-3.5 text-neutral-500" />{" "}
+                          {payment.date}
+                        </div>
+                        <div className="text-neutral-1100 flex items-center gap-1 text-sm">
+                          <CreditCardIcon className="h-auto w-3.5 text-neutral-500" />{" "}
+                          {payment.paymentMethod} ({payment.accountNumber})
+                        </div>
+                      </div>
+                    </div>
+                    <span className="text-neutral-1100 text-xl font-semibold">
+                      ${payment.amount}
+                    </span>
+                  </div>
+                ))}
               </div>
             </TabsContent>
 
