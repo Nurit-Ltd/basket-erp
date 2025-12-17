@@ -329,16 +329,22 @@ const PaymentsTable = () => {
                           align="end"
                           className="pop-shadow-sm border-neutral-1100/6 text-neutral-1100 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
                         >
-                          {col.label === "Status" ? (
+                          {col.label === "From" ? (
                             <>
                               <DropdownMenuItem className="hover:bg-neutral-250">
-                                Priority Based
+                                A – Z
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="hover:bg-neutral-250 border-neutral-250 border-b pb-2">
-                                Alphabetical
+                              <DropdownMenuItem className="hover:bg-neutral-250">
+                                Z – A
                               </DropdownMenuItem>
-                              <DropdownMenuItem className="text-red-700 hover:bg-red-100">
-                                Remove Sorting
+                            </>
+                          ) : col.label === "Amount" ? (
+                            <>
+                              <DropdownMenuItem className="hover:bg-neutral-250">
+                                High to Low
+                              </DropdownMenuItem>
+                              <DropdownMenuItem className="hover:bg-neutral-250">
+                                Low to High
                               </DropdownMenuItem>
                             </>
                           ) : (

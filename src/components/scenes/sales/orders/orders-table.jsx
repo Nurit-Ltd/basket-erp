@@ -361,7 +361,27 @@ const OrdersTable = () => {
                           align="end"
                           className="pop-shadow-sm border-neutral-1100/6 text-neutral-1100 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
                         >
-                          {col.label === "Status" ? (
+                          {col.label === "Customer" ? (
+                            <>
+                              <DropdownMenuItem className="hover:bg-neutral-250">
+                                A – Z
+                              </DropdownMenuItem>
+                              <DropdownMenuItem className="hover:bg-neutral-250">
+                                Z – A
+                              </DropdownMenuItem>
+                            </>
+                          ) : col.label === "Amount" ||
+                            col.label === "Paid" ||
+                            col.label === "Due" ? (
+                            <>
+                              <DropdownMenuItem className="hover:bg-neutral-250">
+                                High to Low
+                              </DropdownMenuItem>
+                              <DropdownMenuItem className="hover:bg-neutral-250">
+                                Low to High
+                              </DropdownMenuItem>
+                            </>
+                          ) : col.label === "Status" ? (
                             <>
                               <DropdownMenuItem className="hover:bg-neutral-250">
                                 Priority Based
@@ -387,7 +407,6 @@ const OrdersTable = () => {
                       </DropdownMenu>
                     </TableHead>
                   ))}
-
                   <TableHead className="w-full min-w-12" />
                 </TableRow>
               </TableHeader>
