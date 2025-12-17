@@ -24,6 +24,26 @@ export const invoicesData = [
     salesPerson: "Emily Davis",
     createdBy: "System",
     customerNote: "Please deliver on weekends.",
+    attachments: [
+      {
+        id: 1,
+        name: "bill.pdf",
+        size: 135465,
+        url: "/invoices/attachments/bill.pdf",
+      },
+      {
+        id: 2,
+        name: "product-catalog.jpg",
+        size: 116912,
+        url: "/invoices/attachments/product-catalog.jpg",
+      },
+      {
+        id: 3,
+        name: "purchase-order.pdf",
+        size: 1403086,
+        url: "/invoices/attachments/purchase-order.pdf",
+      },
+    ],
   },
   {
     id: "INV1765967679984664211",

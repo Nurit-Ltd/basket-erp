@@ -43,6 +43,10 @@ import {
   MessageSquareIcon,
   UserIcon,
 } from "@/components/shared/svgs";
+import { formatFileSize, getFileType } from "@/lib/utils";
+import { Document, Page, pdfjs } from "react-pdf";
+
+pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 const statusBadge = (status) => {
   if (status === "Due") return "bg-blue-100 text-blue-800";
@@ -552,6 +556,51 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     <div className="text-neutral-1100 text-sm font-medium">
                       {invoice.customerNote || "N/A"}
                     </div>
+                  </div>
+                </div>
+                <hr className="border-neutral-1100/6" />
+                <div className="p-6">
+                  <p className="text-neutral-1100 text-sm font-medium tracking-[0.02em]">
+                    Attachments
+                  </p>
+                  <div className="mt-2 grid grid-cols-3 gap-4">
+                    {(invoice.attachments || []).map((attachment) => {
+                      const fileType = getFileType(attachment.name);
+                      return (
+                        <Link
+                          href={attachment.url}
+                          target="_blank"
+                          key={attachment.id}
+                          className="border-neutral-1100/6 hover:bg-neutral-1100/3 flex cursor-pointer items-center gap-3 overflow-hidden rounded-sm border bg-transparent px-2 py-1 text-sm font-medium duration-300 hover:border-purple-600"
+                        >
+                          <div className="h-10 w-10 flex-shrink-0 overflow-hidden rounded-sm">
+                            {fileType === "image" ? (
+                              <img
+                                src={attachment.url}
+                                alt={attachment.name}
+                                className="h-full w-full object-cover"
+                              />
+                            ) : (
+                              <div className="flex h-full w-full items-center justify-center bg-neutral-200">
+                                <FileIcon className="h-6 w-6 text-neutral-500" />
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="flex flex-col overflow-hidden">
+                            <p
+                              className="text-neutral-1100 truncate text-sm font-semibold tracking-[0.02em]"
+                              title={attachment.name}
+                            >
+                              {attachment.name}
+                            </p>
+                            <span className="text-[11px] font-medium tracking-[0.02em] text-neutral-500">
+                              {formatFileSize(attachment.size)}
+                            </span>
+                          </div>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
