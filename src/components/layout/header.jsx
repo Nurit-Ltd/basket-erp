@@ -16,9 +16,9 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const Header = () => {
   return (
-    <div className="p-4 flex  bg-none justify-center xl:justify-end font-archivo">
-      <div className="flex flex-wrap md:flex-nowrap items-center gap-3 px-4 md:px-6 py-3 bg-neutral-150 backdrop-blur-3xl border border-white/20 shadow-sm rounded-full max-w-full md:max-w-fit">
-        <Button className="flex items-center justify-center p-2 text-gray-800 hover:bg-white/60 rounded-lg transition">
+    <div className="font-archivo flex justify-center bg-none p-4 xl:justify-end">
+      <div className="bg-neutral-1100/3 flex max-w-full flex-wrap items-center gap-3 rounded-full border border-white/20 px-4 py-3 shadow-sm backdrop-blur-3xl md:max-w-fit md:flex-nowrap md:px-6">
+        <Button className="flex items-center justify-center rounded-lg p-2 text-gray-800 transition hover:bg-white/60">
           <SettingsIcon
             size={24}
             className="text-neutral-1100"
@@ -26,20 +26,20 @@ const Header = () => {
           />
         </Button>
 
-        <Button className="flex items-center justify-center p-2 text-gray-800 hover:bg-white/60 rounded-lg transition">
+        <Button className="flex items-center justify-center rounded-lg p-2 text-gray-800 transition hover:bg-white/60">
           <BellIcon size={24} className="text-neutral-1100" strokeWidth={1.5} />
         </Button>
 
-        <div className="hidden md:block w-px h-6 bg-neutral-300/14 mx-2"></div>
+        <div className="mx-2 hidden h-6 w-px bg-neutral-300/14 md:block"></div>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <div className="hidden md:flex items-center gap-2 px-3 py-1 cursor-pointer hover:bg-white/60 rounded-lg transition">
-              <div className="flex items-center justify-center w-8 h-8 bg-teal-100 rounded-full">
+            <div className="hidden cursor-pointer items-center gap-2 rounded-lg px-3 py-1 transition hover:bg-white/60 md:flex">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-100">
                 <span className="text-base font-semibold text-teal-600">A</span>
               </div>
               <div className="flex items-center gap-1">
-                <span className="text-xs font-semibold text-neutral-1100 truncate max-w-[120px]">
+                <span className="text-neutral-1100 max-w-[120px] truncate text-xs font-semibold">
                   AB Manufacture M...
                 </span>
                 <SidebarChevronDown
@@ -50,7 +50,7 @@ const Header = () => {
               </div>
             </div>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 bg-white border-none">
+          <DropdownMenuContent className="w-56 border-none bg-white">
             <DropdownMenuLabel>Account</DropdownMenuLabel>
             <DropdownMenuItem>Profile</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
@@ -58,26 +58,26 @@ const Header = () => {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <div className="hidden md:block w-px h-6 bg-neutral-300/14 mx-2"></div>
+        <div className="mx-2 hidden h-6 w-px bg-neutral-300/14 md:block"></div>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <div className="relative group cursor-pointer">
-              <Avatar className="w-10 h-10 border-2 border-gray-200 transition-all duration-300 overflow-hidden">
+            <div className="group relative cursor-pointer">
+              <Avatar className="h-10 w-10 overflow-hidden border-2 border-gray-200 transition-all duration-300">
                 <AvatarImage src="/user/user.svg" alt="Profile" />
                 <AvatarFallback>A</AvatarFallback>
               </Avatar>
 
-              <div className="absolute inset-0 bg-purple-900/60 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10">
+              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-full bg-purple-900/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <ChevronDown
                   size={20}
-                  className="text-white transform transition-all duration-300 ease-out group-hover:translate-y-0 -translate-y-2 group-hover:opacity-100 opacity-0"
+                  className="-translate-y-2 transform text-white opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100"
                   strokeWidth={2.5}
                 />
               </div>
             </div>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 bg-white border-none mt-2">
+          <DropdownMenuContent className="mt-2 w-56 border-none bg-white">
             <DropdownMenuLabel>Account</DropdownMenuLabel>
             <DropdownMenuItem>Profile</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
