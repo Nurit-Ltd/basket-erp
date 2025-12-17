@@ -29,7 +29,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { invoices } from "@/data/invoices-data";
+import { customersData } from "@/data/customers.data";
+import { invoicesData } from "@/data/invoices.data";
+import { paymentsData } from "@/data/payments.data";
 import { cn } from "@/lib/utils";
 import {
   Download,
@@ -42,6 +44,18 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+
+const invoices = invoicesData.map((inv) => {
+  const customer = customersData.find((c) => c.Id === inv.customerId);
+  const payments = paymentsData.filter((p) => p.invoiceId === inv.id);
+  return {
+    ...inv,
+    customer: customer ? customer.name : inv.customer,
+    platform: customer ? customer.source : inv.platform,
+    customerDetails: customer,
+    payments: payments,
+  };
+});
 
 import AddFiltersPage from "@/components/scenes/sales/invoices/add-filter-modal";
 import ModalBase from "@/components/shared/modalBase";

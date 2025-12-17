@@ -36,7 +36,13 @@ import {
   WooIcon,
 } from "@/components/shared/svg";
 import Link from "next/link";
-import { CreditCardIcon } from "@/components/shared/svgs";
+import {
+  AlertFillIcon,
+  CreditCardIcon,
+  FileIcon,
+  MessageSquareIcon,
+  UserIcon,
+} from "@/components/shared/svgs";
 
 const statusBadge = (status) => {
   if (status === "Due") return "bg-blue-100 text-blue-800";
@@ -61,7 +67,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                 <h1 className="text-neutral-1100 text-xl font-semibold tracking-tight">
                   {invoice.id}
                 </h1>
-                <div className="text-muted-foreground flex items-center gap-1 text-sm">
+                <div className="flex items-center gap-1 text-sm">
                   {(Array.isArray(invoice.statuses)
                     ? invoice.statuses
                     : []
@@ -121,12 +127,15 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
             <Card className="justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
               <p className="text-xs text-neutral-700">Due Date</p>
               <p className="text-neutral-1100 mt-2 text-2xl font-light">
-                10 Nov 2025
+                {/* Due date logic could go here, for now keeping placeholder or using invoice date */}
+                {invoice.date}
               </p>
             </Card>
             <Card className="w-106 justify-center gap-0 rounded-lg border-none bg-purple-100 px-6 py-4 text-purple-700 shadow-none">
               <p className="text-xs">Due Amount</p>
-              <p className="mt-2 text-2xl font-light">${invoice.due}</p>
+              <p className="mt-2 text-2xl font-light">
+                ${Number(invoice.due ?? 0).toLocaleString()}
+              </p>
             </Card>
           </div>
 
@@ -273,94 +282,118 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
               <div className="px-6 py-4 font-medium text-neutral-700">
                 <div className="mx-auto max-w-6xl space-y-5">
                   {/* CONTACT INFO */}
-                  <div className="space-y-4">
+                  <div className="items-start gap-6 space-y-4 *:grid-cols-[128px_1fr]">
                     {/* Mobile */}
-                    <div className="grid grid-cols-[220px_1fr] items-start gap-6">
+                    <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
                         <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Mobile</span>
                       </div>
                       <div className="text-neutral-1100 text-sm font-medium">
-                        +8801795256897
+                        {invoice.customerDetails?.phone || "N/A"}
                       </div>
                     </div>
 
                     {/* Email */}
-                    <div className="grid grid-cols-[220px_1fr] items-start gap-6">
+                    <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
                         <MailSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Email</span>
                       </div>
                       <div className="text-neutral-1100 text-sm font-medium">
-                        ahsan@mail.com
+                        {invoice.customerDetails?.email || "N/A"}
                       </div>
                     </div>
 
                     {/* Address */}
-                    <div className="grid grid-cols-[220px_1fr] items-start gap-6">
+                    <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
                         <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Address</span>
                       </div>
                       <div className="text-neutral-1100 text-sm font-medium">
-                        CS-562, Executive Complex, Madani Avenue United City
-                        Dhaka, Dhaka bibhag 1207, Bangladesh
+                        {invoice.customerDetails?.address || "N/A"}
                       </div>
                     </div>
                   </div>
 
                   {/* DIVIDER */}
-                  <div className="bg-neutral-250 h-px w-full" />
+                  <hr className="border-neutral-1100/6" />
 
                   {/* CUSTOMER PROFILE */}
-                  <div className="space-y-6">
+                  <div className="items-start gap-6 space-y-6 *:grid-cols-[128px_1fr]">
                     {/* Name */}
-                    <div className="grid grid-cols-[220px_1fr] items-start gap-6">
+                    <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
                         <UserSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Name</span>
                       </div>
                       <div className="text-neutral-1100 text-sm font-medium">
-                        Ahsan Habib
+                        {invoice.customerDetails?.name || "N/A"}
                       </div>
                     </div>
 
                     {/* Customer ID */}
-                    <div className="grid grid-cols-[220px_1fr] items-start gap-6">
+                    <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
                         <HashSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Customer ID</span>
                       </div>
                       <div className="text-neutral-1100 text-sm font-medium">
-                        CSTID6099195000000131019
+                        {invoice.customerDetails?.Id || "N/A"}
                       </div>
                     </div>
 
                     {/* Customer Type */}
-                    <div className="grid grid-cols-[220px_1fr] items-start gap-6">
+                    <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
                         <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Customer Type</span>
                       </div>
                       <Badge className="text-neutral-1100 bg-neutral-150 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
-                        Individual
+                        {invoice.customerDetails?.type || "N/A"}
                       </Badge>
                     </div>
 
                     {/* Status */}
-                    <div className="grid grid-cols-[220px_1fr] items-start gap-6">
+                    <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
                         <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Status</span>
                       </div>
-                      <Badge className="flex h-6 w-fit items-center gap-2 rounded-sm bg-green-100 px-2 text-sm text-green-800 shadow-none">
-                        <span className="h-2 w-2 rounded-full bg-green-600" />
-                        Active
+                      <Badge
+                        className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
+                          invoice.customerDetails?.status === "Active"
+                            ? "bg-green-100 text-green-800"
+                            : invoice.customerDetails?.status === "Inactive"
+                              ? "bg-neutral-200/6 text-neutral-700"
+                              : invoice.customerDetails?.status === "Overdue"
+                                ? "bg-yellow-100 text-yellow-800"
+                                : invoice.customerDetails?.status === "Blocked"
+                                  ? "bg-red-100 text-red-800"
+                                  : "bg-neutral-150 text-neutral-900"
+                        }`}
+                      >
+                        <span
+                          className={`h-2 w-2 rounded-full ${
+                            invoice.customerDetails?.status === "Active"
+                              ? "bg-green-600"
+                              : invoice.customerDetails?.status === "Inactive"
+                                ? "bg-neutral-500"
+                                : invoice.customerDetails?.status === "Overdue"
+                                  ? "bg-yellow-400"
+                                  : invoice.customerDetails?.status ===
+                                      "Blocked"
+                                    ? "bg-red-600"
+                                    : "bg-neutral-700"
+                          }`}
+                        />
+                        {invoice.customerDetails?.status || "N/A"}
                       </Badge>
                     </div>
 
                     {/* Dates */}
-                    <div className="grid grid-cols-[220px_1fr] items-start gap-6">
+                    <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
                         <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Dates</span>
@@ -370,19 +403,19 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                           <span className="text-neutral-500">
                             Created date:
                           </span>
-                          07 Nov, 2024
+                          {invoice.customerDetails?.createdDate || "N/A"}
                         </span>
                         <span>
                           <span className="text-neutral-500">
                             Last purchase date:
                           </span>
-                          17 Oct, 2025
+                          {invoice.customerDetails?.lastPurchaseDate || "N/A"}
                         </span>
                       </div>
                     </div>
 
                     {/* Source */}
-                    <div className="grid grid-cols-[220px_1fr] items-start gap-6">
+                    <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
                         <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Source</span>
@@ -392,19 +425,19 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                           <WooIcon />
                         </span>
                         <span className="text-neutral-1100 text-sm font-medium">
-                          WooCommerce
+                          {invoice.customerDetails?.source || "N/A"}
                         </span>
                       </div>
                     </div>
 
                     {/* Tags */}
-                    <div className="grid grid-cols-[220px_1fr] items-start gap-6">
+                    <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
                         <TagSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Tags </span>
                       </div>
                       <div className="flex flex-wrap gap-1">
-                        {["VIP", "Wholesale", "Facebook"].map((tag) => (
+                        {(invoice.customerDetails?.tags || []).map((tag) => (
                           <Badge
                             key={tag}
                             className="text-neutral-1100 bg-neutral-1100/3 rounded-sm px-2 py-1 text-sm leading-none font-medium shadow-none"
@@ -432,7 +465,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                 </Button>
               </div>
               <div className="flex w-full flex-col gap-1">
-                {invoice.payments.map((payment) => (
+                {(invoice.payments || []).map((payment) => (
                   <div
                     key={payment.paymentId}
                     className="flex items-center justify-between gap-2 rounded-sm bg-neutral-100 px-6 py-4"
@@ -467,9 +500,61 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
               </div>
             </TabsContent>
 
-            <TabsContent value="others" className="p-4">
-              <h2 className="text-sm font-semibold">Others</h2>
-              <p>Any other info can go here.</p>
+            <TabsContent value="others">
+              <div className="">
+                <div className="space-y-3 p-6 *:grid *:grid-cols-[128px_1fr] *:gap-x-6">
+                  <div>
+                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                      <AlertFillIcon />
+                      <span>Status</span>
+                    </div>
+                    <div className="flex gap-1">
+                      {(Array.isArray(invoice.statuses)
+                        ? invoice.statuses
+                        : []
+                      ).map((s) => (
+                        <Badge
+                          key={s}
+                          className={`rounded-sm px-2 py-1 shadow-none ${statusBadge(s)}`}
+                        >
+                          {s}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                      <UserIcon />
+                      <span>Sales Person</span>
+                    </div>
+                    <div className="flex gap-1">
+                      <div className="text-neutral-1100 bg-neutral-1100/3 cursor-default rounded-sm px-2 py-1 text-sm font-medium">
+                        {invoice.salesPerson || "N/A"}
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                      <FileIcon />
+                      <span>Created By</span>
+                    </div>
+                    <div className="flex gap-1">
+                      <div className="text-neutral-1100 bg-neutral-1100/3 cursor-default rounded-sm px-2 py-1 text-sm font-medium">
+                        {invoice.createdBy || "N/A"}
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                      <MessageSquareIcon />
+                      <span>Customer Note</span>
+                    </div>
+                    <div className="text-neutral-1100 text-sm font-medium">
+                      {invoice.customerNote || "N/A"}
+                    </div>
+                  </div>
+                </div>
+              </div>
             </TabsContent>
           </Tabs>
 
