@@ -45,11 +45,15 @@ import { Input } from "@/components/ui/input";
 
 import OrdersTableCard from "./orders-table-card";
 import OrdersFilter from "./orders-filter";
+import OrderDetailsModal from "./order-details-modal";
+import ModalBase from "@/components/shared/modalBase";
 
 const OrdersTable = () => {
   const [selected, setSelected] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isOrdersDetailsOpen, setIsOrdersDetailsOpen] = useState(false);
+  const [selectedOrders, setSelectedorders] = useState(null);
   const tabs = [
     { label: "All Orders", count: 21 },
     { label: "Pending", count: 3 },
@@ -104,6 +108,10 @@ const OrdersTable = () => {
     } else {
       setSelected([]);
     }
+  };
+  const handleRowClick = (order) => {
+    setSelectedorders(order);
+    setIsOrdersDetailsOpen(true);
   };
 
   const toggleOne = (id, checked) => {
@@ -417,6 +425,7 @@ const OrdersTable = () => {
                   return (
                     <TableRow
                       key={order.id}
+                      onClick={() => handleRowClick(order)}
                       className={cn(
                         "group cursor-pointer rounded-md border-none transition-all duration-300",
                         isChecked
@@ -687,6 +696,18 @@ const OrdersTable = () => {
           </div>
         </div>
       </div>
+      <ModalBase
+        isModalOpen={isOrdersDetailsOpen}
+        setIsModalOpen={setIsOrdersDetailsOpen}
+        alignX="right"
+        alignY="top"
+        from="right"
+        maxWidth="max-w-235"
+      >
+        {({ close }) => (
+          <OrderDetailsModal order={selectedOrders} onClose={close} />
+        )}
+      </ModalBase>
     </div>
   );
 };
