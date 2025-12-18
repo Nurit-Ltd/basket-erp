@@ -202,12 +202,12 @@ const InvoicesTable = () => {
       </div>
 
       {/* Table + filters */}
-      <div className="border-neutral-1100/6 border-t bg-neutral-100 py-4">
+      <div className="border-neutral-1100/6 border-t bg-neutral-100">
         <div className="px-4">
           <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-0">
             <div className="flex w-full flex-col gap-4">
               <div className="flex w-full flex-col">
-                <div className="mb-6 grid grid-cols-1 gap-2 md:grid-cols-4">
+                <div className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-4">
                   <div className="border-neutral-1100/6 flex items-start justify-between rounded-lg border bg-white">
                     <div className="pt-4 pl-4">
                       <p className="text-xs text-neutral-700">Total Invoices</p>
@@ -322,11 +322,11 @@ const InvoicesTable = () => {
                   </div>
                 </div>
 
-                <div className="mb-3">
+                <div>
                   {selectedInvoices.length === 0 ? (
                     <div className="flex w-full items-center justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <div className="border-neutral-1100/6 hidden h-8 w-full items-center gap-2 rounded border bg-white px-2 md:w-50 2xl:flex">
+                        <div className="border-neutral-1100/6 flex h-8 w-full items-center gap-2 rounded border bg-white px-2 md:w-50">
                           <Input
                             type="text"
                             placeholder="Search"
@@ -336,13 +336,13 @@ const InvoicesTable = () => {
                             <SearchIcon className="text-neutral-1100 h-4 w-4" />
                           </div>
                         </div>
-                        <div className="bg-neutral-1100/6 h-6 w-px"></div>
-                        <div className="flex items-center gap-2 border-t border-neutral-100">
+
+                        <div className="flex items-center gap-2 border-neutral-100">
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <Button
                                 variant="outline"
-                                className="bg-neutral-1100/3 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 text-sm font-semibold shadow-none"
+                                className="bg-neutral-1100/3 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 !py-0 text-sm font-semibold shadow-none"
                               >
                                 <FilterIcon className="h-4 w-4" />
                                 <span className="relative">
@@ -361,25 +361,6 @@ const InvoicesTable = () => {
                             </DropdownMenuContent>
                           </DropdownMenu>
                         </div>
-
-                        <Button
-                          onClick={() => setShowSearch(!showSearch)}
-                          className="flex items-center rounded-full p-2 transition hover:bg-gray-100 2xl:hidden"
-                        >
-                          <SearchIcon className="text-neutral-1100 h-5 w-5" />
-                        </Button>
-
-                        {showSearch && (
-                          <div className="absolute top-10 right-0 left-0 z-50 flex h-8 w-full items-center gap-2 rounded border border-neutral-400/30 bg-white px-2 shadow-sm md:hidden">
-                            <SearchIcon className="text-neutral-1100 h-4 w-4" />
-                            <Input
-                              autoFocus
-                              type="text"
-                              placeholder="Search..."
-                              className="h-auto flex-1 border-0 text-sm shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
-                            />
-                          </div>
-                        )}
                       </div>
 
                       <div className="flex items-center gap-0">
@@ -461,7 +442,7 @@ const InvoicesTable = () => {
           </div>
           {/* Table */}
 
-          <div className="-mt-6 hidden overflow-hidden md:block">
+          <div className="overflow-hidden">
             <Table className="font-archivo">
               <TableHeader className="flex flex-col">
                 <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">

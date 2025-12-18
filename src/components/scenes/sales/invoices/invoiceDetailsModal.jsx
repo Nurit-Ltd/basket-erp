@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -45,6 +46,7 @@ import {
 } from "@/components/shared/svgs";
 import { formatFileSize, getFileType } from "@/lib/utils";
 import Image from "next/image";
+import InlineEditableField from "@/components/shared/inlineEditableField";
 
 const statusBadge = (status) => {
   if (status === "Due") return "bg-blue-100 text-blue-800";
@@ -56,6 +58,18 @@ const statusBadge = (status) => {
 };
 
 const InvoiceDetailsModal = ({ invoice, onClose }) => {
+  const [customerDetails, setCustomerDetails] = useState({
+    phone: invoice?.customerDetails?.phone || "",
+    email: invoice?.customerDetails?.email || "",
+    address: invoice?.customerDetails?.address || "",
+    name: invoice?.customerDetails?.name || "",
+  });
+  const [customerNote, setCustomerNote] = useState(invoice?.customerNote || "");
+
+  const handleCustomerDetailChange = (field, value) => {
+    setCustomerDetails((prev) => ({ ...prev, [field]: value }));
+  };
+
   if (!invoice) return null;
 
   return (
@@ -164,7 +178,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
             </div>
 
             {/* Tab Content */}
-            <TabsContent value="item-details" className="px-2">
+            <TabsContent value="item-details">
               <div className="">
                 <div className="rounded-lg bg-white">
                   {/* Table */}
@@ -280,42 +294,57 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
               </div>
             </TabsContent>
 
-            <TabsContent value="customer" className="px-2">
+            <TabsContent value="customer">
               <div className="px-6 py-4 font-medium text-neutral-700">
                 <div className="mx-auto max-w-6xl space-y-5">
                   {/* CONTACT INFO */}
-                  <div className="items-start gap-6 space-y-4 *:grid-cols-[128px_1fr]">
+                  <div className="items-start gap-6 space-y-4 *:flex *:*:w-full *:*:first:max-w-32 *:*:first:shrink-0">
                     {/* Mobile */}
-                    <div className="grid items-start gap-6">
+                    <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
                         <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Mobile</span>
                       </div>
-                      <div className="text-neutral-1100 text-sm font-medium">
-                        {invoice.customerDetails?.phone || "N/A"}
-                      </div>
+                      <InlineEditableField
+                        value={customerDetails.phone}
+                        onSave={(val) =>
+                          handleCustomerDetailChange("phone", val)
+                        }
+                        placeholder="N/A"
+                        inputClassName="text-neutral-1100 font-medium"
+                      />
                     </div>
 
                     {/* Email */}
-                    <div className="grid items-start gap-6">
+                    <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
                         <MailSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Email</span>
                       </div>
-                      <div className="text-neutral-1100 text-sm font-medium">
-                        {invoice.customerDetails?.email || "N/A"}
-                      </div>
+                      <InlineEditableField
+                        value={customerDetails.email}
+                        onSave={(val) =>
+                          handleCustomerDetailChange("email", val)
+                        }
+                        placeholder="N/A"
+                        inputClassName="text-neutral-1100 font-medium"
+                      />
                     </div>
 
                     {/* Address */}
-                    <div className="grid items-start gap-6">
+                    <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
                         <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Address</span>
                       </div>
-                      <div className="text-neutral-1100 text-sm font-medium">
-                        {invoice.customerDetails?.address || "N/A"}
-                      </div>
+                      <InlineEditableField
+                        value={customerDetails.address}
+                        onSave={(val) =>
+                          handleCustomerDetailChange("address", val)
+                        }
+                        placeholder="N/A"
+                        inputClassName="text-neutral-1100 font-medium"
+                      />
                     </div>
                   </div>
 
@@ -323,20 +352,25 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                   <hr className="border-neutral-1100/6" />
 
                   {/* CUSTOMER PROFILE */}
-                  <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
+                  <div className="items-start gap-6 space-y-3 *:flex *:*:w-full *:*:first:max-w-32">
                     {/* Name */}
-                    <div className="grid items-start gap-6">
+                    <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
                         <UserSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Name</span>
                       </div>
-                      <div className="text-neutral-1100 text-sm font-medium">
-                        {invoice.customerDetails?.name || "N/A"}
-                      </div>
+                      <InlineEditableField
+                        value={customerDetails.name}
+                        onSave={(val) =>
+                          handleCustomerDetailChange("name", val)
+                        }
+                        placeholder="N/A"
+                        inputClassName="text-neutral-1100 font-medium"
+                      />
                     </div>
 
                     {/* Customer ID */}
-                    <div className="grid items-start gap-6">
+                    <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
                         <HashSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Customer ID</span>
@@ -347,55 +381,61 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     </div>
 
                     {/* Customer Type */}
-                    <div className="grid items-start gap-6">
+                    <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
                         <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Customer Type</span>
                       </div>
-                      <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
-                        {invoice.customerDetails?.type || "N/A"}
-                      </Badge>
+                      <div className="flex">
+                        <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                          {invoice.customerDetails?.type || "N/A"}
+                        </Badge>
+                      </div>
                     </div>
 
                     {/* Status */}
-                    <div className="grid items-start gap-6">
+                    <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
                         <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Status</span>
                       </div>
-                      <Badge
-                        className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
-                          invoice.customerDetails?.status === "Active"
-                            ? "bg-green-100 text-green-800"
-                            : invoice.customerDetails?.status === "Inactive"
-                              ? "bg-neutral-200/6 text-neutral-700"
-                              : invoice.customerDetails?.status === "Overdue"
-                                ? "bg-yellow-100 text-yellow-800"
-                                : invoice.customerDetails?.status === "Blocked"
-                                  ? "bg-red-100 text-red-800"
-                                  : "bg-neutral-1100/3 text-neutral-900"
-                        }`}
-                      >
-                        <span
-                          className={`h-2 w-2 rounded-full ${
+                      <div className="flex">
+                        <Badge
+                          className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
                             invoice.customerDetails?.status === "Active"
-                              ? "bg-green-600"
+                              ? "bg-green-100 text-green-800"
                               : invoice.customerDetails?.status === "Inactive"
-                                ? "bg-neutral-500"
+                                ? "bg-neutral-200/6 text-neutral-700"
                                 : invoice.customerDetails?.status === "Overdue"
-                                  ? "bg-yellow-400"
+                                  ? "bg-yellow-100 text-yellow-800"
                                   : invoice.customerDetails?.status ===
                                       "Blocked"
-                                    ? "bg-red-600"
-                                    : "bg-neutral-700"
+                                    ? "bg-red-100 text-red-800"
+                                    : "bg-neutral-1100/3 text-neutral-900"
                           }`}
-                        />
-                        {invoice.customerDetails?.status || "N/A"}
-                      </Badge>
+                        >
+                          <span
+                            className={`h-2 w-2 rounded-full ${
+                              invoice.customerDetails?.status === "Active"
+                                ? "bg-green-600"
+                                : invoice.customerDetails?.status === "Inactive"
+                                  ? "bg-neutral-500"
+                                  : invoice.customerDetails?.status ===
+                                      "Overdue"
+                                    ? "bg-yellow-400"
+                                    : invoice.customerDetails?.status ===
+                                        "Blocked"
+                                      ? "bg-red-600"
+                                      : "bg-neutral-700"
+                            }`}
+                          />
+                          {invoice.customerDetails?.status || "N/A"}
+                        </Badge>
+                      </div>
                     </div>
 
                     {/* Dates */}
-                    <div className="grid items-start gap-6">
+                    <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
                         <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Dates</span>
@@ -417,7 +457,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     </div>
 
                     {/* Source */}
-                    <div className="grid items-start gap-6">
+                    <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
                         <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Source</span>
@@ -433,7 +473,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     </div>
 
                     {/* Tags */}
-                    <div className="grid items-start gap-6">
+                    <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
                         <TagSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
                         <span className="text-sm">Tags </span>
@@ -454,7 +494,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
               </div>
             </TabsContent>
 
-            <TabsContent value="payments" className="px-2">
+            <TabsContent value="payments">
               <div className="flex justify-end px-4 py-4">
                 <Button className="inline-flex items-center gap-1 rounded-sm border border-purple-600 px-6 py-3 font-semibold text-purple-700 transition-colors hover:bg-purple-100">
                   <span>
@@ -466,7 +506,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                   </span>
                 </Button>
               </div>
-              <div className="flex w-full flex-col gap-1">
+              <div className="flex w-full flex-col gap-1 px-3 pb-3">
                 {(invoice.payments || []).map((payment) => (
                   <div
                     key={payment.paymentId}
@@ -551,9 +591,12 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                       <MessageSquareIcon />
                       <span>Customer Note</span>
                     </div>
-                    <div className="text-neutral-1100 text-sm font-medium">
-                      {invoice.customerNote || "N/A"}
-                    </div>
+                    <InlineEditableField
+                      value={customerNote}
+                      onSave={(val) => setCustomerNote(val)}
+                      placeholder="N/A"
+                      inputClassName="text-neutral-1100 font-medium"
+                    />
                   </div>
                 </div>
                 <hr className="border-neutral-1100/6" />
@@ -619,7 +662,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
           {/* Footer Buttons */}
         </div>
       </div>
-      <div className="border-neutral-1100/6 -mt-4 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
+      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
         <Button
           onClick={onClose}
           variant="ghost"
