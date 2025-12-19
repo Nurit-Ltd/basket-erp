@@ -4,20 +4,20 @@ import { MoreHorizontal, MoreVertical } from "lucide-react";
 
 const CustomerStats = () => {
   return (
-    <div className="px-5 py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+    <div className="grid grid-cols-1 gap-2 px-5 py-4 sm:grid-cols-2 lg:grid-cols-4">
       {salesCustomerStats.map((item) => (
         <div
           key={item.title}
-          className="bg-white rounded-md p-5 flex flex-col gap-2  duration-300 border border-neutral-200/6 relative"
+          className="relative flex flex-col gap-2 rounded-md border border-neutral-200/6 bg-white p-5 duration-300"
         >
-          <span className="text-xs leading-none font-normal font-archivo text-neutral-700">
+          <span className="font-archivo text-xs leading-none font-normal text-neutral-700">
             {item.title}
           </span>
-          <span className="text-2xl font-light text-neutral-1100 font-archivo">
+          <span className="text-neutral-1100 font-archivo text-2xl font-light">
             {item.value}
           </span>
 
-          <Button className="absolute top-1 right-1 w-8 h-8 rounded-sm  bg-transparent hover:bg-neutral-200/6 duration-300">
+          <Button className="hover:bg-neutral-1100/6 absolute top-1 right-1 h-8 w-8 rounded-sm bg-transparent duration-300">
             <MoreVertical />
           </Button>
         </div>

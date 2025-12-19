@@ -53,7 +53,7 @@ const Sidebar = () => {
 
       <div className="relative -mt-11.5 flex flex-1">
         {/* Left Sidebar Icons */}
-        <div className="relative mt-47 ml-2 flex h-fit w-11 flex-col items-center rounded-l-2xl bg-neutral-200/6">
+        <div className="bg-neutral-1100/6 relative mt-47 ml-2 flex h-fit w-11 flex-col items-center rounded-l-2xl">
           {modules.map((mod, index) => {
             const Icon = mod.icon;
             const active = activeModule === mod.id;

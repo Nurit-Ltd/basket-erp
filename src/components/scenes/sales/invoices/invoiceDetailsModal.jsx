@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Calendar,
   ChevronRight,
+  Download,
   Edit,
   ExternalLink,
   Globe,
@@ -30,8 +31,10 @@ import {
   HashSmallIcon,
   HomeSmallIcon,
   InfoSmallIcon,
+  MailIcon,
   MailSmallIcon,
   PhoneSmallIcon,
+  PrintIcon,
   TagSmallIcon,
   UserSmallIcon,
   WooIcon,
@@ -42,20 +45,22 @@ import {
   CreditCardIcon,
   FileIcon,
   MessageSquareIcon,
+  TrashFillIcon,
   UserIcon,
 } from "@/components/shared/svgs";
 import { formatFileSize, getFileType } from "@/lib/utils";
 import Image from "next/image";
 import InlineEditableField from "@/components/shared/inlineEditableField";
-
-const statusBadge = (status) => {
-  if (status === "Due") return "bg-blue-100 text-blue-800";
-  if (status === "Paid") return "bg-green-100 text-green-800";
-  if (status === "Draft") return "bg-neutral-1100/6 text-neutral-700";
-  if (status === "Partially Paid") return "bg-orange-100 text-orange-800";
-  if (status === "Overdue") return "bg-yellow-100 text-yellow-800";
-  return "bg-neutral-1100/3 text-neutral-700";
-};
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import BadgeSelect from "@/components/shared/badgeSelect";
+import StatusBadge from "@/components/shared/statusBadge";
+import { customerTypesData } from "@/data/customer-types.data";
+import { salesPersonsList, createdByList } from "@/data/invoices.data";
 
 const InvoiceDetailsModal = ({ invoice, onClose }) => {
   const [customerDetails, setCustomerDetails] = useState({
@@ -65,6 +70,22 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
     name: invoice?.customerDetails?.name || "",
   });
   const [customerNote, setCustomerNote] = useState(invoice?.customerNote || "");
+  const [customerType, setCustomerType] = useState(
+    invoice?.customerDetails?.type || "N/A",
+  );
+  const [salesPerson, setSalesPerson] = useState(invoice?.salesPerson || "N/A");
+  const [createdBy, setCreatedBy] = useState(invoice?.createdBy || "N/A");
+  const [invoiceStatuses, setInvoiceStatuses] = useState(
+    Array.isArray(invoice?.statuses) ? invoice.statuses : [],
+  );
+
+  const invoiceStatusOptions = [
+    { label: "Due" },
+    { label: "Paid" },
+    { label: "Draft" },
+    { label: "Partially Paid" },
+    { label: "Overdue" },
+  ];
 
   const handleCustomerDetailChange = (field, value) => {
     setCustomerDetails((prev) => ({ ...prev, [field]: value }));
@@ -88,12 +109,12 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     ? invoice.statuses
                     : []
                   ).map((s) => (
-                    <Badge
+                    <StatusBadge
                       key={s}
-                      className={`rounded-sm px-2 py-1 shadow-none ${statusBadge(s)}`}
-                    >
-                      {s}
-                    </Badge>
+                      status={s}
+                      variant="invoice"
+                      showDot={false}
+                    />
                   ))}
                   <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs text-neutral-700">
                     <span>{invoice.customer} -</span>
@@ -121,13 +142,48 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                 <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm">
                   <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="bg-neutral-1100/3 h-8 w-8"
-                >
-                  <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
-                </Button>
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="bg-neutral-1100/3 h-8 w-8"
+                    >
+                      <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
+                    </Button>
+                  </DropdownMenuTrigger>
+
+                  <DropdownMenuContent
+                    align="end"
+                    className="pop-shadow-sm border-neutral-1100/6 w-57.5 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold [&>*:not(hr)]:cursor-pointer"
+                  >
+                    <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
+                      <PrintIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />{" "}
+                      Print Invoice
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
+                      <Download className="text-neutral-500 duration-300 group-hover:text-purple-700" />{" "}
+                      Download PDF
+                    </DropdownMenuItem>
+
+                    <hr className="border-neutral-1100/6 my-2" />
+                    <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
+                      <MessageSquareIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />{" "}
+                      Send SMS
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
+                      <MailIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />{" "}
+                      Send Email
+                    </DropdownMenuItem>
+
+                    <hr className="border-neutral-1100/6 my-2" />
+                    <DropdownMenuItem className="group text-red-700 duration-300 hover:bg-red-100">
+                      <TrashFillIcon className="text-red-400 duration-300 group-hover:text-red-700" />{" "}
+                      Delete
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
           </div>
@@ -387,9 +443,17 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                         <span className="text-sm">Customer Type</span>
                       </div>
                       <div className="flex">
-                        <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
-                          {invoice.customerDetails?.type || "N/A"}
-                        </Badge>
+                        <BadgeSelect
+                          defaultValue={customerType}
+                          options={customerTypesData.map((type) => ({
+                            label: type.label,
+                            onClick: () => setCustomerType(type.label),
+                          }))}
+                        >
+                          <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                            {customerType}
+                          </Badge>
+                        </BadgeSelect>
                       </div>
                     </div>
 
@@ -400,37 +464,41 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                         <span className="text-sm">Status</span>
                       </div>
                       <div className="flex">
-                        <Badge
-                          className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
-                            invoice.customerDetails?.status === "Active"
-                              ? "bg-green-100 text-green-800"
-                              : invoice.customerDetails?.status === "Inactive"
-                                ? "bg-neutral-200/6 text-neutral-700"
-                                : invoice.customerDetails?.status === "Overdue"
-                                  ? "bg-yellow-100 text-yellow-800"
-                                  : invoice.customerDetails?.status ===
-                                      "Blocked"
-                                    ? "bg-red-100 text-red-800"
-                                    : "bg-neutral-1100/3 text-neutral-900"
-                          }`}
-                        >
-                          <span
-                            className={`h-2 w-2 rounded-full ${
+                        <BadgeSelect>
+                          <Badge
+                            className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
                               invoice.customerDetails?.status === "Active"
-                                ? "bg-green-600"
+                                ? "bg-green-100 text-green-800"
                                 : invoice.customerDetails?.status === "Inactive"
-                                  ? "bg-neutral-500"
+                                  ? "bg-neutral-1100/6 text-neutral-700"
                                   : invoice.customerDetails?.status ===
                                       "Overdue"
-                                    ? "bg-yellow-400"
+                                    ? "bg-yellow-100 text-yellow-800"
                                     : invoice.customerDetails?.status ===
                                         "Blocked"
-                                      ? "bg-red-600"
-                                      : "bg-neutral-700"
+                                      ? "bg-red-100 text-red-800"
+                                      : "bg-neutral-1100/3 text-neutral-900"
                             }`}
-                          />
-                          {invoice.customerDetails?.status || "N/A"}
-                        </Badge>
+                          >
+                            <span
+                              className={`h-2 w-2 rounded-full ${
+                                invoice.customerDetails?.status === "Active"
+                                  ? "bg-green-600"
+                                  : invoice.customerDetails?.status ===
+                                      "Inactive"
+                                    ? "bg-neutral-500"
+                                    : invoice.customerDetails?.status ===
+                                        "Overdue"
+                                      ? "bg-yellow-400"
+                                      : invoice.customerDetails?.status ===
+                                          "Blocked"
+                                        ? "bg-red-600"
+                                        : "bg-neutral-700"
+                              }`}
+                            />
+                            {invoice.customerDetails?.status || "N/A"}
+                          </Badge>
+                        </BadgeSelect>
                       </div>
                     </div>
 
@@ -551,17 +619,29 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                       <span>Status</span>
                     </div>
                     <div className="flex gap-1">
-                      {(Array.isArray(invoice.statuses)
-                        ? invoice.statuses
-                        : []
-                      ).map((s) => (
-                        <Badge
-                          key={s}
-                          className={`rounded-sm px-2 py-1 shadow-none ${statusBadge(s)}`}
-                        >
-                          {s}
-                        </Badge>
-                      ))}
+                      <BadgeSelect
+                        multiple
+                        defaultValue={invoiceStatuses}
+                        options={invoiceStatusOptions}
+                        onChange={setInvoiceStatuses}
+                      >
+                        <div className="flex flex-wrap gap-1">
+                          {invoiceStatuses.length > 0 ? (
+                            invoiceStatuses.map((s) => (
+                              <StatusBadge
+                                key={s}
+                                status={s}
+                                variant="invoice"
+                                showDot={false}
+                              />
+                            ))
+                          ) : (
+                            <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                              N/A
+                            </Badge>
+                          )}
+                        </div>
+                      </BadgeSelect>
                     </div>
                   </div>
                   <div>
@@ -570,9 +650,17 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                       <span>Sales Person</span>
                     </div>
                     <div className="flex gap-1">
-                      <div className="text-neutral-1100 bg-neutral-1100/3 cursor-default rounded-sm px-2 py-1 text-sm font-medium">
-                        {invoice.salesPerson || "N/A"}
-                      </div>
+                      <BadgeSelect
+                        defaultValue={salesPerson}
+                        options={salesPersonsList.map((person) => ({
+                          label: person.label,
+                          onClick: () => setSalesPerson(person.label),
+                        }))}
+                      >
+                        <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                          {salesPerson}
+                        </Badge>
+                      </BadgeSelect>
                     </div>
                   </div>
                   <div>
@@ -581,9 +669,17 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                       <span>Created By</span>
                     </div>
                     <div className="flex gap-1">
-                      <div className="text-neutral-1100 bg-neutral-1100/3 cursor-default rounded-sm px-2 py-1 text-sm font-medium">
-                        {invoice.createdBy || "N/A"}
-                      </div>
+                      <BadgeSelect
+                        defaultValue={createdBy}
+                        options={createdByList.map((person) => ({
+                          label: person.label,
+                          onClick: () => setCreatedBy(person.label),
+                        }))}
+                      >
+                        <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                          {createdBy}
+                        </Badge>
+                      </BadgeSelect>
                     </div>
                   </div>
                   <div>

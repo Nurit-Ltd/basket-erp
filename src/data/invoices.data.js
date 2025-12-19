@@ -146,7 +146,7 @@ export const invoicesData = [
       },
     ],
     salesPerson: "Mike Johnson",
-    createdBy: "System",
+    createdBy: "John Doe",
     customerNote: "Leave at the front desk.",
   },
   {
@@ -354,7 +354,7 @@ export const invoicesData = [
       },
     ],
     salesPerson: "John Doe",
-    createdBy: "Manager",
+    createdBy: "Fahim Mohammad Azhar",
     customerNote: "Leave at the front desk.",
   },
   {
@@ -2983,4 +2983,17 @@ export const invoicesData = [
     createdBy: "Admin",
     customerNote: "Leave at the front desk.",
   },
+];
+
+export const salesPersonsList = [
+  { label: "John Doe", value: "john-doe" },
+  { label: "Jane Smith", value: "jane-smith" },
+  { label: "Emily Davis", value: "emily-davis" },
+  { label: "Mike Johnson", value: "mike-johnson" },
+];
+
+export const createdByList = [
+  { label: "System", value: "system" },
+  { label: "Admin", value: "admin" },
+  { label: "Manager", value: "manager" },
 ];

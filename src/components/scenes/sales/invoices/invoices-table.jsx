@@ -11,8 +11,8 @@ import {
   SearchIcon,
   SidebarChevronDown,
 } from "@/components/shared/svg";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import StatusBadge from "@/components/shared/statusBadge";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
@@ -61,24 +61,6 @@ import AddFiltersPage from "@/components/scenes/sales/invoices/add-filter-modal"
 import ModalBase from "@/components/shared/modalBase";
 import Link from "next/link";
 import InvoiceDetailsModal from "./invoiceDetailsModal";
-
-const statusBadge = (status) => {
-  if (status === "Due") return "bg-blue-100 text-blue-800";
-  if (status === "Paid") return "bg-green-100 text-green-800";
-  if (status === "Draft") return "bg-neutral-1100/6 text-neutral-700";
-  if (status === "Partially Paid") return "bg-orange-100 text-orange-800";
-  if (status === "Overdue") return "bg-yellow-100 text-yellow-800";
-  return "bg-neutral-1100/3 text-neutral-700";
-};
-
-const statusDot = (status) => {
-  if (status === "Due") return "bg-blue-600";
-  if (status === "Paid") return "bg-green-600";
-  if (status === "Draft") return "bg-neutral-500";
-  if (status === "Partially Paid") return "bg-orange-600";
-  if (status === "Overdue") return "bg-yellow-600";
-  return "bg-neutral-700";
-};
 
 const InvoicesTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
@@ -379,7 +361,7 @@ const InvoicesTable = () => {
                     <div className="flex w-full items-center justify-between gap-2">
                       <div className="flex items-center gap-4">
                         <div className="flex gap-2">
-                          <Button className="font-archivo text-neutral-1100 hover:border-neutral-1100/31 border-neutral-1100/14 h-8 rounded-sm border bg-transparent px-3 py-2 text-sm tracking-[0.02em] duration-300 hover:bg-neutral-200/6">
+                          <Button className="font-archivo text-neutral-1100 hover:border-neutral-1100/31 border-neutral-1100/14 hover:bg-neutral-1100/6 h-8 rounded-sm border bg-transparent px-3 py-2 text-sm tracking-[0.02em] duration-300">
                             <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
                               Change Status
                             </span>
@@ -445,7 +427,7 @@ const InvoicesTable = () => {
           <div className="overflow-hidden">
             <Table className="font-archivo">
               <TableHeader className="flex flex-col">
-                <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
+                <TableRow className="border-neutral-1100/6 border-b bg-transparent">
                   {/* Select all */}
                   <TableHead className="w-12 px-2 py-1 align-middle">
                     <Checkbox
@@ -603,21 +585,7 @@ const InvoicesTable = () => {
                             ? invoice.statuses
                             : []
                           ).map((s) => (
-                            <Badge
-                              key={s}
-                              className={cn(
-                                "flex items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none",
-                                statusBadge(s),
-                              )}
-                            >
-                              <span
-                                className={cn(
-                                  "h-1.5 w-1.5 rounded-sm",
-                                  statusDot(s),
-                                )}
-                              />
-                              {s}
-                            </Badge>
+                            <StatusBadge key={s} status={s} variant="invoice" />
                           ))}
                         </div>
                       </TableCell>

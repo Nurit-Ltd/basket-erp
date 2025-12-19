@@ -12,7 +12,7 @@ import {
   SidebarChevronDown,
 } from "@/components/shared/svg";
 import { BlockIcon, PowerIcon, TrashFillIcon } from "@/components/shared/svgs";
-import { Badge } from "@/components/ui/badge";
+
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -32,6 +32,7 @@ import {
 } from "@/components/ui/table";
 import { customersData } from "@/data/customers.data";
 import { cn } from "@/lib/utils";
+import StatusBadge from "@/components/shared/statusBadge";
 import {
   Download,
   EllipsisVertical,
@@ -211,22 +212,6 @@ const CustomersTableSection = () => {
   };
 
   const truncateId = (id) => (id?.length > 12 ? id.slice(0, 12) + "..." : id);
-
-  const statusBadge = (status) => {
-    if (status === "Active") return "bg-green-100 text-green-800";
-    if (status === "Inactive") return "bg-neutral-200/6 text-neutral-700";
-    if (status === "Overdue") return "bg-yellow-100 text-yellow-800";
-    if (status === "Blocked") return "bg-red-100 text-red-800";
-    return "bg-neutral-1100/3 text-neutral-900";
-  };
-
-  const statusDot = (status) => {
-    if (status === "Active") return "bg-green-600";
-    if (status === "Inactive") return "bg-neutral-500";
-    if (status === "Overdue") return "bg-yellow-400";
-    if (status === "Blocked") return "bg-red-600";
-    return "bg-neutral-700";
-  };
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -562,14 +547,7 @@ const CustomersTableSection = () => {
                   </TableCell>
 
                   <TableCell className="min-w-50 px-2 py-4">
-                    <Badge
-                      className={`flex w-fit items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none ${statusBadge(customer.status)}`}
-                    >
-                      <span
-                        className={`h-1.5 w-1.5 rounded-sm ${statusDot(customer.status)}`}
-                      />
-                      {customer.status}
-                    </Badge>
+                    <StatusBadge status={customer.status} />
                   </TableCell>
 
                   <TableCell className="min-w-40 px-2 py-4">
