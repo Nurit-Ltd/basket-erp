@@ -456,7 +456,7 @@ const ReturnsTable = () => {
                       </TableCell>
 
                       {/* Status */}
-                      <TableCell className="min-w-45 px-2 py-4 align-middle">
+                      <TableCell className="min-w-45 py-4 pl-8.5 align-middle">
                         <div className="flex items-center gap-2">
                           {(Array.isArray(returns.statuses)
                             ? returns.statuses

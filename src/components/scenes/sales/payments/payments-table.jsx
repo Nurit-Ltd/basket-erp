@@ -42,11 +42,15 @@ import { Input } from "@/components/ui/input";
 
 import PaymentsTableCard from "./payments-table-card";
 import PaymentsFilter from "./payments-filter";
+import ModalBase from "@/components/shared/modalBase";
+import PaymentsDetailsModal from "./payments-details-modal";
 
 const PaymentsTable = () => {
   const [selected, setSelected] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isPaymentsDetailsOpen, setIsPaymentsDetailsOpen] = useState(false);
+  const [selectedPayments, setSelectedpayments] = useState(null);
   const tabs = [
     { label: "All Orders", count: 21 },
     { label: "From Customer", count: 8 },
@@ -75,7 +79,10 @@ const PaymentsTable = () => {
       setSelected([]);
     }
   };
-
+  const handleRowClick = (payments) => {
+    setSelectedpayments(payments);
+    setIsPaymentsDetailsOpen(true);
+  };
   const toggleOne = (id, checked) => {
     setSelected((prev) =>
       checked ? [...prev, id] : prev.filter((x) => x !== id),
@@ -372,6 +379,7 @@ const PaymentsTable = () => {
                   return (
                     <TableRow
                       key={`${payments.id}-${index}`}
+                      onClick={() => handleRowClick(payments)}
                       className={cn(
                         "group cursor-pointer rounded-md border-none transition-all duration-300",
                         isChecked
@@ -603,6 +611,18 @@ const PaymentsTable = () => {
           </div>
         </div>
       </div>
+      <ModalBase
+        isModalOpen={isPaymentsDetailsOpen}
+        setIsModalOpen={setIsPaymentsDetailsOpen}
+        alignX="right"
+        alignY="top"
+        from="right"
+        maxWidth="max-w-235"
+      >
+        {({ close }) => (
+          <PaymentsDetailsModal payments={selectedPayments} onClose={close} />
+        )}
+      </ModalBase>
     </div>
   );
 };
