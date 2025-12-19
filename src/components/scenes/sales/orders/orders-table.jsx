@@ -1,24 +1,23 @@
 "use client";
-import { useEffect, useState } from "react";
-import { ordersData } from "@/data/orders-table-data";
-import { Badge } from "@/components/ui/badge";
+import StatusBadge from "@/components/shared/statusBadge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
   Table,
-  TableHeader,
   TableBody,
-  TableRow,
-  TableHead,
   TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/ui/table";
+import { ordersData } from "@/data/orders-table-data";
+import { useEffect, useState } from "react";
 
-import { cn } from "@/lib/utils";
 import {
   ArrowSwapIcon,
   CodIcon,
@@ -39,21 +38,22 @@ import {
   SidebarChevronDown,
 } from "@/components/shared/svg";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 import { Download, Mail, MessageCircle, Plus, TagIcon, X } from "lucide-react";
 import Link from "next/link";
-import { Input } from "@/components/ui/input";
 
-import OrdersTableCard from "./orders-table-card";
-import OrdersFilter from "./orders-filter";
-import OrderDetailsModal from "./order-details-modal";
 import ModalBase from "@/components/shared/modalBase";
+import OrderDetailsModal from "./order-details-modal";
+import OrdersFilter from "./orders-filter";
+import OrdersTableCard from "./orders-table-card";
 
 const OrdersTable = () => {
   const [selected, setSelected] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isOrdersDetailsOpen, setIsOrdersDetailsOpen] = useState(false);
-  const [selectedOrders, setSelectedorders] = useState(null);
+  const [selectedOrder, setSelectedOrder] = useState(null);
+  const [isOrderDetailsOpen, setIsOrderDetailsOpen] = useState(false);
   const tabs = [
     { label: "All Orders", count: 21 },
     { label: "Pending", count: 3 },
@@ -64,31 +64,6 @@ const OrdersTable = () => {
     { label: "Add View" },
   ];
 
-  const statusBadge = (status) => {
-    if (status === "Draft") return "bg-neutral-1100/3 text-neutral-700";
-    if (status === "Pending") return "bg-yellow-300 text-neutral-1100";
-    if (status === "Confirmed") return "bg-teal-100 text-teal-800";
-    if (status === "Partially Paid") return "bg-yellow-100 text-yellow-800";
-    if (status === "Shipping") return "bg-blue-100 text-blue-800";
-    if (status === "Delivered") return "bg-green-100 text-green-800";
-    if (status === "Cancelled") return "bg-orange-100 text-orange-800";
-    if (status === "Returned") return "bg-red-100 text-red-800";
-    if (status === "Paid") return "bg-green-100 text-green-800";
-    return "bg-neutral-1100/3 text-neutral-700";
-  };
-
-  const statusDot = (status) => {
-    if (status === "Draft") return "bg-neutral-500";
-    if (status === "Pending") return "bg-neutral-1100";
-    if (status === "Confirmed") return "bg-teal-600";
-    if (status === "Partially Paid") return "bg-yellow-400";
-    if (status === "Shipping") return "bg-blue-600";
-    if (status === "Delivered") return "bg-green-600";
-    if (status === "Cancelled") return "bg-orange-600";
-    if (status === "Returned") return "bg-red-600";
-    if (status === "Paid") return "bg-green-600";
-    return "bg-neutral-700";
-  };
   const [itemsPerPage, setItemsPerPage] = useState(25);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -108,10 +83,6 @@ const OrdersTable = () => {
     } else {
       setSelected([]);
     }
-  };
-  const handleRowClick = (order) => {
-    setSelectedorders(order);
-    setIsOrdersDetailsOpen(true);
   };
 
   const toggleOne = (id, checked) => {
@@ -147,6 +118,12 @@ const OrdersTable = () => {
     }
     return pages;
   };
+
+  const handleRowClick = (order) => {
+    setSelectedOrder(order);
+    setIsOrderDetailsOpen(true);
+  };
+
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key === "Escape" && selected.length > 0) {
@@ -434,13 +411,15 @@ const OrdersTable = () => {
                       )}
                     >
                       {/* Checkbox */}
-                      <TableCell className="w-12 px-2 py-4 align-middle">
+                      <TableCell
+                        className="w-12 px-2 py-4 align-middle"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         <Checkbox
                           checked={isChecked}
                           onCheckedChange={(checked) =>
                             toggleOne(order.id, checked)
                           }
-                          onClick={(e) => e.stopPropagation()}
                           className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                         />
                       </TableCell>
@@ -483,21 +462,7 @@ const OrdersTable = () => {
                             ? order.statuses
                             : []
                           ).map((s) => (
-                            <Badge
-                              key={s}
-                              className={cn(
-                                "flex items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none",
-                                statusBadge(s),
-                              )}
-                            >
-                              <span
-                                className={cn(
-                                  "h-1.5 w-1.5 rounded-sm",
-                                  statusDot(s),
-                                )}
-                              />
-                              {s}
-                            </Badge>
+                            <StatusBadge key={s} status={s} variant="order" />
                           ))}
                         </div>
                       </TableCell>
@@ -527,7 +492,10 @@ const OrdersTable = () => {
                       </TableCell>
 
                       {/* Actions */}
-                      <TableCell className="w-full min-w-12 px-2 py-4 align-middle">
+                      <TableCell
+                        className="w-full min-w-12 px-2 py-4 align-middle"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <div className="flex w-full justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
@@ -696,16 +664,17 @@ const OrdersTable = () => {
           </div>
         </div>
       </div>
+
       <ModalBase
-        isModalOpen={isOrdersDetailsOpen}
-        setIsModalOpen={setIsOrdersDetailsOpen}
+        isModalOpen={isOrderDetailsOpen}
+        setIsModalOpen={setIsOrderDetailsOpen}
         alignX="right"
         alignY="top"
         from="right"
-        maxWidth="max-w-235"
+        maxWidth="max-w-210"
       >
         {({ close }) => (
-          <OrderDetailsModal order={selectedOrders} onClose={close} />
+          <OrderDetailsModal order={selectedOrder} onClose={close} />
         )}
       </ModalBase>
     </div>

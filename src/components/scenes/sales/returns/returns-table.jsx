@@ -1,28 +1,25 @@
 "use client";
-import { useEffect, useState } from "react";
-import { returnsTableData } from "@/data/returns-table-data";
-import { Badge } from "@/components/ui/badge";
+import StatusBadge from "@/components/shared/statusBadge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
   Table,
-  TableHeader,
   TableBody,
-  TableRow,
-  TableHead,
   TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/ui/table";
+import { returnsTableData } from "@/data/returns-table-data";
+import { useEffect, useState } from "react";
 
-import { cn } from "@/lib/utils";
 import {
   ArrowSwapIcon,
-  CodIcon,
-  CreateNewPlusIcon,
   DoubleLeftIcon,
   DoubleRightIcon,
   DropdownEditIcon,
@@ -31,20 +28,18 @@ import {
   FilterIcon,
   LeftIcon,
   MailIcon,
-  MarkAcceptedIcon,
-  MarkDeclinedIcon,
   PrintIcon,
   RightIcon,
   SearchIcon,
   SidebarChevronDown,
 } from "@/components/shared/svg";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Download, Mail, MessageCircle, Plus, TagIcon, X } from "lucide-react";
-import Link from "next/link";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { Download, Mail, MessageCircle, Plus, TagIcon, X } from "lucide-react";
 
-import ReturnsTableCard from "./returns-table-card";
 import RetunsFilter from "./returns-filter";
+import ReturnsTableCard from "./returns-table-card";
 
 const ReturnsTable = () => {
   const [selected, setSelected] = useState([]);
@@ -58,21 +53,6 @@ const ReturnsTable = () => {
     { label: "Add View" },
   ];
 
-  const statusBadge = (status) => {
-    if (status === "Not Received") return "bg-yellow-100 text-yellow-800";
-    if (status === "Received") return "bg-green-100 text-green-800";
-    if (status === "Damaged") return "bg-neutral-1100/3 text-neutral-700";
-
-    return "bg-neutral-1100/3 text-neutral-700";
-  };
-
-  const statusDot = (status) => {
-    if (status === "Not Received") return "bg-yellow-400";
-    if (status === "Received") return "bg-green-600";
-    if (status === "Damaged") return "bg-neutral-500";
-
-    return "bg-neutral-700";
-  };
   const [itemsPerPage, setItemsPerPage] = useState(25);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -462,21 +442,7 @@ const ReturnsTable = () => {
                             ? returns.statuses
                             : []
                           ).map((s) => (
-                            <Badge
-                              key={s}
-                              className={cn(
-                                "flex items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none",
-                                statusBadge(s),
-                              )}
-                            >
-                              <span
-                                className={cn(
-                                  "h-1.5 w-1.5 rounded-sm",
-                                  statusDot(s),
-                                )}
-                              />
-                              {s}
-                            </Badge>
+                            <StatusBadge key={s} status={s} variant="returns" />
                           ))}
                         </div>
                       </TableCell>
