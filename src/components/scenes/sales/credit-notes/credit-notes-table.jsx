@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { creditNotesTableData } from "@/data/credit-notes-table-data";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import StatusBadge from "@/components/shared/statusBadge";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -60,22 +60,6 @@ const CreditNotesTable = () => {
     { label: "Add View" },
   ];
 
-  const statusBadge = (status) => {
-    if (status === "Partially Claimed")
-      return "bg-magenta-100 text-magenta-800";
-    if (status === "Not Claimed") return "bg-yellow-100 text-yellow-800";
-    if (status === "Claimed") return "bg-blue-100 text-blue-800";
-
-    return "bg-neutral-1100/3 text-neutral-700";
-  };
-
-  const statusDot = (status) => {
-    if (status === "Partially Claimed") return "bg-magenta-600";
-    if (status === "Not Claimed") return "bg-yellow-400";
-    if (status === "Claimed") return "bg-blue-600";
-
-    return "bg-neutral-700";
-  };
   const [itemsPerPage, setItemsPerPage] = useState(25);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -486,21 +470,11 @@ const CreditNotesTable = () => {
                             ? returns.statuses
                             : []
                           ).map((s) => (
-                            <Badge
+                            <StatusBadge
                               key={s}
-                              className={cn(
-                                "flex items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none",
-                                statusBadge(s),
-                              )}
-                            >
-                              <span
-                                className={cn(
-                                  "h-1.5 w-1.5 rounded-sm",
-                                  statusDot(s),
-                                )}
-                              />
-                              {s}
-                            </Badge>
+                              status={s}
+                              variant="creditNotes"
+                            />
                           ))}
                         </div>
                       </TableCell>
