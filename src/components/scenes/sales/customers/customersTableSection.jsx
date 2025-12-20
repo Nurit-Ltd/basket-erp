@@ -3,14 +3,10 @@
 import ModalBase from "@/components/shared/modalBase";
 import {
   ArrowSwapIcon,
-  DoubleLeftIcon,
-  DoubleRightIcon,
   DropdownEditIcon,
   DropdownMailIcon,
-  LeftIcon,
-  RightIcon,
-  SidebarChevronDown,
 } from "@/components/shared/svg";
+import TablePagination from "@/components/shared/tablePagination";
 import { BlockIcon, PowerIcon, TrashFillIcon } from "@/components/shared/svgs";
 
 import { Button } from "@/components/ui/button";
@@ -31,7 +27,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { customersData } from "@/data/customers.data";
-import { cn } from "@/lib/utils";
 import StatusBadge from "@/components/shared/statusBadge";
 import {
   Download,
@@ -45,9 +40,8 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-
-import CustomerDetailsModal from "./customer-details-modal";
+import { useEffect, useMemo, useRef, useState } from "react";
+import AddTagsModal from "./addTagsModal";
 
 const CustomersTableSection = () => {
   const [selectedCustomers, setSelectedCustomers] = useState([]);
@@ -56,8 +50,7 @@ const CustomersTableSection = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [sortConfig, setSortConfig] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedCustomer, setSelectedCustomer] = useState(null);
-  const [isCustomerDetailsOpen, setIsCustomerDetailsOpen] = useState(false);
+  const tableRef = useRef(null);
 
   const toggleSelection = (id) => {
     setSelectedCustomers((prev) =>
@@ -91,10 +84,6 @@ const CustomersTableSection = () => {
   const statusWeightActiveFirst = (status) => {
     const priorityMap = { Active: 0, Inactive: 1, Overdue: 2, Blocked: 3 };
     return priorityMap[status] ?? 99;
-  };
-  const handleRowClick = (customer) => {
-    setSelectedCustomer(customer);
-    setIsCustomerDetailsOpen(true);
   };
 
   const statusWeightInactiveFirst = (status) => {
@@ -170,37 +159,19 @@ const CustomersTableSection = () => {
   }, [filtered, sortConfig]);
 
   const totalItems = sorted.length;
-  const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  const paginatedCustomers = sorted.slice(startIndex, endIndex);
-  const displayedStart = totalItems === 0 ? 0 : startIndex + 1;
-  const displayedEnd =
-    totalItems === 0
-      ? 0
-      : Math.min(totalItems, startIndex + paginatedCustomers.length);
+  const paginatedCustomers = sorted.slice(
+    startIndex,
+    startIndex + itemsPerPage,
+  );
 
   const handlePageChange = (page) => {
-    if (page >= 1 && page <= totalPages) setCurrentPage(page);
+    setCurrentPage(page);
   };
 
-  const getPageNumbers = () => {
-    const pages = [];
-    const maxVisible = 5;
-    if (totalPages <= maxVisible) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i);
-    } else {
-      pages.push(1);
-      let start = Math.max(2, currentPage - 1);
-      let end = Math.min(totalPages - 1, currentPage + 1);
-      if (currentPage <= 2) end = 4;
-      if (currentPage >= totalPages - 1) start = totalPages - 3;
-      if (start > 2) pages.push("ellipsis-start");
-      for (let i = start; i <= end; i++) pages.push(i);
-      if (end < totalPages - 1) pages.push("ellipsis-end");
-      pages.push(totalPages);
-    }
-    return pages;
+  const handleItemsPerPageChange = (value) => {
+    setItemsPerPage(value);
+    setCurrentPage(1);
   };
 
   const allSelected = useMemo(
@@ -295,7 +266,7 @@ const CustomersTableSection = () => {
                   </div>
                 </div>
                 <span className="bg-neutral-1100/6 h-6 w-px" />
-                <Button className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent">
+                <Button className="h-8 rounded-none bg-transparent !px-0 pl-0 text-red-700 hover:bg-transparent">
                   <Trash2 />{" "}
                   <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
                     Delete
@@ -310,7 +281,7 @@ const CustomersTableSection = () => {
                 </div>
               </div>
               <Button
-                className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent"
+                className="h-8 rounded-none bg-transparent !px-0 pl-0 text-red-700 hover:bg-transparent"
                 onClick={() => setSelectedCustomers([])}
               >
                 <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
@@ -324,7 +295,7 @@ const CustomersTableSection = () => {
 
         {/* Customers Table */}
 
-        <div className="mt-4 overflow-hidden">
+        <div ref={tableRef} className="mt-4 overflow-hidden">
           <Table className="font-archivo">
             <TableHeader className="flex flex-col">
               <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
@@ -513,7 +484,6 @@ const CustomersTableSection = () => {
             <TableBody className="flex flex-col gap-0.5 pt-1">
               {paginatedCustomers.map((customer) => (
                 <TableRow
-                  onClick={() => handleRowClick(customer)}
                   key={customer.Id}
                   className={`group cursor-pointer rounded-md border-none transition-all duration-300 ${selectedCustomers.includes(customer.Id) ? " bg-purple-100" : "hover:bg-neutral-1100/6 bg-transparent"}`}
                 >
@@ -613,7 +583,7 @@ const CustomersTableSection = () => {
                           className={`group cursor-pointer ${customer.status === "Active" ? "text-red-700 hover:bg-red-100 " : "text-green-700 hover:bg-green-100"}`}
                         >
                           <PowerIcon
-                            className={`h-auto w-3! ${customer.status === "Active" ? "text-red-500" : "text-green-500"}`}
+                            className={`h-auto !w-3 ${customer.status === "Active" ? "text-red-500" : "text-green-500"}`}
                           />{" "}
                           {customer.status === "Active"
                             ? "Deactivate"
@@ -624,14 +594,14 @@ const CustomersTableSection = () => {
                           className={`group cursor-pointer ${customer.status !== "Blocked" ? "text-red-700 hover:bg-red-100 " : "text-green-700 hover:bg-green-100"}`}
                         >
                           <BlockIcon
-                            className={`h-auto w-3! ${customer.status !== "Blocked" ? "text-red-500" : "text-green-500"}`}
+                            className={`h-auto !w-3 ${customer.status !== "Blocked" ? "text-red-500" : "text-green-500"}`}
                           />{" "}
                           {customer.status === "Blocked" ? "Unblock" : "Block"}{" "}
                           Customer
                         </DropdownMenuItem>
 
                         <DropdownMenuItem className="group cursor-pointer text-red-700 hover:bg-red-100">
-                          <TrashFillIcon className="h-auto w-3! text-red-500" />{" "}
+                          <TrashFillIcon className="h-auto !w-3 text-red-500" />{" "}
                           Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -643,129 +613,22 @@ const CustomersTableSection = () => {
           </Table>
         </div>
       </div>
-      <div className="sticky right-0 bottom-0 left-0 z-40 flex items-center justify-between gap-2 border-t border-[rgba(9,30,66,0.06)] bg-neutral-100 px-6 py-2 shadow-[0px_-24px_16px_0px_rgba(9,30,66,0.03),0px_-12px_8px_0px_rgba(9,30,66,0.03),0px_-6px_4px_0px_rgba(9,30,66,0.03)]">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-normal text-neutral-700">Show</span>
-          <div className="flex h-8 w-20 items-center rounded border border-neutral-400/30 bg-white px-1">
-            <Input
-              type="number"
-              value={itemsPerPage}
-              onChange={(e) => {
-                const value = parseInt(e.target.value) || 25;
-                setItemsPerPage(Math.max(1, value));
-                setCurrentPage(1);
-              }}
-              className="text-neutral-1100 h-auto w-full border-0 p-0 text-center text-sm font-normal focus-visible:ring-0 focus-visible:ring-offset-0"
-            />
-            <div className="bg-neutral-1100/3 p-1">
-              <SidebarChevronDown className="text-neutral-1100 h-4 w-4" />
-            </div>
-          </div>
-          <span className="text-xs font-normal text-neutral-700">per page</span>
-        </div>
-
-        <div className="flex-1 text-center">
-          <span className="text-xs font-normal text-neutral-700">
-            Showing
-            <span className="text-neutral-1100 px-1 font-bold">
-              {displayedStart}
-            </span>
-            to
-            <span className="text-neutral-1100 px-1 font-bold">
-              {displayedEnd}
-            </span>
-            from
-            <span className="text-neutral-1100 px-1 font-bold">
-              {totalItems}
-            </span>
-            results
-          </span>
-        </div>
-
-        <div className="flex items-center gap-0.5">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => handlePageChange(1)}
-            disabled={currentPage === 1}
-            className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
-          >
-            <DoubleLeftIcon className="h-5 w-5" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => handlePageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-            className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
-          >
-            <LeftIcon className="h-5 w-5" />
-          </Button>
-          {getPageNumbers().map((page, index) => {
-            if (page === "ellipsis-start" || page === "ellipsis-end") {
-              return (
-                <div
-                  key={`ellipsis-${index}`}
-                  className="flex h-8 items-center justify-center px-3.5"
-                >
-                  <span className="text-sm font-semibold text-[#435886]">
-                    ...
-                  </span>
-                </div>
-              );
-            }
-            const isActive = page === currentPage;
-            return (
-              <Button
-                key={page}
-                variant={isActive ? "secondary" : "default"}
-                onClick={() => handlePageChange(page)}
-                className={cn(
-                  "h-8 min-w-8 rounded border px-3 text-sm font-semibold transition-all duration-300",
-                  isActive
-                    ? "text-neutral-1100 bg-neutral-1100/14 border-neutral-400/30"
-                    : "text-neutral-1100 hover:bg-neutral-1100/6 border-transparent bg-transparent",
-                )}
-              >
-                {page}
-              </Button>
-            );
-          })}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => handlePageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-            className="hover:bg-neutral-1100/3 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
-          >
-            <RightIcon className="h-5 w-5" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => handlePageChange(totalPages)}
-            disabled={currentPage === totalPages}
-            className="hover:bg-neutral-1100/3 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
-          >
-            <DoubleRightIcon className="h-5 w-5" />
-          </Button>
-        </div>
-      </div>
+      <TablePagination
+        totalItems={totalItems}
+        currentPage={currentPage}
+        itemsPerPage={itemsPerPage}
+        onPageChange={handlePageChange}
+        onItemsPerPageChange={handleItemsPerPageChange}
+        tableRef={tableRef}
+      />
       <ModalBase
-        isModalOpen={isCustomerDetailsOpen}
-        setIsModalOpen={setIsCustomerDetailsOpen}
+        from="top"
         alignX="right"
         alignY="top"
-        from="right"
-        maxWidth="max-w-210"
+        isModalOpen={isModalOpen}
+        setIsModalOpen={setIsModalOpen}
       >
-        {({ close }) => (
-          <CustomerDetailsModal
-            customer={selectedCustomer}
-            isOpen={isCustomerDetailsOpen}
-            onClose={close}
-          />
-        )}
+        <AddTagsModal />
       </ModalBase>
     </>
   );

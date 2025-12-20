@@ -78,6 +78,9 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
   const [invoiceStatuses, setInvoiceStatuses] = useState(
     Array.isArray(invoice?.statuses) ? invoice.statuses : [],
   );
+  const [customerStatus, setCustomerStatus] = useState(
+    invoice?.customerDetails?.status || "N/A",
+  );
 
   const invoiceStatusOptions = [
     { label: "Due" },
@@ -85,6 +88,13 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
     { label: "Draft" },
     { label: "Partially Paid" },
     { label: "Overdue" },
+  ];
+
+  const customerStatusOptions = [
+    { label: "Active", onClick: () => setCustomerStatus("Active") },
+    { label: "Inactive", onClick: () => setCustomerStatus("Inactive") },
+    { label: "Overdue", onClick: () => setCustomerStatus("Overdue") },
+    { label: "Blocked", onClick: () => setCustomerStatus("Blocked") },
   ];
 
   const handleCustomerDetailChange = (field, value) => {
@@ -464,40 +474,15 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                         <span className="text-sm">Status</span>
                       </div>
                       <div className="flex">
-                        <BadgeSelect>
-                          <Badge
-                            className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
-                              invoice.customerDetails?.status === "Active"
-                                ? "bg-green-100 text-green-800"
-                                : invoice.customerDetails?.status === "Inactive"
-                                  ? "bg-neutral-1100/6 text-neutral-700"
-                                  : invoice.customerDetails?.status ===
-                                      "Overdue"
-                                    ? "bg-yellow-100 text-yellow-800"
-                                    : invoice.customerDetails?.status ===
-                                        "Blocked"
-                                      ? "bg-red-100 text-red-800"
-                                      : "bg-neutral-1100/3 text-neutral-900"
-                            }`}
-                          >
-                            <span
-                              className={`h-2 w-2 rounded-full ${
-                                invoice.customerDetails?.status === "Active"
-                                  ? "bg-green-600"
-                                  : invoice.customerDetails?.status ===
-                                      "Inactive"
-                                    ? "bg-neutral-500"
-                                    : invoice.customerDetails?.status ===
-                                        "Overdue"
-                                      ? "bg-yellow-400"
-                                      : invoice.customerDetails?.status ===
-                                          "Blocked"
-                                        ? "bg-red-600"
-                                        : "bg-neutral-700"
-                              }`}
-                            />
-                            {invoice.customerDetails?.status || "N/A"}
-                          </Badge>
+                        <BadgeSelect
+                          defaultValue={customerStatus}
+                          options={customerStatusOptions}
+                        >
+                          <StatusBadge
+                            status={customerStatus}
+                            variant="default"
+                            showDot={true}
+                          />
                         </BadgeSelect>
                       </div>
                     </div>
