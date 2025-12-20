@@ -46,7 +46,8 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import AddTagsModal from "./addTagsModal";
+
+import CustomerDetailsModal from "./customer-details-modal";
 
 const CustomersTableSection = () => {
   const [selectedCustomers, setSelectedCustomers] = useState([]);
@@ -55,6 +56,8 @@ const CustomersTableSection = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [sortConfig, setSortConfig] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedCustomer, setSelectedCustomer] = useState(null);
+  const [isCustomerDetailsOpen, setIsCustomerDetailsOpen] = useState(false);
 
   const toggleSelection = (id) => {
     setSelectedCustomers((prev) =>
@@ -88,6 +91,10 @@ const CustomersTableSection = () => {
   const statusWeightActiveFirst = (status) => {
     const priorityMap = { Active: 0, Inactive: 1, Overdue: 2, Blocked: 3 };
     return priorityMap[status] ?? 99;
+  };
+  const handleRowClick = (customer) => {
+    setSelectedCustomer(customer);
+    setIsCustomerDetailsOpen(true);
   };
 
   const statusWeightInactiveFirst = (status) => {
@@ -288,7 +295,7 @@ const CustomersTableSection = () => {
                   </div>
                 </div>
                 <span className="bg-neutral-1100/6 h-6 w-px" />
-                <Button className="h-8 rounded-none bg-transparent !px-0 pl-0 text-red-700 hover:bg-transparent">
+                <Button className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent">
                   <Trash2 />{" "}
                   <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
                     Delete
@@ -303,7 +310,7 @@ const CustomersTableSection = () => {
                 </div>
               </div>
               <Button
-                className="h-8 rounded-none bg-transparent !px-0 pl-0 text-red-700 hover:bg-transparent"
+                className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent"
                 onClick={() => setSelectedCustomers([])}
               >
                 <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
@@ -506,6 +513,7 @@ const CustomersTableSection = () => {
             <TableBody className="flex flex-col gap-0.5 pt-1">
               {paginatedCustomers.map((customer) => (
                 <TableRow
+                  onClick={() => handleRowClick(customer)}
                   key={customer.Id}
                   className={`group cursor-pointer rounded-md border-none transition-all duration-300 ${selectedCustomers.includes(customer.Id) ? " bg-purple-100" : "hover:bg-neutral-1100/6 bg-transparent"}`}
                 >
@@ -605,7 +613,7 @@ const CustomersTableSection = () => {
                           className={`group cursor-pointer ${customer.status === "Active" ? "text-red-700 hover:bg-red-100 " : "text-green-700 hover:bg-green-100"}`}
                         >
                           <PowerIcon
-                            className={`h-auto !w-3 ${customer.status === "Active" ? "text-red-500" : "text-green-500"}`}
+                            className={`h-auto w-3! ${customer.status === "Active" ? "text-red-500" : "text-green-500"}`}
                           />{" "}
                           {customer.status === "Active"
                             ? "Deactivate"
@@ -616,14 +624,14 @@ const CustomersTableSection = () => {
                           className={`group cursor-pointer ${customer.status !== "Blocked" ? "text-red-700 hover:bg-red-100 " : "text-green-700 hover:bg-green-100"}`}
                         >
                           <BlockIcon
-                            className={`h-auto !w-3 ${customer.status !== "Blocked" ? "text-red-500" : "text-green-500"}`}
+                            className={`h-auto w-3! ${customer.status !== "Blocked" ? "text-red-500" : "text-green-500"}`}
                           />{" "}
                           {customer.status === "Blocked" ? "Unblock" : "Block"}{" "}
                           Customer
                         </DropdownMenuItem>
 
                         <DropdownMenuItem className="group cursor-pointer text-red-700 hover:bg-red-100">
-                          <TrashFillIcon className="h-auto !w-3 text-red-500" />{" "}
+                          <TrashFillIcon className="h-auto w-3! text-red-500" />{" "}
                           Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -744,13 +752,20 @@ const CustomersTableSection = () => {
         </div>
       </div>
       <ModalBase
-        from="top"
+        isModalOpen={isCustomerDetailsOpen}
+        setIsModalOpen={setIsCustomerDetailsOpen}
         alignX="right"
         alignY="top"
-        isModalOpen={isModalOpen}
-        setIsModalOpen={setIsModalOpen}
+        from="right"
+        maxWidth="max-w-210"
       >
-        <AddTagsModal />
+        {({ close }) => (
+          <CustomerDetailsModal
+            customer={selectedCustomer}
+            isOpen={isCustomerDetailsOpen}
+            onClose={close}
+          />
+        )}
       </ModalBase>
     </>
   );
