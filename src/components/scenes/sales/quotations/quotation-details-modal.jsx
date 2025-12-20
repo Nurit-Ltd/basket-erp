@@ -476,15 +476,17 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                       <span>Invoice</span>
                     </div>
                     <div className="flex gap-1">
-                      <div className="hover:text-purple-1000 flex cursor-pointer items-center gap-1 rounded-sm px-2 py-1 text-sm font-semibold text-purple-700 duration-500">
-                        {others.invoice}
+                      <div className="hover:text-purple-1000 group flex cursor-pointer items-center gap-1 rounded-sm px-2 py-1 text-sm font-semibold text-purple-700 duration-500">
+                        <span className="relative flex">
+                          {others.invoice}
+                          <span className="group-hover:bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
+                        </span>
                         <ShowLink />
                       </div>
                     </div>
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <UserIcon />
                       <span>Sales Person</span>
                     </div>
                     <div className="flex gap-1">
