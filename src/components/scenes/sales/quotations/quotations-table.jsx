@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { quotationsData } from "@/data/quotation-table-data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,21 +22,17 @@ import { cn } from "@/lib/utils";
 import {
   ArrowSwapIcon,
   CreateNewPlusIcon,
-  DoubleLeftIcon,
-  DoubleRightIcon,
   DropdownEditIcon,
   DropdownTrashIcon,
   EllipsisVertical,
   FilterIcon,
-  LeftIcon,
   MailIcon,
   MarkAcceptedIcon,
   MarkDeclinedIcon,
   PrintIcon,
-  RightIcon,
   SearchIcon,
-  SidebarChevronDown,
 } from "@/components/shared/svg";
+import TablePagination from "@/components/shared/tablePagination";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Download, Mail, MessageCircle, Plus, TagIcon, X } from "lucide-react";
 import Link from "next/link";
@@ -49,6 +45,7 @@ const QuotationsTable = () => {
   const [selected, setSelected] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const tableRef = useRef(null);
   const tabs = [
     { label: "All Invoices", count: 21 },
     { label: "Pending", count: 3 },
@@ -66,7 +63,8 @@ const QuotationsTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
 
   const filteredQuotations = quotationsData.filter((quotation) => {
-    if (selectedTab === "All" || selectedTab === "Add View") return true;
+    if (selectedTab === "All Invoices" || selectedTab === "Add View")
+      return true;
 
     const statuses = Array.isArray(quotation.status) ? quotation.status : [];
     return statuses.some((s) => s.label === selectedTab);
@@ -86,33 +84,21 @@ const QuotationsTable = () => {
     );
   };
   const totalItems = filteredQuotations.length;
-  const totalPages = Math.ceil(totalItems / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  const paginatedQuotations = filteredQuotations.slice(startIndex, endIndex);
+  const paginatedQuotations = filteredQuotations.slice(
+    startIndex,
+    startIndex + itemsPerPage,
+  );
 
   const handlePageChange = (page) => {
-    if (page >= 1 && page <= totalPages) setCurrentPage(page);
+    setCurrentPage(page);
   };
 
-  const getPageNumbers = () => {
-    const pages = [];
-    const maxVisible = 5;
-    if (totalPages <= maxVisible) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i);
-    } else {
-      pages.push(1);
-      let start = Math.max(2, currentPage - 1);
-      let end = Math.min(totalPages - 1, currentPage + 1);
-      if (currentPage <= 2) end = 4;
-      if (currentPage >= totalPages - 1) start = totalPages - 3;
-      if (start > 2) pages.push("ellipsis-start");
-      for (let i = start; i <= end; i++) pages.push(i);
-      if (end < totalPages - 1) pages.push("ellipsis-end");
-      pages.push(totalPages);
-    }
-    return pages;
+  const handleItemsPerPageChange = (value) => {
+    setItemsPerPage(value);
+    setCurrentPage(1);
   };
+
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key === "Escape" && selected.length > 0) {
@@ -285,7 +271,7 @@ const QuotationsTable = () => {
               )}
             </div>
 
-            <Table className="font-archivo overflow-hidden">
+            <Table ref={tableRef} className="font-archivo overflow-hidden">
               <TableHeader className="flex flex-col">
                 <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
                   {/* Select all */}
@@ -532,114 +518,14 @@ const QuotationsTable = () => {
             </Table>
           </div>
         </div>
-        <div className="sticky bottom-0 left-0 w-full">
-          <div className="mt-4 flex items-center justify-between gap-2 border-t border-[rgba(9,30,66,0.06)] bg-neutral-100 px-6 py-2 shadow-[0px_-24px_16px_0px_rgba(9,30,66,0.03),0px_-12px_8px_0px_rgba(9,30,66,0.03),0px_-6px_4px_0px_rgba(9,30,66,0.03)]">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-normal text-neutral-700">Show</span>
-              <div className="flex h-8 w-20 items-center rounded border border-neutral-400/30 bg-white px-1">
-                <Input
-                  type="number"
-                  value={itemsPerPage}
-                  onChange={(e) => {
-                    const value = parseInt(e.target.value) || 25;
-                    setItemsPerPage(Math.max(1, value));
-                    setCurrentPage(1);
-                  }}
-                  className="text-neutral-1100 h-auto w-full border-0 p-0 text-center text-sm font-normal focus-visible:ring-0 focus-visible:ring-offset-0"
-                />
-                <div className="bg-neutral-1100/3 p-1">
-                  <SidebarChevronDown className="text-neutral-1100 h-4 w-4" />
-                </div>
-              </div>
-              <span className="text-xs font-normal text-neutral-700">
-                per page
-              </span>
-            </div>
-
-            <div className="flex-1 text-center">
-              <span className="text-xs font-normal text-neutral-700">
-                Showing
-                <span className="text-neutral-1100 px-1 font-bold">
-                  {startIndex + 1}
-                </span>
-                from
-                <span className="text-neutral-1100 px-1 font-bold">
-                  {totalItems}
-                </span>
-                results
-              </span>
-            </div>
-
-            <div className="flex items-center gap-0.5">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => handlePageChange(1)}
-                disabled={currentPage === 1}
-                className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
-              >
-                <DoubleLeftIcon className="h-5 w-5" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => handlePageChange(currentPage - 1)}
-                disabled={currentPage === 1}
-                className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
-              >
-                <LeftIcon className="h-5 w-5" />
-              </Button>
-              {getPageNumbers().map((page, index) => {
-                if (page === "ellipsis-start" || page === "ellipsis-end") {
-                  return (
-                    <div
-                      key={`ellipsis-${index}`}
-                      className="flex h-8 items-center justify-center px-3.5"
-                    >
-                      <span className="text-neutral-1100 text-sm font-semibold">
-                        ...
-                      </span>
-                    </div>
-                  );
-                }
-                const isActive = page === currentPage;
-                return (
-                  <Button
-                    key={page}
-                    variant={isActive ? "secondary" : "default"}
-                    onClick={() => handlePageChange(page)}
-                    className={cn(
-                      "h-8 min-w-8 rounded px-3 text-sm font-semibold",
-                      isActive
-                        ? "text-neutral-1100 border border-neutral-400/30 bg-neutral-200/6 hover:bg-[rgba(9,30,66,0.08)]"
-                        : "text-neutral-1100 hover:bg-neutral-1100/3 bg-transparent",
-                    )}
-                  >
-                    {page}
-                  </Button>
-                );
-              })}
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => handlePageChange(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
-              >
-                <RightIcon className="h-5 w-5" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => handlePageChange(totalPages)}
-                disabled={currentPage === totalPages}
-                className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
-              >
-                <DoubleRightIcon className="h-5 w-5" />
-              </Button>
-            </div>
-          </div>
-        </div>
+        <TablePagination
+          totalItems={totalItems}
+          currentPage={currentPage}
+          itemsPerPage={itemsPerPage}
+          onPageChange={handlePageChange}
+          onItemsPerPageChange={handleItemsPerPageChange}
+          tableRef={tableRef}
+        />
       </div>
     </div>
   );
