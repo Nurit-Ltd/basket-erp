@@ -36,12 +36,21 @@ import { Download, Mail, MessageCircle, Plus, TagIcon, X } from "lucide-react";
 
 import RetunsFilter from "./returns-filter";
 import ReturnsTableCard from "./returns-table-card";
+import ModalBase from "@/components/shared/modalBase";
+import ReturnsDetailsModal from "./returns-details-modal";
 
 const ReturnsTable = () => {
   const [selected, setSelected] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedReturn, setSelectedReturn] = useState(null);
+  const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const tableRef = useRef(null);
+
+  const handleRowClick = (returnItem) => {
+    setSelectedReturn(returnItem);
+    setIsDetailsModalOpen(true);
+  };
   const tabs = [
     { label: "All Orders", count: 21 },
     { label: "Received", count: 6 },
@@ -353,6 +362,7 @@ const ReturnsTable = () => {
                   return (
                     <TableRow
                       key={returns.id}
+                      onClick={() => handleRowClick(returns)}
                       className={cn(
                         "group cursor-pointer rounded-md border-none transition-all duration-300",
                         isChecked
@@ -361,7 +371,10 @@ const ReturnsTable = () => {
                       )}
                     >
                       {/* Checkbox */}
-                      <TableCell className="w-12 px-2 py-4 align-middle">
+                      <TableCell
+                        className="w-12 px-2 py-4 align-middle"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         <Checkbox
                           checked={isChecked}
                           onCheckedChange={(checked) =>
@@ -433,7 +446,10 @@ const ReturnsTable = () => {
                       </TableCell>
 
                       {/* Actions */}
-                      <TableCell className="w-full min-w-12 px-2 py-4 align-middle">
+                      <TableCell
+                        className="w-full min-w-12 px-2 py-4 align-middle"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <div className="flex w-full justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
@@ -495,6 +511,23 @@ const ReturnsTable = () => {
           tableRef={tableRef}
         />
       </div>
+
+      <ModalBase
+        isModalOpen={isDetailsModalOpen}
+        setIsModalOpen={setIsDetailsModalOpen}
+        alignX="right"
+        alignY="top"
+        from="right"
+        maxWidth="max-w-210"
+      >
+        {({ close }) => (
+          <ReturnsDetailsModal
+            returns={selectedReturn}
+            isOpen={isDetailsModalOpen}
+            onClose={close}
+          />
+        )}
+      </ModalBase>
     </div>
   );
 };

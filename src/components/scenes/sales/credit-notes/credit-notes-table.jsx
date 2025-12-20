@@ -43,12 +43,21 @@ import { Input } from "@/components/ui/input";
 
 import CreditNotesTableCard from "./credit-notes-table-card";
 import CreditNotesFilter from "./credit-notes-filter";
+import ModalBase from "@/components/shared/modalBase";
+import CreditNotesDetailsModal from "./credit-notes-details-modal";
 
 const CreditNotesTable = () => {
   const [selected, setSelected] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedCredit, setSelectedCredit] = useState(null);
+  const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const tableRef = useRef(null);
+
+  const handleRowClick = (credit) => {
+    setSelectedCredit(credit);
+    setIsDetailsModalOpen(true);
+  };
   const tabs = [
     { label: "All Orders", count: 21 },
     { label: "Refunds", count: 5 },
@@ -377,6 +386,7 @@ const CreditNotesTable = () => {
                   return (
                     <TableRow
                       key={returns.id}
+                      onClick={() => handleRowClick(returns)}
                       className={cn(
                         "group cursor-pointer rounded-md border-none transition-all duration-300",
                         isChecked
@@ -385,7 +395,10 @@ const CreditNotesTable = () => {
                       )}
                     >
                       {/* Checkbox */}
-                      <TableCell className="w-12 px-2 py-4 align-middle">
+                      <TableCell
+                        className="w-12 px-2 py-4 align-middle"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         <Checkbox
                           checked={isChecked}
                           onCheckedChange={(checked) =>
@@ -465,7 +478,10 @@ const CreditNotesTable = () => {
                       </TableCell>
 
                       {/* Actions */}
-                      <TableCell className="w-full min-w-12 px-2 py-4 align-middle">
+                      <TableCell
+                        className="w-full min-w-12 px-2 py-4 align-middle"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <div className="flex w-full justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
@@ -531,6 +547,23 @@ const CreditNotesTable = () => {
           tableRef={tableRef}
         />
       </div>
+
+      <ModalBase
+        isModalOpen={isDetailsModalOpen}
+        setIsModalOpen={setIsDetailsModalOpen}
+        alignX="right"
+        alignY="top"
+        from="right"
+        maxWidth="max-w-210"
+      >
+        {({ close }) => (
+          <CreditNotesDetailsModal
+            credit={selectedCredit}
+            isOpen={isDetailsModalOpen}
+            onClose={close}
+          />
+        )}
+      </ModalBase>
     </div>
   );
 };

@@ -6,9 +6,10 @@ import {
   DropdownEditIcon,
   DropdownMailIcon,
 } from "@/components/shared/svg";
-import TablePagination from "@/components/shared/tablePagination";
 import { BlockIcon, PowerIcon, TrashFillIcon } from "@/components/shared/svgs";
+import TablePagination from "@/components/shared/tablePagination";
 
+import StatusBadge from "@/components/shared/statusBadge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -27,7 +28,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { customersData } from "@/data/customers.data";
-import StatusBadge from "@/components/shared/statusBadge";
 import {
   Download,
   EllipsisVertical,
@@ -41,7 +41,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import AddTagsModal from "./addTagsModal";
+import CustomerDetailsModal from "./customer-details-modal";
 
 const CustomersTableSection = () => {
   const [selectedCustomers, setSelectedCustomers] = useState([]);
@@ -50,7 +50,14 @@ const CustomersTableSection = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [sortConfig, setSortConfig] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedCustomer, setSelectedCustomer] = useState(null);
+  const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const tableRef = useRef(null);
+
+  const handleRowClick = (customer) => {
+    setSelectedCustomer(customer);
+    setIsDetailsModalOpen(true);
+  };
 
   const toggleSelection = (id) => {
     setSelectedCustomers((prev) =>
@@ -485,9 +492,13 @@ const CustomersTableSection = () => {
               {paginatedCustomers.map((customer) => (
                 <TableRow
                   key={customer.Id}
+                  onClick={() => handleRowClick(customer)}
                   className={`group cursor-pointer rounded-md border-none transition-all duration-300 ${selectedCustomers.includes(customer.Id) ? " bg-purple-100" : "hover:bg-neutral-1100/6 bg-transparent"}`}
                 >
-                  <TableCell className="w-12 px-2 py-4">
+                  <TableCell
+                    className="w-12 px-2 py-4"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <Checkbox
                       checked={selectedCustomers.includes(customer.Id)}
                       onChange={() => toggleSelection(customer.Id)}
@@ -537,7 +548,10 @@ const CustomersTableSection = () => {
                   <TableCell className="text-neutral-1100 min-w-60 py-4 pr-12 text-right text-base">
                     {customer.totalReceivablesAmount}
                   </TableCell>
-                  <TableCell className="w-full min-w-12 px-2 py-4">
+                  <TableCell
+                    className="w-full min-w-12 px-2 py-4"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <div className="flex w-full justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
@@ -621,14 +635,22 @@ const CustomersTableSection = () => {
         onItemsPerPageChange={handleItemsPerPageChange}
         tableRef={tableRef}
       />
+
       <ModalBase
-        from="top"
+        isModalOpen={isDetailsModalOpen}
+        setIsModalOpen={setIsDetailsModalOpen}
         alignX="right"
         alignY="top"
-        isModalOpen={isModalOpen}
-        setIsModalOpen={setIsModalOpen}
+        from="right"
+        maxWidth="max-w-210"
       >
-        <AddTagsModal />
+        {({ close }) => (
+          <CustomerDetailsModal
+            customer={selectedCustomer}
+            isOpen={isDetailsModalOpen}
+            onClose={close}
+          />
+        )}
       </ModalBase>
     </>
   );
