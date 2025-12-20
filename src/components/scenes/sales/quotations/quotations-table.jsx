@@ -41,14 +41,18 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Download, Mail, MessageCircle, Plus, TagIcon, X } from "lucide-react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
-
+import StatusBadge from "@/components/shared/statusBadge";
 import QuotationsTableCard from "./quotations-table-card";
 import QuotaionsFilter from "./quotations-filter";
+import ModalBase from "@/components/shared/modalBase";
+import QuotationDetailsModal from "./quotation-details-modal";
 
 const QuotationsTable = () => {
   const [selected, setSelected] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isQuotationDetailsOpen, setIsQuotationDetailsOpen] = useState(false);
+  const [selectedQuotation, setSelectedquotation] = useState(null);
   const tabs = [
     { label: "All Invoices", count: 21 },
     { label: "Pending", count: 3 },
@@ -84,6 +88,10 @@ const QuotationsTable = () => {
     setSelected((prev) =>
       checked ? [...prev, id] : prev.filter((x) => x !== id),
     );
+  };
+  const handleRowClick = (quotation) => {
+    setSelectedquotation(quotation);
+    setIsQuotationDetailsOpen(true);
   };
   const totalItems = filteredQuotations.length;
   const totalPages = Math.ceil(totalItems / itemsPerPage);
@@ -303,7 +311,7 @@ const QuotationsTable = () => {
                     { label: "Date", min: "min-w-60" },
                     { label: "Valid Until", min: "min-w-60" },
                     { label: "Amount", min: "min-w-50", right: true },
-                    { label: "Status", min: "min-w-50" },
+                    { label: "Status", min: "min-w-60" },
                     { label: "Invoice", min: "min-w-32" },
                   ].map((col) => (
                     <TableHead
@@ -387,6 +395,7 @@ const QuotationsTable = () => {
                   return (
                     <TableRow
                       key={quotation.id}
+                      onClick={() => handleRowClick(quotation)}
                       className={cn(
                         "group cursor-pointer rounded-md border-none transition-all duration-300",
                         isChecked
@@ -445,31 +454,26 @@ const QuotationsTable = () => {
                       </TableCell>
 
                       {/* Status */}
-                      <TableCell className="min-w-50 px-2 py-4 align-middle">
+                      <TableCell className="min-w-60 px-2 py-4 align-middle">
                         <div className="flex items-center gap-2">
-                          {quotation.status.map((s, i) => (
-                            <Badge
-                              key={i}
-                              className={cn(
-                                "flex w-fit items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none",
-                                s.badgeClass,
-                              )}
-                            >
-                              <span
-                                className={cn(
-                                  "h-1.5 w-1.5 rounded-sm",
-                                  s.dotClass,
-                                )}
-                              />
-                              {s.label}
-                            </Badge>
+                          {(Array.isArray(quotation.statuses)
+                            ? quotation.statuses
+                            : []
+                          ).map((s) => (
+                            <StatusBadge
+                              key={s}
+                              status={s}
+                              variant="quotations"
+                            />
                           ))}
                         </div>
                       </TableCell>
 
                       {/* Invoice */}
                       <TableCell className="min-w-32 px-2 py-4 align-middle text-sm font-semibold text-purple-700">
-                        {quotation.invoice}
+                        <span className="block max-w-[14ch] truncate text-sm font-semibold text-purple-700 uppercase">
+                          {quotation.invoice}
+                        </span>
                       </TableCell>
 
                       {/* Actions */}
@@ -641,6 +645,21 @@ const QuotationsTable = () => {
           </div>
         </div>
       </div>
+      <ModalBase
+        isModalOpen={isQuotationDetailsOpen}
+        setIsModalOpen={setIsQuotationDetailsOpen}
+        alignX="right"
+        alignY="top"
+        from="right"
+        maxWidth="max-w-235"
+      >
+        {({ close }) => (
+          <QuotationDetailsModal
+            quotation={selectedQuotation}
+            onClose={close}
+          />
+        )}
+      </ModalBase>
     </div>
   );
 };

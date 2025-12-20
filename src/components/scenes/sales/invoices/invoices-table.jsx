@@ -324,7 +324,7 @@ const InvoicesTable = () => {
                             <DropdownMenuTrigger asChild>
                               <Button
                                 variant="outline"
-                                className="bg-neutral-1100/3 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 !py-0 text-sm font-semibold shadow-none"
+                                className="bg-neutral-1100/3 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 py-0! text-sm font-semibold shadow-none"
                               >
                                 <FilterIcon className="h-4 w-4" />
                                 <span className="relative">

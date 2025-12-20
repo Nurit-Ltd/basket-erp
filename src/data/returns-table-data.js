@@ -11,6 +11,33 @@ export const returnsTableData = [
     value: 1500,
     creditNoteAmount: 100,
     statuses: ["Not Received"],
+    purchaseList: [
+      {
+        itemName: "Complete website development with Framer premium plan",
+        sku: "SKU 5511224455695412",
+        quantity: 1,
+        unitPrice: 12000,
+        taxRate: 2.5,
+        discount: 0,
+        total: 12250,
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+      {
+        itemName: "Framer Premium Plan",
+        sku: "SKU 5511224455695412",
+        quantity: 30,
+        unitPrice: 100,
+        taxRate: 0,
+        discount: 0,
+        total: 3000,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+    ],
   },
   {
     id: "RTN-00009",
@@ -24,6 +51,34 @@ export const returnsTableData = [
     value: 1500,
     creditNoteAmount: 1500,
     statuses: ["Not Received"],
+    purchaseList: [
+      {
+        itemName: "WooCommerce Theme",
+        sku: "WOO-THEME-001",
+        quantity: 1,
+        unitPrice: 1000,
+        taxRate: 0,
+        discount: 0,
+        total: 1000,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+      {
+        itemName: "Plugin Pack",
+        sku: "WOO-PLUGIN-001",
+        quantity: 1,
+        unitPrice: 500,
+        taxRate: 0,
+        discount: 0,
+        total: 500,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+    ],
   },
   {
     id: "RTN-00008",
@@ -37,6 +92,34 @@ export const returnsTableData = [
     value: 3000,
     creditNoteAmount: 0,
     statuses: ["Not Received"],
+    purchaseList: [
+      {
+        itemName: "Initial Consultation",
+        sku: "CNS-INIT-002",
+        quantity: 1,
+        unitPrice: 300,
+        taxRate: 0,
+        discount: 0,
+        total: 300,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+      {
+        itemName: "Follow-up Call",
+        sku: "CNS-CALL-002",
+        quantity: 1,
+        unitPrice: 200,
+        taxRate: 0,
+        discount: 0,
+        total: 200,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+    ],
   },
   {
     id: "RTN-00007",
@@ -50,6 +133,34 @@ export const returnsTableData = [
     value: 1600,
     creditNoteAmount: 100,
     statuses: ["Not Received"],
+    purchaseList: [
+      {
+        itemName: "Logo Design",
+        sku: "GDS-LOGO-003",
+        quantity: 1,
+        unitPrice: 800,
+        taxRate: 0,
+        discount: 0,
+        total: 800,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+      {
+        itemName: "Business Card Design",
+        sku: "GDS-CARD-003",
+        quantity: 1,
+        unitPrice: 400,
+        taxRate: 0,
+        discount: 0,
+        total: 400,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+    ],
   },
   {
     id: "RTN-00006",
@@ -63,6 +174,34 @@ export const returnsTableData = [
     value: 3000,
     creditNoteAmount: 1500,
     statuses: ["Received", "Damaged"],
+    purchaseList: [
+      {
+        itemName: "Smartphone",
+        sku: "TCH-PHONE-004",
+        quantity: 1,
+        unitPrice: 4000,
+        taxRate: 0,
+        discount: 0,
+        total: 4000,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+      {
+        itemName: "Headphones",
+        sku: "TCH-HEAD-004",
+        quantity: 1,
+        unitPrice: 1500,
+        taxRate: 0,
+        discount: 0,
+        total: 1500,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+    ],
   },
   {
     id: "RTN-00005",
@@ -76,6 +215,34 @@ export const returnsTableData = [
     value: 4500,
     creditNoteAmount: 0,
     statuses: ["Received"],
+    purchaseList: [
+      {
+        itemName: "Rice (50kg)",
+        sku: "GRO-RICE-005",
+        quantity: 1,
+        unitPrice: 2000,
+        taxRate: 0,
+        discount: 0,
+        total: 2000,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+      {
+        itemName: "Oil (5L)",
+        sku: "GRO-OIL-005",
+        quantity: 1,
+        unitPrice: 1000,
+        taxRate: 0,
+        discount: 0,
+        total: 1000,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+    ],
   },
   {
     id: "RTN-00004",
@@ -89,6 +256,34 @@ export const returnsTableData = [
     value: 1500,
     creditNoteAmount: 100,
     statuses: ["Received"],
+    purchaseList: [
+      {
+        itemName: "Ad Setup",
+        sku: "FB-SETUP-006",
+        quantity: 1,
+        unitPrice: 1000,
+        taxRate: 0,
+        discount: 0,
+        total: 1000,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+      {
+        itemName: "Ad Management Fee",
+        sku: "FB-MGMT-006",
+        quantity: 1,
+        unitPrice: 1000,
+        taxRate: 0,
+        discount: 0,
+        total: 1000,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+    ],
   },
   {
     id: "RTN-00003",
@@ -102,6 +297,34 @@ export const returnsTableData = [
     value: 3000,
     creditNoteAmount: 0,
     statuses: ["Received"],
+    purchaseList: [
+      {
+        itemName: "General Fund",
+        sku: "DON-GEN-007",
+        quantity: 1,
+        unitPrice: 2000,
+        taxRate: 0,
+        discount: 0,
+        total: 2000,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+      {
+        itemName: "Event Sponsorship",
+        sku: "DON-EVENT-007",
+        quantity: 1,
+        unitPrice: 1000,
+        taxRate: 0,
+        discount: 0,
+        total: 1000,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+    ],
   },
   {
     id: "RTN-00002",
@@ -115,6 +338,34 @@ export const returnsTableData = [
     value: 1500,
     creditNoteAmount: 0,
     statuses: ["Received"],
+    purchaseList: [
+      {
+        itemName: "Module Development",
+        sku: "SFT-DEV-008",
+        quantity: 1,
+        unitPrice: 2000,
+        taxRate: 0,
+        discount: 0,
+        total: 2000,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+      {
+        itemName: "Testing & QA",
+        sku: "SFT-QA-008",
+        quantity: 1,
+        unitPrice: 800,
+        taxRate: 0,
+        discount: 0,
+        total: 800,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+    ],
   },
   {
     id: "RTN-00001",
@@ -128,5 +379,33 @@ export const returnsTableData = [
     value: 3000,
     creditNoteAmount: 100,
     statuses: ["Received"],
+    purchaseList: [
+      {
+        itemName: "Banner Design",
+        sku: "SM-BAN-009",
+        quantity: 1,
+        unitPrice: 500,
+        taxRate: 0,
+        discount: 0,
+        total: 500,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+      {
+        itemName: "Copywriting",
+        sku: "SM-COPY-009",
+        quantity: 1,
+        unitPrice: 250,
+        taxRate: 0,
+        discount: 0,
+        total: 250,
+
+        soldQuantity: "1",
+        soldRate: "500",
+        returnQuantity: "1",
+      },
+    ],
   },
 ];

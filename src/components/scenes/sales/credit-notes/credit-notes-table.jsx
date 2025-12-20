@@ -47,11 +47,15 @@ import { Input } from "@/components/ui/input";
 
 import CreditNotesTableCard from "./credit-notes-table-card";
 import CreditNotesFilter from "./credit-notes-filter";
+import ModalBase from "@/components/shared/modalBase";
+import CreditNotesDetailsModal from "./credit-notes-details-modal";
 
 const CreditNotesTable = () => {
   const [selected, setSelected] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isCreditDetailsOpen, setIsCreditDetailsOpen] = useState(false);
+  const [selectedCredit, setSelectedcredit] = useState(null);
   const tabs = [
     { label: "All Orders", count: 21 },
     { label: "Refunds", count: 5 },
@@ -80,7 +84,10 @@ const CreditNotesTable = () => {
       setSelected([]);
     }
   };
-
+  const handleRowClick = (credit) => {
+    setSelectedcredit(credit);
+    setIsCreditDetailsOpen(true);
+  };
   const toggleOne = (id, checked) => {
     setSelected((prev) =>
       checked ? [...prev, id] : prev.filter((x) => x !== id),
@@ -387,11 +394,12 @@ const CreditNotesTable = () => {
               </TableHeader>
 
               <TableBody className="flex flex-col gap-0.5 pt-1">
-                {creditNotesTableData.map((returns) => {
-                  const isChecked = selected.includes(returns.id);
+                {creditNotesTableData.map((credit) => {
+                  const isChecked = selected.includes(credit.id);
                   return (
                     <TableRow
-                      key={returns.id}
+                      key={credit.id}
+                      onClick={() => handleRowClick(credit)}
                       className={cn(
                         "group cursor-pointer rounded-md border-none transition-all duration-300",
                         isChecked
@@ -404,7 +412,7 @@ const CreditNotesTable = () => {
                         <Checkbox
                           checked={isChecked}
                           onCheckedChange={(checked) =>
-                            toggleOne(returns.id, checked)
+                            toggleOne(credit.id, checked)
                           }
                           onClick={(e) => e.stopPropagation()}
                           className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
@@ -414,13 +422,13 @@ const CreditNotesTable = () => {
                       {/* ID */}
                       <TableCell className="min-w-32 px-4 py-4 align-middle">
                         <span className="block max-w-[12ch] truncate text-sm font-semibold text-purple-700">
-                          {returns.id}
+                          {credit.id}
                         </span>
                       </TableCell>
                       {/* Return ID */}
                       <TableCell className="min-w-32 px-4 py-4 align-middle">
                         <span className="block max-w-[12ch] truncate text-sm font-semibold text-purple-700">
-                          {returns.returnId}
+                          {credit.returnId}
                         </span>
                       </TableCell>
 
@@ -428,10 +436,10 @@ const CreditNotesTable = () => {
                       <TableCell className="min-w-50 px-4 py-4 align-middle">
                         <div className="flex flex-col gap-0.5">
                           <span className="text-sm font-semibold text-purple-700">
-                            {returns.name}
+                            {credit.name}
                           </span>
                           <span className="text-[10px] font-medium tracking-wide text-neutral-700 uppercase">
-                            {returns.customerId}
+                            {credit.customerId}
                           </span>
                         </div>
                       </TableCell>
@@ -439,26 +447,26 @@ const CreditNotesTable = () => {
                       {/* Created Date */}
                       <TableCell className="min-w-40 px-4 py-4 align-middle">
                         <span className="text-neutral-1100 text-sm">
-                          {returns.createdDate}
+                          {credit.createdDate}
                         </span>
                       </TableCell>
                       {/* Credit */}
                       <TableCell className="text-neutral-1100 min-w-40 px-12 py-4 text-right align-middle text-base">
-                        ${Number(returns.credit).toLocaleString()}
+                        ${Number(credit.credit).toLocaleString()}
                       </TableCell>
                       {/* Used */}
                       <TableCell className="text-neutral-1100 min-w-40 px-12 py-4 text-right align-middle text-base">
-                        ${Number(returns.used).toLocaleString()}
+                        ${Number(credit.used).toLocaleString()}
                       </TableCell>
                       {/* Remaining */}
                       <TableCell className="text-neutral-1100 min-w-40 px-12 py-4 text-right align-middle text-base">
-                        ${Number(returns.remaining).toLocaleString()}
+                        ${Number(credit.remaining).toLocaleString()}
                       </TableCell>
                       {/* Used As */}
                       <TableCell className="min-w-40 px-4 py-4 align-middle">
                         <span className="text-neutral-1100 text-sm">
-                          {returns.usedAs && returns.usedAs.length > 0
-                            ? returns.usedAs.join(", ")
+                          {credit.usedAs && credit.usedAs.length > 0
+                            ? credit.usedAs.join(", ")
                             : "-"}
                         </span>
                       </TableCell>
@@ -466,8 +474,8 @@ const CreditNotesTable = () => {
                       {/* Status */}
                       <TableCell className="min-w-40 px-2 py-4 align-middle">
                         <div className="flex items-center gap-2">
-                          {(Array.isArray(returns.statuses)
-                            ? returns.statuses
+                          {(Array.isArray(credit.statuses)
+                            ? credit.statuses
                             : []
                           ).map((s) => (
                             <StatusBadge
@@ -646,6 +654,22 @@ const CreditNotesTable = () => {
           </div>
         </div>
       </div>
+      <ModalBase
+        isModalOpen={isCreditDetailsOpen}
+        setIsModalOpen={setIsCreditDetailsOpen}
+        alignX="right"
+        alignY="top"
+        from="right"
+        maxWidth="max-w-215"
+      >
+        {({ close }) => (
+          <CreditNotesDetailsModal
+            credit={selectedCredit}
+            isOpen={isCreditDetailsOpen}
+            onClose={close}
+          />
+        )}
+      </ModalBase>
     </div>
   );
 };

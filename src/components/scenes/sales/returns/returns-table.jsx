@@ -40,11 +40,15 @@ import { Download, Mail, MessageCircle, Plus, TagIcon, X } from "lucide-react";
 
 import RetunsFilter from "./returns-filter";
 import ReturnsTableCard from "./returns-table-card";
+import ModalBase from "@/components/shared/modalBase";
+import ReturnsDetailsModal from "./returns-details-modal";
 
 const ReturnsTable = () => {
   const [selected, setSelected] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isReturnDetailsOpen, setIsReturnDetailsOpen] = useState(false);
+  const [selectedReturn, setSelectedreturn] = useState(null);
   const tabs = [
     { label: "All Orders", count: 21 },
     { label: "Received", count: 6 },
@@ -72,6 +76,10 @@ const ReturnsTable = () => {
     } else {
       setSelected([]);
     }
+  };
+  const handleRowClick = (returns) => {
+    setSelectedreturn(returns);
+    setIsReturnDetailsOpen(true);
   };
 
   const toggleOne = (id, checked) => {
@@ -368,6 +376,7 @@ const ReturnsTable = () => {
                   return (
                     <TableRow
                       key={returns.id}
+                      onClick={() => handleRowClick(returns)}
                       className={cn(
                         "group cursor-pointer rounded-md border-none transition-all duration-300",
                         isChecked
@@ -610,6 +619,22 @@ const ReturnsTable = () => {
           </div>
         </div>
       </div>
+      <ModalBase
+        isModalOpen={isReturnDetailsOpen}
+        setIsModalOpen={setIsReturnDetailsOpen}
+        alignX="right"
+        alignY="top"
+        from="right"
+        maxWidth="max-w-210"
+      >
+        {({ close }) => (
+          <ReturnsDetailsModal
+            returns={selectedReturn}
+            isOpen={isReturnDetailsOpen}
+            onClose={close}
+          />
+        )}
+      </ModalBase>
     </div>
   );
 };
