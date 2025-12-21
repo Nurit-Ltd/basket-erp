@@ -42,6 +42,7 @@ import QuotationsTableCard from "./quotations-table-card";
 import QuotaionsFilter from "./quotations-filter";
 import ModalBase from "@/components/shared/modalBase";
 import QuotationDetailsModal from "./quotation-details-modal";
+import StatusBadge from "@/components/shared/statusBadge";
 
 const QuotationsTable = () => {
   const [selected, setSelected] = useState([]);
@@ -446,28 +447,21 @@ const QuotationsTable = () => {
                       {/* Status */}
                       <TableCell className="min-w-50 px-2 py-4 align-middle">
                         <div className="flex items-center gap-2">
-                          {quotation.statuses.map((s, i) => (
-                            <Badge
-                              key={i}
-                              className={cn(
-                                "flex w-fit items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none",
-                                s.badgeClass,
-                              )}
-                            >
-                              <span
-                                className={cn(
-                                  "h-1.5 w-1.5 rounded-sm",
-                                  s.dotClass,
-                                )}
-                              />
-                              {s.label}
-                            </Badge>
+                          {(Array.isArray(quotation.statuses)
+                            ? quotation.statuses
+                            : []
+                          ).map((s) => (
+                            <StatusBadge
+                              key={s}
+                              status={s}
+                              variant="quotation"
+                            />
                           ))}
                         </div>
                       </TableCell>
 
                       {/* Invoice */}
-                      <TableCell className="min-w-32 px-2 py-4 align-middle text-sm font-semibold text-purple-700">
+                      <TableCell className="max-w-[12ch] min-w-32 truncate px-2 py-4 align-middle text-sm font-semibold text-purple-700">
                         {quotation.invoice}
                       </TableCell>
 
