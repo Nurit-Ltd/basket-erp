@@ -55,6 +55,13 @@ const CustomersTableSection = () => {
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [filters, setFilters] = useState({
+    types: [],
+    statuses: [],
+    dateRange: { from: undefined, to: undefined },
+    createdBy: "",
+    tags: [],
+  });
   const tableRef = useRef(null);
 
   const handleRowClick = (customer) => {
@@ -71,16 +78,64 @@ const CustomersTableSection = () => {
   };
 
   const filtered = useMemo(() => {
-    if (!searchQuery) return customersData;
-    const normalizedQuery = searchQuery.toLowerCase();
-    return customersData.filter(
-      (customer) =>
-        customer.Id.toLowerCase().includes(normalizedQuery) ||
-        customer.name.toLowerCase().includes(normalizedQuery) ||
-        customer.email.toLowerCase().includes(normalizedQuery) ||
-        customer.phone.toLowerCase().includes(normalizedQuery),
-    );
-  }, [searchQuery]);
+    let result = customersData;
+
+    // Search filter
+    if (searchQuery) {
+      const normalizedQuery = searchQuery.toLowerCase();
+      result = result.filter(
+        (customer) =>
+          customer.Id.toLowerCase().includes(normalizedQuery) ||
+          customer.name.toLowerCase().includes(normalizedQuery) ||
+          customer.email.toLowerCase().includes(normalizedQuery) ||
+          customer.phone.toLowerCase().includes(normalizedQuery),
+      );
+    }
+
+    // Type filter
+    if (filters.types.length > 0) {
+      result = result.filter((customer) =>
+        filters.types.includes(customer.type),
+      );
+    }
+
+    // Status filter
+    if (filters.statuses.length > 0) {
+      result = result.filter((customer) => {
+        const status = Array.isArray(customer.status)
+          ? customer.status[0]
+          : customer.status;
+        return filters.statuses.includes(status);
+      });
+    }
+
+    // Date range filter
+    if (filters.dateRange?.from) {
+      const fromDate = new Date(filters.dateRange.from);
+      fromDate.setHours(0, 0, 0, 0);
+      result = result.filter((customer) => {
+        const createdDate = new Date(customer.createdDate);
+        return createdDate >= fromDate;
+      });
+    }
+    if (filters.dateRange?.to) {
+      const toDate = new Date(filters.dateRange.to);
+      toDate.setHours(23, 59, 59, 999);
+      result = result.filter((customer) => {
+        const createdDate = new Date(customer.createdDate);
+        return createdDate <= toDate;
+      });
+    }
+
+    // Tags filter
+    if (filters.tags.length > 0) {
+      result = result.filter((customer) =>
+        filters.tags.some((tag) => customer.tags?.includes(tag)),
+      );
+    }
+
+    return result;
+  }, [searchQuery, filters]);
 
   const parseMoney = (value) => {
     if (!value) return 0;
@@ -250,9 +305,14 @@ const CustomersTableSection = () => {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent
                     align="start"
-                    className="border-neutral-1100/6 pop-shadow-sm scrollbar-hide h-auto min-w-108 rounded-lg border-4 bg-transparent p-0 outline-none"
+                    className="border-neutral-1100/6 pop-shadow-sm scrollbar-hide h-auto w-full max-w-108 rounded-lg border-4 bg-transparent p-0 outline-none"
                   >
-                    <CustomersFilter onClose={() => setIsFilterOpen(false)} />
+                    <CustomersFilter
+                      onClose={() => setIsFilterOpen(false)}
+                      filters={filters}
+                      onFiltersChange={setFilters}
+                      customers={customersData}
+                    />
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -17,19 +17,57 @@ import { format } from "date-fns";
 import { CalendarIcon, X } from "lucide-react";
 import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 
-const CustomersFilter = ({ onClose }) => {
-  const [dateRange, setDateRange] = useState({
-    from: undefined,
-    to: undefined,
-  });
+const CustomersFilter = ({
+  onClose,
+  filters,
+  onFiltersChange,
+  customers = [],
+}) => {
+  const [localFilters, setLocalFilters] = useState(filters);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
+  // Extract unique values from customers data
+  const uniqueTags = useMemo(() => {
+    const tags = new Set();
+    customers.forEach((c) => c.tags?.forEach((t) => tags.add(t)));
+    return Array.from(tags).sort();
+  }, [customers]);
+
+  const uniqueCreators = useMemo(() => {
+    // Simulated creators - in real app this would come from data
+    return ["John Doe", "Jane Smith", "Mike Johnson"];
+  }, []);
+
+  const updateLocalFilter = (key, value) => {
+    setLocalFilters((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const toggleArrayFilter = (key, value) => {
+    setLocalFilters((prev) => {
+      const current = prev[key] || [];
+      const updated = current.includes(value)
+        ? current.filter((v) => v !== value)
+        : [...current, value];
+      return { ...prev, [key]: updated };
+    });
+  };
+
+  const handleApply = () => {
+    onFiltersChange(localFilters);
+    onClose();
+  };
+
+  const handleCancel = () => {
+    setLocalFilters(filters);
+    onClose();
+  };
+
   const formatDateRange = () => {
-    if (dateRange?.from && dateRange?.to) {
-      return `${format(dateRange.from, "dd MMM, yyyy")} - ${format(dateRange.to, "dd MMM, yyyy")}`;
+    if (localFilters.dateRange?.from && localFilters.dateRange?.to) {
+      return `${format(localFilters.dateRange.from, "dd MMM, yyyy")} - ${format(localFilters.dateRange.to, "dd MMM, yyyy")}`;
     }
-    if (dateRange?.from) {
-      return format(dateRange.from, "dd MMM, yyyy");
+    if (localFilters.dateRange?.from) {
+      return format(localFilters.dateRange.from, "dd MMM, yyyy");
     }
     return "DD MMM, YYYY - DD MMM, YYYY";
   };
@@ -59,9 +97,17 @@ const CustomersFilter = ({ onClose }) => {
           <span className="text-sm font-medium tracking-[0.02em]">
             Customer Type
           </span>
-          <div className="flex items-center gap-1">
-            <CheckboxWithLabel label="Individual" />
-            <CheckboxWithLabel label="Business" />
+          <div className="mt-1 flex items-center gap-1">
+            <CheckboxWithLabel
+              label="Individual"
+              checked={localFilters.types?.includes("Individual")}
+              onCheckedChange={() => toggleArrayFilter("types", "Individual")}
+            />
+            <CheckboxWithLabel
+              label="Business"
+              checked={localFilters.types?.includes("Business")}
+              onCheckedChange={() => toggleArrayFilter("types", "Business")}
+            />
           </div>
         </div>
 
@@ -72,11 +118,31 @@ const CustomersFilter = ({ onClose }) => {
         <div>
           <span className="text-sm font-medium tracking-[0.02em]">Status</span>
 
-          <div className="flex items-center gap-1">
-            <CheckboxWithLabel label="Active" statusColor="bg-green-600" />
-            <CheckboxWithLabel label="Inactive" statusColor="bg-neutral-500" />
-            <CheckboxWithLabel label="Blocked" statusColor="bg-red-600" />
-            <CheckboxWithLabel label="Overdue" statusColor="bg-yellow-400" />
+          <div className="mt-1 flex items-center gap-1">
+            <CheckboxWithLabel
+              label="Active"
+              statusColor="bg-green-600"
+              checked={localFilters.statuses?.includes("Active")}
+              onCheckedChange={() => toggleArrayFilter("statuses", "Active")}
+            />
+            <CheckboxWithLabel
+              label="Inactive"
+              statusColor="bg-neutral-500"
+              checked={localFilters.statuses?.includes("Inactive")}
+              onCheckedChange={() => toggleArrayFilter("statuses", "Inactive")}
+            />
+            <CheckboxWithLabel
+              label="Blocked"
+              statusColor="bg-red-600"
+              checked={localFilters.statuses?.includes("Blocked")}
+              onCheckedChange={() => toggleArrayFilter("statuses", "Blocked")}
+            />
+            <CheckboxWithLabel
+              label="Overdue"
+              statusColor="bg-yellow-400"
+              checked={localFilters.statuses?.includes("Overdue")}
+              onCheckedChange={() => toggleArrayFilter("statuses", "Overdue")}
+            />
           </div>
         </div>
 
@@ -89,7 +155,7 @@ const CustomersFilter = ({ onClose }) => {
           <span className="text-sm font-medium tracking-[0.02em]">
             Created Date
           </span>
-          <div>
+          <div className="mt-1">
             <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
               <PopoverTrigger asChild>
                 <Button
@@ -98,7 +164,9 @@ const CustomersFilter = ({ onClose }) => {
                 >
                   <span
                     className={
-                      dateRange?.from ? "text-neutral-1100" : "text-neutral-500"
+                      localFilters.dateRange?.from
+                        ? "text-neutral-1100"
+                        : "text-neutral-500"
                     }
                   >
                     {formatDateRange()}
@@ -115,8 +183,8 @@ const CustomersFilter = ({ onClose }) => {
               >
                 <Calendar
                   mode="range"
-                  selected={dateRange}
-                  onSelect={setDateRange}
+                  selected={localFilters.dateRange}
+                  onSelect={(range) => updateLocalFilter("dateRange", range)}
                   numberOfMonths={2}
                   variant="purple"
                 />
@@ -135,15 +203,20 @@ const CustomersFilter = ({ onClose }) => {
             Created By
           </span>
 
-          <div>
-            <Select>
+          <div className="mt-1">
+            <Select
+              value={localFilters.createdBy || ""}
+              onValueChange={(value) => updateLocalFilter("createdBy", value)}
+            >
               <SelectTrigger variant="purple" size="sm">
                 <SelectValue placeholder="Select an user" />
               </SelectTrigger>
               <SelectContent variant="purple">
-                <SelectItem value="user1">John Doe</SelectItem>
-                <SelectItem value="user2">Jane Smith</SelectItem>
-                <SelectItem value="user3">Mike Johnson</SelectItem>
+                {uniqueCreators.map((creator) => (
+                  <SelectItem key={creator} value={creator}>
+                    {creator}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -156,9 +229,16 @@ const CustomersFilter = ({ onClose }) => {
         <div>
           <span className="text-sm font-medium tracking-[0.02em]">Tags</span>
 
-          <div className="flex items-center gap-1">
-            <CheckboxWithLabel label="Wholesale" variant="tag" />
-            <CheckboxWithLabel label="Wholesale" variant="tag" />
+          <div className="mt-1 flex flex-wrap items-center gap-1">
+            {uniqueTags.map((tag) => (
+              <CheckboxWithLabel
+                key={tag}
+                label={tag}
+                variant="tag"
+                checked={localFilters.tags?.includes(tag)}
+                onCheckedChange={() => toggleArrayFilter("tags", tag)}
+              />
+            ))}
           </div>
         </div>
       </div>
@@ -169,14 +249,17 @@ const CustomersFilter = ({ onClose }) => {
         <hr className="border-neutral-1100/6" />
         <div className="flex items-center justify-end gap-2">
           <Button
-            onClick={onClose}
+            onClick={handleCancel}
             className="bg-neutral-1100/3 text-neutral-1100 hover:ring-neutral-1100/6 rounded-sm px-6 text-sm font-semibold duration-300 hover:ring-1"
           >
             <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
               Cancel
             </span>
           </Button>
-          <Button className="h-8 rounded-sm bg-purple-800 px-3 text-white duration-300 hover:bg-purple-900">
+          <Button
+            onClick={handleApply}
+            className="h-8 rounded-sm bg-purple-800 px-3 text-white duration-300 hover:bg-purple-900"
+          >
             <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-white after:content-['']">
               Apply Filter
             </span>
