@@ -1152,7 +1152,7 @@ export default function NewOrdersForm() {
         </div>
       </div>
 
-      <div className="sticky bottom-0 z-50 h-20 min-w-full border-t border-gray-200 bg-white pt-1.5 shadow-lg">
+      <div className="sticky bottom-0 h-20 min-w-full border-t border-gray-200 bg-white pt-1.5 shadow-lg">
         <div className="flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 text-sm">
