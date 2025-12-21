@@ -193,8 +193,12 @@ button {
   box-shadow:
     0 6px 16px 0 rgba(9, 30, 66, 0.06),
     0 12px 32px 0 rgba(9, 30, 66, 0.06),
-    0 24px 64px 0 rgba(9, 30, 66, 0.06);
-  backdrop-filter: blur(32px);
+    0 24px 64px 0 rgba(9, 30, 66, 0.06) !important;
+  backdrop-filter: blur(32px) !important;
+}
+
+.input-stroke {
+  box-shadow: 0 0 0 4px var(--color-purple-200);
 }
 
 @keyframes modal-in-top {

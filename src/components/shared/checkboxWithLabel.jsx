@@ -1,0 +1,104 @@
+import { useState } from "react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { check } from "prettier";
+
+/**
+ * CheckboxWithLabel - Reusable checkbox component with optional label and status indicator
+ *
+ * @param {Object} props
+ * @param {boolean} props.checked - Controlled checked state
+ * @param {function} props.onCheckedChange - Change handler (receives boolean)
+ * @param {boolean} props.defaultChecked - Initial checked state for uncontrolled mode
+ * @param {string} props.label - Optional label text
+ * @param {string} props.statusColor - Optional status dot color (e.g., "bg-green-600", "bg-red-600")
+ * @param {string} props.variant - "default" | "tag" - tag variant has bordered pill style
+ * @param {string} props.className - Additional classes for the wrapper
+ */
+const CheckboxWithLabel = ({
+  checked: controlledChecked,
+  onCheckedChange,
+  defaultChecked = false,
+  label,
+  statusColor,
+  variant = "default",
+  className = "",
+}) => {
+  const isControlled = controlledChecked !== undefined;
+  const [internalChecked, setInternalChecked] = useState(defaultChecked);
+
+  const checked = isControlled ? controlledChecked : internalChecked;
+
+  const handleToggle = () => {
+    const newValue = !checked;
+    if (!isControlled) {
+      setInternalChecked(newValue);
+    }
+    onCheckedChange?.(newValue);
+  };
+
+  // Base variant: just checkbox with hover effect (no label)
+  if (!label) {
+    return (
+      <Checkbox
+        checked={checked}
+        onCheckedChange={handleToggle}
+        className={`border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10 [&_label>span]:z-10 ${className} ${checked ? "[&_svg]:text-white" : ""}`}
+      />
+    );
+  }
+
+  // Tag variant: bordered pill style with background
+  if (variant === "tag") {
+    return (
+      <div
+        onClick={handleToggle}
+        className={`group flex cursor-pointer items-center gap-2 rounded-sm border py-2 pr-3 pl-2 duration-300 ${
+          checked
+            ? "border-purple-600 bg-neutral-100 hover:bg-purple-100"
+            : "border-transparent bg-neutral-100 hover:bg-purple-100"
+        } ${className}`}
+      >
+        <Checkbox
+          checked={checked}
+          className="bounded-xs border-neutral-1100/31 pointer-events-none bg-white"
+        />
+        <Label
+          className={`cursor-pointer text-sm font-medium tracking-[0.02em] duration-300 ${
+            checked
+              ? "text-purple-800"
+              : "text-neutral-1100 group-hover:text-purple-800"
+          }`}
+        >
+          {label}
+        </Label>
+      </div>
+    );
+  }
+
+  // Default: with label variant (and optional status dot)
+  return (
+    <div
+      onClick={handleToggle}
+      className={`group flex cursor-pointer items-center ${className}`}
+    >
+      <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-transparent [&_label>span]:z-10">
+        <Checkbox
+          checked={checked}
+          className={`border-neutral-1100/31 pointer-events-none z-10 h-4 w-4 rounded-xs bg-white ${check ? " [&_svg]:text-white" : ""}`}
+        />
+        <div className="absolute top-1/2 left-1/2 z-0 h-0 w-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-100 duration-300 group-hover:h-8 group-hover:w-8 group-hover:opacity-100" />
+      </div>
+      <Label className="text-neutral-1100 flex cursor-pointer items-center gap-1 text-sm font-medium tracking-[0.02em]">
+        {statusColor && (
+          <span
+            className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusColor}`}
+          />
+        )}
+        {label}
+      </Label>
+    </div>
+  );
+};
+
+export default CheckboxWithLabel;

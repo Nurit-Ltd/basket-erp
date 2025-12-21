@@ -769,9 +769,9 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
 
       <Button
         onClick={onClose}
-        className="border-neutral-1100/16 text-purple-1000 absolute top-11 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 !py-0"
+        className="border-neutral-1100/16 text-purple-1000 absolute top-11 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
       >
-        <ChevronRight className="!h-5 !w-auto" />
+        <ChevronRight className="h-5! w-auto!" />
       </Button>
     </div>
   );
