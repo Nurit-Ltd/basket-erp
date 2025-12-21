@@ -42,6 +42,8 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import CustomerDetailsModal from "./customer-details-modal";
+import CustomersFilter from "./customersFilter";
+import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 
 const CustomersTableSection = () => {
   const [selectedCustomers, setSelectedCustomers] = useState([]);
@@ -52,6 +54,14 @@ const CustomersTableSection = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [filters, setFilters] = useState({
+    types: [],
+    statuses: [],
+    dateRange: { from: undefined, to: undefined },
+    createdBy: "",
+    tags: [],
+  });
   const tableRef = useRef(null);
 
   const handleRowClick = (customer) => {
@@ -68,16 +78,64 @@ const CustomersTableSection = () => {
   };
 
   const filtered = useMemo(() => {
-    if (!searchQuery) return customersData;
-    const normalizedQuery = searchQuery.toLowerCase();
-    return customersData.filter(
-      (customer) =>
-        customer.Id.toLowerCase().includes(normalizedQuery) ||
-        customer.name.toLowerCase().includes(normalizedQuery) ||
-        customer.email.toLowerCase().includes(normalizedQuery) ||
-        customer.phone.toLowerCase().includes(normalizedQuery),
-    );
-  }, [searchQuery]);
+    let result = customersData;
+
+    // Search filter
+    if (searchQuery) {
+      const normalizedQuery = searchQuery.toLowerCase();
+      result = result.filter(
+        (customer) =>
+          customer.Id.toLowerCase().includes(normalizedQuery) ||
+          customer.name.toLowerCase().includes(normalizedQuery) ||
+          customer.email.toLowerCase().includes(normalizedQuery) ||
+          customer.phone.toLowerCase().includes(normalizedQuery),
+      );
+    }
+
+    // Type filter
+    if (filters.types.length > 0) {
+      result = result.filter((customer) =>
+        filters.types.includes(customer.type),
+      );
+    }
+
+    // Status filter
+    if (filters.statuses.length > 0) {
+      result = result.filter((customer) => {
+        const status = Array.isArray(customer.status)
+          ? customer.status[0]
+          : customer.status;
+        return filters.statuses.includes(status);
+      });
+    }
+
+    // Date range filter
+    if (filters.dateRange?.from) {
+      const fromDate = new Date(filters.dateRange.from);
+      fromDate.setHours(0, 0, 0, 0);
+      result = result.filter((customer) => {
+        const createdDate = new Date(customer.createdDate);
+        return createdDate >= fromDate;
+      });
+    }
+    if (filters.dateRange?.to) {
+      const toDate = new Date(filters.dateRange.to);
+      toDate.setHours(23, 59, 59, 999);
+      result = result.filter((customer) => {
+        const createdDate = new Date(customer.createdDate);
+        return createdDate <= toDate;
+      });
+    }
+
+    // Tags filter
+    if (filters.tags.length > 0) {
+      result = result.filter((customer) =>
+        filters.tags.some((tag) => customer.tags?.includes(tag)),
+      );
+    }
+
+    return result;
+  }, [searchQuery, filters]);
 
   const parseMoney = (value) => {
     if (!value) return 0;
@@ -232,12 +290,31 @@ const CustomersTableSection = () => {
                   </Button>
                 </form>
                 <span className="bg-neutral-1100/6 h-6 w-px" />
-                <Button className="font-archivo hover:bg-neutral-1100/14 bg-neutral-1100/3 h-8 gap-1 rounded-sm px-5 py-2 font-semibold duration-300">
-                  <Funnel size={16} />{" "}
-                  <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
-                    Filter
-                  </span>
-                </Button>
+
+                <DropdownMenu
+                  open={isFilterOpen}
+                  onOpenChange={setIsFilterOpen}
+                >
+                  <DropdownMenuTrigger asChild>
+                    <Button className="font-archivo hover:bg-neutral-1100/14 bg-neutral-1100/3 h-8 gap-1 rounded-sm px-5 py-2 font-semibold duration-300">
+                      <Funnel size={16} />{" "}
+                      <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
+                        Filter
+                      </span>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent
+                    align="start"
+                    className="border-neutral-1100/6 pop-shadow-sm scrollbar-hide h-auto w-full max-w-108 rounded-lg border-4 bg-transparent p-0 outline-none"
+                  >
+                    <CustomersFilter
+                      onClose={() => setIsFilterOpen(false)}
+                      filters={filters}
+                      onFiltersChange={setFilters}
+                      customers={customersData}
+                    />
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
               <Button className="font-archivo h-8 rounded-sm bg-purple-800 px-3 py-2 text-sm tracking-[0.02em] text-white duration-300 hover:bg-purple-900">
                 <span className="flex items-center gap-1">
@@ -273,7 +350,7 @@ const CustomersTableSection = () => {
                   </div>
                 </div>
                 <span className="bg-neutral-1100/6 h-6 w-px" />
-                <Button className="h-8 rounded-none bg-transparent !px-0 pl-0 text-red-700 hover:bg-transparent">
+                <Button className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent">
                   <Trash2 />{" "}
                   <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
                     Delete
@@ -288,7 +365,7 @@ const CustomersTableSection = () => {
                 </div>
               </div>
               <Button
-                className="h-8 rounded-none bg-transparent !px-0 pl-0 text-red-700 hover:bg-transparent"
+                className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent"
                 onClick={() => setSelectedCustomers([])}
               >
                 <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
@@ -307,10 +384,9 @@ const CustomersTableSection = () => {
             <TableHeader className="flex flex-col">
               <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
                 <TableHead className="w-12 px-2 py-1">
-                  <Checkbox
+                  <CheckboxWithLabel
                     checked={allSelected}
-                    onChange={toggleAll}
-                    className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
+                    onCheckedChange={toggleAll}
                   />
                 </TableHead>
                 {[
@@ -597,7 +673,7 @@ const CustomersTableSection = () => {
                           className={`group cursor-pointer ${customer.status === "Active" ? "text-red-700 hover:bg-red-100 " : "text-green-700 hover:bg-green-100"}`}
                         >
                           <PowerIcon
-                            className={`h-auto !w-3 ${customer.status === "Active" ? "text-red-500" : "text-green-500"}`}
+                            className={`h-auto w-3! ${customer.status === "Active" ? "text-red-500" : "text-green-500"}`}
                           />{" "}
                           {customer.status === "Active"
                             ? "Deactivate"
@@ -608,14 +684,14 @@ const CustomersTableSection = () => {
                           className={`group cursor-pointer ${customer.status !== "Blocked" ? "text-red-700 hover:bg-red-100 " : "text-green-700 hover:bg-green-100"}`}
                         >
                           <BlockIcon
-                            className={`h-auto !w-3 ${customer.status !== "Blocked" ? "text-red-500" : "text-green-500"}`}
+                            className={`h-auto w-3! ${customer.status !== "Blocked" ? "text-red-500" : "text-green-500"}`}
                           />{" "}
                           {customer.status === "Blocked" ? "Unblock" : "Block"}{" "}
                           Customer
                         </DropdownMenuItem>
 
                         <DropdownMenuItem className="group cursor-pointer text-red-700 hover:bg-red-100">
-                          <TrashFillIcon className="h-auto !w-3 text-red-500" />{" "}
+                          <TrashFillIcon className="h-auto w-3! text-red-500" />{" "}
                           Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>
