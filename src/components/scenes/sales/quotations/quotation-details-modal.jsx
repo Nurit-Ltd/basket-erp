@@ -27,8 +27,11 @@ import Link from "next/link";
 import {
   AlertFillIcon,
   CreditCardIcon,
+  DownloadIcon,
   FileIcon,
   MessageSquareIcon,
+  PrintIcon,
+  TrashFillIcon,
   UserIcon,
 } from "@/components/shared/svgs";
 
@@ -38,6 +41,13 @@ import {
 } from "@/data/quotation-modal-data";
 import { formatFileSize, getFileType } from "@/lib/utils";
 import Image from "next/image";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const statusBadge = (status) => {
   if (status === "Pending") return "bg-blue-100 text-blue-800";
@@ -88,25 +98,76 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                 </div>
               </div>
               <div className="flex items-center gap-1">
-                <Button
-                  variant="outline"
-                  className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold focus-visible:ring-0"
-                >
-                  <span className="relative">
-                    Change Status
-                    <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                  </span>
-                </Button>
-                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold hover:bg-neutral-300 focus-visible:ring-0"
+                    >
+                      <span className="relative">
+                        Change Status
+                        <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3" />
+                      </span>
+                    </Button>
+                  </DropdownMenuTrigger>
+
+                  <DropdownMenuContent
+                    align="end"
+                    className="border-neutral-1100/6 text-neutral-1100 w-50 border-4 bg-neutral-100"
+                  >
+                    <DropdownMenuItem className="cursor-pointer text-sm font-medium hover:bg-purple-100">
+                      Accepteds
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 text-sm font-medium hover:bg-purple-100">
+                      Convert to Invoice
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="mt-1 cursor-pointer text-sm font-medium text-red-800 hover:bg-red-200">
+                      Declined
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm hover:bg-neutral-300">
                   <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="bg-neutral-1100/3 h-8 w-8"
-                >
-                  <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
-                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="bg-neutral-1100/3 h-8 w-8 hover:bg-neutral-300 focus-visible:ring-0"
+                    >
+                      <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
+                    </Button>
+                  </DropdownMenuTrigger>
+
+                  <DropdownMenuContent
+                    align="end"
+                    className="border-neutral-1100/3 text-neutral-1100 w-57.5 border-4 bg-neutral-100 font-semibold"
+                  >
+                    <DropdownMenuItem className="cursor-pointer text-sm font-medium hover:bg-purple-100">
+                      <PrintIcon className="h-4 w-4 text-neutral-500" />
+                      Print Quotation
+                    </DropdownMenuItem>
+
+                    <DropdownMenuItem className="cursor-pointer text-sm font-medium hover:bg-purple-100">
+                      <DownloadIcon className="h-4 w-4 text-neutral-500" />
+                      Download PDF
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="cursor-pointer text-sm font-medium hover:bg-purple-100">
+                      <MessageSquareIcon className="h-4 w-4 text-neutral-500" />
+                      Send SMS
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="cursor-pointer text-sm font-medium hover:bg-purple-100">
+                      <MailSmallIcon className="h-4 w-4 text-neutral-500" />
+                      Send Email
+                    </DropdownMenuItem>
+
+                    <DropdownMenuItem className="border-neutral-1100/3 cursor-pointer border-t pt-2 text-sm font-medium text-red-600 hover:bg-red-500/10">
+                      <TrashFillIcon />
+                      Delete
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
           </div>
@@ -205,22 +266,22 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                                 </div>
                               </td>
 
-                              <td className="px-6 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 px-6 py-5 text-right text-sm font-medium">
                                 {item.quantity}
                               </td>
 
-                              <td className="px-6 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 px-6 py-5 text-right text-sm font-medium">
                                 {item.unitPrice}
                               </td>
 
-                              <td className="px-6 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 px-6 py-5 text-right text-sm font-medium">
                                 {item.taxRate}
                               </td>
 
-                              <td className="rounded-r-sm px-6 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 rounded-r-sm px-6 py-5 text-right text-sm font-medium">
                                 {item.discount}
                               </td>
-                              <td className="rounded-r-sm px-6 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 rounded-r-sm px-6 py-5 text-right text-sm font-medium">
                                 {item.total}
                               </td>
                             </tr>
