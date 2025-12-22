@@ -11,8 +11,13 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { X, CalendarIcon } from "lucide-react";
+import { X } from "lucide-react";
 import { format } from "date-fns";
+import {
+  CalendarIcon,
+  CheckTickIcon,
+  SaveCheckIcon,
+} from "@/components/shared/svg";
 
 const AllocateCreditNoteModal = () => {
   const [creditsApplyDate, setCreditsApplyDate] = useState(
@@ -57,21 +62,25 @@ const AllocateCreditNoteModal = () => {
     <div className="min-h-screen w-full bg-white">
       <div className="">
         {/* Header */}
-        <h1 className="px-4 py-6 text-2xl font-semibold text-gray-900">
+        <h1 className="text-neutral-1100 px-4 py-6 text-xl font-semibold">
           Allocate Credit Note to Invoice
         </h1>
 
         {/* Customer and Credit Note Info */}
-        <div className="mb-6 grid grid-cols-2 gap-8 rounded-lg bg-gray-50 p-6">
+        <div className="mb-4 grid grid-cols-2 gap-8 rounded-lg bg-gray-50 px-6 py-4">
           <div>
-            <p className="mb-2 text-sm text-gray-600">Customer :</p>
-            <p className="font-semibold text-gray-900">Ahsan Habib</p>
-            <p className="text-sm text-gray-700">CST5566221145</p>
+            <p className="text-xs font-medium text-neutral-700">Customer :</p>
+            <p className="text-neutral-1100 text-sm font-medium">Ahsan Habib</p>
+            <p className="text-sm font-medium text-neutral-700">
+              CST5566221145
+            </p>
           </div>
           <div>
-            <p className="mb-2 text-sm text-gray-600">Credit Note :</p>
-            <p className="font-semibold text-gray-900">$ 1,000</p>
-            <p className="text-sm text-gray-700">CrN51124586</p>
+            <p className="text-xs font-medium text-neutral-700">
+              Credit Note :
+            </p>
+            <p className="text-neutral-1100 text-sm font-medium">$ 1,000</p>
+            <p className="text-sm font-medium text-neutral-700">CrN51124586</p>
           </div>
         </div>
 
@@ -90,7 +99,7 @@ const AllocateCreditNoteModal = () => {
                 <Button
                   id="credits-apply-date"
                   variant="outline"
-                  className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm bg-white text-sm"
+                  className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8! w-72 justify-between rounded-sm bg-white text-sm"
                 >
                   {creditsApplyDate
                     ? format(creditsApplyDate, "dd MMM yyyy")
@@ -116,7 +125,7 @@ const AllocateCreditNoteModal = () => {
           <div>
             <Label
               htmlFor="internal-note"
-              className="mb-2 block font-normal text-gray-900"
+              className="text-neutral-1100 ml-1 text-sm font-medium"
             >
               Internal Note <span className="text-red-500">*</span>
             </Label>
@@ -124,91 +133,101 @@ const AllocateCreditNoteModal = () => {
               id="internal-note"
               value={internalNote}
               onChange={(e) => setInternalNote(e.target.value)}
-              className="min-h-[100px] border-gray-300"
+              className="border-neutral-1100/31 h-16"
             />
           </div>
         </div>
+        <div className="bg-neutral-1100/6 my-4 h-px w-full"></div>
 
         {/* Unpaid Invoices Section */}
         <div className="mb-6 px-6">
           <div className="mb-4 flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <h2 className="text-xl font-semibold text-gray-900">
+            <div className="flex items-center gap-2">
+              <h2 className="text-neutral-1100 text-lg font-semibold">
                 Unpaid Invoices
               </h2>
-              <span className="text-sm text-gray-500">
+              <span className="text-xs text-neutral-700">
                 List contains only Confirmed invoices
               </span>
             </div>
-            <div className="flex items-center gap-6">
+            <div className="flex items-center">
               <Button
                 onClick={handleDistributeAmount}
-                className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+                className="hover:text-purple-1000 group text-sm font-semibold text-purple-700 duration-500"
               >
-                Distribute Amount
+                <span className="relative">
+                  Distribute Amount
+                  <span className="group-hover:bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
+                </span>
               </Button>
               <Button
                 onClick={handleClearAppliedAmount}
-                className="flex items-center gap-1 text-sm font-medium text-red-600 hover:text-red-700"
+                className="hover:text-red-1000 group flex items-center gap-1 text-sm font-medium text-red-700 duration-500"
               >
                 <X className="h-4 w-4" />
-                Clear Applied Amount
+                <span className="relative">
+                  Clear Applied Amount
+                  <span className="group-hover:bg-red-1000 absolute bottom-0.5 left-0 h-px w-3 bg-red-700 duration-500"></span>
+                </span>
               </Button>
             </div>
           </div>
 
           {/* Invoice Table */}
-          <div className="overflow-hidden rounded-lg border border-gray-200">
+          <div className="overflow-hidden rounded-sm">
             <table className="w-full">
-              <thead className="bg-gray-50">
+              <thead className="rounded-sm bg-neutral-100">
                 <tr>
-                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">
+                  <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
                     #
                   </th>
-                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">
+                  <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
                     #
                   </th>
-                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">
+                  <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
                     Total Amount
                   </th>
-                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">
+                  <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
                     Due
                   </th>
-                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">
+                  <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
                     Credit Amount
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 bg-white">
+              <tbody className="">
                 {/* Invoice 1 */}
                 <tr>
                   <td className="px-6 py-4">
-                    <div className="text-sm font-medium text-gray-900">
+                    <div className="text-neutral-1100 text-sm font-medium">
                       INV-66551122447
                     </div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-neutral-700">
                       Date : 01 Sep 2025
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-900">
+                  <td className="text-neutral-1100 px-6 py-4 text-sm">
                     INV-66551122447
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-900">1,000</td>
-                  <td className="px-6 py-4 text-sm text-gray-900">1,000</td>
-                  <td className="px-6 py-4">
+                  <td className="text-neutral-1100 px-6 py-4 text-sm">1,000</td>
+                  <td className="text-neutral-1100 px-6 py-4 text-sm">1,000</td>
+                  <td className="px-6 pt-9">
                     <Input
                       type="number"
                       value={creditAmounts.invoice1}
                       onChange={(e) =>
                         handleCreditAmountChange("invoice1", e.target.value)
                       }
-                      className="w-32 border-gray-300"
+                      className="text-neutral-1100 border-neutral-1100/31 w-38 rounded-sm focus-visible:ring-0"
                     />
                     <Button
                       onClick={() => handlePayFull("invoice1", 1000)}
-                      className="mt-1 block text-sm font-medium text-indigo-600 hover:text-indigo-700"
+                      className="group hover:text-purple-1000 -ml-3.5 block text-sm font-medium text-purple-700 duration-500"
                     >
-                      Pay Full
+                      <span className="relative">
+                        Pay Full
+                        <span className="group-hover:bg-purple-1000 absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
+                      </span>
                     </Button>
                   </td>
                 </tr>
@@ -216,18 +235,18 @@ const AllocateCreditNoteModal = () => {
                 {/* Invoice 2 */}
                 <tr>
                   <td className="px-6 py-4">
-                    <div className="text-sm font-medium text-gray-900">
+                    <div className="text-neutral-1100 text-sm font-medium">
                       INV-66551122447
                     </div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-neutral-700">
                       Date : 01 Sep 2025
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-900">
+                  <td className="text-neutral-1100 px-6 py-4 text-sm">
                     INV-66551122447
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-900">1,000</td>
-                  <td className="px-6 py-4 text-sm text-gray-900">500</td>
+                  <td className="text-neutral-1100 px-6 py-4 text-sm">1,000</td>
+                  <td className="text-neutral-1100 px-6 py-4 text-sm">500</td>
                   <td className="px-6 py-4">
                     <Input
                       type="number"
@@ -235,13 +254,16 @@ const AllocateCreditNoteModal = () => {
                       onChange={(e) =>
                         handleCreditAmountChange("invoice2", e.target.value)
                       }
-                      className="w-32 border-gray-300"
+                      className="text-neutral-1100 border-neutral-1100/31 w-38 rounded-sm focus-visible:ring-0"
                     />
                     <Button
                       onClick={() => handlePayFull("invoice2", 500)}
-                      className="mt-1 block text-sm font-medium text-indigo-600 hover:text-indigo-700"
+                      className="group hover:text-purple-1000 -ml-3.5 block text-sm font-medium text-purple-700 duration-500"
                     >
-                      Pay Full
+                      <span className="relative">
+                        Pay Full
+                        <span className="group-hover:bg-purple-1000 absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
+                      </span>
                     </Button>
                   </td>
                 </tr>
@@ -250,37 +272,35 @@ const AllocateCreditNoteModal = () => {
           </div>
 
           {/* Summary Box */}
-          <div className="ml-auto w-[455px]">
-            <div className="mt-6 space-y-3 rounded-lg bg-indigo-50 p-6">
+          <div className="ml-auto w-114 py-3">
+            <div className="mt-3 space-y-3 rounded-sm bg-purple-100 p-6">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-neutral-1100 text-sm">
                   Invoice Due Before
                 </span>
-                <span className="text-sm font-medium text-gray-900">
-                  1,500.00
-                </span>
+                <span className="text-neutral-1100 text-sm">1,500.00</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-neutral-1100 text-sm">
                   Credits Applied
                 </span>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-neutral-1100 text-sm">
                   {totalCreditsApplied.toFixed(2)}
                 </span>
               </div>
-              <div className="flex items-center justify-between border-t border-indigo-200 pt-2">
-                <span className="text-sm font-semibold text-gray-900">
+              <div className="flex items-center justify-between border-t border-purple-200 pt-3">
+                <span className="text-neutral-1100 text-sm font-semibold">
                   Current Invoice Due
                 </span>
-                <span className="text-sm font-semibold text-gray-900">
+                <span className="text-neutral-1100 text-sm font-semibold">
                   {currentInvoiceDue.toFixed(2)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-neutral-1100 text-sm font-semibold">
                   Credit Remains
                 </span>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-neutral-1100 text-sm font-semibold">
                   {creditRemains.toFixed(2)}
                 </span>
               </div>
@@ -289,20 +309,26 @@ const AllocateCreditNoteModal = () => {
         </div>
 
         {/* Action Buttons */}
-        <div className="absolute right-6 bottom-4 flex justify-end gap-4">
+        <div className="border-neutral-1100/6 absolute inset-x-0 bottom-0 flex items-center justify-end gap-3 border-t bg-neutral-100 px-6 py-5">
           <Button
-            variant="outline"
-            size="lg"
-            className="border-gray-300 bg-transparent px-8 text-gray-900"
+            variant="ghost"
+            className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
           >
-            Cancel
+            <span className="relative">
+              Cancel
+              <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+            </span>
           </Button>
+
           <Button
             size="lg"
-            className="bg-indigo-600 px-8 text-white hover:bg-indigo-700"
+            className="h-9 rounded-sm bg-purple-800 px-6 text-sm font-semibold text-white hover:bg-purple-400"
           >
-            <span className="mr-2">✓</span>
-            Apply Credits
+            <SaveCheckIcon />
+            <span className="relative">
+              Apply Credits
+              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+            </span>
           </Button>
         </div>
       </div>
