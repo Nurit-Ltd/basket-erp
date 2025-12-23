@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,21 +19,33 @@ import {
   MailSmallIcon,
   PhoneSmallIcon,
   ShowLink,
+  SidebarChevronDown,
   TagSmallIcon,
   UserSmallIcon,
   ValidIcon,
+  WalletUserIcon,
   WooIcon,
 } from "@/components/shared/svg";
 import Link from "next/link";
 import {
   AlertFillIcon,
   CreditCardIcon,
+  DownloadIcon,
   FileIcon,
   MessageSquareIcon,
+  TrashFillIcon,
   UserIcon,
 } from "@/components/shared/svgs";
 
 import { customerModalData, othersModalData } from "@/data/credit-modal-data";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import ModalBase from "@/components/shared/modalBase";
+import AllocateCreditNoteModal from "./allocate-credit-note-modal";
 
 const statusBadge = (status) => {
   if (status === "Partially Claimed") return "bg-magenta-100 text-magenta-800";
@@ -43,6 +56,7 @@ const statusBadge = (status) => {
 };
 
 const CreditNotesDetailsModal = ({ credit, onClose }) => {
+  const [isInvoiceDetailsOpen, setIsInvoiceDetailsOpen] = useState(false);
   if (!credit) return null;
 
   return (
@@ -81,25 +95,69 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                 </div>
               </div>
               <div className="flex items-center gap-1">
-                <Button
-                  variant="outline"
-                  className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold focus-visible:ring-0"
-                >
-                  <span className="relative">
-                    Apply Credit
-                    <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                  </span>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold hover:bg-neutral-300 focus-visible:ring-0"
+                    >
+                      <span className="relative">
+                        Apply Credit
+                        <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3" />
+                      </span>
+                      <SidebarChevronDown />
+                    </Button>
+                  </DropdownMenuTrigger>
+
+                  <DropdownMenuContent
+                    align="end"
+                    className="border-neutral-1100/3 text-neutral-1100 w-52.5 border-4 bg-neutral-100 font-semibold"
+                  >
+                    <DropdownMenuItem
+                      className="cursor-pointer text-sm hover:bg-purple-100"
+                      onClick={() => setIsInvoiceDetailsOpen(true)} // Open modal on click
+                    >
+                      <DocumentIcon className="h-4 w-4 text-neutral-500" />
+                      Allocate to Invoice
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                      <WalletUserIcon className="h-4 w-4 text-neutral-500" />
+                      Apply for Refund
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm hover:bg-neutral-300">
+                  <DownloadIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
-                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm">
-                  <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="bg-neutral-1100/3 h-8 w-8"
-                >
-                  <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
-                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="bg-neutral-1100/3 h-8 w-8 hover:bg-neutral-300 focus-visible:ring-0"
+                    >
+                      <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
+                    </Button>
+                  </DropdownMenuTrigger>
+
+                  <DropdownMenuContent
+                    align="end"
+                    className="border-neutral-1100/3 text-neutral-1100 w-57.5 border-4 bg-white font-semibold"
+                  >
+                    <DropdownMenuItem className="hover:bg-purple-100">
+                      <MessageSquareIcon className="h-4 w-4 text-neutral-500" />
+                      Send SMS
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="hover:bg-purple-100">
+                      <MailSmallIcon className="h-4 w-4 text-neutral-500" />
+                      Send Email
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="border-neutral-1100/3 border-t text-red-600 hover:bg-red-100">
+                      <TrashFillIcon className="h-4 w-4 text-red-400" />
+                      Delete
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
           </div>
@@ -524,6 +582,23 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
       >
         <ChevronRight className="h-5! w-auto!" />
       </Button>
+
+      <ModalBase
+        isModalOpen={isInvoiceDetailsOpen}
+        setIsModalOpen={setIsInvoiceDetailsOpen}
+        alignX="right"
+        alignY="top"
+        from="right"
+        maxWidth="max-w-210"
+      >
+        {({ close }) => (
+          <AllocateCreditNoteModal
+            // invoice={selectedInvoice}
+            isOpen={isInvoiceDetailsOpen}
+            onClose={close}
+          />
+        )}
+      </ModalBase>
     </div>
   );
 };
