@@ -110,6 +110,7 @@ const InvoicesTable = () => {
 
   const handlePageChange = (page) => {
     setCurrentPage(page);
+    setSelectedInvoices([]);
   };
 
   const handleItemsPerPageChange = (value) => {

@@ -93,7 +93,7 @@ const QuotationsTable = () => {
 
   const toggleAll = (checked) => {
     if (checked) {
-      setSelected(quotationsData.map((q) => q.id));
+      setSelected(paginatedQuotations.map((q) => q.id));
     } else {
       setSelected([]);
     }
@@ -113,6 +113,7 @@ const QuotationsTable = () => {
 
   const handlePageChange = (page) => {
     setCurrentPage(page);
+    setSelected([]);
   };
 
   const handleItemsPerPageChange = (value) => {
@@ -302,7 +303,10 @@ const QuotationsTable = () => {
                   {/* Select all */}
                   <TableHead className="w-12 px-2 py-1 align-middle">
                     <Checkbox
-                      checked={selected.length === quotationsData.length}
+                      checked={
+                        paginatedQuotations.length > 0 &&
+                        selected.length === paginatedQuotations.length
+                      }
                       onCheckedChange={toggleAll}
                       className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
                     />
