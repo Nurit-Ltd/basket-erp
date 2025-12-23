@@ -45,6 +45,7 @@ import CustomerDetailsModal from "./customer-details-modal";
 import CustomersFilter from "./customersFilter";
 import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 import ChangeStatusModal from "@/components/shared/changeStatusModal";
+import Link from "next/link";
 
 const CustomersTableSection = () => {
   const [selectedCustomers, setSelectedCustomers] = useState([]);
@@ -321,14 +322,17 @@ const CustomersTableSection = () => {
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>
-              <Button className="font-archivo h-8 rounded-sm bg-purple-800 px-3 py-2 text-sm tracking-[0.02em] text-white duration-300 hover:bg-purple-900">
+              <Link
+                href={"/sales/customers/new-customer"}
+                className="font-archivo h-8 rounded-sm bg-purple-800 px-3 py-2 text-sm tracking-[0.02em] text-white duration-300 hover:bg-purple-900"
+              >
                 <span className="flex items-center gap-1">
                   <Plus size={16} />
-                  <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-white after:content-['']">
+                  <span className="relative leading-none after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-white after:content-['']">
                     Add New
                   </span>
                 </span>
-              </Button>
+              </Link>
             </div>
           ) : (
             <div className="flex w-full items-center justify-between gap-2">
