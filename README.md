@@ -1,6 +1,6 @@
 # Basket ERP
 
-Modern ERP UI built with Next.js App Router, Tailwind CSS, and Radix UI primitives. It provides a modular sidebar-driven navigation for Sales, Finance, Inventory, and more, with sample screens and UI components.
+Modern ERP UI built with Next.js App Router, Tailwind CSS, and Radix UI primitives. It provides a modular sidebar-driven navigation for Sales, Finance, Inventory, and more, with screens and UI components.
 
 ## Quick Start
 
