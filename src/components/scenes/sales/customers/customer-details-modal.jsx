@@ -46,7 +46,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { customerModalData, transactions } from "@/data/customer-modal-data";
 
 import ModalBase from "@/components/shared/modalBase";
-import { TrashFillIcon } from "@/components/shared/svgs";
+import { BankNotesIcon, TrashFillIcon } from "@/components/shared/svgs";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import CreateNewQuotationModal from "./modals/create-new-quotation-modal";
@@ -71,8 +71,8 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
   if (!customer) return null;
 
   return (
-    <div className="">
-      <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-none bg-white p-0 shadow-none">
+    <div>
+      <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-t-4 border-b-4 border-l-4 bg-white p-0 shadow-none">
         <div className="flex-1 overflow-y-auto rounded-tl-xl">
           <div>
             {/* Header Section */}
@@ -105,31 +105,32 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
 
                     <DropdownMenuContent
                       align="end"
-                      className="pop-shadow-sm border-neutral-1100/6 w-50 rounded-sm border-4 bg-white"
+                      variant="purple"
+                      className="w-50"
                     >
                       <DropdownMenuItem
                         onClick={() => setIsQuotationModalOpen(true)}
-                        className="text-neutral-1100 cursor-pointer px-3 py-2 text-sm font-semibold hover:bg-purple-100"
+                        className="px-3 py-2"
                       >
                         Add Quotation
                       </DropdownMenuItem>
 
                       <DropdownMenuItem
                         onClick={() => setIsOrderModalOpen(true)}
-                        className="text-neutral-1100 cursor-pointer px-3 py-2 text-sm font-semibold hover:bg-purple-100"
+                        className="px-3 py-2"
                       >
                         Add Order
                       </DropdownMenuItem>
 
                       <DropdownMenuItem
                         onClick={() => setIsInvoiceModalOpen(true)}
-                        className="text-neutral-1100 cursor-pointer px-3 py-2 text-sm font-semibold hover:bg-purple-100"
+                        className="px-3 py-2"
                       >
                         Create New Sale
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onClick={() => setIsPaymentModalOpen(true)}
-                        className="text-neutral-1100 cursor-pointer px-3 py-2 text-sm font-semibold hover:bg-purple-100"
+                        className="px-3 py-2"
                       >
                         Receive Payment
                       </DropdownMenuItem>
@@ -148,21 +149,22 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
 
                     <DropdownMenuContent
                       align="end"
-                      className="border-neutral-1100/3 text-neutral-1100 pop-shadow-sm w-57.5 border-4 bg-neutral-100 font-semibold"
+                      variant="purple"
+                      className="w-57.5"
                     >
-                      <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
+                      <DropdownMenuItem className="group px-3 py-2">
                         <MailIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
                         Send SMS
                       </DropdownMenuItem>
-                      <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
+                      <DropdownMenuItem className="group px-3 py-2">
                         <MailIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
                         Send Email
                       </DropdownMenuItem>
-                      <DropdownMenuItem className="group cursor-pointer text-sm text-red-600 hover:bg-red-500/10">
+                      <DropdownMenuItem className="group px-3 py-2 text-red-600 hover:bg-red-100!">
                         <DisableIcon className="h-4 w-4 text-red-400 group-hover:text-red-700" />
                         Deactivate Customer
                       </DropdownMenuItem>
-                      <DropdownMenuItem className="group cursor-pointer text-sm text-red-600 hover:bg-red-500/10">
+                      <DropdownMenuItem className="group px-3 py-2 text-red-600 hover:bg-red-100!">
                         <TrashFillIcon className="h-4 w-4 text-red-400 group-hover:text-red-700" />
                         Delete
                       </DropdownMenuItem>
@@ -408,6 +410,19 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                                 }`}
                               />
                               {customer.status}
+                            </Badge>
+                          </div>
+
+                          {/* Credit Note */}
+                          <div className="grid items-start gap-6">
+                            <div className="flex items-center gap-2">
+                              <BankNotesIcon className="h-3.5 w-3.5 text-neutral-700" />
+                              <span className="text-sm">Credit Note</span>
+                            </div>
+                            <Badge
+                              className={`bg-neutral-1100/3 flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none`}
+                            >
+                              Allowed
                             </Badge>
                           </div>
 
