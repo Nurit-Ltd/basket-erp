@@ -20,7 +20,6 @@ import {
 
 import { cn } from "@/lib/utils";
 import {
-  ArrowRightSmallIcon,
   ArrowSwapIcon,
   CreateNewPlusIcon,
   CrossIcon,
@@ -53,13 +52,7 @@ import QuotaionsFilter from "./quotations-filter";
 import ModalBase from "@/components/shared/modalBase";
 import QuotationDetailsModal from "./quotation-details-modal";
 import StatusBadge from "@/components/shared/statusBadge";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import ChangeStatusModal from "@/components/shared/changeStatusModal";
 
 const QuotationsTable = () => {
   const [selected, setSelected] = useState([]);
@@ -69,10 +62,6 @@ const QuotationsTable = () => {
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const tableRef = useRef(null);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
-
-  const [activeStatus, setActiveStatus] = useState("active");
-  const [inactiveStatus, setInactiveStatus] = useState("inactive");
-  const [blockedStatus, setBlockedStatus] = useState("blocked");
 
   const handleRowClick = (quotation) => {
     setSelectedQuotation(quotation);
@@ -271,138 +260,6 @@ const QuotationsTable = () => {
                         Change Status
                       </span>
                     </Button>
-
-                    {/* Modal */}
-                    {isStatusModalOpen && (
-                      <div className="bg-neutral-1100/48 fixed inset-0 z-50 flex items-center justify-center p-4">
-                        <div className="border-neutral-1100/6 w-208 rounded-lg border-4 bg-white">
-                          {/* Header */}
-                          <div className="flex items-center justify-between p-8 pb-6">
-                            <h1 className="text-neutral-1100 text-2xl font-semibold">
-                              Change Customer's Status in Bulk
-                            </h1>
-
-                            <Button
-                              onClick={() => setIsStatusModalOpen(false)}
-                              className="h-6 w-6 rounded-sm border border-red-400 text-red-500 transition-colors hover:bg-red-50"
-                            >
-                              <CrossIcon className="size-5" />
-                            </Button>
-                          </div>
-
-                          {/* Status Rows */}
-                          <div className="space-y-2 px-8 pb-8">
-                            {/* Active */}
-                            <div className="rounded-sm bg-neutral-100 px-4 py-2">
-                              <div className="flex items-center gap-6">
-                                <div className="w-19">
-                                  <div className="flex h-5.5 w-fit items-center gap-1 rounded-md bg-green-100 px-2 text-green-800">
-                                    <div className="h-1.5 w-1.5 rounded-full bg-green-600" />
-                                    <span className="text-sm">Active</span>
-                                  </div>
-                                </div>
-
-                                <ArrowRightSmallIcon className="size-5 text-neutral-500" />
-
-                                <Select
-                                  value={activeStatus}
-                                  onValueChange={setActiveStatus}
-                                >
-                                  <SelectTrigger className="border-neutral-1100/31 text-neutral-1100 h-8! w-50 bg-white">
-                                    <SelectValue />
-                                  </SelectTrigger>
-                                  <SelectContent className="text-neutral-1100 border-neutral-1100/6 pop-shadow-sm border-4 bg-white">
-                                    <SelectItem value="deactived">
-                                      Deactivate
-                                    </SelectItem>
-                                    <SelectItem value="block">Block</SelectItem>
-                                  </SelectContent>
-                                </Select>
-                              </div>
-                            </div>
-
-                            {/* Inactive */}
-                            <div className="rounded-sm bg-neutral-100 px-4 py-2">
-                              <div className="flex items-center gap-6">
-                                <div className="bg-neutral-1100/6 flex h-5.5 w-fit items-center gap-1 rounded-md px-2 text-neutral-700">
-                                  <div className="h-1.5 w-1.5 rounded-full bg-neutral-500" />
-                                  <span className="text-sm">Inactive</span>
-                                </div>
-
-                                <ArrowRightSmallIcon className="size-5 text-neutral-500" />
-
-                                <Select
-                                  value={inactiveStatus}
-                                  onValueChange={setInactiveStatus}
-                                >
-                                  <SelectTrigger className="border-neutral-1100/31 text-neutral-1100 h-8! w-50 bg-white">
-                                    <SelectValue />
-                                  </SelectTrigger>
-                                  <SelectContent className="text-neutral-1100 border-neutral-1100/6 pop-shadow-sm border-4 bg-white">
-                                    <SelectItem value="actived">
-                                      Activate
-                                    </SelectItem>
-                                    <SelectItem value="block">Block</SelectItem>
-                                  </SelectContent>
-                                </Select>
-                              </div>
-                            </div>
-
-                            {/* Blocked */}
-                            <div className="rounded-sm bg-neutral-100 px-4 py-2">
-                              <div className="flex items-center gap-6">
-                                <div className="flex h-5.5 w-fit items-center gap-1 rounded-md bg-red-100 px-2 text-red-800">
-                                  <div className="h-1.5 w-1.5 rounded-full bg-red-600" />
-                                  <span className="text-sm">Blocked</span>
-                                </div>
-
-                                <ArrowRightSmallIcon className="size-5 text-neutral-500" />
-
-                                <Select
-                                  value={blockedStatus}
-                                  onValueChange={setBlockedStatus}
-                                >
-                                  <SelectTrigger className="border-neutral-1100/31 text-neutral-1100 h-8! w-50 bg-white">
-                                    <SelectValue />
-                                  </SelectTrigger>
-                                  <SelectContent className="text-neutral-1100 border-none bg-white">
-                                    <SelectItem value="actived">
-                                      Activate
-                                    </SelectItem>
-                                    <SelectItem value="deactived">
-                                      Deactivate
-                                    </SelectItem>
-                                  </SelectContent>
-                                </Select>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="border-neutral-1100/6 bg-neutral-1100/6 flex items-center justify-end gap-4 border-t px-8 py-4">
-                            <Button
-                              variant="ghost"
-                              onClick={() => setIsStatusModalOpen(false)}
-                              className="text-neutral-1100 hover:bg-neutral-1100/6 bg-neutral-1100/3 w-24 px-3 py-2 text-sm font-semibold"
-                            >
-                              <span className="relative">
-                                Cancel
-                                <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                              </span>
-                            </Button>
-
-                            <Button
-                              onClick={() => setIsStatusModalOpen(false)}
-                              className="h-8 rounded-sm bg-purple-800 px-6 text-white hover:bg-purple-400"
-                            >
-                              <span className="relative">
-                                Update
-                                <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                              </span>
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    )}
 
                     <div className="border-neutral-1100/14 *:hover:bg-neutral-1100/6 *:border-neutral-1100/14 flex h-8 overflow-hidden rounded-sm border *:*:h-auto *:h-full *:*:w-4 *:w-8 *:rounded-none *:text-purple-950 **:duration-300 *:not-last:border-r *:hover:text-purple-700">
                       <Button onClick={() => setIsModalOpen(true)}>
@@ -710,6 +567,19 @@ const QuotationsTable = () => {
             isOpen={isDetailsModalOpen}
             onClose={close}
           />
+        )}
+      </ModalBase>
+
+      <ModalBase
+        isModalOpen={isStatusModalOpen}
+        setIsModalOpen={setIsStatusModalOpen}
+        alignX="center"
+        alignY="center"
+        from="bottom"
+        maxWidth="max-w-208"
+      >
+        {({ close }) => (
+          <ChangeStatusModal variant="quotations" onClose={close} />
         )}
       </ModalBase>
     </div>

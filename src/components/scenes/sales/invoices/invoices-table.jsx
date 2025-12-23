@@ -57,6 +57,7 @@ import AddFiltersPage from "@/components/scenes/sales/invoices/add-filter-modal"
 import ModalBase from "@/components/shared/modalBase";
 import Link from "next/link";
 import InvoiceDetailsModal from "./invoiceDetailsModal";
+import ChangeStatusModal from "@/components/shared/changeStatusModal";
 
 const InvoicesTable = () => {
   const [selectedTab, setSelectedTab] = useState("All Invoices");
@@ -67,6 +68,7 @@ const InvoicesTable = () => {
   const [selectedInvoice, setSelectedInvoice] = useState(null);
   const [isInvoiceDetailsOpen, setIsInvoiceDetailsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
   const tableRef = useRef(null);
 
   const tabs = [
@@ -345,7 +347,10 @@ const InvoicesTable = () => {
                     <div className="flex w-full items-center justify-between gap-2">
                       <div className="flex items-center gap-4">
                         <div className="flex gap-2">
-                          <Button className="font-archivo text-neutral-1100 hover:border-neutral-1100/31 border-neutral-1100/14 hover:bg-neutral-1100/6 h-8 rounded-sm border bg-transparent px-3 py-2 text-sm tracking-[0.02em] duration-300">
+                          <Button
+                            onClick={() => setIsStatusModalOpen(true)}
+                            className="font-archivo text-neutral-1100 hover:border-neutral-1100/31 border-neutral-1100/14 hover:bg-neutral-1100/6 h-8 rounded-sm border bg-transparent px-3 py-2 text-sm tracking-[0.02em] duration-300"
+                          >
                             <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
                               Change Status
                             </span>
@@ -670,6 +675,19 @@ const InvoicesTable = () => {
             isOpen={isInvoiceDetailsOpen}
             onClose={close}
           />
+        )}
+      </ModalBase>
+
+      <ModalBase
+        isModalOpen={isStatusModalOpen}
+        setIsModalOpen={setIsStatusModalOpen}
+        alignX="center"
+        alignY="center"
+        from="bottom"
+        maxWidth="max-w-208"
+      >
+        {({ close }) => (
+          <ChangeStatusModal variant="invoices" onClose={close} />
         )}
       </ModalBase>
     </div>
