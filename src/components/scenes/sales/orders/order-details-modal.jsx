@@ -24,8 +24,10 @@ import {
   InfoCircleIcon,
   InfoSmallIcon,
   LocationPinIcon,
+  MailIcon,
   MailSmallIcon,
   PhoneSmallIcon,
+  PrintIcon,
   SaveCheckIcon,
   TagSmallIcon,
   UserSmallIcon,
@@ -36,12 +38,20 @@ import Link from "next/link";
 import {
   AlertFillIcon,
   CreditCardIcon,
+  DownloadIcon,
   FileIcon,
   MessageSquareIcon,
+  TrashFillIcon,
   UserIcon,
 } from "@/components/shared/svgs";
 
 import { customerModalData, othersModalData } from "@/data/payment-modal-data";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const statusBadge = (status) => {
   if (status === "Draft") return "bg-neutral-1100/3 text-neutral-700";
@@ -103,25 +113,89 @@ const OrderDetailsModal = ({ order, onClose }) => {
                 </div>
               </div>
               <div className="flex items-center gap-1">
-                <Button
-                  variant="outline"
-                  className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold focus-visible:ring-0"
-                >
-                  <span className="relative">
-                    Change Status
-                    <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                  </span>
-                </Button>
-                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold hover:bg-neutral-300 focus-visible:ring-0"
+                    >
+                      <span className="relative">
+                        Change Status
+                        <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+                      </span>
+                    </Button>
+                  </DropdownMenuTrigger>
+
+                  <DropdownMenuContent
+                    align="start"
+                    className="border-neutral-1100/3 text-neutral-1100 w-50 rounded-sm border-4 bg-white font-semibold"
+                  >
+                    <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
+                      Draft
+                    </DropdownMenuItem>
+
+                    <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
+                      Pending
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
+                      Shipping
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
+                      Delivered
+                    </DropdownMenuItem>
+
+                    <DropdownMenuItem className="border-neutral-1100/3 cursor-pointer border-t pt-2 text-red-700 hover:bg-red-100">
+                      Cancelled
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="text-red-700 hover:bg-red-100">
+                      Returned
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm hover:bg-neutral-300">
                   <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="bg-neutral-1100/3 h-8 w-8"
-                >
-                  <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
-                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="bg-neutral-1100/3 h-8 w-8 hover:bg-neutral-300"
+                    >
+                      <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
+                    </Button>
+                  </DropdownMenuTrigger>
+
+                  <DropdownMenuContent
+                    align="end"
+                    className="pop-shadow-sm border-neutral-1100/6 w-57.5 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold [&>*:not(hr)]:cursor-pointer"
+                  >
+                    <DropdownMenuItem className="group text-neutral-1100 duration-300 hover:bg-purple-100">
+                      <PrintIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
+                      Print Slip
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="group text-neutral-1100 duration-300 hover:bg-purple-100">
+                      <DownloadIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
+                      Download Slip
+                    </DropdownMenuItem>
+
+                    <hr className="border-neutral-1100/6 my-2" />
+                    <DropdownMenuItem className="group text-neutral-1100 duration-300 hover:bg-purple-100">
+                      <MessageSquareIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
+                      Send SMS
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="group text-neutral-1100 duration-300 hover:bg-purple-100">
+                      <MailIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
+                      Send Email
+                    </DropdownMenuItem>
+
+                    <hr className="border-neutral-1100/6 my-2" />
+                    <DropdownMenuItem className="group text-red-700 duration-300 hover:bg-red-100">
+                      <TrashFillIcon className="text-red-400 duration-300 group-hover:text-red-700" />
+                      Delete
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
           </div>
@@ -531,7 +605,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
               <div className="rounded-lg bg-white p-6">
                 <div className="mb-6 flex items-center justify-between">
                   <h1 className="text-neutral-1100 text-xs font-bold">
-                    Parcel Updates{" "}
+                    Parcel Updates
                     <span className="font-normal text-neutral-700">
                       (Synced from Pathao)
                     </span>
@@ -600,11 +674,11 @@ const OrderDetailsModal = ({ order, onClose }) => {
                       </p>
                       <div className="mt-4 flex items-center gap-3">
                         <div className="text-neutral-1100 flex items-center gap-1 text-sm">
-                          <CalendarSmallIcon className="h-auto w-3.5 text-neutral-500" />{" "}
+                          <CalendarSmallIcon className="h-auto w-3.5 text-neutral-500" />
                           {payment.date}
                         </div>
                         <div className="text-neutral-1100 flex items-center gap-1 text-sm">
-                          <CreditCardIcon className="h-auto w-3.5 text-neutral-500" />{" "}
+                          <CreditCardIcon className="h-auto w-3.5 text-neutral-500" />
                           {payment.paymentMethod} ({payment.accountNumber})
                         </div>
                       </div>

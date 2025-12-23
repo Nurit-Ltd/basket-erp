@@ -15,6 +15,7 @@ import {
   HashSmallIcon,
   HomeSmallIcon,
   InfoSmallIcon,
+  MailIcon,
   MailSmallIcon,
   PhoneSmallIcon,
   ShowLink,
@@ -106,7 +107,7 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="bg-neutral-1100/3 h-8 w-8 hover:bg-neutral-300 focus-visible:ring-0"
+                      className="bg-neutral-1100/3 h-8 w-8 hover:bg-neutral-300"
                     >
                       <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
                     </Button>
@@ -114,18 +115,20 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
 
                   <DropdownMenuContent
                     align="end"
-                    className="border-neutral-1100/3 text-neutral-1100 w-57.5 border-4 bg-white font-semibold"
+                    className="pop-shadow-sm border-neutral-1100/6 w-57.5 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold [&>*:not(hr)]:cursor-pointer"
                   >
-                    <DropdownMenuItem className="hover:bg-purple-100">
-                      <MessageSquareIcon className="h-4 w-4 text-neutral-500" />
+                    <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
+                      <MessageSquareIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
                       Send SMS
                     </DropdownMenuItem>
-                    <DropdownMenuItem className="hover:bg-purple-100">
-                      <MailSmallIcon className="h-4 w-4 text-neutral-500" />
+                    <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
+                      <MailIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
                       Send Email
                     </DropdownMenuItem>
-                    <DropdownMenuItem className="border-neutral-1100/3 border-t text-red-600 hover:bg-red-100">
-                      <TrashFillIcon className="h-4 w-4 text-red-400" />
+
+                    <hr className="border-neutral-1100/6 my-2" />
+                    <DropdownMenuItem className="group text-red-700 duration-300 hover:bg-red-100">
+                      <TrashFillIcon className="text-red-400 duration-300 group-hover:text-red-700" />
                       Delete
                     </DropdownMenuItem>
                   </DropdownMenuContent>

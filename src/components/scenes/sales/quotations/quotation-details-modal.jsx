@@ -166,26 +166,26 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                     align="end"
                     className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 w-57.5 border-4 bg-neutral-100 font-semibold"
                   >
-                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
-                      <PrintIcon className="h-4 w-4 text-neutral-500" />
+                    <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
+                      <PrintIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
                       Print Quotation
                     </DropdownMenuItem>
 
-                    <DropdownMenuItem className="border-neutral-1100/3 cursor-pointer border-b pb-2 text-sm hover:bg-purple-100">
-                      <DownloadIcon className="h-4 w-4 text-neutral-500" />
+                    <DropdownMenuItem className="border-neutral-1100/3 group cursor-pointer border-b pb-2 text-sm hover:bg-purple-100">
+                      <DownloadIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
                       Download PDF
                     </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
-                      <MessageSquareIcon className="h-4 w-4 text-neutral-500" />
+                    <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
+                      <MessageSquareIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
                       Send SMS
                     </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
-                      <MailSmallIcon className="h-4 w-4 text-neutral-500" />
+                    <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
+                      <MailSmallIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
                       Send Email
                     </DropdownMenuItem>
 
-                    <DropdownMenuItem className="border-neutral-1100/3 cursor-pointer border-t pt-2 text-sm text-red-600 hover:bg-red-500/10">
-                      <TrashFillIcon />
+                    <DropdownMenuItem className="border-neutral-1100/3 group cursor-pointer border-t pt-2 text-sm text-red-600 hover:bg-red-500/10">
+                      <TrashFillIcon className="group-hover:text-red-700" />
                       Delete
                     </DropdownMenuItem>
                   </DropdownMenuContent>
