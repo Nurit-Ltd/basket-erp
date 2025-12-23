@@ -38,11 +38,13 @@ import RetunsFilter from "./returns-filter";
 import ReturnsTableCard from "./returns-table-card";
 import ModalBase from "@/components/shared/modalBase";
 import ReturnsDetailsModal from "./returns-details-modal";
+import ChangeStatusModal from "@/components/shared/changeStatusModal";
 
 const ReturnsTable = () => {
   const [selected, setSelected] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
   const [selectedReturn, setSelectedReturn] = useState(null);
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const tableRef = useRef(null);
@@ -222,7 +224,10 @@ const ReturnsTable = () => {
               ) : (
                 <div className="mt-4 flex w-full items-center justify-between gap-2 pb-2">
                   <div className="flex items-center gap-4">
-                    <Button className="font-archivo text-neutral-1100 hover:border-neutral-1100/31 border-neutral-1100/14 h-8 rounded-sm border bg-transparent px-3 py-2 text-sm tracking-[0.02em] duration-300 hover:bg-neutral-200/6">
+                    <Button
+                      onClick={() => setIsStatusModalOpen(true)}
+                      className="font-archivo text-neutral-1100 hover:border-neutral-1100/31 border-neutral-1100/14 h-8 rounded-sm border bg-transparent px-3 py-2 text-sm tracking-[0.02em] duration-300 hover:bg-neutral-200/6"
+                    >
                       <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
                         Change Status
                       </span>
@@ -527,6 +532,17 @@ const ReturnsTable = () => {
             onClose={close}
           />
         )}
+      </ModalBase>
+
+      <ModalBase
+        isModalOpen={isStatusModalOpen}
+        setIsModalOpen={setIsStatusModalOpen}
+        alignX="center"
+        alignY="center"
+        from="bottom"
+        maxWidth="max-w-208"
+      >
+        {({ close }) => <ChangeStatusModal variant="returns" onClose={close} />}
       </ModalBase>
     </div>
   );
