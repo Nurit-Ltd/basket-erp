@@ -46,6 +46,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import ModalBase from "@/components/shared/modalBase";
 import AllocateCreditNoteModal from "./allocate-credit-note-modal";
+import RefundModal from "./refund-modal";
 
 const statusBadge = (status) => {
   if (status === "Partially Claimed") return "bg-magenta-100 text-magenta-800";
@@ -57,6 +58,7 @@ const statusBadge = (status) => {
 
 const CreditNotesDetailsModal = ({ credit, onClose }) => {
   const [isInvoiceDetailsOpen, setIsInvoiceDetailsOpen] = useState(false);
+  const [isRefundOpen, setIsRefundOpen] = useState(false);
   if (!credit) return null;
 
   return (
@@ -115,12 +117,15 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                   >
                     <DropdownMenuItem
                       className="cursor-pointer text-sm hover:bg-purple-100"
-                      onClick={() => setIsInvoiceDetailsOpen(true)} // Open modal on click
+                      onClick={() => setIsInvoiceDetailsOpen(true)}
                     >
                       <DocumentIcon className="h-4 w-4 text-neutral-500" />
                       Allocate to Invoice
                     </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                    <DropdownMenuItem
+                      className="cursor-pointer gap-2 text-sm hover:bg-purple-100"
+                      onClick={() => setIsRefundOpen(true)}
+                    >
                       <WalletUserIcon className="h-4 w-4 text-neutral-500" />
                       Apply for Refund
                     </DropdownMenuItem>
@@ -599,6 +604,10 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
           />
         )}
       </ModalBase>
+      <RefundModal
+        isModalOpen={isRefundOpen}
+        setIsModalOpen={setIsRefundOpen}
+      />
     </div>
   );
 };
