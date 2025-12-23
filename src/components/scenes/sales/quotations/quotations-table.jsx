@@ -469,7 +469,7 @@ const QuotationsTable = () => {
                             <StatusBadge
                               key={s}
                               status={s}
-                              variant="quotation"
+                              variant="quotations"
                             />
                           ))}
                         </div>
