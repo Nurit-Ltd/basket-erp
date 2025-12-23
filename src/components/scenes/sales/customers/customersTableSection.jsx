@@ -234,6 +234,7 @@ const CustomersTableSection = () => {
 
   const handlePageChange = (page) => {
     setCurrentPage(page);
+    setSelectedCustomers([]);
   };
 
   const handleItemsPerPageChange = (value) => {
@@ -243,16 +244,18 @@ const CustomersTableSection = () => {
 
   const allSelected = useMemo(
     () =>
-      filtered.length > 0 &&
-      filtered.every((customer) => selectedCustomers.includes(customer.Id)),
-    [filtered, selectedCustomers],
+      paginatedCustomers.length > 0 &&
+      paginatedCustomers.every((customer) =>
+        selectedCustomers.includes(customer.Id),
+      ),
+    [paginatedCustomers, selectedCustomers],
   );
 
   const toggleAll = () => {
     if (allSelected) {
       setSelectedCustomers([]);
     } else {
-      setSelectedCustomers(filtered.map((customer) => customer.Id));
+      setSelectedCustomers(paginatedCustomers.map((customer) => customer.Id));
     }
   };
 
@@ -548,10 +551,7 @@ const CustomersTableSection = () => {
                             </Button>
                           </div>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent
-                          align="end"
-                          className="pop-shadow-sm border-neutral-1100/6 text-neutral-1100 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold **:cursor-pointer **:rounded-sm **:duration-300 **:hover:bg-purple-100"
-                        >
+                        <DropdownMenuContent align="end" variant="purple">
                           {items.map((item) => (
                             <DropdownMenuItem
                               key={item.label}
