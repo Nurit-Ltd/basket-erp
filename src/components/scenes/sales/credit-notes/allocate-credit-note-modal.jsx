@@ -11,7 +11,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { X } from "lucide-react";
+import { ChevronRight, X } from "lucide-react";
 import { format } from "date-fns";
 import {
   CalendarIcon,
@@ -19,7 +19,7 @@ import {
   SaveCheckIcon,
 } from "@/components/shared/svg";
 
-const AllocateCreditNoteModal = () => {
+const AllocateCreditNoteModal = ({ onClose }) => {
   const [creditsApplyDate, setCreditsApplyDate] = useState(
     new Date(2025, 10, 17),
   );
@@ -59,7 +59,7 @@ const AllocateCreditNoteModal = () => {
   const creditRemains = 1000 - totalCreditsApplied;
 
   return (
-    <div className="min-h-screen w-full bg-white">
+    <div className="h-screen w-full overflow-y-scroll rounded-l-xl bg-white">
       <div className="">
         {/* Header */}
         <h1 className="text-neutral-1100 px-4 py-6 text-xl font-semibold">
@@ -272,8 +272,8 @@ const AllocateCreditNoteModal = () => {
           </div>
 
           {/* Summary Box */}
-          <div className="ml-auto w-114 py-3">
-            <div className="mt-3 space-y-3 rounded-sm bg-purple-100 p-6">
+          <div className="ml-auto w-114 py-2">
+            <div className="mb-20 space-y-3 rounded-sm bg-purple-100 p-6">
               <div className="flex items-center justify-between">
                 <span className="text-neutral-1100 text-sm">
                   Invoice Due Before
@@ -309,7 +309,7 @@ const AllocateCreditNoteModal = () => {
         </div>
 
         {/* Action Buttons */}
-        <div className="border-neutral-1100/6 absolute inset-x-0 bottom-0 flex items-center justify-end gap-3 border-t bg-neutral-100 px-6 py-5">
+        <div className="border-neutral-1100/6 absolute inset-x-0 bottom-0 flex items-center justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-5">
           <Button
             variant="ghost"
             className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
@@ -332,6 +332,12 @@ const AllocateCreditNoteModal = () => {
           </Button>
         </div>
       </div>
+      <Button
+        onClick={onClose}
+        className="border-neutral-1100/16 text-purple-1000 absolute top-11 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
+      >
+        <ChevronRight className="h-5! w-auto!" />
+      </Button>
     </div>
   );
 };

@@ -18,43 +18,55 @@ const Header = () => {
   return (
     <div className="font-archivo flex justify-center bg-none p-4 xl:justify-end">
       <div className="bg-neutral-1100/3 flex max-w-full flex-wrap items-center gap-3 rounded-full border border-white/20 px-4 py-3 shadow-sm backdrop-blur-3xl md:max-w-fit md:flex-nowrap md:px-6">
-        <Button className="flex items-center justify-center rounded-lg p-2 text-gray-800 transition hover:bg-white/60">
+        <Button className="group hover:bg-neutral-1100/6 flex items-center justify-center rounded-full p-2 text-gray-800 transition duration-500">
           <SettingsIcon
             size={24}
-            className="text-neutral-1100"
+            className="text-neutral-1100 duration-500 group-hover:text-purple-700"
             strokeWidth={1.5}
           />
         </Button>
 
-        <Button className="flex items-center justify-center rounded-lg p-2 text-gray-800 transition hover:bg-white/60">
-          <BellIcon size={24} className="text-neutral-1100" strokeWidth={1.5} />
+        <Button className="group hover:bg-neutral-1100/6 flex items-center justify-center rounded-full p-2 text-gray-800 transition">
+          <BellIcon
+            size={24}
+            className="text-neutral-1100 duration-500 group-hover:text-purple-700"
+            strokeWidth={1.5}
+          />
         </Button>
 
         <div className="mx-2 hidden h-6 w-px bg-neutral-300/14 md:block"></div>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <div className="hidden cursor-pointer items-center gap-2 rounded-lg px-3 py-1 transition hover:bg-white/60 md:flex">
+            <div className="hover:bg-neutral-1100/6 group hidden cursor-pointer items-center gap-2 rounded-full px-3 py-1 transition duration-500 md:flex">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-100">
                 <span className="text-base font-semibold text-teal-600">A</span>
               </div>
               <div className="flex items-center gap-1">
-                <span className="text-neutral-1100 max-w-[120px] truncate text-xs font-semibold">
+                <span className="text-neutral-1100 max-w-[120px] truncate text-xs font-semibold duration-500 group-hover:text-purple-700">
                   AB Manufacture M...
                 </span>
                 <SidebarChevronDown
                   size={14}
-                  className="text-neutral-1100"
+                  className="text-neutral-1100 duration-500 group-hover:text-purple-700"
                   strokeWidth={2}
                 />
               </div>
             </div>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 border-none bg-white">
-            <DropdownMenuLabel>Account</DropdownMenuLabel>
-            <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Settings</DropdownMenuItem>
-            <DropdownMenuItem>Logout</DropdownMenuItem>
+          <DropdownMenuContent className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 w-56 border-4 bg-white font-medium">
+            <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
+              Account
+            </DropdownMenuItem>
+            <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
+              Profile
+            </DropdownMenuItem>
+            <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
+              Settings
+            </DropdownMenuItem>
+            <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
+              Logout
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
 
