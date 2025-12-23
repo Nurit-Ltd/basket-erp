@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { X, Plus, Info } from "lucide-react";
+import { X, Plus } from "lucide-react";
 import Image from "next/image";
 import {
   CrossIcon,
@@ -27,13 +27,7 @@ import {
   BreadcrumbLink,
 } from "@/components/ui/breadcrumb";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+
 import Link from "next/link";
 
 export default function NewCustomerForm() {
@@ -155,7 +149,7 @@ export default function NewCustomerForm() {
                 type="button"
                 className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-sm bg-neutral-100"
               >
-                <SettingsIcon className="text-neutral-1100 h-4 w-4" />
+                <CustomizeViewIcon className="text-neutral-1100 h-4 w-4" />
               </Button>
             </div>
           </div>
