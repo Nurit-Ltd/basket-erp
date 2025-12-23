@@ -29,6 +29,7 @@ import {
   HashSmallIcon,
   HomeSmallIcon,
   InfoSmallIcon,
+  MailIcon,
   MailSmallIcon,
   PhoneSmallIcon,
   TagSmallIcon,
@@ -40,8 +41,10 @@ import Link from "next/link";
 import {
   AlertFillIcon,
   CreditCardIcon,
+  DownloadIcon,
   FileIcon,
   MessageSquareIcon,
+  TrashFillIcon,
   UserIcon,
 } from "@/components/shared/svgs";
 
@@ -50,6 +53,12 @@ import {
   customerModalData,
   othersModalData,
 } from "@/data/payment-modal-data";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const statusBadge = (status) => {
   if (status === "Due") return "bg-blue-100 text-blue-800";
@@ -102,23 +111,47 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
               <div className="flex items-center gap-1">
                 <Button
                   variant="outline"
-                  className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold focus-visible:ring-0"
+                  className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold hover:bg-neutral-300 focus-visible:ring-0"
                 >
                   <span className="relative">
                     Edit Payment
                     <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
                   </span>
                 </Button>
-                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm">
-                  <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
+                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm hover:bg-neutral-300">
+                  <DownloadIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="bg-neutral-1100/3 h-8 w-8"
-                >
-                  <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
-                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="bg-neutral-1100/3 h-8 w-8 hover:bg-neutral-300"
+                    >
+                      <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
+                    </Button>
+                  </DropdownMenuTrigger>
+
+                  <DropdownMenuContent
+                    align="end"
+                    className="pop-shadow-sm border-neutral-1100/6 w-57.5 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold [&>*:not(hr)]:cursor-pointer"
+                  >
+                    <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
+                      <MessageSquareIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
+                      Send SMS
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
+                      <MailIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
+                      Send Email
+                    </DropdownMenuItem>
+
+                    <hr className="border-neutral-1100/6 my-2" />
+                    <DropdownMenuItem className="group text-red-700 duration-300 hover:bg-red-100">
+                      <TrashFillIcon className="text-red-400 duration-300 group-hover:text-red-700" />
+                      Delete
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </div>
           </div>

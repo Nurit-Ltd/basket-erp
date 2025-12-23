@@ -109,27 +109,27 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                     >
                       <DropdownMenuItem
                         onClick={() => setIsQuotationModalOpen(true)}
-                        className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-sm font-semibold"
+                        className="text-neutral-1100 cursor-pointer px-3 py-2 text-sm font-semibold hover:bg-purple-100"
                       >
                         Add Quotation
                       </DropdownMenuItem>
 
                       <DropdownMenuItem
                         onClick={() => setIsOrderModalOpen(true)}
-                        className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-sm font-semibold"
+                        className="text-neutral-1100 cursor-pointer px-3 py-2 text-sm font-semibold hover:bg-purple-100"
                       >
                         Add Order
                       </DropdownMenuItem>
 
                       <DropdownMenuItem
                         onClick={() => setIsInvoiceModalOpen(true)}
-                        className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-sm font-semibold"
+                        className="text-neutral-1100 cursor-pointer px-3 py-2 text-sm font-semibold hover:bg-purple-100"
                       >
                         Create New Sale
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onClick={() => setIsPaymentModalOpen(true)}
-                        className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-sm font-semibold"
+                        className="text-neutral-1100 cursor-pointer px-3 py-2 text-sm font-semibold hover:bg-purple-100"
                       >
                         Receive Payment
                       </DropdownMenuItem>
@@ -148,22 +148,22 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
 
                     <DropdownMenuContent
                       align="end"
-                      className="border-neutral-1100/3 pop-shadow-sm w-57.5 border-4 bg-neutral-100 font-semibold"
+                      className="border-neutral-1100/3 text-neutral-1100 pop-shadow-sm w-57.5 border-4 bg-neutral-100 font-semibold"
                     >
-                      <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
-                        <MailIcon className="h-4 w-4 text-neutral-500" />
+                      <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
+                        <MailIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
                         Send SMS
                       </DropdownMenuItem>
-                      <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
-                        <MailIcon className="h-4 w-4 text-neutral-500" />
+                      <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
+                        <MailIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
                         Send Email
                       </DropdownMenuItem>
-                      <DropdownMenuItem className="cursor-pointer text-sm text-red-600 hover:bg-red-500/10">
-                        <DisableIcon className="h-4 w-4 text-red-400" />
+                      <DropdownMenuItem className="group cursor-pointer text-sm text-red-600 hover:bg-red-500/10">
+                        <DisableIcon className="h-4 w-4 text-red-400 group-hover:text-red-700" />
                         Deactivate Customer
                       </DropdownMenuItem>
-                      <DropdownMenuItem className="cursor-pointer text-sm text-red-600 hover:bg-red-500/10">
-                        <TrashFillIcon className="h-4 w-4 text-red-400" />
+                      <DropdownMenuItem className="group cursor-pointer text-sm text-red-600 hover:bg-red-500/10">
+                        <TrashFillIcon className="h-4 w-4 text-red-400 group-hover:text-red-700" />
                         Delete
                       </DropdownMenuItem>
                     </DropdownMenuContent>
