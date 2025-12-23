@@ -1,34 +1,16 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Calendar,
-  ChevronRight,
-  ExternalLink,
-  MoreVertical,
-  Search,
-} from "lucide-react";
 import {
   ArrowSwapIcon,
-  BalanceScaleIcon,
   BrowesSmallIcon,
   CalendarSmallIcon,
-  CartIcon,
-  ChangeStatusIcon,
-  CreateNewPlusIcon,
   CustomerTypeIcon,
   DefineConditionPlusIcon,
   DisableIcon,
-  DocumentIcon,
   EllipsisVertical,
   HashSmallIcon,
   HomeSmallIcon,
-  InfoCircleIcon,
   InfoSmallIcon,
-  LocationPinIcon,
   MailIcon,
   MailSmallIcon,
   PhoneSmallIcon,
@@ -36,20 +18,22 @@ import {
   SearchIcon,
   TagSmallIcon,
   UserSmallIcon,
-  WalletUserIcon,
   WooIcon,
 } from "@/components/shared/svg";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ChevronRight, MoreVertical } from "lucide-react";
 
-import { customerModalData, transactions } from "@/data/customer-modal-data";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Table,
   TableBody,
@@ -58,20 +42,24 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Textarea } from "@/components/ui/textarea";
+import { customerModalData, transactions } from "@/data/customer-modal-data";
 
-import { useState } from "react";
-import { cn } from "@/lib/utils";
-import CreateNewQuotationModal from "./modals/create-new-quotation-modal";
-import CreateNewInvoiceModal from "./modals/create-new-order-modal";
 import ModalBase from "@/components/shared/modalBase";
 import { TrashFillIcon } from "@/components/shared/svgs";
+import { cn } from "@/lib/utils";
+import { useState } from "react";
+import CreateNewQuotationModal from "./modals/create-new-quotation-modal";
+import CreateNewOrderModal from "./modals/create-new-order-modal";
+import CreateNewInvoiceModal from "./modals/create-new-invoice-modal";
+import ReceivePaymentModal from "./modals/receive-payment-modal";
 
 const CustomerDetailsModal = ({ customer, onClose }) => {
   const [selected, setSelected] = useState([]);
-  const [isQuotationDetailsOpen, setIsQuotationDetailsOpen] = useState(false);
-  const [isInvoiceDetailsOpen, setIsInvoiceDetailsOpen] = useState(false);
-  const [selectedQuotation, setSelectedQuotation] = useState(null);
-  const [selectedInvoice, setSelectedInvoice] = useState(null);
+  const [isQuotationModalOpen, setIsQuotationModalOpen] = useState(false);
+  const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+  const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false);
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
 
   const toggleAll = (checked) => {
     if (checked) {
@@ -120,23 +108,29 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                       className="pop-shadow-sm border-neutral-1100/6 w-50 rounded-sm border-4 bg-white"
                     >
                       <DropdownMenuItem
-                        onClick={() => setIsQuotationDetailsOpen(true)}
+                        onClick={() => setIsQuotationModalOpen(true)}
                         className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-sm font-semibold"
                       >
                         Add Quotation
                       </DropdownMenuItem>
 
                       <DropdownMenuItem
-                        onClick={() => setIsInvoiceDetailsOpen(true)}
+                        onClick={() => setIsOrderModalOpen(true)}
                         className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-sm font-semibold"
                       >
                         Add Order
                       </DropdownMenuItem>
 
-                      <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-sm font-semibold">
+                      <DropdownMenuItem
+                        onClick={() => setIsInvoiceModalOpen(true)}
+                        className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-sm font-semibold"
+                      >
                         Create New Sale
                       </DropdownMenuItem>
-                      <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-sm font-semibold">
+                      <DropdownMenuItem
+                        onClick={() => setIsPaymentModalOpen(true)}
+                        className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-sm font-semibold"
+                      >
                         Receive Payment
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -693,38 +687,54 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
           <ChevronRight className="h-5! w-auto!" />
         </Button>
       </div>
-      {/* <ModalBase
-        isModalOpen={isQuotationDetailsOpen}
-        setIsModalOpen={setIsQuotationDetailsOpen}
+
+      {/* Quotation Modal */}
+      <ModalBase
+        isModalOpen={isQuotationModalOpen}
+        setIsModalOpen={setIsQuotationModalOpen}
         alignX="right"
         alignY="top"
         from="right"
-        maxWidth="max-w-7xl!"
+        maxWidth="max-w-7xl"
       >
-        {({ close }) => (
-          <CreateNewQuotationModal
-            quotation={selectedQuotation}
-            isOpen={isQuotationDetailsOpen}
-            onClose={close}
-          />
-        )}
-      </ModalBase> */}
-      {/* <ModalBase
-        isModalOpen={isInvoiceDetailsOpen}
-        setIsModalOpen={setIsInvoiceDetailsOpen}
+        {({ close }) => <CreateNewQuotationModal onClose={close} />}
+      </ModalBase>
+
+      {/* Order Modal */}
+      <ModalBase
+        isModalOpen={isOrderModalOpen}
+        setIsModalOpen={setIsOrderModalOpen}
         alignX="right"
         alignY="top"
         from="right"
-        maxWidth="max-w-7xl!"
+        maxWidth="max-w-7xl"
       >
-        {({ close }) => (
-          <CreateNewInvoiceModal
-            invoice={selectedInvoice}
-            isOpen={isInvoiceDetailsOpen}
-            onClose={close}
-          />
-        )}
-      </ModalBase> */}
+        {({ close }) => <CreateNewOrderModal onClose={close} />}
+      </ModalBase>
+
+      {/* Invoice Modal */}
+      <ModalBase
+        isModalOpen={isInvoiceModalOpen}
+        setIsModalOpen={setIsInvoiceModalOpen}
+        alignX="right"
+        alignY="top"
+        from="right"
+        maxWidth="max-w-7xl"
+      >
+        {({ close }) => <CreateNewInvoiceModal onClose={close} />}
+      </ModalBase>
+
+      {/* Payment Modal */}
+      <ModalBase
+        isModalOpen={isPaymentModalOpen}
+        setIsModalOpen={setIsPaymentModalOpen}
+        alignX="right"
+        alignY="top"
+        from="right"
+        maxWidth="max-w-7xl"
+      >
+        {({ close }) => <ReceivePaymentModal onClose={close} />}
+      </ModalBase>
     </div>
   );
 };
