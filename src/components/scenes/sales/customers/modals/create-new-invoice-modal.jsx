@@ -94,21 +94,17 @@ const CreateNewInvoiceModal = ({ onClose }) => {
   const [shippingCharges, setShippingCharges] = useState("0.00");
   const [shippingChargesType, setShippingChargesType] = useState("%");
   const [adjustment, setAdjustment] = useState("0.00");
-  const [totalAmount, setTotalAmount] = useState("0.00");
-  const [totalQuantity, setTotalQuantity] = useState("0.00");
   const [customers, setCustomers] = useState(["Customer 1", "Customer 2"]);
   const [selectedCustomer, setSelectedCustomer] = useState("");
   const [inputValue, setInputValue] = useState("");
   const [date, setDate] = useState(new Date());
   const [dueDate, setDueDate] = useState(new Date());
-  const [selectedPerson, setSelectedPerson] = useState("");
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState("auto");
   const [prefix, setPrefix] = useState("INV-2025-");
   const [nextNumber, setNextNumber] = useState("005");
   const [invoiceNumber, setInvoiceNumber] = useState("INV-2025-005");
   const [isManual, setIsManual] = useState(false);
-  const [openIndex, setOpenIndex] = useState(null);
   const fileInputRef = useRef(null);
   const [files, setFiles] = useState([]);
   const [showModal, setShowModal] = useState(false);
@@ -222,11 +218,11 @@ const CreateNewInvoiceModal = ({ onClose }) => {
     setOpenD(false);
   };
   return (
-    <div className="h-full w-full overflow-y-auto bg-white py-4">
-      <h1 className="text-neutral-1100 px-9 py-6 text-2xl font-semibold">
-        Create New Invoice
-      </h1>
-      <div>
+    <div className="relative flex h-screen w-full flex-col justify-between rounded-l-xl bg-white">
+      <div className="flex-1 overflow-y-auto rounded-tl-xl">
+        <h1 className="text-neutral-1100 px-9 py-6 text-2xl font-semibold">
+          Create New Invoice
+        </h1>
         <div className="space-y-6">
           <div className="space-y-6 bg-neutral-100 px-3 py-4">
             <div className="flex w-full items-center gap-1 px-4">
@@ -1104,7 +1100,7 @@ const CreateNewInvoiceModal = ({ onClose }) => {
 
             <div className="bg-neutral-1100/3 my-6 h-px w-full"></div>
 
-            <div className="">
+            <div className="pb-6">
               <PaymentList
                 payments={payments}
                 onReceivePayment={() => setShowModal(true)}
@@ -1118,6 +1114,27 @@ const CreateNewInvoiceModal = ({ onClose }) => {
             </div>
           </div>
         </div>
+      </div>
+      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
+        <Button
+          onClick={onClose}
+          variant="ghost"
+          className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+        >
+          <span className="relative">
+            Cancel
+            <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+          </span>
+        </Button>
+        <Button
+          size="lg"
+          className="rounded-sm bg-purple-800 text-white hover:bg-purple-600"
+        >
+          <span className="relative">
+            Save Invoice
+            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+          </span>
+        </Button>
       </div>
       <Button
         onClick={onClose}

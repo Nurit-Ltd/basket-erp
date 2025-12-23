@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useState, Children } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 const ModalBase = ({
   from,
@@ -17,6 +22,10 @@ const ModalBase = ({
   const [isClosing, setIsClosing] = useState(false);
   const shouldRender = isModalOpen || isClosing;
   const close = () => {
+    // Blur any focused element inside the modal before closing
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
     setIsClosing(true);
     setIsModalOpen(false);
   };
@@ -31,6 +40,10 @@ const ModalBase = ({
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === "Escape") {
+        // Blur any focused element inside the modal before closing
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
         setIsClosing(true);
         setIsModalOpen(false);
       }
@@ -197,35 +210,32 @@ const ModalBase = ({
     return "";
   };
 
-  return (
-    <>
-      {shouldRender && (
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
+
+  if (!isClient || !shouldRender) return null;
+
+  return createPortal(
+    <div
+      onClick={close}
+      className={`${isModalOpen ? "bg-neutral-1100/48 pointer-events-auto" : "bg-neutral-1100/0 pointer-events-none"} fixed inset-0 z-50 transition-colors duration-300`}
+      inert={!isModalOpen ? true : undefined}
+    >
+      <div className="relative h-full w-full">
         <div
-          onClick={close}
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              close();
-            }
-          }}
-          className={`${isModalOpen ? "bg-neutral-1100/48 pointer-events-auto" : "bg-neutral-1100/0 pointer-events-none"} fixed inset-0 z-50 transition-colors duration-300`}
-          aria-hidden={!isModalOpen}
+          onClick={(e) => e.stopPropagation()}
+          className={`absolute ${handleTransition(from, effectiveAlignX, effectiveAlignY, isModalOpen)} ${maxWidth ? `${maxWidth} w-full` : ""} transition-all duration-300`}
         >
-          <div className="relative h-full w-full">
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className={`absolute ${handleTransition(from, effectiveAlignX, effectiveAlignY, isModalOpen)} ${maxWidth ? `${maxWidth} w-full` : ""} transition-all duration-300`}
-            >
-              <div className={`${isModalOpen ? getEnterAnimation(from) : ""}`}>
-                {typeof children === "function"
-                  ? children({ close })
-                  : children}
-              </div>
-            </div>
+          <div className={`${isModalOpen ? getEnterAnimation(from) : ""}`}>
+            {typeof children === "function" ? children({ close }) : children}
           </div>
         </div>
-      )}
-    </>
+      </div>
+    </div>,
+    document.body,
   );
 };
 export default ModalBase;

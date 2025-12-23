@@ -167,11 +167,11 @@ const CreateNewOrderModal = ({ onClose }) => {
   };
 
   return (
-    <div className="h-full w-full overflow-y-auto bg-white py-4">
-      <h1 className="text-neutral-1100 px-6 py-6 text-2xl font-semibold">
-        Create New Invoice
-      </h1>
-      <div>
+    <div className="relative flex h-screen w-full flex-col justify-between rounded-l-xl bg-white">
+      <div className="flex-1 overflow-y-auto rounded-tl-xl">
+        <h1 className="text-neutral-1100 px-6 py-6 text-2xl font-semibold">
+          Create New Order
+        </h1>
         <div className="space-y-4">
           <div className="space-y-4 bg-neutral-100 px-4 py-4">
             <div className="flex items-center gap-2">
@@ -1053,7 +1053,7 @@ const CreateNewOrderModal = ({ onClose }) => {
 
             <div className="bg-neutral-1100/6 my-8 h-px w-full"></div>
 
-            <div className="">
+            <div className="pb-6">
               <OrdersPaymentList
                 payments={payments}
                 onReceivePayment={() => setShowModal(true)}
@@ -1067,6 +1067,27 @@ const CreateNewOrderModal = ({ onClose }) => {
             </div>
           </div>
         </div>
+      </div>
+      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
+        <Button
+          onClick={onClose}
+          variant="ghost"
+          className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+        >
+          <span className="relative">
+            Cancel
+            <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+          </span>
+        </Button>
+        <Button
+          size="lg"
+          className="rounded-sm bg-purple-800 text-white hover:bg-purple-600"
+        >
+          <span className="relative">
+            Save Order
+            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+          </span>
+        </Button>
       </div>
       <Button
         onClick={onClose}
