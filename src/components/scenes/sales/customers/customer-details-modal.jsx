@@ -21,6 +21,7 @@ import {
   CreateNewPlusIcon,
   CustomerTypeIcon,
   DefineConditionPlusIcon,
+  DisableIcon,
   DocumentIcon,
   EllipsisVertical,
   HashSmallIcon,
@@ -28,6 +29,7 @@ import {
   InfoCircleIcon,
   InfoSmallIcon,
   LocationPinIcon,
+  MailIcon,
   MailSmallIcon,
   PhoneSmallIcon,
   SaveCheckIcon,
@@ -62,6 +64,7 @@ import { cn } from "@/lib/utils";
 import CreateNewQuotationModal from "./modals/create-new-quotation-modal";
 import CreateNewInvoiceModal from "./modals/create-new-order-modal";
 import ModalBase from "@/components/shared/modalBase";
+import { TrashFillIcon } from "@/components/shared/svgs";
 
 const CustomerDetailsModal = ({ customer, onClose }) => {
   const [selected, setSelected] = useState([]);
@@ -138,13 +141,39 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="bg-neutral-1100/3 h-8 w-8"
-                  >
-                    <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
-                  </Button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="bg-neutral-1100/3 h-8 w-8 focus-visible:ring-0"
+                      >
+                        <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
+                      </Button>
+                    </DropdownMenuTrigger>
+
+                    <DropdownMenuContent
+                      align="end"
+                      className="border-neutral-1100/3 pop-shadow-sm w-57.5 border-4 bg-neutral-100 font-semibold"
+                    >
+                      <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                        <MailIcon className="h-4 w-4 text-neutral-500" />
+                        Send SMS
+                      </DropdownMenuItem>
+                      <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                        <MailIcon className="h-4 w-4 text-neutral-500" />
+                        Send Email
+                      </DropdownMenuItem>
+                      <DropdownMenuItem className="cursor-pointer text-sm text-red-600 hover:bg-red-500/10">
+                        <DisableIcon className="h-4 w-4 text-red-400" />
+                        Deactivate Customer
+                      </DropdownMenuItem>
+                      <DropdownMenuItem className="cursor-pointer text-sm text-red-600 hover:bg-red-500/10">
+                        <TrashFillIcon className="h-4 w-4 text-red-400" />
+                        Delete
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </div>
               </div>
             </div>

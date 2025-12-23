@@ -113,22 +113,44 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
 
                   <DropdownMenuContent
                     align="end"
-                    className="border-neutral-1100/6 text-neutral-1100 w-50 border-4 bg-neutral-100"
+                    className="border-neutral-1100/6 text-neutral-1100 pop-shadow-sm w-50 border-4 bg-neutral-100 font-semibold"
                   >
-                    <DropdownMenuItem className="cursor-pointer text-sm font-medium hover:bg-purple-100">
+                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
                       Accepteds
                     </DropdownMenuItem>
-                    <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 text-sm font-medium hover:bg-purple-100">
+                    <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 text-sm hover:bg-purple-100">
                       Convert to Invoice
                     </DropdownMenuItem>
-                    <DropdownMenuItem className="mt-1 cursor-pointer text-sm font-medium text-red-800 hover:bg-red-200">
+                    <DropdownMenuItem className="mt-1 cursor-pointer text-sm text-red-800 hover:bg-red-100">
                       Declined
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm hover:bg-neutral-300">
-                  <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
-                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm hover:bg-neutral-300 focus-visible:ring-0">
+                      <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
+                    </Button>
+                  </DropdownMenuTrigger>
+
+                  <DropdownMenuContent
+                    align="end"
+                    className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 w-50 border-4 bg-neutral-100 font-semibold"
+                  >
+                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                      Add Quotation
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                      Add Order
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                      Create New Sale
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                      Add Payment
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button
@@ -142,27 +164,27 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
 
                   <DropdownMenuContent
                     align="end"
-                    className="border-neutral-1100/3 text-neutral-1100 w-57.5 border-4 bg-neutral-100 font-semibold"
+                    className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 w-57.5 border-4 bg-neutral-100 font-semibold"
                   >
-                    <DropdownMenuItem className="cursor-pointer text-sm font-medium hover:bg-purple-100">
+                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
                       <PrintIcon className="h-4 w-4 text-neutral-500" />
                       Print Quotation
                     </DropdownMenuItem>
 
-                    <DropdownMenuItem className="cursor-pointer text-sm font-medium hover:bg-purple-100">
+                    <DropdownMenuItem className="border-neutral-1100/3 cursor-pointer border-b pb-2 text-sm hover:bg-purple-100">
                       <DownloadIcon className="h-4 w-4 text-neutral-500" />
                       Download PDF
                     </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer text-sm font-medium hover:bg-purple-100">
+                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
                       <MessageSquareIcon className="h-4 w-4 text-neutral-500" />
                       Send SMS
                     </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer text-sm font-medium hover:bg-purple-100">
+                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
                       <MailSmallIcon className="h-4 w-4 text-neutral-500" />
                       Send Email
                     </DropdownMenuItem>
 
-                    <DropdownMenuItem className="border-neutral-1100/3 cursor-pointer border-t pt-2 text-sm font-medium text-red-600 hover:bg-red-500/10">
+                    <DropdownMenuItem className="border-neutral-1100/3 cursor-pointer border-t pt-2 text-sm text-red-600 hover:bg-red-500/10">
                       <TrashFillIcon />
                       Delete
                     </DropdownMenuItem>
