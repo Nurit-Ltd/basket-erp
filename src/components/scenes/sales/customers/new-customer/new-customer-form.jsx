@@ -96,7 +96,7 @@ export default function NewCustomerForm() {
   };
 
   return (
-    <div className="font-archivo bg-white pt-6">
+    <div className="font-archivo pt-6">
       <div className="mb-8 px-4">
         <Breadcrumb className="mb-1 flex gap-2">
           <BreadcrumbItem>
@@ -122,9 +122,9 @@ export default function NewCustomerForm() {
           Create New Customer
         </h1>
       </div>
-      <div className="space-y-6 bg-white px-4 py-4">
+      <div className="space-y-6 bg-linear-to-b from-neutral-100 to-white px-4 py-6">
         {/* Customer Name and ID Row */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
           {/* Customer Name */}
           <div className="space-y-2">
             <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
@@ -133,7 +133,7 @@ export default function NewCustomerForm() {
             <Input
               type="text"
               placeholder="e.g., John Doe or ABC Traders"
-              className="border-neutral-1100/31 text-neutral-1100 h-8 w-196.5 rounded-sm placeholder:text-neutral-500 focus-visible:ring-0"
+              className="border-neutral-1100/31 text-neutral-1100 h-8 max-w-196.5 rounded-sm placeholder:text-neutral-500 focus-visible:ring-0"
             />
           </div>
 
@@ -196,18 +196,16 @@ export default function NewCustomerForm() {
         </div>
       </div>
       <div className="bg-neutral-100 px-4 py-4">
-        <div className="space-y-10">
-          {/* ================= Phone Section ================= */}
-          <div className="flex items-start gap-5">
+        <div className="space-y-12">
+          <div className="flex flex-col items-start gap-5 xl:flex-row xl:gap-3">
             <div className="space-y-1">
               <Label className="text-neutral-1100 text-sm font-medium">
                 Phone / Mobile <span className="text-red-500">*</span>
               </Label>
 
               {phoneFields.map((field) => (
-                <div key={field.id} className="flex items-center">
-                  {/* Input Container */}
-                  <div className="border-neutral-1100/31 flex h-8 w-[420px] items-center rounded-md border bg-white px-2">
+                <div key={field.id} className="flex items-center gap-1">
+                  <div className="border-neutral-1100/31 flex h-8 w-86 items-center rounded-md border bg-white px-2">
                     {/* Country Select */}
                     <Select
                       value={field.country}
@@ -262,10 +260,8 @@ export default function NewCustomerForm() {
                       </SelectContent>
                     </Select>
 
-                    {/* Divider */}
                     <div className="bg-neutral-1100/31 mx-2 h-8 w-px" />
 
-                    {/* Phone Input */}
                     <Input
                       type="tel"
                       placeholder="+880 1XXXX XXXXX"
@@ -283,11 +279,10 @@ export default function NewCustomerForm() {
                     />
                   </div>
 
-                  {/* Remove Button */}
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 text-red-500 hover:bg-transparent"
+                    className="h-8 w-8 rounded-full text-red-500 duration-500 hover:bg-red-100"
                     onClick={() => removePhoneField(field.id)}
                   >
                     <CrossIcon className="h-5 w-5" />
@@ -295,7 +290,6 @@ export default function NewCustomerForm() {
                 </div>
               ))}
 
-              {/* Add More */}
               <Button
                 className="h-auto p-0 text-purple-700"
                 onClick={addPhoneField}
@@ -307,13 +301,13 @@ export default function NewCustomerForm() {
                 </span>
               </Button>
             </div>
-            <div className="space-y-1">
+            <div className="mt-0 space-y-1 xl:mt-1">
               <Label className="text-neutral-1100 mb-0 text-sm font-medium">
                 Email
               </Label>
 
               {emailFields.map((field) => (
-                <div key={field.id} className="flex items-center">
+                <div key={field.id} className="flex items-center gap-1">
                   <Input
                     type="email"
                     placeholder="e.g., john@example.com"
@@ -333,7 +327,7 @@ export default function NewCustomerForm() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-9 w-9 text-red-500"
+                    className="h-8 w-8 rounded-full text-red-500 duration-500 hover:bg-red-100"
                     onClick={() => removeEmailField(field.id)}
                   >
                     <CrossIcon className="h-4 w-4" />
@@ -342,7 +336,7 @@ export default function NewCustomerForm() {
               ))}
 
               <Button
-                className="h-auto p-0 text-indigo-600"
+                className="h-auto p-0 text-purple-700"
                 onClick={addEmailField}
               >
                 <Plus className="h-4 w-4" />
@@ -354,7 +348,6 @@ export default function NewCustomerForm() {
             </div>
           </div>
 
-          {/* ================= Address Section ================= */}
           <div className="space-y-4">
             <div>
               <h2 className="text-neutral-1100 text-base font-bold">Address</h2>
@@ -443,16 +436,15 @@ export default function NewCustomerForm() {
                 </Label>
                 <Textarea
                   rows={4}
-                  className="border-neutral-1100/31 text-neutral-1100 h-16 w-196.5 rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
+                  className="border-neutral-1100/31 text-neutral-1100 h-16 max-w-196.5 rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
                   placeholder="House 12, Road 5, Dhanmondi"
                 />
               </div>
             </div>
           </div>
 
-          {/* ================= Tags Section ================= */}
-          <div className="space-y-4">
-            <div className="flex w-196.5 items-center justify-between">
+          <div className="mt-12.5 space-y-2">
+            <div className="flex max-w-196.5 items-center justify-between">
               <div className="flex items-center gap-1">
                 <Label className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium">
                   Tags
@@ -490,7 +482,7 @@ export default function NewCustomerForm() {
             </div>
 
             <Input
-              className="border-neutral-1100/31 text-neutral-1100 -mt-2 h-8 w-196.5 rounded-sm bg-white focus-visible:ring-0"
+              className="border-neutral-1100/31 text-neutral-1100 -mt-2 h-8 max-w-196.5 rounded-sm bg-white focus-visible:ring-0"
               value={tagInput}
               onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={handleTagInput}
@@ -520,7 +512,6 @@ export default function NewCustomerForm() {
       </div>
       <div className="sticky bottom-0 h-20 min-w-full border-t border-gray-200 bg-white pt-1.5 shadow-lg">
         <div className="flex items-center justify-between px-6 py-4">
-          {/* Left section: Customize Form link and Settings */}
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 text-sm">
               <span className="text-neutral-700">Need more fields?</span>
@@ -547,7 +538,6 @@ export default function NewCustomerForm() {
             </Button>
           </div>
 
-          {/* Right section: Cancel and Save Invoice buttons */}
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"
@@ -560,7 +550,7 @@ export default function NewCustomerForm() {
             </Button>
 
             <div className="flex items-center gap-0.5">
-              <Button className="rounded-sm rounded-r-none bg-purple-800 px-6 py-2 text-white hover:bg-purple-500">
+              <Button className="rounded-sm bg-purple-800 px-6 py-2 font-semibold text-white hover:bg-purple-500">
                 <SaveCheckIcon />
                 <span className="relative">
                   Save Customer
