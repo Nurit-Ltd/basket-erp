@@ -80,7 +80,9 @@ import {
 import { cn } from "@/lib/utils";
 
 export default function NewQuotationPage() {
-  const [items, setItems] = useState(InitialItems);
+  const [items, setItems] = useState([
+    { id: 1, name: "", price: 0, discount: "%" },
+  ]);
 
   const customerList = CustomerList;
   const [summaryDiscount, setSummaryDiscount] = useState("0.00");
@@ -117,6 +119,7 @@ export default function NewQuotationPage() {
       setInputValue("");
     }
   };
+
   const itemOptions = [
     { value: "item1", label: "Item 1" },
     { value: "item2", label: "Item 2" },
@@ -143,22 +146,33 @@ export default function NewQuotationPage() {
   };
 
   const calculateSubTotal = () => {
-    return items.reduce((sum, item) => sum + item.total, 0);
+    return items.reduce((sum, item) => sum + (Number(item.total) || 0), 0);
   };
 
   const calculateTotal = () => {
     const subTotal = calculateSubTotal();
+
+    const parseValue = (val) => {
+      const parsed = parseFloat(val);
+      return isNaN(parsed) ? 0 : parsed;
+    };
+
     const discountAmount =
       summaryDiscountType === "%"
-        ? (subTotal * parseFloat(summaryDiscount || "0")) / 100
-        : parseFloat(summaryDiscount || "0");
+        ? (subTotal * parseValue(summaryDiscount)) / 100
+        : parseValue(summaryDiscount);
+
     const shippingAmount =
       shippingChargesType === "%"
-        ? (subTotal * parseFloat(shippingCharges || "0")) / 100
-        : parseFloat(shippingCharges || "0");
-    const adjustmentAmount = parseFloat(adjustment || "0");
+        ? (subTotal * parseValue(shippingCharges)) / 100
+        : parseValue(shippingCharges);
 
-    return subTotal - discountAmount + shippingAmount + adjustmentAmount;
+    const adjustmentAmount = parseValue(adjustment);
+
+    const finalTotal =
+      subTotal - discountAmount + shippingAmount + adjustmentAmount;
+
+    return Math.max(0, finalTotal);
   };
   const handleSave = () => {
     if (mode === "auto") {
@@ -527,7 +541,7 @@ export default function NewQuotationPage() {
                     <Button
                       id="invoice-date"
                       variant="outline"
-                      className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm bg-white text-sm"
+                      className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm text-sm"
                     >
                       {date ? format(date, "dd MMM yyyy") : "Select date"}
                       <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
@@ -844,15 +858,17 @@ export default function NewQuotationPage() {
                                     setItems(updated);
                                   }}
                                 >
-                                  <SelectTrigger className="bg-neutral-1100/3 mt-2 mr-2 flex h-10 w-12.5 items-center justify-between rounded-sm border-none px-2 text-xs text-neutral-900 shadow-none focus:ring-0">
-                                    <SelectValue placeholder="%" />
+                                  <SelectTrigger className="mt-3 mr-2 flex h-6.5! w-12.5 items-center justify-between rounded-sm border-none bg-neutral-200 px-2 text-xs text-neutral-900 shadow-none focus:ring-0">
+                                    <SelectValue>
+                                      {item.discount || "%"}
+                                    </SelectValue>
                                   </SelectTrigger>
                                   <SelectContent
                                     align="end"
-                                    side="bottom"
-                                    className="w-20 rounded-md border-none bg-white text-sm shadow-lg"
+                                    className="border-neutral-1100/3 pop-shadow-sm w-20 border-4 bg-white shadow-lg"
                                   >
                                     <SelectItem value="%">%</SelectItem>
+                                    <SelectItem value="$">$</SelectItem>
                                   </SelectContent>
                                 </Select>
                               </div>
@@ -885,7 +901,7 @@ export default function NewQuotationPage() {
                   </table>
                 </div>
 
-                <div className="flex items-center gap-3 px-4 py-3">
+                <div className="flex items-center gap-3 px-1">
                   <Button
                     onClick={addRow}
                     variant="outline"
@@ -902,8 +918,8 @@ export default function NewQuotationPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between">
-              <div className="mt-41 space-y-6">
+            <div className="-mt-11.5 flex items-center justify-between">
+              <div className="mt-41 space-y-4">
                 <div>
                   <div className="mb-3 flex items-center gap-2">
                     <Label className="text-neutral-1100 -mb-3 ml-1 text-sm font-medium">
@@ -911,7 +927,7 @@ export default function NewQuotationPage() {
                     </Label>
                   </div>
                   <Select>
-                    <SelectTrigger className="border-neutral-1100/31 h-8 w-95 bg-white">
+                    <SelectTrigger className="border-neutral-1100/31 text-neutral-1100 h-8 w-95 rounded-sm bg-white">
                       <SelectValue placeholder="" />
                     </SelectTrigger>
                     <SelectContent className="border-none bg-white">
@@ -929,7 +945,7 @@ export default function NewQuotationPage() {
                 </div>
               </div>
 
-              <div className="border-neutral-1100/3 w-full max-w-[516px] rounded-lg border">
+              <div className="border-neutral-1100/3 w-full max-w-129 rounded-lg border">
                 <div className="rounded-lg bg-gray-50">
                   <h3 className="text-neutral-1100 mb-4 px-6 pt-5 pb-2 text-lg font-semibold">
                     Summary
@@ -1045,7 +1061,7 @@ export default function NewQuotationPage() {
                 </div>
               </div>
             </div>
-            <div className="w-full space-y-4 pt-10">
+            <div className="w-full space-y-4 pt-6">
               <div>
                 <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
                   Terms and Conditions

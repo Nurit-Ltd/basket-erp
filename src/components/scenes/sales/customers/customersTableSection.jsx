@@ -46,6 +46,7 @@ import CustomersFilter from "./customersFilter";
 import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 import ChangeStatusModal from "@/components/shared/changeStatusModal";
 import Link from "next/link";
+import AddTagModal from "@/components/shared/add-tag-modal";
 
 const CustomersTableSection = () => {
   const [selectedCustomers, setSelectedCustomers] = useState([]);
@@ -58,6 +59,7 @@ const CustomersTableSection = () => {
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
+  const [isTagModalOpen, setIsTagModalOpen] = useState(false);
   const [filters, setFilters] = useState({
     types: [],
     statuses: [],
@@ -347,7 +349,7 @@ const CustomersTableSection = () => {
                     </span>
                   </Button>
                   <div className="border-neutral-1100/14 *:hover:bg-neutral-1100/6 *:border-neutral-1100/14 flex h-8 overflow-hidden rounded-sm border *:*:h-auto *:h-full *:*:w-4 *:w-8 *:rounded-none *:text-purple-950 **:duration-300 *:not-last:border-r *:hover:text-purple-700">
-                    <Button onClick={() => setIsModalOpen(true)}>
+                    <Button onClick={() => setIsTagModalOpen(true)}>
                       <TagIcon />
                     </Button>
                     <Button>
@@ -749,6 +751,16 @@ const CustomersTableSection = () => {
         {({ close }) => (
           <ChangeStatusModal variant="customers" onClose={close} />
         )}
+      </ModalBase>
+      <ModalBase
+        isModalOpen={isTagModalOpen}
+        setIsModalOpen={setIsTagModalOpen}
+        alignX="center"
+        alignY="center"
+        from="bottom"
+        maxWidth="max-w-208"
+      >
+        {({ close }) => <AddTagModal variant="customers" onClose={close} />}
       </ModalBase>
     </>
   );
