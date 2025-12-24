@@ -760,7 +760,7 @@ const CustomersTableSection = () => {
         from="bottom"
         maxWidth="max-w-120"
       >
-        {({ close }) => <AddTagModal variant="customers" onClose={close} />}
+        {({ close }) => <AddTagModal onClose={close} />}
       </ModalBase>
     </>
   );
