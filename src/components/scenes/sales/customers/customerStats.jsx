@@ -16,12 +16,12 @@ const CustomerStats = () => {
         {salesCustomerStats.map((item) => (
           <div
             key={item.title}
-            className="relative flex flex-col gap-2 rounded-md border border-neutral-200/6 bg-white p-5 duration-300"
+            className="relative flex flex-col gap-1.5 rounded-md border border-neutral-200/6 bg-white p-5 duration-300"
           >
             <span className="font-archivo text-xs leading-none font-normal text-neutral-700">
               {item.title}
             </span>
-            <span className="text-neutral-1100 font-archivo text-2xl font-light">
+            <span className="text-neutral-1100 font-archivo text-2xl leading-none font-light">
               {item.value}
             </span>
 
