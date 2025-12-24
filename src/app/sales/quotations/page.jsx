@@ -4,7 +4,7 @@ import React from "react";
 
 const QuotationsPage = () => {
   return (
-    <div className="font-archivo flex flex-col gap-6">
+    <div className="font-archivo flex flex-col">
       <QuotationHeader />
       <QuotationsTable />
     </div>

@@ -12,11 +12,11 @@ const CustomerStats = () => {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-2 px-5 py-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-2 px-6 py-4 sm:grid-cols-2 lg:grid-cols-4">
         {salesCustomerStats.map((item) => (
           <div
             key={item.title}
-            className="relative flex flex-col gap-1.5 rounded-md border border-neutral-200/6 bg-white p-5 duration-300"
+            className="relative flex flex-col gap-2 rounded-md border border-neutral-200/6 bg-white px-5 py-4.75 duration-300"
           >
             <span className="font-archivo text-xs leading-none font-normal text-neutral-700">
               {item.title}
