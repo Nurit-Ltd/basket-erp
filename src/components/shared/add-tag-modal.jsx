@@ -21,7 +21,7 @@ const AddTagModal = ({ onClose }) => {
     }
   };
   return (
-    <div className="border-neutral-1100/6 mx-auto max-w-120 rounded-lg border-4 bg-white md:w-208">
+    <div className="border-neutral-1100/6 max-w-120 rounded-lg border-4 bg-white md:w-208">
       {/* Header */}
       <div className="flex items-center justify-between p-8 pb-6">
         <h1 className="text-neutral-1100 text-2xl font-semibold">
