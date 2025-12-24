@@ -487,16 +487,16 @@ export default function NewCustomerForm() {
                 {tags.map((tag, index) => (
                   <div
                     key={index}
-                    className="bg-secondary flex items-center gap-1 rounded-md px-3 py-1 text-sm"
+                    className="bg-secondary border-neutral-1100/31 flex items-center gap-1 rounded-full border bg-white px-3 text-sm"
                   >
                     {tag}
-                    <button
+                    <Button
                       onClick={() =>
                         setTags(tags.filter((_, i) => i !== index))
                       }
                     >
                       <X className="h-3 w-3" />
-                    </button>
+                    </Button>
                   </div>
                 ))}
               </div>
