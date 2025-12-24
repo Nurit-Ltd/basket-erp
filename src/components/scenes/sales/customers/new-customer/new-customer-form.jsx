@@ -127,7 +127,7 @@ export default function NewCustomerForm() {
             <Input
               type="text"
               placeholder="e.g., John Doe or ABC Traders"
-              className="border-neutral-1100/31 text-neutral-1100 h-8 max-w-196.5 rounded-sm placeholder:text-neutral-500 focus-visible:ring-0"
+              className="border-neutral-1100/31 text-neutral-1100 h-8 max-w-196.5 rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
             />
           </div>
 

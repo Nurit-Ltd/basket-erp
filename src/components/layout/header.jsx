@@ -34,7 +34,7 @@ const Header = () => {
           />
         </Button>
 
-        <div className="mx-2 hidden h-6 w-px bg-neutral-300/14 md:block"></div>
+        <div className="bg-neutral-1100/14 mx-1 hidden h-6 w-px md:block"></div>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -70,7 +70,7 @@ const Header = () => {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <div className="mx-2 hidden h-6 w-px bg-neutral-300/14 md:block"></div>
+        <div className="bg-neutral-1100/14 mx-1 hidden h-6 w-px md:block"></div>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
