@@ -452,8 +452,8 @@ export default function NewCustomerForm() {
                   <span className="pointer-events-none absolute bottom-full -left-6 z-50 mb-3 scale-95 opacity-0 transition-all duration-150 group-hover:scale-100 group-hover:opacity-100">
                     <span className="bg-neutral-1100 before:bg-neutral-1100 relative block w-[420px] rounded-lg px-5 py-4 text-sm leading-relaxed text-white shadow-2xl before:absolute before:-bottom-2 before:left-6 before:h-4 before:w-4 before:rotate-45 before:content-['']">
                       <p className="mb-2 text-sm font-medium text-white">
-                        Add tags such as VIP, Wholesale, or remembered. Press{" "}
-                        <span className="font-bold italic">Enter</span> or{" "}
+                        Add tags such as VIP, Wholesale, or remembered. Press
+                        <span className="font-bold italic">Enter</span> or
                         <span className="font-bold italic">comma ( , )</span> to
                         add it as a tag.
                       </p>
