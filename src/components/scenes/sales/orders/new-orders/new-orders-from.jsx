@@ -223,7 +223,7 @@ export default function NewOrdersForm() {
 
   return (
     <div className="font-archivo bg-neutral-50 pt-6">
-      <div className="mb-8 px-4">
+      <div className="mb-6 px-4">
         <Breadcrumb className="mb-1 flex gap-2">
           <BreadcrumbItem>
             <BreadcrumbLink
@@ -635,7 +635,7 @@ export default function NewOrdersForm() {
                         <th className="w-8 px-4 py-3"></th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-200">
+                    <tbody className="divide-y divide-neutral-200">
                       {items.map((item, index) => {
                         const quantity = Number(item.quantity) || 0;
                         const unitPrice = Number(item.unitPrice) || 0;
@@ -650,7 +650,7 @@ export default function NewOrdersForm() {
                         return (
                           <tr key={item.id}>
                             <td className="h-0 max-w-0 pr-3 pb-15">
-                              <Button className="max-w-0! cursor-move text-gray-400 hover:text-gray-600">
+                              <Button className="max-w-0! cursor-move text-neutral-500">
                                 <CustomIcon className="h-8!" />
                               </Button>
                             </td>
@@ -926,7 +926,7 @@ export default function NewOrdersForm() {
               </div>
 
               <div className="border-neutral-1100/3 w-full max-w-129 rounded-lg border">
-                <div className="rounded-lg bg-gray-50">
+                <div className="rounded-lg bg-white">
                   <h3 className="text-neutral-1100 mb-4 px-6 pt-5 pb-2 text-lg font-semibold">
                     Summary
                   </h3>
@@ -1011,7 +1011,7 @@ export default function NewOrdersForm() {
                         placeholder="Adjustment"
                         className="border-neutral-1100/31 text-neutral-1100 placeholder:text-neutral-1100 h-8 w-32 rounded-sm text-sm focus-visible:ring-0"
                       />
-                      <Button className="bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-sm hover:text-gray-600">
+                      <Button className="bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-sm">
                         <AdjustmentInfoIcon className="h-4 w-4" />
                       </Button>
                     </div>
@@ -1148,20 +1148,20 @@ export default function NewOrdersForm() {
           </div>
         </div>
 
-        <div className="bg-neutral-1100/3 mt-6 h-228.5 w-full rounded-2xl p-1.5 2xl:mt-0 2xl:w-140">
+        <div className="bg-neutral-1100/3 mt-6 h-237.5 w-full rounded-2xl px-2 2xl:mt-0 2xl:w-140">
           <div className="">
-            <div className="flex items-center justify-between">
-              <h1 className="px-4 text-base font-semibold">Preview</h1>
-              <div className="mb-2 flex justify-end">
+            <div className="flex items-center justify-between px-2 py-6">
+              <h1 className="text-base font-semibold">Preview</h1>
+              <div className="flex justify-end">
                 <Button
                   variant="ghost"
-                  className="gap-1 text-base font-normal text-blue-400 shadow-none hover:bg-transparent hover:text-blue-300"
+                  className="gap-1 px-0! text-sm font-semibold text-blue-400 shadow-none hover:bg-transparent hover:text-blue-300"
                 >
                   <CustomizeViewIcon className="h-4 w-4 text-purple-700" />
                   <span className="font-semibold text-purple-700">
                     <span className="relative">
                       Configure
-                      <span className="absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
+                      <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
                     </span>
                   </span>
                 </Button>
@@ -1173,7 +1173,7 @@ export default function NewOrdersForm() {
         </div>
       </div>
 
-      <div className="sticky bottom-0 h-20 min-w-full border-t border-gray-200 bg-white pt-1.5 shadow-lg">
+      <div className="border-neutral-1100/6 pop-shadow-sm sticky bottom-0 h-20 min-w-full border-t bg-white pt-1.5 shadow-lg">
         <div className="flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 text-sm">
