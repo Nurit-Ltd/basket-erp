@@ -276,7 +276,7 @@ const CustomersTableSection = () => {
 
   return (
     <>
-      <div className="px-6 pb-16">
+      <div className="px-6 pb-4">
         {/* Action bar */}
 
         <div>
