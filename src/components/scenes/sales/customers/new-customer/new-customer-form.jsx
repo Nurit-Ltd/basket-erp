@@ -91,7 +91,7 @@ export default function NewCustomerForm() {
 
   return (
     <div className="font-archivo pt-6">
-      <div className="mb-8 px-4">
+      <div className="mb-6 px-6">
         <Breadcrumb className="mb-1 flex gap-2">
           <BreadcrumbItem>
             <BreadcrumbLink
@@ -116,7 +116,7 @@ export default function NewCustomerForm() {
           Create New Customer
         </h1>
       </div>
-      <div className="space-y-6 bg-linear-to-b from-neutral-100 to-white px-4 py-6">
+      <div className="space-y-6 bg-linear-to-b from-neutral-100 to-white px-6 pb-6">
         {/* Customer Name and ID Row */}
         <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
           {/* Customer Name */}
@@ -189,9 +189,9 @@ export default function NewCustomerForm() {
           </RadioGroup>
         </div>
       </div>
-      <div className="bg-neutral-100 px-4 py-4">
-        <div className="space-y-12">
-          <div className="flex flex-col items-start gap-5 xl:flex-row xl:gap-3">
+      <div className="bg-neutral-100 px-6 py-6">
+        <div className="space-y-12.5">
+          <div className="flex flex-col items-start gap-5 xl:flex-row xl:gap-6">
             <div className="space-y-1">
               <Label className="text-neutral-1100 text-sm font-medium">
                 Phone / Mobile <span className="text-red-500">*</span>
@@ -199,7 +199,7 @@ export default function NewCustomerForm() {
 
               {phoneFields.map((field) => (
                 <div key={field.id} className="flex items-center gap-1">
-                  <div className="border-neutral-1100/31 flex h-8 w-86 items-center rounded-md border bg-white px-2">
+                  <div className="border-neutral-1100/31 flex h-8 w-86 items-center rounded-sm border bg-white px-2">
                     {/* Country Select */}
                     <Select
                       value={field.country}
@@ -504,7 +504,7 @@ export default function NewCustomerForm() {
           </div>
         </div>
       </div>
-      <div className="sticky bottom-0 h-20 min-w-full border-t border-gray-200 bg-white pt-1.5 shadow-lg">
+      <div className="border-neutral-1100/6 pop-shadow-sm sticky bottom-0 h-20 min-w-full border-t bg-white pt-1.5 shadow-lg">
         <div className="flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 text-sm">
