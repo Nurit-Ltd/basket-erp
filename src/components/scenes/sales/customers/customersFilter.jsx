@@ -73,7 +73,7 @@ const CustomersFilter = ({
   };
 
   return (
-    <div className="w-full bg-neutral-100">
+    <div className="w-108 bg-neutral-100">
       {/* Header */}
 
       <div className="sticky top-0 left-0 z-20 flex items-center justify-between bg-neutral-100 py-1 pr-1 pl-4">
@@ -118,7 +118,7 @@ const CustomersFilter = ({
         <div>
           <span className="text-sm font-medium tracking-[0.02em]">Status</span>
 
-          <div className="mt-1 flex items-center gap-1">
+          <div className="mt-1 flex items-center gap-3">
             <CheckboxWithLabel
               label="Active"
               statusColor="bg-green-600"
@@ -245,7 +245,7 @@ const CustomersFilter = ({
 
       {/* Footer */}
 
-      <div className="lef-0 sticky bottom-0 space-y-4 bg-white px-3 py-4">
+      <div className="lef-0 sticky bottom-0 z-10 space-y-4 bg-white px-3 py-4">
         <hr className="border-neutral-1100/6" />
         <div className="flex items-center justify-end gap-2">
           <Button

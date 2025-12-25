@@ -1,12 +1,8 @@
 "use client";
 
-import {
-  ArrowSwapIcon,
-  CreateNewPlusIcon,
-  FilterIcon,
-  SearchIcon,
-} from "@/components/shared/svg";
+import { ArrowSwapIcon } from "@/components/shared/svg";
 import TablePagination from "@/components/shared/tablePagination";
+import TableActionBar from "@/components/shared/tableActionBar";
 import { Button } from "@/components/ui/button";
 import StatusBadge from "@/components/shared/statusBadge";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -16,7 +12,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
 import {
   Table,
   TableBody,
@@ -29,15 +24,7 @@ import { customersData } from "@/data/customers.data";
 import { invoicesData } from "@/data/invoices.data";
 import { paymentsData } from "@/data/payments.data";
 import { cn } from "@/lib/utils";
-import {
-  Download,
-  EllipsisVertical,
-  Mail,
-  MessageCircle,
-  TagIcon,
-  Trash2,
-  X,
-} from "lucide-react";
+import { EllipsisVertical } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const invoices = invoicesData.map((inv) => {
@@ -54,9 +41,9 @@ const invoices = invoicesData.map((inv) => {
 
 import AddFiltersPage from "@/components/scenes/sales/invoices/add-filter-modal";
 import ModalBase from "@/components/shared/modalBase";
-import Link from "next/link";
 import InvoiceDetailsModal from "./invoiceDetailsModal";
 import ChangeStatusModal from "@/components/shared/changeStatusModal";
+import AddTagModal from "@/components/shared/add-tag-modal";
 
 const InvoicesTableSection = () => {
   const [selectedInvoices, setSelectedInvoices] = useState([]);
@@ -65,6 +52,9 @@ const InvoicesTableSection = () => {
   const [selectedInvoice, setSelectedInvoice] = useState(null);
   const [isInvoiceDetailsOpen, setIsInvoiceDetailsOpen] = useState(false);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [isTagModalOpen, setIsTagModalOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const tableRef = useRef(null);
 
   const toggleInvoiceSelection = (id) => {
@@ -109,111 +99,24 @@ const InvoicesTableSection = () => {
     <>
       <div className="px-6 pb-16">
         <div className="mb-6">
-          {selectedInvoices.length === 0 ? (
-            <div className="flex w-full items-center justify-between gap-2">
-              <div className="flex items-center gap-3">
-                <div className="border-neutral-1100/6 flex h-8 w-full items-center gap-2 rounded border bg-white px-2 md:w-50">
-                  <Input
-                    type="text"
-                    placeholder="Search"
-                    className="placeholder:font-archivo h-8 flex-1 rounded-none border-0 text-sm shadow-none placeholder:text-neutral-500 focus-visible:ring-0 focus-visible:ring-offset-0"
-                  />
-                  <div className="-mr-1.5 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
-                    <SearchIcon className="text-neutral-1100 h-4 w-4" />
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 border-neutral-100">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        variant="outline"
-                        className="bg-neutral-1100/3 text-neutral-1100 h-8 w-24 rounded-sm border-none px-3 py-0! text-sm font-semibold shadow-none"
-                      >
-                        <FilterIcon className="h-4 w-4" />
-                        <span className="relative">
-                          Filter
-                          <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                        </span>
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent
-                      align="start"
-                      side="bottom"
-                      className="min-w-124.5 border-none bg-white px-0 py-0 shadow-none"
-                    >
-                      <AddFiltersPage />
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
-              </div>
-              <div className="flex items-center gap-0">
-                <Link href="/sales/invoices/new-invoice">
-                  <Button className="flex h-8 items-center gap-2 bg-purple-800 px-4 text-sm font-semibold text-white hover:bg-purple-800/90">
-                    <CreateNewPlusIcon className="text-white" />
-                    <span className="relative">
-                      Create New Sale
-                      <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                    </span>
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          ) : (
-            <div className="flex w-full items-center justify-between gap-2">
-              <div className="flex items-center gap-4">
-                <div className="flex gap-2">
-                  <Button
-                    onClick={() => setIsStatusModalOpen(true)}
-                    className="font-archivo text-neutral-1100 hover:border-neutral-1100/31 border-neutral-1100/14 hover:bg-neutral-1100/6 h-8 rounded-sm border bg-transparent px-3 py-2 text-sm tracking-[0.02em] duration-300"
-                  >
-                    <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
-                      Change Status
-                    </span>
-                  </Button>
-                  <div className="border-neutral-1100/14 *:hover:bg-neutral-1100/6 *:border-neutral-1100/14 flex h-8 overflow-hidden rounded-sm border *:*:h-auto *:h-full *:*:w-4 *:w-8 *:rounded-none *:text-purple-950 **:duration-300 *:not-last:border-r *:hover:text-purple-700">
-                    <Button>
-                      <TagIcon />
-                    </Button>
-                    <Button>
-                      <Download />
-                    </Button>
-                    <Button>
-                      <MessageCircle />
-                    </Button>
-                    <Button>
-                      <Mail />
-                    </Button>
-                  </div>
-                </div>
-                <span className="bg-neutral-1100/6 h-6 w-px" />
-                <Button
-                  className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent"
-                  onClick={() => setSelectedInvoices([])}
-                >
-                  <Trash2 />
-                  <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
-                    Delete
-                  </span>
-                </Button>
-                <span className="bg-neutral-1100/6 h-6 w-px" />
-                <div className="font-archivo text-neutral-1100 flex items-center gap-1 tracking-[0.02em]">
-                  <div className="flex h-6 items-center justify-center rounded-full bg-purple-200 px-1.5 text-xs">
-                    {selectedInvoices.length}
-                  </div>
-                  <span className="text-sm leading-none">Selected</span>
-                </div>
-              </div>
-              <Button
-                className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent"
-                onClick={() => setSelectedInvoices([])}
-              >
-                <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
-                  Esc
-                </span>
-                <X />
-              </Button>
-            </div>
-          )}
+          <TableActionBar
+            searchQuery={searchQuery}
+            onSearchChange={(value) => {
+              setSearchQuery(value);
+              setCurrentPage(1);
+            }}
+            isFilterOpen={isFilterOpen}
+            onFilterOpenChange={setIsFilterOpen}
+            filterContent={
+              <AddFiltersPage onClose={() => setIsFilterOpen(false)} />
+            }
+            addNewHref="/sales/invoices/new-invoice"
+            addNewLabel="Create New Sale"
+            selectedCount={selectedInvoices.length}
+            onClearSelection={() => setSelectedInvoices([])}
+            onChangeStatus={() => setIsStatusModalOpen(true)}
+            onTagClick={() => setIsTagModalOpen(true)}
+          />
         </div>
 
         <div ref={tableRef} className="overflow-hidden">

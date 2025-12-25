@@ -6,7 +6,7 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-function DropdownMenu({ modal = false, ...props }) {
+function DropdownMenu({ modal = true, ...props }) {
   return (
     <DropdownMenuPrimitive.Root
       data-slot="dropdown-menu"
