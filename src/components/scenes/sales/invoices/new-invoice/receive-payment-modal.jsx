@@ -70,7 +70,7 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
       >
         <div>
           {/* Header */}
-          <div className="mb-8 flex items-start justify-between px-6 pt-6">
+          <div className="mb-8 flex items-start justify-between px-6 py-6">
             <h2 className="text-neutral-1100 text-xl font-semibold">
               Receive Payment
             </h2>
@@ -84,9 +84,9 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
 
           {/* Customer Info */}
           <div className="mb-8 bg-neutral-100 px-6 py-3">
-            <div className="grid grid-cols-2 gap-8">
+            <div className="grid grid-cols-2 gap-4">
               <div>
-                <div className="mb-2 text-xs font-medium text-neutral-700">
+                <div className="mb-1 text-xs font-medium text-neutral-700">
                   Customer :
                 </div>
                 <div className="text-neutral-1100 text-sm font-medium">
@@ -97,7 +97,7 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
                 </div>
               </div>
               <div>
-                <div className="mb-2 text-xs font-medium text-neutral-700">
+                <div className="mb-1 text-xs font-medium text-neutral-700">
                   Invoice :
                 </div>
                 <div className="text-neutral-1100 text-sm font-medium">
@@ -108,10 +108,10 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
           </div>
 
           {/* Form + Actions */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-2 gap-6">
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <div className="grid grid-cols-2 gap-4 px-6">
               {/* Payment ID */}
-              <div className="px-6">
+              <div>
                 <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
                   Payment ID
                 </Label>
@@ -120,7 +120,7 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
                     type="text"
                     value={formData.paymentId}
                     readOnly
-                    className="text-neutral-1100 border-neutral-1100/31 h-8 w-full rounded-sm border bg-white px-4 py-4 text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
+                    className="text-neutral-1100 border-neutral-1100/31 h-8 max-w-64 rounded-sm border bg-white px-4 py-4 text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
                   />
                   <Button
                     type="button"
@@ -133,7 +133,7 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
               </div>
 
               {/* Date */}
-              <div className="px-6">
+              <div>
                 <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
                   Date
                 </Label>
@@ -182,7 +182,7 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
 
             {/* Deposit To */}
             <div className="px-6">
-              <Label className="mb-3 block text-lg font-semibold text-gray-900">
+              <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
                 Deposit To
               </Label>
               <div className="w-full">
@@ -229,8 +229,8 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
             </div>
 
             {/* Actions (moved inside form) */}
-            <div className="border-neutral-1100/6 mt-6 border-t bg-neutral-100">
-              <div className="mb-0 flex h-20 justify-end gap-2 px-6 pt-5">
+            <div className="border-neutral-1100/6 border-t bg-neutral-100">
+              <div className="flex h-20 justify-end gap-2 px-6 py-6">
                 <Button
                   type="button"
                   onClick={onClose}

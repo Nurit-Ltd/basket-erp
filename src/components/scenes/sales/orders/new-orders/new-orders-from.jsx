@@ -84,7 +84,14 @@ import OrdersPaymentModal from "./orders-payment-modal";
 import { initialPayments } from "@/data/initial-payments-data";
 
 export default function NewOrdersForm() {
-  const [items, setItems] = useState(InitialItems);
+  const [items, setItems] = useState([
+    {
+      id: 1,
+      name: "0",
+
+      discount: "%",
+    },
+  ]);
 
   const customerList = CustomerList;
   const [summaryDiscount, setSummaryDiscount] = useState("0.00");
@@ -150,22 +157,33 @@ export default function NewOrdersForm() {
   };
 
   const calculateSubTotal = () => {
-    return items.reduce((sum, item) => sum + item.total, 0);
+    return items.reduce((sum, item) => sum + (Number(item.total) || 0), 0);
   };
 
   const calculateTotal = () => {
     const subTotal = calculateSubTotal();
+
+    const parseValue = (val) => {
+      const parsed = parseFloat(val);
+      return isNaN(parsed) ? 0 : parsed;
+    };
+
     const discountAmount =
       summaryDiscountType === "%"
-        ? (subTotal * parseFloat(summaryDiscount || "0")) / 100
-        : parseFloat(summaryDiscount || "0");
+        ? (subTotal * parseValue(summaryDiscount)) / 100
+        : parseValue(summaryDiscount);
+
     const shippingAmount =
       shippingChargesType === "%"
-        ? (subTotal * parseFloat(shippingCharges || "0")) / 100
-        : parseFloat(shippingCharges || "0");
-    const adjustmentAmount = parseFloat(adjustment || "0");
+        ? (subTotal * parseValue(shippingCharges)) / 100
+        : parseValue(shippingCharges);
 
-    return subTotal - discountAmount + shippingAmount + adjustmentAmount;
+    const adjustmentAmount = parseValue(adjustment);
+
+    const finalTotal =
+      subTotal - discountAmount + shippingAmount + adjustmentAmount;
+
+    return Math.max(0, finalTotal);
   };
   const handleSave = () => {
     if (mode === "auto") {
@@ -231,343 +249,343 @@ export default function NewOrdersForm() {
         </h1>
       </div>
       <div className="flex flex-col items-start 2xl:flex-row">
-        <div className="space-y-4">
-          <div className="flex items-center gap-2">
-            <div className="px-4">
-              <div className="mb-3 flex items-center gap-2">
-                <Label className="text-neutral-1100 -mb-3 ml-1 text-sm font-medium">
-                  Order Source <span className="-ml-1 text-red-500">*</span>
+        <div className="space-y-6">
+          <div className="space-y-4">
+            <div className="flex items-center gap-6 px-4">
+              <div>
+                <div className="mb-3 flex items-center gap-2">
+                  <Label className="text-neutral-1100 -mb-3 ml-1 text-sm font-medium">
+                    Order Source <span className="-ml-1 text-red-600">*</span>
+                  </Label>
+                </div>
+                <Select>
+                  <SelectTrigger className="border-neutral-1100/31 h-8! min-w-95 rounded-sm bg-white">
+                    <SelectValue placeholder="" />
+                  </SelectTrigger>
+                  <SelectContent className="border-none bg-white">
+                    <SelectItem value="person1">System</SelectItem>
+                    <SelectItem value="person2">System 2</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium">
+                  Order Number<span className="-ml-1 text-red-500">*</span>
                 </Label>
-              </div>
-              <Select>
-                <SelectTrigger className="border-neutral-1100/31 h-8! w-95 bg-white">
-                  <SelectValue placeholder="" />
-                </SelectTrigger>
-                <SelectContent className="border-none bg-white">
-                  <SelectItem value="person1">System</SelectItem>
-                  <SelectItem value="person2">System 2</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div>
-              <Label className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium">
-                Order Number<span className="-ml-1 text-red-500">*</span>
-              </Label>
 
-              <div className="relative mt-1.5 w-95">
-                <Input
-                  type="text"
-                  value={invoiceNumber}
-                  onChange={(e) => setInvoiceNumber(e.target.value)}
-                  disabled={!isManual && mode === "auto"}
-                  className={`text-neutral-1100 h-8 w-95 rounded-sm border border-neutral-500 bg-white pr-10 text-sm focus-visible:ring-0 ${
-                    !isManual && mode === "auto"
-                      ? "cursor-not-allowed bg-white "
-                      : "border-neutral-1100/31 border"
-                  }`}
-                />
+                <div className="relative mt-1.5 w-95">
+                  <Input
+                    type="text"
+                    value={invoiceNumber}
+                    onChange={(e) => setInvoiceNumber(e.target.value)}
+                    disabled={!isManual && mode === "auto"}
+                    className={`text-neutral-1100 h-8! rounded-sm border border-neutral-500 bg-white pr-10 text-sm focus-visible:ring-0 ${
+                      !isManual && mode === "auto"
+                        ? "cursor-not-allowed bg-white "
+                        : "border-neutral-1100/31 border bg-white"
+                    }`}
+                  />
 
-                <Button
-                  type="button"
-                  onClick={() => setOpen(true)}
-                  className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-sm bg-neutral-100"
-                >
-                  <CustomizeViewIcon className="text-neutral-1100 h-4 w-4" />
-                </Button>
-              </div>
+                  <Button
+                    type="button"
+                    onClick={() => setOpen(true)}
+                    className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-sm bg-neutral-100"
+                  >
+                    <CustomizeViewIcon className="text-neutral-1100 h-4 w-4" />
+                  </Button>
+                </div>
 
-              <Dialog open={open} onOpenChange={setOpen}>
-                <DialogContent className="font-archivo border-neutral-1100/6 min-w-163 rounded-lg border-4 bg-white">
-                  <DialogHeader>
-                    <DialogTitle className="text-neutral-1100 mb-4 text-xl font-semibold">
-                      Configure Invoice Number Preferences
-                    </DialogTitle>
-                  </DialogHeader>
+                <Dialog open={open} onOpenChange={setOpen}>
+                  <DialogContent className="font-archivo border-neutral-1100/6 min-w-163 rounded-lg border-4 bg-white">
+                    <DialogHeader>
+                      <DialogTitle className="text-neutral-1100 mb-4 text-xl font-semibold">
+                        Configure Invoice Number Preferences
+                      </DialogTitle>
+                    </DialogHeader>
 
-                  <p className="text-neutral-1100 flex max-w-151 flex-col text-sm">
-                    Your invoice numbers are set on auto-generate mode to save
-                    your time.
-                    <span>Are you sure about changing this setting?</span>
-                  </p>
+                    <p className="text-neutral-1100 flex max-w-151 flex-col text-sm">
+                      Your invoice numbers are set on auto-generate mode to save
+                      your time.
+                      <span>Are you sure about changing this setting?</span>
+                    </p>
 
-                  <div className=" ">
-                    <RadioGroup
-                      className="my-0 gap-0"
-                      value={mode}
-                      onValueChange={(v) => setMode(v)}
-                    >
-                      <div
-                        className={`bg-neutral-1100/3 w-full cursor-pointer rounded-lg transition-all duration-300 ${
-                          mode === "auto" ? "" : ""
-                        }`}
-                        onClick={() => setMode("auto")}
+                    <div className=" ">
+                      <RadioGroup
+                        className="my-0 gap-0"
+                        value={mode}
+                        onValueChange={(v) => setMode(v)}
                       >
-                        <div className="flex items-center gap-3 px-4 py-3">
-                          <div className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:bg-purple-100">
-                            <div
-                              className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                                mode === "auto"
-                                  ? "border-purple-700"
-                                  : "border-neutral-1100/31"
-                              }`}
-                            >
-                              {mode === "auto" && (
-                                <div className="h-2.5 w-2.5 rounded-full bg-purple-700"></div>
-                              )}
-                            </div>
-                          </div>
-
-                          <span className="text-neutral-1100 text-base font-semibold">
-                            Auto-Generating Invoice Numbers
-                          </span>
-                        </div>
-
-                        {mode === "auto" && (
-                          <div className="animate-in fade-in slide-in-from-top-1 space-y-4 px-5 pb-5 duration-150">
-                            <div className="flex items-center gap-4 px-6">
-                              <div className="flex flex-col">
-                                <Label className="text-neutral-1100 text-sm font-medium">
-                                  Prefix
-                                </Label>
-                                <Input
-                                  value={prefix}
-                                  onChange={(e) => setPrefix(e.target.value)}
-                                  className="border-neutral-1100/31 mt-1 h-8 w-32 rounded-sm border bg-white text-sm focus-visible:ring-0"
-                                />
-                              </div>
-
-                              <div className="flex flex-col">
-                                <Label className="text-neutral-1100 text-sm font-medium">
-                                  Next Number
-                                </Label>
-                                <Input
-                                  value={nextNumber}
-                                  onChange={(e) =>
-                                    setNextNumber(e.target.value)
-                                  }
-                                  className="border-neutral-1100/31 mt-1 h-8 w-64 rounded-sm border bg-white text-sm focus-visible:ring-0"
-                                />
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
-                      <div
-                        className={`bg-neutral-1100/3 mt-1 h-12 w-full cursor-pointer rounded-lg px-4 py-2.5 transition-all duration-300 ${
-                          mode === "manual" ? "" : ""
-                        }`}
-                        onClick={() => setMode("manual")}
-                      >
-                        <div className="flex items-center gap-2">
-                          <div className="relative">
-                            <div className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full duration-500 ease-in-out hover:bg-purple-100">
+                        <div
+                          className={`bg-neutral-1100/3 w-full cursor-pointer rounded-lg transition-all duration-300 ${
+                            mode === "auto" ? "" : ""
+                          }`}
+                          onClick={() => setMode("auto")}
+                        >
+                          <div className="flex items-center gap-3 px-4 py-3">
+                            <div className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:bg-purple-100">
                               <div
                                 className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                                  mode === "manual"
-                                    ? "border-purple-700 bg-white"
-                                    : "border-neutral-1100/31 bg-white"
+                                  mode === "auto"
+                                    ? "border-purple-700"
+                                    : "border-neutral-1100/31"
                                 }`}
                               >
-                                {mode === "manual" && (
+                                {mode === "auto" && (
                                   <div className="h-2.5 w-2.5 rounded-full bg-purple-700"></div>
                                 )}
                               </div>
                             </div>
+
+                            <span className="text-neutral-1100 text-base font-semibold">
+                              Auto-Generating Invoice Numbers
+                            </span>
                           </div>
 
-                          <span className="text-neutral-1100 text-base font-semibold">
-                            Enter Invoice Numbers Manually
-                          </span>
+                          {mode === "auto" && (
+                            <div className="animate-in fade-in slide-in-from-top-1 space-y-4 px-5 pb-5 duration-150">
+                              <div className="flex items-center gap-4 px-6">
+                                <div className="flex flex-col">
+                                  <Label className="text-neutral-1100 text-sm font-medium">
+                                    Prefix
+                                  </Label>
+                                  <Input
+                                    value={prefix}
+                                    onChange={(e) => setPrefix(e.target.value)}
+                                    className="border-neutral-1100/31 mt-1 h-8 w-32 rounded-sm border bg-white text-sm focus-visible:ring-0"
+                                  />
+                                </div>
+
+                                <div className="flex flex-col">
+                                  <Label className="text-neutral-1100 text-sm font-medium">
+                                    Next Number
+                                  </Label>
+                                  <Input
+                                    value={nextNumber}
+                                    onChange={(e) =>
+                                      setNextNumber(e.target.value)
+                                    }
+                                    className="border-neutral-1100/31 mt-1 h-8 w-64 rounded-sm border bg-white text-sm focus-visible:ring-0"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                          )}
                         </div>
-                      </div>
-                    </RadioGroup>
-                  </div>
 
-                  <DialogFooter className="mt-4 flex justify-end gap-3">
-                    <Button
-                      variant="ghost"
-                      onClick={() => setOpen(false)}
-                      className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
-                    >
-                      <span className="relative">
-                        Cancel
-                        <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                      </span>
-                    </Button>
+                        <div
+                          className={`bg-neutral-1100/3 mt-1 h-12 w-full cursor-pointer rounded-lg px-4 py-2.5 transition-all duration-300 ${
+                            mode === "manual" ? "" : ""
+                          }`}
+                          onClick={() => setMode("manual")}
+                        >
+                          <div className="flex items-center gap-2">
+                            <div className="relative">
+                              <div className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full duration-500 ease-in-out hover:bg-purple-100">
+                                <div
+                                  className={`flex h-4 w-4 items-center justify-center rounded-full border ${
+                                    mode === "manual"
+                                      ? "border-purple-700 bg-white"
+                                      : "border-neutral-1100/31 bg-white"
+                                  }`}
+                                >
+                                  {mode === "manual" && (
+                                    <div className="h-2.5 w-2.5 rounded-full bg-purple-700"></div>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
 
-                    <Button
-                      onClick={handleSave}
-                      className="bg-purple-700 text-white"
-                    >
-                      <span className="relative">
-                        Save & Apply
-                        <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                      </span>
-                    </Button>
-                  </DialogFooter>
-                </DialogContent>
-              </Dialog>
+                            <span className="text-neutral-1100 text-base font-semibold">
+                              Enter Invoice Numbers Manually
+                            </span>
+                          </div>
+                        </div>
+                      </RadioGroup>
+                    </div>
+
+                    <DialogFooter className="mt-4 flex justify-end gap-3">
+                      <Button
+                        variant="ghost"
+                        onClick={() => setOpen(false)}
+                        className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+                      >
+                        <span className="relative">
+                          Cancel
+                          <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+                        </span>
+                      </Button>
+
+                      <Button
+                        onClick={handleSave}
+                        className="bg-purple-700 text-white"
+                      >
+                        <span className="relative">
+                          Save & Apply
+                          <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+                        </span>
+                      </Button>
+                    </DialogFooter>
+                  </DialogContent>
+                </Dialog>
+              </div>
             </div>
-          </div>
-          <div className="px-4">
-            <Label
-              htmlFor="invoice-date"
-              className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium"
-            >
-              Order Date <span className="-ml-1 text-red-500">*</span>
-            </Label>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  id="invoice-date"
-                  variant="outline"
-                  className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm bg-white text-sm"
-                >
-                  {date ? format(date, "dd MMM yyyy") : "Select date"}
-                  <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
-                    <CalendarIcon className="h-4 w-4" />
-                  </div>
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="placeholder:font-archivo border-neutral-1100/6 w-auto bg-white p-0">
-                <Calendar
-                  mode="single"
-                  selected={date}
-                  onSelect={setDate}
-                  initialFocus
-                  className="font-archivo"
-                />
-              </PopoverContent>
-            </Popover>
-          </div>
-          <div className="flex w-full items-center gap-1 px-4">
-            <div>
+            <div className="px-4">
               <Label
-                htmlFor="customer"
+                htmlFor="invoice-date"
                 className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium"
               >
-                Customer <span className="-ml-1 text-red-500">*</span>
+                Order Date <span className="-ml-1 text-red-500">*</span>
               </Label>
-
-              <Select
-                value={selectedCustomer?.id}
-                onValueChange={(value) => {
-                  const selected = customerList.find((c) => c.id === value);
-                  setSelectedCustomer(selected);
-                }}
-              >
-                <SelectTrigger
-                  id="customer"
-                  className="border-neutral-1100/31 mt-1.5 flex h-8! w-120 items-center gap-2 bg-white"
-                >
-                  {selectedCustomer ? (
-                    <div className="flex items-center gap-2">
-                      {selectedCustomer.image ? (
-                        <Image
-                          width={28}
-                          height={28}
-                          src={selectedCustomer.image}
-                          className="h-7 w-7 rounded-full object-cover"
-                          alt="avatar"
-                        />
-                      ) : (
-                        <div className="text-neutral-1100 flex items-center justify-center text-xs font-semibold">
-                          {selectedCustomer.name?.[0] ?? "?"}
-                        </div>
-                      )}
-
-                      <span className="text-neutral-1100 text-sm font-medium">
-                        {selectedCustomer.name}
-                      </span>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    id="invoice-date"
+                    variant="outline"
+                    className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm bg-white text-sm"
+                  >
+                    {date ? format(date, "dd MMM yyyy") : "Select date"}
+                    <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
+                      <CalendarIcon className="h-4 w-4" />
                     </div>
-                  ) : (
-                    <span className="text-sm text-neutral-500">
-                      Select the customer for this invoice
-                    </span>
-                  )}
-                </SelectTrigger>
-
-                <SelectContent
-                  align="start"
-                  className="border-neutral-1100/6 w-138 rounded-lg border-4 bg-white"
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="placeholder:font-archivo border-neutral-1100/6 w-auto bg-white p-0">
+                  <Calendar
+                    mode="single"
+                    selected={date}
+                    onSelect={setDate}
+                    initialFocus
+                    className="font-archivo"
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+            <div className="flex w-full items-center gap-1 px-4">
+              <div>
+                <Label
+                  htmlFor="customer"
+                  className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium"
                 >
-                  <SelectGroup>
-                    <div className="bg-neutral-1100/6 border-neutral-1100/6 -mt-1 border-b">
-                      <div className="flex items-center gap-1 px-1 py-2">
-                        <div className="border-neutral-1100/31 flex h-8 items-center rounded-sm border px-2">
-                          <SearchIcon
-                            size={16}
-                            className="text-neutral-1100/31"
-                          />
+                  Customer <span className="-ml-1 text-red-500">*</span>
+                </Label>
 
-                          <Input
-                            type="text"
-                            placeholder="Search"
-                            value={inputValue}
-                            onChange={(e) => setInputValue(e.target.value)}
-                            className="placeholder:text-neutral-1100/31 h-8 w-94 border-none shadow-none focus-visible:ring-0"
-                          />
-                        </div>
-
-                        <Button
-                          onClick={addCustomer}
-                          className="font-archivo flex h-8 w-30 items-center gap-1 rounded-sm bg-purple-800 py-1 text-white duration-500 hover:bg-purple-600"
-                        >
-                          <CreateNewPlusIcon />
-                          <span className="relative">
-                            Create New
-                            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                          </span>
-                        </Button>
-                      </div>
-                    </div>
-
-                    {customerList.map((c) => (
-                      <SelectItem
-                        key={c.id}
-                        value={c.id}
-                        className="cursor-pointer px-4 duration-500 hover:bg-purple-100"
-                      >
-                        <div className="font-archivo flex gap-3 px-2 py-3">
+                <Select
+                  value={selectedCustomer?.id}
+                  onValueChange={(value) => {
+                    const selected = customerList.find((c) => c.id === value);
+                    setSelectedCustomer(selected);
+                  }}
+                >
+                  <SelectTrigger
+                    id="customer"
+                    className="border-neutral-1100/31 mt-1.5 flex h-8! w-120 items-center gap-2 bg-white"
+                  >
+                    {selectedCustomer ? (
+                      <div className="flex items-center gap-2">
+                        {selectedCustomer.image ? (
                           <Image
-                            width={32}
-                            height={32}
-                            src={c.image}
-                            className="h-12 w-12 rounded-full border border-white object-cover"
+                            width={28}
+                            height={28}
+                            src={selectedCustomer.image}
+                            className="h-7 w-7 rounded-full object-cover"
                             alt="avatar"
                           />
+                        ) : (
+                          <div className="text-neutral-1100 flex items-center justify-center text-xs font-semibold">
+                            {selectedCustomer.name?.[0] ?? "?"}
+                          </div>
+                        )}
 
-                          <div className="flex flex-col">
-                            <span className="text-neutral-1100 text-sm font-semibold">
-                              {c.name}
+                        <span className="text-neutral-1100 text-sm font-medium">
+                          {selectedCustomer.name}
+                        </span>
+                      </div>
+                    ) : (
+                      <span className="text-sm text-neutral-500">
+                        Select the customer for this invoice
+                      </span>
+                    )}
+                  </SelectTrigger>
+
+                  <SelectContent
+                    align="start"
+                    className="border-neutral-1100/6 w-138 rounded-lg border-4 bg-white"
+                  >
+                    <SelectGroup>
+                      <div className="bg-neutral-1100/6 border-neutral-1100/6 -mt-1 border-b">
+                        <div className="flex items-center gap-1 px-1 py-2">
+                          <div className="border-neutral-1100/31 flex h-8 items-center rounded-sm border px-2">
+                            <SearchIcon
+                              size={16}
+                              className="text-neutral-1100/31"
+                            />
+
+                            <Input
+                              type="text"
+                              placeholder="Search"
+                              value={inputValue}
+                              onChange={(e) => setInputValue(e.target.value)}
+                              className="placeholder:text-neutral-1100/31 h-8 w-94 border-none shadow-none focus-visible:ring-0"
+                            />
+                          </div>
+
+                          <Button
+                            onClick={addCustomer}
+                            className="font-archivo flex h-8 w-30 items-center gap-1 rounded-sm bg-purple-800 py-1 text-white duration-500 hover:bg-purple-600"
+                          >
+                            <CreateNewPlusIcon />
+                            <span className="relative">
+                              Create New
+                              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
                             </span>
+                          </Button>
+                        </div>
+                      </div>
 
-                            <div className="mt-1 flex items-center gap-3">
-                              <div className="flex items-center gap-1 text-sm text-neutral-700">
-                                <PhoneSmallIcon className="size-4" />
-                                {c.phone}
-                              </div>
+                      {customerList.map((c) => (
+                        <SelectItem
+                          key={c.id}
+                          value={c.id}
+                          className="cursor-pointer px-4 duration-500 hover:bg-purple-100"
+                        >
+                          <div className="font-archivo flex gap-3 px-2 py-3">
+                            <Image
+                              width={32}
+                              height={32}
+                              src={c.image}
+                              className="h-12 w-12 rounded-full border border-white object-cover"
+                              alt="avatar"
+                            />
 
-                              <div className="flex items-center gap-1 text-sm text-neutral-700">
-                                <MailSmallIcon className="size-4" />
-                                {c.email}
+                            <div className="flex flex-col">
+                              <span className="text-neutral-1100 text-sm font-semibold">
+                                {c.name}
+                              </span>
+
+                              <div className="mt-1 flex items-center gap-3">
+                                <div className="flex items-center gap-1 text-sm text-neutral-700">
+                                  <PhoneSmallIcon className="size-4" />
+                                  {c.phone}
+                                </div>
+
+                                <div className="flex items-center gap-1 text-sm text-neutral-700">
+                                  <MailSmallIcon className="size-4" />
+                                  {c.email}
+                                </div>
                               </div>
                             </div>
                           </div>
-                        </div>
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </div>
+              <Button className="mt-5.5 flex h-8 w-8 items-center justify-center rounded-sm border border-purple-600 duration-500 hover:bg-purple-100">
+                <CustomerPlusIcon className="h-4 w-4 text-purple-700" />
+              </Button>
             </div>
-            <Button className="mt-5.5 flex h-8 w-8 items-center justify-center rounded-sm border border-purple-600">
-              <CustomerPlusIcon className="h-4 w-4 text-purple-700" />
-            </Button>
           </div>
-
-          <div className="grid grid-cols-1 gap-4 px-4 md:grid-cols-2"></div>
 
           <div className="font-archivo h-full w-full space-y-4 bg-neutral-100 px-4 pt-6 pb-2">
             <div className="space-y-4">
@@ -710,6 +728,7 @@ export default function NewOrdersForm() {
                             {/* Quantity */}
                             <td className="py-1.5">
                               <Textarea
+                                placeholder="0.00"
                                 name={`items[${index}].quantity`}
                                 value={item.quantity}
                                 onChange={(e) => {
@@ -732,6 +751,7 @@ export default function NewOrdersForm() {
                             {/* Unit Price */}
                             <td className="py-1.5">
                               <Textarea
+                                placeholder="0.00"
                                 name={`items[${index}].unitPrice`}
                                 value={item.unitPrice}
                                 onChange={(e) => {
@@ -761,10 +781,10 @@ export default function NewOrdersForm() {
                                   setItems(newItems);
                                 }}
                               >
-                                <SelectTrigger className="text-neutral-1100 h-24! w-full flex-col items-end justify-normal gap-5 rounded-none border-l-0 border-neutral-300 bg-white pr-4 placeholder:text-neutral-500 focus-visible:ring-0">
+                                <SelectTrigger className="text-neutral-1100 h-24! w-full flex-col items-end justify-normal gap-5 rounded-none border-l-0 border-neutral-300 bg-white pr-4 placeholder:text-neutral-500! focus-visible:ring-0">
                                   <SelectValue
                                     placeholder="Select a tax"
-                                    className="text-sm font-medium text-neutral-500"
+                                    className="text-sm text-neutral-500"
                                   />
                                 </SelectTrigger>
                                 <SelectContent className="border-neutral-1100/6 bg-white">
@@ -808,7 +828,7 @@ export default function NewOrdersForm() {
                                     setItems(updated);
                                   }}
                                   placeholder="0.00"
-                                  className="text-neutral-1100 w-full border-none bg-transparent py-1 pr-2 text-right text-sm font-medium shadow-none outline-none focus-visible:ring-0"
+                                  className="text-neutral-1100 w-full border-none bg-transparent py-1 pr-2 text-right text-sm shadow-none outline-none placeholder:text-neutral-500 focus-visible:ring-0"
                                 />
 
                                 <Select
@@ -819,7 +839,7 @@ export default function NewOrdersForm() {
                                     setItems(updated);
                                   }}
                                 >
-                                  <SelectTrigger className="bg-neutral-1100/3 mt-2 mr-2 flex h-10 w-12.5 items-center justify-between rounded-sm border-none px-2 text-xs text-neutral-900 shadow-none focus:ring-0">
+                                  <SelectTrigger className="bg-neutral-1100/3 mt-3 mr-2 flex h-6.5! w-12.5 items-center justify-between rounded-sm border-none px-2 text-xs text-neutral-900 shadow-none focus:ring-0">
                                     <SelectValue placeholder="%" />
                                   </SelectTrigger>
                                   <SelectContent
@@ -828,6 +848,7 @@ export default function NewOrdersForm() {
                                     className="w-20 rounded-md border-none bg-white text-sm shadow-lg"
                                   >
                                     <SelectItem value="%">%</SelectItem>
+                                    <SelectItem value="$">$</SelectItem>
                                   </SelectContent>
                                 </Select>
                               </div>
@@ -860,7 +881,7 @@ export default function NewOrdersForm() {
                   </table>
                 </div>
 
-                <div className="flex items-center gap-3 px-4 py-3">
+                <div className="flex items-center gap-3 px-1">
                   <Button
                     onClick={addRow}
                     variant="outline"
@@ -877,8 +898,8 @@ export default function NewOrdersForm() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between">
-              <div className="mt-41 space-y-6">
+            <div className="-mt-11.5 flex items-center justify-between gap-2">
+              <div className="mt-41 space-y-4">
                 <div>
                   <div className="mb-3 flex items-center gap-2">
                     <Label className="text-neutral-1100 -mb-3 ml-1 text-sm font-medium">
@@ -904,7 +925,7 @@ export default function NewOrdersForm() {
                 </div>
               </div>
 
-              <div className="border-neutral-1100/3 w-full max-w-[516px] rounded-lg border">
+              <div className="border-neutral-1100/3 w-full max-w-129 rounded-lg border">
                 <div className="rounded-lg bg-gray-50">
                   <h3 className="text-neutral-1100 mb-4 px-6 pt-5 pb-2 text-lg font-semibold">
                     Summary
@@ -1020,14 +1041,14 @@ export default function NewOrdersForm() {
                 </div>
               </div>
             </div>
-            <div className="bg-neutral-1100/6 my-8 h-px w-full"></div>
-            <div className="w-full space-y-4">
-              <div className="mx-auto max-w-7xl">
+            <div className="bg-neutral-1100/6 my-6 h-px w-full"></div>
+            <div className="w-full space-y-6">
+              <div className="space-y-4">
                 <h1 className="text-neutral-1100 mb-4 text-lg font-semibold">
                   Courier
                 </h1>
 
-                <div className="flex gap-10">
+                <div className="flex">
                   <div className="space-y-4">
                     <Label className="text-neutral-1100 mb-1 ml-1 text-sm font-medium">
                       Courier/Deliver By
@@ -1044,7 +1065,7 @@ export default function NewOrdersForm() {
                       </SelectContent>
                     </Select>
 
-                    <div className="mt-5 flex items-center space-x-2 px-2">
+                    <div className="flex items-center space-x-2 px-2">
                       <Checkbox
                         className="bg-white"
                         id="cash-on-delivery"
@@ -1062,12 +1083,12 @@ export default function NewOrdersForm() {
                     </div>
                   </div>
 
-                  <div className="border-neutral-1100/6 h-fit border-l pl-8">
-                    <h2 className="text-neutral-1100 mb-4 text-sm font-medium">
+                  <div className="border-neutral-1100/6 ml-4 h-fit border-l pl-4">
+                    <h2 className="text-neutral-1100 mb-2 text-sm font-medium">
                       Address Formatted for Redx
                     </h2>
 
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                       <div className="grid grid-cols-[180px_1fr] gap-4">
                         <span className="text-sm font-medium text-neutral-700">
                           District
@@ -1110,7 +1131,7 @@ export default function NewOrdersForm() {
               </div>
             </div>
 
-            <div className="bg-neutral-1100/6 my-8 h-px w-full"></div>
+            <div className="bg-neutral-1100/6 my-6 h-px w-full"></div>
 
             <div className="">
               <OrdersPaymentList
