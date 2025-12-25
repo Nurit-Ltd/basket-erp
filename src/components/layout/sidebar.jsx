@@ -191,7 +191,7 @@ const Sidebar = () => {
                                 >
                                   <Button
                                     disabled={sub.locked}
-                                    className={`relative flex h-8 w-full items-center gap-2 rounded-lg pl-4 ${
+                                    className={`relative flex h-8 w-full items-center gap-2 rounded-lg pl-4 pr-0${
                                       sub.locked
                                         ? "cursor-not-allowed opacity-60"
                                         : ""
@@ -213,7 +213,7 @@ const Sidebar = () => {
 
                                     {/* Active line after text */}
                                     {isActive && !sub.locked && (
-                                      <span className="-ml-2 h-px w-[80%] translate-x-4 rounded-full bg-purple-300"></span>
+                                      <span className="h-px w-full rounded-full bg-purple-300"></span>
                                     )}
 
                                     {/* Lock icon */}
@@ -238,7 +238,7 @@ const Sidebar = () => {
                       <Link key={`menu-${item.id}-${index}`} href={href}>
                         <Button
                           disabled={item.locked}
-                          className={`flex h-8 w-full items-center gap-2 rounded-lg pl-2 ${item.locked ? "cursor-not-allowed" : ""} ${
+                          className={`flex h-8 w-full items-center gap-2 rounded-lg pr-0 pl-2 ${item.locked ? "cursor-not-allowed" : ""} ${
                             isActive
                               ? "bg-transparent"
                               : "transition-all duration-300 hover:bg-neutral-100/4 hover:pl-4"
@@ -254,7 +254,7 @@ const Sidebar = () => {
 
                           {/* Right after text: active line */}
                           {isActive && !item.locked && (
-                            <span className="-ml-2 h-px w-full translate-x-4 rounded-full bg-purple-300"></span>
+                            <span className="h-px w-full rounded-full bg-purple-300"></span>
                           )}
 
                           {item.locked && <SideBarLockIcon size={12} />}

@@ -67,7 +67,7 @@ const Header = () => {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <div className="group relative cursor-pointer">
-              <Avatar className="h-11 w-11 overflow-hidden border border-transparent duration-300 hover:border-2 hover:border-neutral-200">
+              <Avatar className="h-11 w-11 overflow-hidden border-2 border-transparent duration-300 hover:border-neutral-200">
                 <AvatarImage src="/user/user.svg" alt="Profile" />
                 <AvatarFallback>A</AvatarFallback>
               </Avatar>

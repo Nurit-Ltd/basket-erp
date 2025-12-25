@@ -41,7 +41,7 @@ const BadgeSelect = ({
   return (
     <div className="group flex w-fit items-center gap-1">
       <div className="">{children}</div>
-      <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
+      <DropdownMenu open={isOpen} onOpenChange={setIsOpen} modal={false}>
         <DropdownMenuTrigger asChild>
           <Button
             size="icon"

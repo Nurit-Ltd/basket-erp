@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { check } from "prettier";
 
 /**
  * CheckboxWithLabel - Reusable checkbox component with optional label and status indicator
@@ -61,7 +60,9 @@ const CheckboxWithLabel = ({
       >
         <Checkbox
           checked={checked}
-          className="bounded-xs border-neutral-1100/31 pointer-events-none bg-white"
+          onCheckedChange={handleToggle}
+          onClick={(e) => e.stopPropagation()}
+          className="bounded-xs border-neutral-1100/31 cursor-pointer bg-white"
         />
         <Label
           className={`cursor-pointer text-sm font-medium tracking-[0.02em] duration-300 ${
@@ -85,7 +86,7 @@ const CheckboxWithLabel = ({
       <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-transparent [&_label>span]:z-10">
         <Checkbox
           checked={checked}
-          className={`border-neutral-1100/31 pointer-events-none z-10 h-4 w-4 rounded-xs bg-white ${check ? " [&_svg]:text-white" : ""}`}
+          className={`border-neutral-1100/31 pointer-events-none z-10 h-4 w-4 rounded-xs bg-white ${checked ? " [&_svg]:text-white" : ""}`}
         />
         <div className="absolute top-1/2 left-1/2 z-0 h-0 w-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-100 duration-300 group-hover:h-8 group-hover:w-8 group-hover:opacity-100" />
       </div>

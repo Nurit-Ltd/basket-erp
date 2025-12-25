@@ -1,9 +1,7 @@
 "use client";
 
 import * as React from "react";
-
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -11,94 +9,65 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { CalendarIcon, CrossIcon } from "@/components/shared/svg";
 import { format } from "date-fns";
-import { Label } from "@/components/ui/label";
+import { CalendarIcon, X } from "lucide-react";
+import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 
-const QuotaionsFilter = () => {
-  const [showFilter, setShowFilter] = React.useState(true);
-
+const QuotaionsFilter = ({ onClose }) => {
   const [filters, setFilters] = React.useState({
-    status: {
-      draft: false,
-      due: false,
-      overdue: false,
-      paid: false,
-      partiallyPaid: false,
-    },
-    invoiceDate: {
-      from: null,
-      to: null,
-    },
-    dueDate: {
-      from: null,
-      to: null,
-    },
+    status: {},
+    quotationDate: { from: null, to: null },
+    validityDate: { from: null, to: null },
     salesPerson: "",
-    source: {
-      system: false,
-      facebook: false,
-      woocommerce: false,
-    },
   });
+  const [isQuotationDateOpen, setIsQuotationDateOpen] = React.useState(false);
+  const [isValidityDateOpen, setIsValidityDateOpen] = React.useState(false);
 
   const handleStatusChange = (status) => {
     setFilters((prev) => ({
       ...prev,
-      status: {
-        ...prev.status,
-        [status]: !prev.status[status],
-      },
+      status: { ...prev.status, [status]: !prev.status[status] },
     }));
   };
 
-  const handleSourceChange = (source) => {
-    setFilters((prev) => ({
-      ...prev,
-      source: {
-        ...prev.source,
-        [source]: !prev.source[source],
-      },
-    }));
-  };
+  const handleCancel = () => onClose?.();
+  const handleApplyFilter = () => onClose?.();
 
-  const handleCancel = () => {
-    console.log("Cancelled");
-    setShowFilter(false);
+  const formatDateRange = (dateRange) => {
+    if (dateRange?.from && dateRange?.to) {
+      return `${format(dateRange.from, "dd MMM, yyyy")} - ${format(dateRange.to, "dd MMM, yyyy")}`;
+    }
+    if (dateRange?.from) return format(dateRange.from, "dd MMM, yyyy");
+    return "DD MMM, YYYY - DD MMM, YYYY";
   };
-
-  const handleApplyFilter = () => {
-    console.log("Applied filters:", filters);
-    setShowFilter(false);
-  };
-
-  if (!showFilter) return null;
 
   return (
-    <div className="border-neutral-1100/6 font-archivo mx-auto w-full max-w-127.5 rounded-lg border-4">
-      <div className="flex h-8 items-center justify-between rounded-lg bg-neutral-100 px-4 py-6">
-        <div className="flex flex-row items-center justify-between">
-          <h2 className="text-neutral-1100 text-sm font-bold">Filter</h2>
-        </div>
-        <div
-          className="flex h-8 w-8 cursor-pointer items-center justify-center"
-          onClick={() => setShowFilter(false)}
+    <div className="w-102 bg-neutral-100">
+      {/* Header */}
+      <div className="sticky top-0 left-0 z-20 flex items-center justify-between bg-neutral-100 py-1 pr-1 pl-4">
+        <span className="text-neutral-1100 text-sm font-bold tracking-[0.02em]">
+          Filter
+        </span>
+        <Button
+          onClick={onClose}
+          className="hover:border-neutral-1100/31 hover:bg-neutral-1100/6 text-neutral-1100 h-8 w-8 border border-transparent bg-transparent duration-300"
         >
-          <CrossIcon className="h-4 w-4" />
-        </div>
+          <X size={20} />
+        </Button>
       </div>
 
-      <div className="space-y-8 rounded-tl-lg rounded-tr-lg bg-white px-4 py-4">
-        <div className="space-y-2">
-          <h3 className="text-neutral-1100 text-sm font-medium">Status</h3>
-          <div className="grid grid-cols-3 gap-3">
+      {/* Filter Contents */}
+      <div className="space-y-4 rounded-t-lg bg-white px-3 py-4">
+        {/* Status */}
+        <div>
+          <span className="text-sm font-medium tracking-[0.02em]">Status</span>
+          <div className="mt-1 grid grid-cols-3 gap-2">
             {[
               { key: "draft", label: "Draft", color: "bg-neutral-500" },
               { key: "pending", label: "Pending", color: "bg-blue-600" },
@@ -107,151 +76,160 @@ const QuotaionsFilter = () => {
               { key: "declined", label: "Declined", color: "bg-orange-600" },
               { key: "invoiced", label: "Invoiced", color: "bg-orange-600" },
             ].map(({ key, label, color }) => (
-              <div key={key} className="flex items-center space-x-2">
-                <Checkbox
-                  id={key}
-                  checked={filters.status[key]}
-                  onCheckedChange={() => handleStatusChange(key)}
-                  className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
-                />
-                <Label
-                  htmlFor={key}
-                  className="text-neutral-1100 flex cursor-pointer items-center gap-1 text-sm font-medium"
-                >
-                  <span className={`h-1.5 w-1.5 rounded-full ${color}`} />
-                  {label}
-                </Label>
-              </div>
+              <CheckboxWithLabel
+                key={key}
+                label={label}
+                statusColor={color}
+                checked={!!filters.status[key]}
+                onCheckedChange={() => handleStatusChange(key)}
+              />
             ))}
           </div>
         </div>
 
-        <div className="bg-neutral-1100/6 h-px w-full px-4"></div>
+        <hr className="border-neutral-1100/6" />
 
-        <div className="mb-6 space-y-1">
-          <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
+        {/* Quotation Date */}
+        <div>
+          <span className="text-sm font-medium tracking-[0.02em]">
             Quotation Date
-          </h3>
-          <Popover>
-            <PopoverTrigger asChild>
-              <div className="relative cursor-pointer">
-                <Input
-                  readOnly
-                  placeholder="DD MMM, YYYY  -  DD MMM, YYYY"
-                  value={
-                    filters.invoiceDate.from && filters.invoiceDate.to
-                      ? `${format(filters.invoiceDate.from, "dd MMM, yyyy")} - ${format(
-                          filters.invoiceDate.to,
-                          "dd MMM, yyyy",
-                        )}`
-                      : ""
+          </span>
+          <div className="mt-1">
+            <Popover
+              open={isQuotationDateOpen}
+              onOpenChange={setIsQuotationDateOpen}
+            >
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className={`border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-full items-center justify-between gap-2 rounded-sm bg-white text-left text-sm font-normal duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600 ${isQuotationDateOpen ? "border-transparent shadow-[0_0_0_4px_#dfd8fd] ring-1 ring-purple-600" : ""}`}
+                >
+                  <span
+                    className={
+                      filters.quotationDate?.from
+                        ? "text-neutral-1100"
+                        : "text-neutral-500"
+                    }
+                  >
+                    {formatDateRange(filters.quotationDate)}
+                  </span>
+                  <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
+                    <CalendarIcon className="text-neutral-1100 h-4 w-4" />
+                  </div>
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent
+                className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
+                align="start"
+              >
+                <Calendar
+                  mode="range"
+                  selected={filters.quotationDate}
+                  onSelect={(range) =>
+                    setFilters((prev) => ({ ...prev, quotationDate: range }))
                   }
-                  className="border-neutral-1100/31 h-8 cursor-pointer rounded-sm border pr-12 text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                  numberOfMonths={2}
+                  variant="purple"
                 />
-                <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
-                  <CalendarIcon className="h-4 w-4 text-gray-500" />
-                </div>
-              </div>
-            </PopoverTrigger>
-            <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">
-              <Calendar
-                mode="range"
-                selected={filters.invoiceDate}
-                onSelect={(range) =>
-                  setFilters((prev) => ({ ...prev, invoiceDate: range }))
-                }
-                numberOfMonths={2}
-              />
-            </PopoverContent>
-          </Popover>
+              </PopoverContent>
+            </Popover>
+          </div>
         </div>
 
-        <div className="bg-neutral-1100/6 my-4 h-px w-full px-4"></div>
+        <hr className="border-neutral-1100/6" />
 
-        <div className="mb-6 space-y-1">
-          <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
+        {/* Validity Date */}
+        <div>
+          <span className="text-sm font-medium tracking-[0.02em]">
             Validity Date
-          </h3>
-          <Popover>
-            <PopoverTrigger asChild>
-              <div className="relative cursor-pointer">
-                <Input
-                  readOnly
-                  placeholder="DD MMM, YYYY  -  DD MMM, YYYY"
-                  value={
-                    filters.dueDate.from && filters.dueDate.to
-                      ? `${format(filters.dueDate.from, "dd MMM, yyyy")} - ${format(
-                          filters.dueDate.to,
-                          "dd MMM, yyyy",
-                        )}`
-                      : ""
+          </span>
+          <div className="mt-1">
+            <Popover
+              open={isValidityDateOpen}
+              onOpenChange={setIsValidityDateOpen}
+            >
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className={`border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-full items-center justify-between gap-2 rounded-sm bg-white text-left text-sm font-normal duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600 ${isValidityDateOpen ? "border-transparent shadow-[0_0_0_4px_#dfd8fd] ring-1 ring-purple-600" : ""}`}
+                >
+                  <span
+                    className={
+                      filters.validityDate?.from
+                        ? "text-neutral-1100"
+                        : "text-neutral-500"
+                    }
+                  >
+                    {formatDateRange(filters.validityDate)}
+                  </span>
+                  <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
+                    <CalendarIcon className="text-neutral-1100 h-4 w-4" />
+                  </div>
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent
+                className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
+                align="start"
+              >
+                <Calendar
+                  mode="range"
+                  selected={filters.validityDate}
+                  onSelect={(range) =>
+                    setFilters((prev) => ({ ...prev, validityDate: range }))
                   }
-                  className="border-neutral-1100/31 h-8 cursor-pointer rounded-sm border pr-12 text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                  numberOfMonths={2}
+                  variant="purple"
                 />
-                <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
-                  <CalendarIcon className="h-4 w-4 text-gray-500" />
-                </div>
-              </div>
-            </PopoverTrigger>
-            <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">
-              <Calendar
-                mode="range"
-                selected={filters.dueDate}
-                onSelect={(range) =>
-                  setFilters((prev) => ({ ...prev, dueDate: range }))
-                }
-                numberOfMonths={2}
-              />
-            </PopoverContent>
-          </Popover>
+              </PopoverContent>
+            </Popover>
+          </div>
         </div>
 
-        <div className="bg-neutral-1100/6 my-2 h-px w-full px-4"></div>
+        <hr className="border-neutral-1100/6" />
 
-        <div className="mb-5 space-y-1">
-          <h3 className="text-neutral-1100 pl-2 text-sm font-medium">
+        {/* Sales Person */}
+        <div>
+          <span className="text-sm font-medium tracking-[0.02em]">
             Sales Person
-          </h3>
-          <Select
-            value={filters.salesPerson}
-            onValueChange={(value) =>
-              setFilters((prev) => ({ ...prev, salesPerson: value }))
-            }
-          >
-            <SelectTrigger className="border-neutral-1100/31 h-8 w-full text-sm">
-              <SelectValue placeholder="Select a salesperson" />
-            </SelectTrigger>
-            <SelectContent className="border-neutral-1100/6 bg-white">
-              <SelectItem value="john">John Doe</SelectItem>
-              <SelectItem value="jane">Jane Smith</SelectItem>
-              <SelectItem value="bob">Bob Johnson</SelectItem>
-            </SelectContent>
-          </Select>
+          </span>
+          <div className="mt-1">
+            <Select
+              value={filters.salesPerson}
+              onValueChange={(value) =>
+                setFilters((prev) => ({ ...prev, salesPerson: value }))
+              }
+            >
+              <SelectTrigger variant="purple" size="sm">
+                <SelectValue placeholder="Select a salesperson" />
+              </SelectTrigger>
+              <SelectContent variant="purple">
+                <SelectItem value="john">John Doe</SelectItem>
+                <SelectItem value="jane">Jane Smith</SelectItem>
+                <SelectItem value="bob">Bob Johnson</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
-
-        <div className="bg-neutral-1100/6 my-2 h-px w-full px-4"></div>
       </div>
 
-      <div className="w-full bg-white">
-        <div className="border-neutral-1100/6 mx-4 flex justify-end gap-2 border-t bg-white py-3">
+      {/* Footer */}
+      <div className="sticky bottom-0 left-0 z-10 space-y-4 bg-white px-3 py-4">
+        <hr className="border-neutral-1100/6" />
+        <div className="flex items-center justify-end gap-2">
           <Button
-            variant="ghost"
             onClick={handleCancel}
-            className="text-neutral-1100 hover:bg-neutral-1100/6 w-24 bg-neutral-100 px-3 py-2 text-sm font-semibold"
+            className="bg-neutral-1100/3 text-neutral-1100 hover:ring-neutral-1100/6 rounded-sm px-6 text-sm font-semibold duration-300 hover:ring-1"
           >
-            <span className="relative">
+            <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
               Cancel
-              <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
             </span>
           </Button>
-
           <Button
             onClick={handleApplyFilter}
-            className="w-25.5 bg-purple-800 px-4 text-sm font-semibold text-white hover:bg-purple-600"
+            className="h-8 rounded-sm bg-purple-800 px-3 text-white duration-300 hover:bg-purple-900"
           >
-            <span className="relative">
+            <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-white after:content-['']">
               Apply Filter
-              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
             </span>
           </Button>
         </div>

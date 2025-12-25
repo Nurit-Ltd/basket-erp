@@ -56,6 +56,22 @@ const ModalBase = ({
     };
   }, [isModalOpen, setIsModalOpen]);
 
+  // Lock body scroll when modal is open
+  useEffect(() => {
+    if (isModalOpen) {
+      const scrollbarWidth =
+        window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.overflow = "hidden";
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+    return () => {
+      if (!isModalOpen) {
+        document.body.style.overflow = "";
+        document.body.style.paddingRight = "";
+      }
+    };
+  }, [isModalOpen]);
+
   const getEnterAnimation = (from) => {
     if (from === "top") return "animate-modal-in-top";
     if (from === "bottom") return "animate-modal-in-bottom";
