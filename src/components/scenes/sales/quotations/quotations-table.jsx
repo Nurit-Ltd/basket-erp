@@ -134,7 +134,7 @@ const QuotationsTable = () => {
   return (
     <div className="">
       <div className="bg-white">
-        <div className="scrollbar-hide -mt-6 flex w-full items-center gap-0 overflow-x-auto bg-white px-4">
+        <div className="scrollbar-hide flex w-full items-center gap-0 overflow-x-auto bg-white px-6">
           {tabs.map((tab, index) => (
             <Button
               key={`${tab.label}-${index}`}
@@ -177,7 +177,7 @@ const QuotationsTable = () => {
       </div>
       <div className="border-neutral-1100/6 border-t py-4">
         <QuotationsTableCard />
-        <div className="px-4">
+        <div className="px-6">
           <div className="hidden overflow-hidden md:block">
             <div className="mb-2">
               {selected.length === 0 ? (

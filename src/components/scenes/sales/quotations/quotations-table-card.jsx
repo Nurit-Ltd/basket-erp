@@ -13,21 +13,21 @@ import { EllipsisVertical } from "@/components/shared/svg";
 
 const QuotationsTableCard = () => {
   return (
-    <div className="grid grid-cols-1 gap-2 px-4 sm:grid-cols-2 lg:grid-cols-5">
+    <div className="grid grid-cols-1 gap-2 px-6 sm:grid-cols-2 lg:grid-cols-5">
       {salesQuotationsStates.map((item) => (
         <div
           key={item.title}
-          className="relative flex flex-col gap-2 rounded-md border border-neutral-200/6 bg-white p-5 duration-300"
+          className="relative flex flex-col gap-2 rounded-md border border-neutral-200/6 bg-white px-5 py-4.75 duration-300"
         >
           <span className="font-archivo text-xs leading-none font-normal text-neutral-700">
             {item.title}
           </span>
           <div className="flex items-center gap-3">
-            <span className="text-neutral-1100 font-archivo text-2xl font-light">
+            <span className="text-neutral-1100 font-archivo text-2xl leading-none font-light">
               {item.number}
             </span>
             <div className="bg-neutral-1100/6 h-6 w-px"></div>
-            <span className="text-neutral-1100 font-archivo text-2xl font-light">
+            <span className="text-neutral-1100 font-archivo text-2xl leading-none font-light">
               {item.value}
             </span>
           </div>

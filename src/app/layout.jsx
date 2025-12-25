@@ -16,23 +16,33 @@ const geistMono = Geist_Mono({
 const archivo = localFont({
   src: [
     {
-      path: "../../public/fonts/Archivo/Archivo-Regular.ttf",
+      path: "../../public/fonts/Archivo/Archivo-Thin.woff",
+      weight: "100",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/Archivo/Archivo-Light.woff",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/Archivo/Archivo-Regular.woff",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../../public/fonts/Archivo/Archivo-Bold.ttf",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Archivo/Archivo-Medium.ttf",
+      path: "../../public/fonts/Archivo/Archivo-Medium.woff",
       weight: "500",
       style: "normal",
     },
     {
-      path: "../../public/fonts/Archivo/Archivo-SemiBold.ttf",
+      path: "../../public/fonts/Archivo/Archivo-SemiBold.woff",
       weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/Archivo/Archivo-Bold.woff",
+      weight: "700",
       style: "normal",
     },
   ],

@@ -143,8 +143,10 @@
 }
 
 body {
-  @apply font-archivo;
+  @apply font-archivo font-normal;
 }
+
+/* Scrollbar Stylings */
 
 /* Hide scrollbar for Chrome, Safari and Edge */
 .scrollbar-hide::-webkit-scrollbar {
@@ -159,6 +161,18 @@ body {
 /* Hide scrollbar for IE, Edge (old) */
 .scrollbar-hide {
   -ms-overflow-style: none;
+}
+
+.scrollbar-brand-purple {
+  &::-webkit-scrollbar {
+    @apply w-0.5 rounded-full;
+  }
+  &::-webkit-scrollbar-track {
+    @apply bg-neutral-1100/6 w-0.5 rounded-full;
+  }
+  &::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-purple-600;
+  }
 }
 
 /* Box Shadows */

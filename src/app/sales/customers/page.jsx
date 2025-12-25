@@ -7,9 +7,13 @@ const CustomersPage = () => {
     <div>
       {/* Page Title */}
 
-      <div className="pt-6 px-5 bg-linear-to-b from-neutral-100 to-white font-archivo">
-        <h3 className="text-neutral-500 text-xs font-semibold">Sales</h3>
-        <h2 className="text-2xl font-semibold text-neutral-1100">Customers</h2>
+      <div className="font-archivo bg-linear-to-b from-neutral-100 to-white px-6 pt-6">
+        <h3 className="text-xs leading-none font-semibold text-neutral-500">
+          Sales
+        </h3>
+        <h2 className="text-neutral-1100 mt-2 text-2xl leading-none font-semibold">
+          Customers
+        </h2>
 
         {/* Table View Options */}
 
