@@ -237,8 +237,8 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
             </div>
 
             {/* Tab Content */}
-            <TabsContent value="item-details" className="">
-              <div className="">
+            <TabsContent value="item-details">
+              <div>
                 <div>
                   {/* Table */}
                   <div className="overflow-visible rounded-lg">
@@ -250,7 +250,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                               Items/Services
                             </th>
 
-                            <th className="px-6 text-right font-medium">
+                            <th className="px-6 text-right font-semibold">
                               Quantity
                             </th>
 
@@ -319,7 +319,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                             Sub Total
                           </span>
                           <span className="text-neutral-1100 text-sm font-bold">
-                            {quotation.amount}
+                            {quotation.amount}.00
                           </span>
                         </div>
                         <div className="bg-neutral-1100/6 my-2 h-px w-full"></div>
@@ -348,7 +348,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                         </div>
                         <div className="text-neutral-1100 flex justify-between text-sm">
                           <span>Paid</span>
-                          <span>{quotation.paid}</span>
+                          <span>{quotation.paid}.00</span>
                         </div>
                         <div className="bg-neutral-1100/6 my-2 h-px w-full"></div>
                         <div className="flex justify-between text-sm">
@@ -356,7 +356,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                             Total (BDT)
                           </span>
                           <span className="font-bold text-blue-700">
-                            {quotation.amount}
+                            {quotation.amount}.00
                           </span>
                         </div>
                       </div>
