@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { ChevronRight, X } from "lucide-react";
+import { ChevronDown, ChevronRight, X } from "lucide-react";
 
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
@@ -25,7 +25,10 @@ import {
 import {
   CalendarIcon,
   CustomizeViewIcon,
+  MailIcon,
+  PrintIcon,
   SaveCheckIcon,
+  SmsIcon,
 } from "@/components/shared/svg";
 
 import {
@@ -47,6 +50,12 @@ import { InitialItems } from "@/data/invoice-form-data";
 import Link from "next/link";
 import { unpaidInvoiceData } from "@/data/unpaid-invoice-data";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 const ReceivePaymentModal = ({ onClose }) => {
   const [items, setItems] = useState(InitialItems);
 
@@ -117,263 +126,272 @@ const ReceivePaymentModal = ({ onClose }) => {
     setInvoices(newInvoices);
   };
   return (
-    <div className="relative flex h-screen w-full flex-col justify-between rounded-l-xl bg-white">
+    <div className="relative flex h-screen w-319 flex-col justify-between rounded-l-xl bg-white">
       <div className="flex-1 overflow-y-auto rounded-tl-xl">
-        <h1 className="text-neutral-1100 px-6 py-6 text-2xl font-semibold">
-          Receive Payments
-        </h1>
+       <div className="px-6 py-7.5">
+          <h1 className="text-neutral-1100 text-xl font-semibold">
+           Receive Payments
+          </h1>
+        </div>
         <div className="space-y-6">
-          <div className="font-archivo h-full w-full space-y-4 bg-neutral-100 px-4 py-6">
-            <div className="flex items-center gap-6">
-              <div>
-                <Label className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium">
-                  Payment ID
-                </Label>
+          <div className="font-archivo h-full w-full space-y-4">
+            <div className="space-y-4 bg-neutral-100 px-6 py-6">
+              <div className="space-y-4 pb-2">
+                <div className="flex items-center gap-6">
+                  <div>
+                    <Label className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium">
+                      Payment ID
+                    </Label>
 
-                <div className="relative mt-1.5 w-95">
-                  <Input
-                    type="text"
-                    value={invoiceNumber}
-                    onChange={(e) => setInvoiceNumber(e.target.value)}
-                    disabled={!isManual && mode === "auto"}
-                    className={`text-neutral-1100 h-8 w-95 rounded-sm border border-neutral-500 bg-white pr-10 text-sm focus-visible:ring-0 ${
-                      !isManual && mode === "auto"
-                        ? "cursor-not-allowed bg-white "
-                        : "border-neutral-1100/31 border"
-                    }`}
-                  />
+                    <div className="relative mt-1.5 w-95">
+                      <Input
+                        type="text"
+                        value={invoiceNumber}
+                        onChange={(e) => setInvoiceNumber(e.target.value)}
+                        disabled={!isManual && mode === "auto"}
+                        className={`text-neutral-1100 h-8 w-95 rounded-sm border border-neutral-500 bg-white pr-10 text-sm focus-visible:ring-0 ${
+                          !isManual && mode === "auto"
+                            ? "cursor-not-allowed bg-white "
+                            : "border-neutral-1100/31 border"
+                        }`}
+                      />
 
-                  <Button
-                    type="button"
-                    onClick={() => setOpen(true)}
-                    className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-sm bg-neutral-100"
-                  >
-                    <CustomizeViewIcon className="text-neutral-1100 h-4 w-4" />
-                  </Button>
-                </div>
-
-                <Dialog open={open} onOpenChange={setOpen}>
-                  <DialogContent className="font-archivo border-neutral-1100/6 min-w-163 rounded-lg border-4 bg-white">
-                    <DialogHeader>
-                      <DialogTitle className="text-neutral-1100 mb-4 text-xl font-semibold">
-                        Configure Invoice Number Preferences
-                      </DialogTitle>
-                    </DialogHeader>
-
-                    <p className="text-neutral-1100 flex max-w-151 flex-col text-sm">
-                      Your invoice numbers are set on auto-generate mode to save
-                      your time.
-                      <span>Are you sure about changing this setting?</span>
-                    </p>
-
-                    <div className=" ">
-                      <RadioGroup
-                        className="my-0 gap-0"
-                        value={mode}
-                        onValueChange={(v) => setMode(v)}
+                      <Button
+                        type="button"
+                        onClick={() => setOpen(true)}
+                        className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-sm bg-neutral-100"
                       >
-                        <div
-                          className={`bg-neutral-1100/3 w-full cursor-pointer rounded-lg transition-all duration-300 ${
-                            mode === "auto" ? "" : ""
-                          }`}
-                          onClick={() => setMode("auto")}
-                        >
-                          <div className="flex items-center gap-3 px-4 py-3">
-                            <div className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:bg-purple-100">
-                              <div
-                                className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                                  mode === "auto"
-                                    ? "border-purple-700"
-                                    : "border-neutral-1100/31"
-                                }`}
-                              >
-                                {mode === "auto" && (
-                                  <div className="h-2.5 w-2.5 rounded-full bg-purple-700"></div>
-                                )}
-                              </div>
-                            </div>
-
-                            <span className="text-neutral-1100 text-base font-semibold">
-                              Auto-Generating Invoice Numbers
-                            </span>
-                          </div>
-
-                          {mode === "auto" && (
-                            <div className="animate-in fade-in slide-in-from-top-1 space-y-4 px-5 pb-5 duration-150">
-                              <div className="flex items-center gap-4 px-6">
-                                <div className="flex flex-col">
-                                  <Label className="text-neutral-1100 text-sm font-medium">
-                                    Prefix
-                                  </Label>
-                                  <Input
-                                    value={prefix}
-                                    onChange={(e) => setPrefix(e.target.value)}
-                                    className="border-neutral-1100/31 mt-1 h-8 w-32 rounded-sm border bg-white text-sm focus-visible:ring-0"
-                                  />
-                                </div>
-
-                                <div className="flex flex-col">
-                                  <Label className="text-neutral-1100 text-sm font-medium">
-                                    Next Number
-                                  </Label>
-                                  <Input
-                                    value={nextNumber}
-                                    onChange={(e) =>
-                                      setNextNumber(e.target.value)
-                                    }
-                                    className="border-neutral-1100/31 mt-1 h-8 w-64 rounded-sm border bg-white text-sm focus-visible:ring-0"
-                                  />
-                                </div>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-
-                        <div
-                          className={`bg-neutral-1100/3 mt-1 h-12 w-full cursor-pointer rounded-lg px-4 py-2.5 transition-all duration-300 ${
-                            mode === "manual" ? "" : ""
-                          }`}
-                          onClick={() => setMode("manual")}
-                        >
-                          <div className="flex items-center gap-2">
-                            <div className="relative">
-                              <div className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full duration-500 ease-in-out hover:bg-purple-100">
-                                <div
-                                  className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                                    mode === "manual"
-                                      ? "border-purple-700 bg-white"
-                                      : "border-neutral-1100/31 bg-white"
-                                  }`}
-                                >
-                                  {mode === "manual" && (
-                                    <div className="h-2.5 w-2.5 rounded-full bg-purple-700"></div>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-
-                            <span className="text-neutral-1100 text-base font-semibold">
-                              Enter Invoice Numbers Manually
-                            </span>
-                          </div>
-                        </div>
-                      </RadioGroup>
+                        <CustomizeViewIcon className="text-neutral-1100 h-4 w-4" />
+                      </Button>
                     </div>
 
-                    <DialogFooter className="mt-4 flex justify-end gap-3">
-                      <Button
-                        variant="ghost"
-                        onClick={() => setOpen(false)}
-                        className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
-                      >
-                        <span className="relative">
-                          Cancel
-                          <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                        </span>
-                      </Button>
+                    <Dialog open={open} onOpenChange={setOpen}>
+                      <DialogContent className="font-archivo border-neutral-1100/6 min-w-163 rounded-lg border-4 bg-white">
+                        <DialogHeader>
+                          <DialogTitle className="text-neutral-1100 mb-4 text-xl font-semibold">
+                            Configure Invoice Number Preferences
+                          </DialogTitle>
+                        </DialogHeader>
 
-                      <Button
-                        onClick={handleSave}
-                        className="bg-purple-700 text-white"
-                      >
-                        <span className="relative">
-                          Save & Apply
-                          <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                        </span>
-                      </Button>
-                    </DialogFooter>
-                  </DialogContent>
-                </Dialog>
-              </div>
+                        <p className="text-neutral-1100 flex max-w-151 flex-col text-sm">
+                          Your invoice numbers are set on auto-generate mode to
+                          save your time.
+                          <span>Are you sure about changing this setting?</span>
+                        </p>
 
-              <div>
-                <Label
-                  htmlFor="due-date"
-                  className="text-neutral-1100 -mb-1 ml-1 flex items-center gap-1 text-sm font-medium"
-                >
-                  Date
-                </Label>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      id="due-date"
-                      variant="outline"
-                      className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm bg-white"
+                        <div>
+                          <RadioGroup
+                            className="my-0 gap-0"
+                            value={mode}
+                            onValueChange={(v) => setMode(v)}
+                          >
+                            <div
+                              className={`bg-neutral-1100/3 w-full cursor-pointer rounded-lg transition-all duration-300 ${
+                                mode === "auto" ? "" : ""
+                              }`}
+                              onClick={() => setMode("auto")}
+                            >
+                              <div className="flex items-center gap-3 px-4 py-3">
+                                <div className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-all duration-300 hover:bg-purple-100">
+                                  <div
+                                    className={`flex h-4 w-4 items-center justify-center rounded-full border ${
+                                      mode === "auto"
+                                        ? "border-purple-700"
+                                        : "border-neutral-1100/31"
+                                    }`}
+                                  >
+                                    {mode === "auto" && (
+                                      <div className="h-2.5 w-2.5 rounded-full bg-purple-700"></div>
+                                    )}
+                                  </div>
+                                </div>
+
+                                <span className="text-neutral-1100 text-base font-semibold">
+                                  Auto-Generating Invoice Numbers
+                                </span>
+                              </div>
+
+                              {mode === "auto" && (
+                                <div className="animate-in fade-in slide-in-from-top-1 space-y-4 px-5 pb-5 duration-150">
+                                  <div className="flex items-center gap-4 px-6">
+                                    <div className="flex flex-col">
+                                      <Label className="text-neutral-1100 text-sm font-medium">
+                                        Prefix
+                                      </Label>
+                                      <Input
+                                        value={prefix}
+                                        onChange={(e) =>
+                                          setPrefix(e.target.value)
+                                        }
+                                        className="border-neutral-1100/31 mt-1 h-8 w-32 rounded-sm border bg-white text-sm focus-visible:ring-0"
+                                      />
+                                    </div>
+
+                                    <div className="flex flex-col">
+                                      <Label className="text-neutral-1100 text-sm font-medium">
+                                        Next Number
+                                      </Label>
+                                      <Input
+                                        value={nextNumber}
+                                        onChange={(e) =>
+                                          setNextNumber(e.target.value)
+                                        }
+                                        className="border-neutral-1100/31 mt-1 h-8 w-64 rounded-sm border bg-white text-sm focus-visible:ring-0"
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+
+                            <div
+                              className={`bg-neutral-1100/3 mt-1 h-12 w-full cursor-pointer rounded-lg px-4 py-2.5 transition-all duration-300 ${
+                                mode === "manual" ? "" : ""
+                              }`}
+                              onClick={() => setMode("manual")}
+                            >
+                              <div className="flex items-center gap-2">
+                                <div className="relative">
+                                  <div className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full duration-500 ease-in-out hover:bg-purple-100">
+                                    <div
+                                      className={`flex h-4 w-4 items-center justify-center rounded-full border ${
+                                        mode === "manual"
+                                          ? "border-purple-700 bg-white"
+                                          : "border-neutral-1100/31 bg-white"
+                                      }`}
+                                    >
+                                      {mode === "manual" && (
+                                        <div className="h-2.5 w-2.5 rounded-full bg-purple-700"></div>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <span className="text-neutral-1100 text-base font-semibold">
+                                  Enter Invoice Numbers Manually
+                                </span>
+                              </div>
+                            </div>
+                          </RadioGroup>
+                        </div>
+
+                        <DialogFooter className="mt-4 flex justify-end gap-3">
+                          <Button
+                            variant="ghost"
+                            onClick={() => setOpen(false)}
+                            className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+                          >
+                            <span className="relative">
+                              Cancel
+                              <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+                            </span>
+                          </Button>
+
+                          <Button
+                            onClick={handleSave}
+                            className="bg-purple-700 text-white"
+                          >
+                            <span className="relative">
+                              Save & Apply
+                              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+                            </span>
+                          </Button>
+                        </DialogFooter>
+                      </DialogContent>
+                    </Dialog>
+                  </div>
+
+                  <div>
+                    <Label
+                      htmlFor="due-date"
+                      className="text-neutral-1100 -mb-1 ml-1 flex items-center gap-1 text-sm font-medium"
                     >
-                      {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
-                      <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
-                        <CalendarIcon className="h-4 w-4" />
-                      </div>
-                    </Button>
-                  </PopoverTrigger>
+                      Date
+                    </Label>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button
+                          id="due-date"
+                          variant="outline"
+                          className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm bg-white"
+                        >
+                          {dueDate
+                            ? format(dueDate, "dd MMM yyyy")
+                            : "Select date"}
+                          <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
+                            <CalendarIcon className="h-4 w-4" />
+                          </div>
+                        </Button>
+                      </PopoverTrigger>
 
-                  <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">
-                    <Calendar
-                      mode="single"
-                      selected={dueDate}
-                      onSelect={setDueDate}
-                      initialFocus
-                      className="font-archivo"
+                      <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">
+                        <Calendar
+                          mode="single"
+                          selected={dueDate}
+                          onSelect={setDueDate}
+                          initialFocus
+                          className="font-archivo"
+                        />
+                      </PopoverContent>
+                    </Popover>
+                  </div>
+                </div>
+                <div className="flex items-center gap-6">
+                  <div className="space-y-1">
+                    <Label
+                      htmlFor="amount"
+                      className="text-neutral-1100 ml-1 text-sm font-medium"
+                    >
+                      Amount Received
+                    </Label>
+                    <Input
+                      id="amount"
+                      defaultValue="600"
+                      className="border-neutral-1100/31 text-neutral-1100 h-8 w-95 rounded-sm bg-white focus-visible:ring-0"
                     />
-                  </PopoverContent>
-                </Popover>
+                  </div>
+                  <div className="space-y-1">
+                    <Label
+                      htmlFor="deposit"
+                      className="text-neutral-1100 ml-1 text-sm font-medium"
+                    >
+                      Deposit To
+                    </Label>
+                    <Select>
+                      <SelectTrigger
+                        id="deposit"
+                        className="border-neutral-1100/31 text-neutral-1100 h-8! w-129 rounded-sm bg-white"
+                      >
+                        <SelectValue placeholder="Select deposit account" />
+                      </SelectTrigger>
+                      <SelectContent className="text-neutral-1100 border-none bg-white">
+                        <SelectItem value="account1">Account 1</SelectItem>
+                        <SelectItem value="account2">Account 2</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-2 rounded-sm bg-yellow-100 px-4 py-4">
+                <h3 className="text-neutral-1100 text-sm font-semibold">
+                  Would you like to auto distribute this amount?
+                </h3>
+                <p className="max-w-175 text-sm text-neutral-700">
+                  The received amount will be allocated to the earliest unpaid
+                  invoices first. The system will work through each invoice in
+                  order until the amount is fully utilized.
+                </p>
+                <Button className="rounded-sm bg-purple-800 text-sm font-semibold text-white hover:bg-purple-500">
+                  <span className="relative">
+                    Distribute Amount
+                    <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+                  </span>
+                </Button>
               </div>
             </div>
-            <div className="flex items-center gap-6">
-              <div className="space-y-1">
-                <Label
-                  htmlFor="amount"
-                  className="text-neutral-1100 ml-1 text-sm font-medium"
-                >
-                  Amount Received
-                </Label>
-                <Input
-                  id="amount"
-                  defaultValue="600"
-                  className="border-neutral-1100/31 text-neutral-1100 h-8 w-95 rounded-sm bg-white focus-visible:ring-0"
-                />
-              </div>
-              <div className="space-y-1">
-                <Label
-                  htmlFor="deposit"
-                  className="text-neutral-1100 ml-1 text-sm font-medium"
-                >
-                  Deposit To
-                </Label>
-                <Select>
-                  <SelectTrigger
-                    id="deposit"
-                    className="border-neutral-1100/31 text-neutral-1100 h-8 w-129 rounded-sm bg-white"
-                  >
-                    <SelectValue placeholder="Select deposit account" />
-                  </SelectTrigger>
-                  <SelectContent className="text-neutral-1100 border-none bg-white">
-                    <SelectItem value="account1">Account 1</SelectItem>
-                    <SelectItem value="account2">Account 2</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-            <div className="mt-6 space-y-2 rounded-sm bg-yellow-100 px-4 py-4">
-              <h3 className="text-neutral-1100 text-sm font-semibold">
-                Would you like to auto distribute this amount?
-              </h3>
-              <p className="max-w-175 text-sm text-neutral-700">
-                The received amount will be allocated to the earliest unpaid
-                invoices first. The system will work through each invoice in
-                order until the amount is fully utilized.
-              </p>
-              <Button className="rounded-sm bg-purple-800 text-sm font-semibold text-white hover:bg-purple-500">
-                <span className="relative">
-                  Distribute Amount
-                  <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                </span>
-              </Button>
-            </div>
-          </div>
-          <div className="px-4">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
+            {/* Table */}
+            <div className="mb-0 space-y-6 px-6 pb-6">
+              <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <h2 className="text-neutral-1100 text-lg font-semibold">
                     Unpaid Invoices
@@ -397,29 +415,29 @@ const ReceivePaymentModal = ({ onClose }) => {
               <div className="overflow-hidden rounded-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full">
-                    <thead className="bg-neutral-1100/3 h-9.5 rounded-sm">
+                    <thead className="bg-neutral-1100/3">
                       <tr>
-                        <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
+                        <th className="text-neutral-1100 w-58 px-3 py-3 text-left text-sm font-medium">
                           Date
                         </th>
-                        <th className="text-neutral-1100 w-47 px-6 text-left text-sm font-medium">
+                        <th className="text-neutral-1100 w-58 px-3 text-left text-sm font-medium">
                           #
                         </th>
-                        <th className="text-neutral-1100 w-47 py-3 text-left text-sm font-medium">
+                        <th className="text-neutral-1100 w-58 px-3 py-3 text-left text-sm font-medium">
                           Total Amount
                         </th>
-                        <th className="text-neutral-1100 w-47 py-3 text-left text-sm font-medium">
+                        <th className="text-neutral-1100 w-58 px-3 py-3 text-left text-sm font-medium">
                           Due
                         </th>
-                        <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
+                        <th className="text-neutral-1100 w-58 px-3 py-3 text-left text-sm font-medium">
                           Payment Amount
                         </th>
                       </tr>
                     </thead>
                     <tbody>
                       {invoices.map((invoice, index) => (
-                        <tr key={index} className="h-20">
-                          <td className="w-47 px-6 py-4">
+                        <tr key={index} className="py-1">
+                          <td className="w-47 px-3 py-4">
                             <div className="text-neutral-1100 text-sm font-medium">
                               {invoice.date}
                             </div>
@@ -427,17 +445,17 @@ const ReceivePaymentModal = ({ onClose }) => {
                               Due Date : {invoice.dueDate}
                             </div>
                           </td>
-                          <td className="text-neutral-1100 px-6 py-4 text-sm">
+                          <td className="text-neutral-1100 px-3 py-3 text-sm">
                             {invoice.number}
                           </td>
-                          <td className="text-neutral-1100 w-47 py-4 text-sm">
+                          <td className="text-neutral-1100 w-47 px-3 py-3 text-sm">
                             {invoice.totalAmount.toLocaleString()}
                           </td>
-                          <td className="text-neutral-1100 w-47 py-4 text-sm">
+                          <td className="text-neutral-1100 w-47 px-3 py-3 text-sm">
                             {invoice.dueAmount.toLocaleString()}
                           </td>
-                          <td className="px-6 py-4">
-                            <div className="space-y-0">
+                          <td className="px-3 py-3">
+                            <div className="space-y-2">
                               <Input
                                 type="number"
                                 value={invoice.paymentAmount}
@@ -447,18 +465,18 @@ const ReceivePaymentModal = ({ onClose }) => {
                                     e.target.value,
                                   )
                                 }
-                                className="border-neutral-1100/31 text-neutral-1100 h-8 w-full max-w-47 rounded-sm bg-white focus-visible:ring-0"
+                                className="border-neutral-1100/31 text-neutral-1100 mb-0 h-8 w-full max-w-47 rounded-sm bg-white focus-visible:ring-0"
                               />
+                              <Button
+                                onClick={() => handlePayFull(index)}
+                                className="group hover:text-purple-1000 -ml-3 flex flex-col text-sm font-semibold text-purple-700"
+                              >
+                                <span className="relative inline-block">
+                                  Pay Full
+                                  <span className="group-hover:bg-purple-1000 absolute bottom-0 left-0 h-px w-3 bg-purple-700 transition-colors duration-200" />
+                                </span>
+                              </Button>
                             </div>
-                            <Button
-                              onClick={() => handlePayFull(index)}
-                              className="group hover:text-purple-1000 -ml-3 text-sm font-semibold text-purple-700"
-                            >
-                              <div className="relative inline-block">
-                                Pay Full
-                                <div className="group-hover:bg-purple-1000 absolute bottom-0 left-0 h-px w-3 bg-purple-700 transition-colors duration-200" />
-                              </div>
-                            </Button>
                           </td>
                         </tr>
                       ))}
@@ -466,8 +484,8 @@ const ReceivePaymentModal = ({ onClose }) => {
                   </table>
                 </div>
 
-                <div className="flex justify-end py-4">
-                  <div className="w-full max-w-126 rounded-sm bg-neutral-200 px-4 py-4">
+                <div className="flex justify-end py-6">
+                  <div className="w-full max-w-153.5 rounded-sm bg-neutral-200 px-4 py-4">
                     <div className="flex flex-col gap-4 text-sm">
                       <div className="flex justify-between">
                         <span className="text-neutral-1100 text-sm">
@@ -509,8 +527,8 @@ const ReceivePaymentModal = ({ onClose }) => {
                 </div>
               </div>
             </div>
-            <div className="bg-neutral-1100/6 my-4 h-px w-full"></div>
-            <div className="grid gap-6 py-2 pb-8 md:grid-cols-2">
+            <div className="bg-neutral-1100/6 mx-6 h-px"></div>
+            <div className="grid gap-6 px-6 pb-6 md:grid-cols-2">
               <div className="space-y-2">
                 <Label
                   htmlFor="reference"
@@ -520,7 +538,7 @@ const ReceivePaymentModal = ({ onClose }) => {
                 </Label>
                 <Textarea
                   id="reference"
-                  className="border-neutral-1100/31 text-neutral-1100 h-16 w-123 bg-white focus-visible:ring-0"
+                  className="border-neutral-1100/31 text-neutral-1100 h-16 w-full bg-white focus-visible:ring-0"
                 />
               </div>
 
@@ -533,14 +551,14 @@ const ReceivePaymentModal = ({ onClose }) => {
                 </Label>
                 <Textarea
                   id="internal-note"
-                  className="border-neutral-1100/31 text-neutral-1100 h-16 w-123 bg-white focus-visible:ring-0"
+                  className="border-neutral-1100/31 text-neutral-1100 h-16 w-full bg-white focus-visible:ring-0"
                 />
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
+      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-6">
         <Button
           onClick={onClose}
           variant="ghost"
@@ -551,15 +569,41 @@ const ReceivePaymentModal = ({ onClose }) => {
             <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
           </span>
         </Button>
-        <Button
-          size="lg"
-          className="rounded-sm bg-purple-800 text-white hover:bg-purple-600"
-        >
-          <span className="relative">
-            Receive Payment
-            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-          </span>
-        </Button>
+        <div className="flex items-center gap-0.5">
+          <Button className="rounded-sm rounded-r-none bg-purple-800 px-6 py-2 text-white hover:bg-purple-500">
+            <span className="relative">
+              Save Invoice
+              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+            </span>
+          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button className="rounded-sm rounded-l-none border-l border-purple-700 bg-purple-800 px-3 py-2 text-white hover:bg-purple-500">
+                <ChevronDown className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              className="text-neutral-1100 pop-shadow-sm w-50 border-4 border-neutral-200 bg-white px-2 text-sm font-semibold"
+            >
+              <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 hover:bg-purple-100">
+                Save as New
+              </DropdownMenuItem>
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+                <PrintIcon className="text-neutral-500" />
+                Save and Print
+              </DropdownMenuItem>
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+                <MailIcon className="text-neutral-500" />
+                Save & Send Mail
+              </DropdownMenuItem>
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+                <SmsIcon className="text-neutral-500" />
+                Save & Send SMS
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
       <Button
         onClick={onClose}

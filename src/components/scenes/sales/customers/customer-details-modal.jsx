@@ -769,7 +769,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
         alignX="right"
         alignY="top"
         from="right"
-        maxWidth="max-w-7xl"
+        maxWidth="max-w-319!"
       >
         {({ close }) => <ReceivePaymentModal onClose={close} />}
       </ModalBase>
