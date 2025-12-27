@@ -1,6 +1,12 @@
 "use client";
 
-import { ArrowSwapIcon } from "@/components/shared/svg";
+import {
+  ArrowSwapIcon,
+  DocumentIcon,
+  DropdownEditIcon,
+  MailIcon,
+  PrintIcon,
+} from "@/components/shared/svg";
 import TablePagination from "@/components/shared/tablePagination";
 import TableActionBar from "@/components/shared/tableActionBar";
 import { Button } from "@/components/ui/button";
@@ -43,6 +49,7 @@ import ModalBase from "@/components/shared/modalBase";
 import InvoiceDetailsModal from "./invoiceDetailsModal";
 import ChangeStatusModal from "@/components/shared/changeStatusModal";
 import AddTagModal from "@/components/shared/add-tag-modal";
+import { BankNotesIcon, TrashFillIcon } from "@/components/shared/svgs";
 
 const InvoicesTableSection = () => {
   const [selectedInvoices, setSelectedInvoices] = useState([]);
@@ -286,16 +293,36 @@ const InvoicesTableSection = () => {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent
                           align="end"
-                          className="pop-shadow-sm border-neutral-1100/6 w-57.5 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm leading-none font-semibold"
+                          className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm leading-none font-semibold"
                         >
-                          <DropdownMenuItem className="hover:bg-purple-100">
+                          <DropdownMenuItem className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100">
+                            <DropdownEditIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
                             Edit
                           </DropdownMenuItem>
-                          <DropdownMenuItem className="hover:bg-purple-100">
+                          <DropdownMenuItem className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100">
+                            <BankNotesIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
                             Receive Payment
                           </DropdownMenuItem>
-                          <DropdownMenuItem className="hover:bg-purple-100">
-                            Convert to Credit Note
+                          <DropdownMenuItem className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100">
+                            <DocumentIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Convert to Credit Ntoe
+                          </DropdownMenuItem>
+                          <div className="bg-neutral-1100/6 my-1 h-px" />
+                          <DropdownMenuItem className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100">
+                            <MailIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Send Email
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100">
+                            <MailIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Send SMS
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100">
+                            <PrintIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Print
+                          </DropdownMenuItem>
+                          <div className="bg-neutral-1100/6 my-1 h-px" />
+                          <DropdownMenuItem className="flex cursor-pointer gap-2 pt-2 text-red-700 duration-200 ease-out hover:bg-red-100">
+                            <TrashFillIcon className="text-red-500" /> Delete
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>

@@ -15,10 +15,11 @@ const ModalBase = ({
   setIsModalOpen,
   children,
   maxWidth,
-  transitionMs = 300,
+  transitionMs = 200,
 }) => {
-  const effectiveAlignX = alignX || "center";
-  const effectiveAlignY = alignY || "center";
+  const effectiveAlignX = alignX || "right";
+  const effectiveAlignY = alignY || "top";
+  const effectiveFrom = from || "right";
   const [isClosing, setIsClosing] = useState(false);
   const shouldRender = isModalOpen || isClosing;
   const close = () => {
@@ -237,15 +238,17 @@ const ModalBase = ({
   return createPortal(
     <div
       onClick={close}
-      className={`${isModalOpen ? "bg-neutral-1100/48 pointer-events-auto" : "bg-neutral-1100/0 pointer-events-none"} fixed inset-0 z-50 transition-colors duration-300`}
+      className={`${isModalOpen ? "bg-neutral-1100/48 pointer-events-auto" : "bg-neutral-1100/0 pointer-events-none"} fixed inset-0 z-50 transition-colors duration-200 ease-out`}
       inert={!isModalOpen ? true : undefined}
     >
       <div className="relative h-full w-full">
         <div
           onClick={(e) => e.stopPropagation()}
-          className={`absolute ${handleTransition(from, effectiveAlignX, effectiveAlignY, isModalOpen)} ${maxWidth ? `${maxWidth} w-full` : ""} transition-all duration-300`}
+          className={`absolute ${handleTransition(effectiveFrom, effectiveAlignX, effectiveAlignY, isModalOpen)} ${maxWidth ? `${maxWidth} w-full` : ""} transition-all duration-200 ease-out`}
         >
-          <div className={`${isModalOpen ? getEnterAnimation(from) : ""}`}>
+          <div
+            className={`${isModalOpen ? getEnterAnimation(effectiveFrom, effectiveAlignY) : ""}`}
+          >
             {typeof children === "function" ? children({ close }) : children}
           </div>
         </div>

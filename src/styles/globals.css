@@ -221,6 +221,17 @@ button {
 
 @keyframes modal-in-top {
   from {
+    transform: translateY(-100%) translateZ(0);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(0) translateZ(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in-top-center {
+  from {
     transform: translateY(-100%);
     opacity: 0.5;
   }
@@ -273,22 +284,25 @@ button {
 }
 
 .animate-modal-in-top {
-  animation: modal-in-top 300ms ease-out;
+  animation: modal-in-top 200ms ease-out;
   will-change: transform, opacity;
 }
 .animate-modal-in-bottom {
-  animation: modal-in-bottom 300ms ease-out;
-  will-change: transform, opacity;
+  animation: modal-in-bottom 200ms ease-out;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.animate-modal-in-bottom-center {
+  animation: modal-in-bottom-center 200ms ease-out forwards;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 .animate-modal-in-left {
-  animation: modal-in-left 300ms ease-out;
-  will-change: transform, opacity;
+  animation: modal-in-left 200ms ease-out;
 }
 .animate-modal-in-right {
-  animation: modal-in-right 300ms ease-out;
-  will-change: transform, opacity;
+  animation: modal-in-right 200ms ease-out;
 }
 .animate-modal-in-fade {
-  animation: modal-in-fade 300ms ease-out;
-  will-change: opacity;
+  animation: modal-in-fade 200ms ease-out;
 }

@@ -183,10 +183,10 @@ const CreateNewQuotationModal = ({ onClose }) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
   };
   return (
-    <div className="relative flex h-screen w-full flex-col justify-between rounded-l-xl bg-white">
+    <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-r bg-white">
       <div className="flex-1 overflow-y-auto rounded-tl-xl">
         <div className="px-6 py-7.5">
-          <h1 className="text-neutral-1100 text-xl font-semibold">
+          <h1 className="text-neutral-1100 text-xl leading-none font-semibold">
             Create New Quotation
           </h1>
         </div>
@@ -1139,7 +1139,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
       </div>
       <Button
         onClick={onClose}
-        className="border-neutral-1100/16 text-purple-1000 absolute top-11 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
+        className="border-neutral-1100/16 text-purple-1000 absolute top-19 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
       >
         <ChevronRight className="h-5! w-auto!" />
       </Button>
