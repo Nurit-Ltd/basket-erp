@@ -215,7 +215,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
           </div>
 
           {/* Tabs */}
-          <Tabs defaultValue="item-details" className="mt-6">
+          <Tabs defaultValue="item-details" className="mt-6 gap-0">
             {/* Tab Buttons */}
             <div className="border-neutral-1100/6 border-b px-2">
               <TabsList className="flex items-center justify-center rounded-none bg-transparent p-0">
@@ -237,37 +237,35 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
             </div>
 
             {/* Tab Content */}
-            <TabsContent value="item-details" className="px-2">
-              <div className="-mt-2">
+            <TabsContent value="item-details" className="">
+              <div className="">
                 <div>
                   {/* Table */}
-                  <div className="mb-2 overflow-visible rounded-lg">
+                  <div className="overflow-visible rounded-lg">
                     <div className="relative overflow-visible overflow-x-auto">
-                      <table className="w-full border-separate border-spacing-y-2 pt-4">
+                      <table className="w-full border-separate border-spacing-y-1 px-3 py-3">
                         <thead>
                           <tr className="text-xs text-neutral-700">
-                            <th className="px-6 py-1 text-left font-semibold">
+                            <th className="px-6 text-left font-semibold">
                               Items/Services
                             </th>
 
-                            <th className="px-6 py-1 text-right font-medium">
+                            <th className="px-6 text-right font-medium">
                               Quantity
                             </th>
 
-                            <th className="px-6 py-1 text-right font-medium">
+                            <th className="min-w-24 text-right font-semibold">
                               Unit Price
                             </th>
 
-                            <th className="relative overflow-visible px-6 py-1 text-right font-medium">
-                              <span className="text-sm font-medium text-neutral-700">
-                                Tax %
-                              </span>
+                            <th className="w-full px-3.5 py-1 text-right font-semibold">
+                              Tax %
                             </th>
 
-                            <th className="px-6 py-1 text-right font-medium">
+                            <th className="px-6 py-1 text-right font-semibold">
                               Discount
                             </th>
-                            <th className="px-6 py-1 text-right font-medium">
+                            <th className="px-6 py-1 text-right font-semibold">
                               Total
                             </th>
                           </tr>
@@ -279,7 +277,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                             : []
                           ).map((item, idx) => (
                             <tr key={idx} className="bg-neutral-100">
-                              <td className="rounded-l-sm px-6 py-5">
+                              <td className="rounded-sm px-3 py-3">
                                 <div className="text-neutral-1100 block max-w-[38ch] truncate text-sm font-medium">
                                   {item.itemName}
                                 </div>
@@ -292,11 +290,11 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                                 {item.quantity}
                               </td>
 
-                              <td className="text-neutral-1100 px-6 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 py-5 text-right text-sm font-medium">
                                 {item.unitPrice}
                               </td>
 
-                              <td className="text-neutral-1100 px-6 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 px-3.5 py-5 text-right text-sm font-medium">
                                 {item.taxRate}
                               </td>
 
@@ -313,10 +311,10 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                     </div>
                   </div>
 
-                  <div className="px-6 py-4 pb-7">
+                  <div className="ml-auto py-3">
                     <div className="flex justify-end px-5">
-                      <div className="w-full max-w-md space-y-3">
-                        <div className="border-neutral-1100/6 flex justify-between border-b pb-2 text-sm">
+                      <div className="w-full max-w-101 space-y-2">
+                        <div className="flex justify-between text-sm">
                           <span className="text-neutral-1100 text-sm font-bold">
                             Sub Total
                           </span>
@@ -324,16 +322,19 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                             {quotation.amount}
                           </span>
                         </div>
+                        <div className="bg-neutral-1100/6 my-2 h-px w-full"></div>
                         <div className="text-neutral-1100 flex justify-between text-sm">
                           <span>Discount</span>
                           <span>
                             {Number(quotation.discount ?? 0).toLocaleString()}
+                            .00
                           </span>
                         </div>
                         <div className="text-neutral-1100 flex justify-between text-sm">
                           <span>Shipping Charges</span>
                           <span>
                             {Number(quotation.shipping ?? 0).toLocaleString()}
+                            .00
                           </span>
                         </div>
                         <div className="text-neutral-1100 flex justify-between text-sm">
@@ -342,13 +343,15 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                             {Number(
                               quotation.adjustments ?? 0,
                             ).toLocaleString()}
+                            .00
                           </span>
                         </div>
                         <div className="text-neutral-1100 flex justify-between text-sm">
                           <span>Paid</span>
                           <span>{quotation.paid}</span>
                         </div>
-                        <div className="border-neutral-1100/6 flex justify-between border-t pt-3 text-base font-semibold">
+                        <div className="bg-neutral-1100/6 my-2 h-px w-full"></div>
+                        <div className="flex justify-between text-sm">
                           <span className="font-bold text-blue-700">
                             Total (BDT)
                           </span>
@@ -367,15 +370,17 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
               {customerModalData.map((quotation, index) => (
                 <div
                   key={index}
-                  className="px-6 py-4 font-medium text-neutral-700"
+                  className="px-6 py-6 font-medium text-neutral-700"
                 >
                   <div className="mx-auto max-w-6xl space-y-5">
-                    <div className="items-start gap-6 space-y-4 *:grid-cols-[128px_1fr]">
+                    <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
                       {/* Mobile */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Mobile</span>
+                          <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Mobile
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {quotation.mobile}
@@ -385,8 +390,10 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                       {/* Email */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <MailSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Email</span>
+                          <MailSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Email
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {quotation.email}
@@ -396,8 +403,10 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                       {/* Address */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Address</span>
+                          <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Address
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {quotation.address}
@@ -413,8 +422,8 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                       {/* Name */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <UserSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Name</span>
+                          <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">Name</span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {quotation.name}
@@ -424,8 +433,10 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                       {/* Customer ID */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <HashSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Customer ID</span>
+                          <HashSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Customer ID
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {quotation.customerId}
@@ -435,8 +446,10 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                       {/* Customer Type */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Customer Type</span>
+                          <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Customer Type
+                          </span>
                         </div>
                         <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
                           {quotation.customerType}
@@ -446,18 +459,20 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                       {/* Status */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Status</span>
+                          <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Status
+                          </span>
                         </div>
                         <Badge
-                          className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
+                          className={`flex w-fit items-center gap-2 rounded-sm px-2 text-sm font-medium shadow-none ${
                             quotation.status === "Active"
                               ? "bg-green-100 text-green-800"
                               : ""
                           }`}
                         >
                           <span
-                            className={`h-2 w-2 rounded-full ${
+                            className={`h-1.5 w-1.5 rounded-full ${
                               quotation.status === "Active"
                                 ? "bg-green-600"
                                 : ""
@@ -470,8 +485,10 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                       {/* Dates */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Dates</span>
+                          <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Dates
+                          </span>
                         </div>
                         <div className="text-neutral-1100 flex flex-wrap gap-6 text-sm font-medium">
                           <span>
@@ -492,8 +509,10 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                       {/* Source */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Source</span>
+                          <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Source
+                          </span>
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="text-3xl font-bold text-purple-700">
@@ -508,10 +527,10 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                       {/* Tags */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <TagSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Tags </span>
+                          <TagSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">Tags</span>
                         </div>
-                        <div className="flex flex-wrap gap-1">
+                        <div className="flex flex-wrap gap-0.5">
                           {(quotation.tag || []).map((tag) => (
                             <Badge
                               key={tag}
@@ -532,11 +551,11 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
               {othersModalData.map((others, index) => (
                 <div
                   key={index}
-                  className="border-neutral-1100/6 space-y-3 border-b p-6 pb-5 *:grid *:grid-cols-[128px_1fr] *:gap-x-6"
+                  className="border-neutral-1100/6 space-y-3 border-b p-6 pb-6 *:grid *:grid-cols-[128px_1fr] *:gap-x-6"
                 >
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <AlertFillIcon />
+                      <AlertFillIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Status</span>
                     </div>
                     <div className="flex gap-1">
@@ -555,7 +574,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <DocumentIcon />
+                      <DocumentIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Invoice</span>
                     </div>
                     <div className="flex gap-1">
@@ -564,12 +583,13 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                           {others.invoice}
                           <span className="group-hover:bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
                         </span>
-                        <ShowLink />
+                        <ShowLink className="group-hover:text-purple-1000 h-3.5 w-3.5 text-purple-700 duration-500" />
                       </div>
                     </div>
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                      <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Sales Person</span>
                     </div>
                     <div className="flex gap-1">
@@ -580,7 +600,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <FileIcon />
+                      <FileIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Created By</span>
                     </div>
                     <div className="flex gap-1">
@@ -591,7 +611,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <MessageSquareIcon />
+                      <MessageSquareIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Note</span>
                     </div>
                     <div className="mt-1 gap-1">
@@ -607,11 +627,11 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                 <p className="text-neutral-1100 text-sm font-medium tracking-[0.02em]">
                   Attachments
                 </p>
-                <div className="mt-2 grid grid-cols-3 gap-1">
+                <div className="grid grid-cols-3 gap-1">
                   {(quotation.attachments || []).map((attachment) => {
                     const fileType = getFileType(attachment.name);
                     return (
-                      <a
+                      <Link
                         href={attachment.url}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -653,7 +673,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                             {formatFileSize(quotation.size)}
                           </span>
                         </div>
-                      </a>
+                      </Link>
                     );
                   })}
                 </div>
@@ -673,6 +693,15 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
           <span className="relative">
             Cancel
             <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+          </span>
+        </Button>
+        <Button
+          onClick={onClose}
+          className="bg-purple-800 px-3 py-2 text-white duration-500 hover:bg-purple-400"
+        >
+          <span className="relative">
+            Next : Mark as Accepted
+            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
           </span>
         </Button>
       </div>
