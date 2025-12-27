@@ -70,8 +70,8 @@ export default function RootLayout({ children }) {
               <Header />
             </header>
 
-            <main className="flex-1 overflow-y-auto focus:outline-none">
-              <div className="min-h-full">{children}</div>
+            <main className="flex w-full flex-1 overflow-y-auto focus:outline-none">
+              <div className="min-h-full w-full">{children}</div>
             </main>
           </div>
         </div>

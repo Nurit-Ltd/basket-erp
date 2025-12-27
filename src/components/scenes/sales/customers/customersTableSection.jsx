@@ -4,7 +4,7 @@ import ModalBase from "@/components/shared/modalBase";
 import {
   ArrowSwapIcon,
   DropdownEditIcon,
-  DropdownMailIcon,
+  MailIcon,
 } from "@/components/shared/svg";
 import { BlockIcon, PowerIcon, TrashFillIcon } from "@/components/shared/svgs";
 import TablePagination from "@/components/shared/tablePagination";
@@ -12,7 +12,6 @@ import TableActionBar from "@/components/shared/tableActionBar";
 
 import StatusBadge from "@/components/shared/statusBadge";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -42,7 +41,6 @@ const CustomersTableSection = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [sortConfig, setSortConfig] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -264,7 +262,7 @@ const CustomersTableSection = () => {
 
   return (
     <>
-      <div className="px-6 pb-4">
+      <div className="flex grow flex-col px-6 pb-4">
         {/* Action bar */}
         <TableActionBar
           searchQuery={searchQuery}
@@ -293,10 +291,10 @@ const CustomersTableSection = () => {
         {/* Customers Table */}
 
         <div ref={tableRef} className="mt-4 overflow-hidden">
-          <Table className="font-archivo">
-            <TableHeader className="flex flex-col">
+          <Table variant="primary">
+            <TableHeader variant="primary">
               <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
-                <TableHead className="w-12 px-2 py-1">
+                <TableHead variant="primary" className="w-12">
                   <CheckboxWithLabel
                     checked={allSelected}
                     onCheckedChange={toggleAll}
@@ -305,43 +303,36 @@ const CustomersTableSection = () => {
                 {[
                   {
                     label: "ID #",
-                    min: "min-w-32",
                     type: "newestOldest",
                     sortable: true,
                   },
                   {
                     label: "Customer",
-                    min: "min-w-60",
                     type: "alpha",
                     sortable: true,
                   },
                   {
                     label: "Mobile",
-                    min: "min-w-50",
                     type: null,
                     sortable: false,
                   },
                   {
                     label: "Email",
-                    min: "min-w-60",
                     type: null,
                     sortable: false,
                   },
                   {
                     label: "Status",
-                    min: "min-w-50",
                     type: "status",
                     sortable: true,
                   },
                   {
                     label: "Source",
-                    min: "min-w-40",
                     type: "alpha",
                     sortable: true,
                   },
                   {
                     label: "Receivables",
-                    min: "min-w-60",
                     right: true,
                     type: "highLow",
                     sortable: true,
@@ -351,7 +342,8 @@ const CustomersTableSection = () => {
                     return (
                       <TableHead
                         key={col.label}
-                        className={`${col.min} group px-2 py-1`}
+                        variant="primary"
+                        className="group"
                       >
                         <div
                           className={`group/data flex items-center gap-1 rounded py-1 pr-0 pl-2 ${col.right ? "justify-end" : ""}`}
@@ -436,12 +428,13 @@ const CustomersTableSection = () => {
                   return (
                     <TableHead
                       key={col.label}
-                      className={`${col.min} group px-2 py-1`}
+                      variant="primary"
+                      className="group"
                     >
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <div
-                            className={`group/data flex items-center gap-1 rounded py-1 pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100 ${col.right ? "justify-end" : ""}`}
+                            className={`group/data flex items-center justify-between gap-1 rounded pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100 ${col.right ? "justify-end" : ""}`}
                           >
                             <span
                               className={`text-xs font-semibold text-neutral-700 ${col.right ? "text-right" : "flex-1"}`}
@@ -450,7 +443,7 @@ const CustomersTableSection = () => {
                             </span>
                             <Button
                               variant="ghost"
-                              className="mr-1 h-8 w-8 p-0 opacity-0 transition-opacity group-hover:opacity-100 group-data-[state=open]:opacity-100 hover:bg-purple-200"
+                              className="bg-neutral-1100/6 h-8 w-8 rounded-l-none p-0 text-purple-700 opacity-0 transition-opacity group-hover/data:opacity-100 group-data-[state=open]/data:opacity-100"
                             >
                               <ArrowSwapIcon />
                             </Button>
@@ -470,145 +463,179 @@ const CustomersTableSection = () => {
                     </TableHead>
                   );
                 })}
-                <TableHead className="w-full min-w-12" />
+                <TableHead variant="primary" />
               </TableRow>
             </TableHeader>
 
-            <TableBody className="flex flex-col gap-0.5 pt-1">
-              {paginatedCustomers.map((customer) => (
-                <TableRow
-                  key={customer.Id}
-                  onClick={() => handleRowClick(customer)}
-                  className={`group cursor-pointer rounded-md border-none transition-all duration-300 ${selectedCustomers.includes(customer.Id) ? " bg-purple-100" : "hover:bg-neutral-1100/6 bg-transparent"}`}
-                >
-                  <TableCell
-                    className="w-12 px-2 py-4"
-                    onClick={(e) => e.stopPropagation()}
+            <TableBody>
+              {paginatedCustomers.map((customer) => {
+                const isSelected = selectedCustomers.includes(customer.Id);
+
+                return (
+                  <TableRow
+                    key={customer.Id}
+                    variant="primary"
+                    onClick={() => handleRowClick(customer)}
                   >
-                    <Checkbox
-                      checked={selectedCustomers.includes(customer.Id)}
-                      onChange={() => toggleSelection(customer.Id)}
-                      className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10"
-                    />
-                  </TableCell>
+                    <TableCell
+                      variant="primary"
+                      className={`w-12 overflow-visible ${isSelected ? "bg-purple-100" : ""} rounded-l-md`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <CheckboxWithLabel
+                        checked={selectedCustomers.includes(customer.Id)}
+                        onCheckedChange={() => toggleSelection(customer.Id)}
+                      />
+                    </TableCell>
 
-                  <TableCell className="min-w-32 px-2 py-4">
-                    <span className="text-sm font-semibold text-purple-700 uppercase">
-                      {truncateId(customer.Id)}
-                    </span>
-                  </TableCell>
-
-                  <TableCell className="min-w-60 px-2 py-4">
-                    <div className="flex flex-col gap-0.5">
-                      <span className="text-sm font-semibold text-purple-700">
-                        {customer.name}
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <span className="text-sm leading-none font-semibold text-purple-700 uppercase">
+                        {truncateId(customer.Id)}
                       </span>
-                      <span className="text-[10px] font-medium text-neutral-700 uppercase">
-                        {customer.type}
-                      </span>
-                    </div>
-                  </TableCell>
+                    </TableCell>
 
-                  <TableCell className="min-w-50 px-2 py-4">
-                    <span className="text-neutral-1100 text-sm">
-                      {customer.phone}
-                    </span>
-                  </TableCell>
-
-                  <TableCell className="min-w-60 px-2 py-4">
-                    <span className="text-neutral-1100 text-sm">
-                      {customer.email}
-                    </span>
-                  </TableCell>
-
-                  <TableCell className="min-w-50 px-2 py-4">
-                    <StatusBadge status={customer.status} />
-                  </TableCell>
-
-                  <TableCell className="min-w-40 px-2 py-4">
-                    <span className="text-neutral-1100 text-sm">
-                      {customer.source}
-                    </span>
-                  </TableCell>
-
-                  <TableCell className="text-neutral-1100 min-w-60 py-4 pr-12 text-right text-base">
-                    {customer.totalReceivablesAmount}
-                  </TableCell>
-                  <TableCell
-                    className="w-full min-w-12 px-2 py-4"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <div className="flex w-full justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-8 w-8 rounded-full bg-purple-800"
-                          >
-                            <EllipsisVertical className="h-4 w-4 text-white" />
-                          </Button>
-                        </div>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent
-                        align="end"
-                        className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm leading-none font-semibold"
-                      >
-                        <DropdownMenuItem className="group cursor-pointer hover:bg-purple-100">
-                          <DropdownEditIcon /> Edit
-                        </DropdownMenuItem>
-                        <DropdownMenuItem className="group cursor-pointer hover:bg-purple-100">
-                          <DropdownMailIcon /> Send Email
-                        </DropdownMenuItem>
-                        <DropdownMenuItem className="group cursor-pointer hover:bg-purple-100">
-                          <DropdownMailIcon /> Send SMS
-                        </DropdownMenuItem>
-                        <hr className="border-neutral-1100/6 my-2" />
-                        <span className="text-[10px] font-medium text-neutral-700">
-                          Create New
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <div className="flex flex-col gap-1">
+                        <span className="text-sm leading-none font-semibold text-purple-700">
+                          {customer.name}
                         </span>
-                        <DropdownMenuItem className="group mt-1.5 cursor-pointer hover:bg-purple-100">
-                          <Plus /> Invoice
-                        </DropdownMenuItem>
-                        <DropdownMenuItem className="group cursor-pointer hover:bg-purple-100">
-                          <Plus /> Quotations
-                        </DropdownMenuItem>
-                        <DropdownMenuItem className="group cursor-pointer hover:bg-purple-100">
-                          <Plus /> Credit Note
-                        </DropdownMenuItem>
+                        <span className="text-[10px] leading-none font-medium text-neutral-700 uppercase">
+                          {customer.type}
+                        </span>
+                      </div>
+                    </TableCell>
 
-                        <hr className="border-neutral-1100/6 my-2" />
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <span className="text-neutral-1100 text-sm leading-none">
+                        {customer.phone}
+                      </span>
+                    </TableCell>
 
-                        <DropdownMenuItem
-                          className={`group cursor-pointer ${customer.status === "Active" ? "text-red-700 hover:bg-red-100 " : "text-green-700 hover:bg-green-100"}`}
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <span className="text-neutral-1100 text-sm leading-none">
+                        {customer.email}
+                      </span>
+                    </TableCell>
+
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <StatusBadge status={customer.status} />
+                    </TableCell>
+
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <span className="text-neutral-1100 text-sm leading-none">
+                        {customer.source}
+                      </span>
+                    </TableCell>
+
+                    <TableCell
+                      variant="primary"
+                      className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                    >
+                      {customer.totalReceivablesAmount}
+                    </TableCell>
+                    <TableCell
+                      variant="primary"
+                      className={`${isSelected ? "bg-purple-100" : ""} rounded-r-md`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <div className="flex justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8 rounded-full bg-purple-800"
+                            >
+                              <EllipsisVertical className="h-4 w-4 text-white" />
+                            </Button>
+                          </div>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent
+                          align="end"
+                          className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm leading-none font-semibold"
                         >
-                          <PowerIcon
-                            className={`h-auto w-3! ${customer.status === "Active" ? "text-red-500" : "text-green-500"}`}
-                          />{" "}
-                          {customer.status === "Active"
-                            ? "Deactivate"
-                            : "Activate"}
-                        </DropdownMenuItem>
+                          <DropdownMenuItem className="group/dropdownMenu cursor-pointer duration-200 ease-out hover:bg-purple-100">
+                            <DropdownEditIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Edit
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="group/dropdownMenu cursor-pointer duration-200 ease-out hover:bg-purple-100">
+                            <MailIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Send Email
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="group/dropdownMenu cursor-pointer duration-200 ease-out hover:bg-purple-100">
+                            <MailIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Send SMS
+                          </DropdownMenuItem>
+                          <hr className="border-neutral-1100/6 my-2" />
+                          <span className="text-[10px] font-medium text-neutral-700">
+                            Create New
+                          </span>
+                          <DropdownMenuItem className="group/dropdownMenu mt-1.5 cursor-pointer duration-200 ease-out hover:bg-purple-100">
+                            <Plus className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Invoice
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="group/dropdownMenu cursor-pointer duration-200 ease-out hover:bg-purple-100">
+                            <Plus className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Quotations
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="group/dropdownMenu cursor-pointer duration-200 ease-out hover:bg-purple-100">
+                            <Plus className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Credit Note
+                          </DropdownMenuItem>
 
-                        <DropdownMenuItem
-                          className={`group cursor-pointer ${customer.status !== "Blocked" ? "text-red-700 hover:bg-red-100 " : "text-green-700 hover:bg-green-100"}`}
-                        >
-                          <BlockIcon
-                            className={`h-auto w-3! ${customer.status !== "Blocked" ? "text-red-500" : "text-green-500"}`}
-                          />{" "}
-                          {customer.status === "Blocked" ? "Unblock" : "Block"}{" "}
-                          Customer
-                        </DropdownMenuItem>
+                          <hr className="border-neutral-1100/6 my-2" />
 
-                        <DropdownMenuItem className="group cursor-pointer text-red-700 hover:bg-red-100">
-                          <TrashFillIcon className="h-auto w-3! text-red-500" />{" "}
-                          Delete
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-              ))}
+                          <DropdownMenuItem
+                            className={`group/dropdownMenu cursor-pointer duration-200 ease-out ${customer.status === "Active" ? "text-red-700 hover:bg-red-100 " : "text-green-700 hover:bg-green-100"}`}
+                          >
+                            <PowerIcon
+                              className={`h-auto w-3! ${customer.status === "Active" ? "text-red-500" : "text-green-500"}`}
+                            />{" "}
+                            {customer.status === "Active"
+                              ? "Deactivate"
+                              : "Activate"}
+                          </DropdownMenuItem>
+
+                          <DropdownMenuItem
+                            className={`group/dropdownMenu cursor-pointer bg-transparent duration-200 ease-out ${customer.status !== "Blocked" ? "text-red-700 hover:bg-red-100 " : "text-green-700 hover:bg-green-100"}`}
+                          >
+                            <BlockIcon
+                              className={`h-auto w-3! ${customer.status !== "Blocked" ? "text-red-500" : "text-green-500"}`}
+                            />{" "}
+                            {customer.status === "Blocked"
+                              ? "Unblock"
+                              : "Block"}{" "}
+                            Customer
+                          </DropdownMenuItem>
+
+                          <DropdownMenuItem className="group/dropdownMenu cursor-pointer bg-transparent text-red-700 duration-200 ease-out hover:bg-red-100">
+                            <TrashFillIcon className="h-auto w-3! text-red-500" />{" "}
+                            Delete
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
             </TableBody>
           </Table>
         </div>

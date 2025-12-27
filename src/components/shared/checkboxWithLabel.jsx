@@ -39,11 +39,18 @@ const CheckboxWithLabel = ({
   // Base variant: just checkbox with hover effect (no label)
   if (!label) {
     return (
-      <Checkbox
-        checked={checked}
-        onCheckedChange={handleToggle}
-        className={`border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded before:absolute before:top-1/2 before:left-1/2 before:z-0 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10 [&_label>span]:z-10 ${className} ${checked ? "[&_svg]:text-white" : ""}`}
-      />
+      <div
+        onClick={handleToggle}
+        className="group/checkbox relative flex h-8 w-8 cursor-pointer items-center justify-center [&_label>span]:z-10"
+      >
+        <Checkbox
+          checked={checked}
+          onCheckedChange={handleToggle}
+          onClick={(e) => e.stopPropagation()}
+          className={`border-neutral-1100/31 relative z-10 h-4 w-4 cursor-pointer rounded ${className} ${checked ? "[&_svg]:text-white" : ""}`}
+        />
+        <div className="absolute top-1/2 left-1/2 z-0 h-0 w-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600 opacity-0 duration-200 ease-out group-hover/checkbox:h-8 group-hover/checkbox:w-8 group-hover/checkbox:opacity-10"></div>
+      </div>
     );
   }
 

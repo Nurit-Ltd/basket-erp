@@ -102,10 +102,10 @@ const TablePagination = ({
   };
 
   return (
-    <div className="sticky right-0 bottom-0 left-0 z-40 flex items-center justify-between gap-2 border-t border-[rgba(9,30,66,0.06)] bg-neutral-100 px-6 py-2 shadow-[0px_-24px_16px_0px_rgba(9,30,66,0.03),0px_-12px_8px_0px_rgba(9,30,66,0.03),0px_-6px_4px_0px_rgba(9,30,66,0.03)]">
+    <div className="border-neutral-1100/6 sticky right-0 bottom-0 left-0 z-40 flex items-center justify-between gap-2 border-t bg-neutral-100 px-6 py-2 shadow-[0px_-24px_16px_0px_rgba(9,30,66,0.03),0px_-12px_8px_0px_rgba(9,30,66,0.03),0px_-6px_4px_0px_rgba(9,30,66,0.03)]">
       <div className="flex items-center gap-2">
         <span className="text-xs font-normal text-neutral-700">Show</span>
-        <div className="flex h-8 w-20 items-center rounded border border-neutral-400/30 bg-white px-1">
+        <div className="border-neutral-1100/31 flex h-8 w-20 items-center rounded border bg-white px-1">
           <Input
             ref={inputRef}
             type="number"
@@ -170,7 +170,7 @@ const TablePagination = ({
           size="icon"
           onClick={() => handlePageChange(1)}
           disabled={currentPage === 1}
-          className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+          className="hover:bg-neutral-1100/3 text-purple-1000 h-8 w-8 rounded-full disabled:opacity-50"
         >
           <DoubleLeftIcon className="h-5 w-5" />
         </Button>
@@ -179,7 +179,7 @@ const TablePagination = ({
           size="icon"
           onClick={() => handlePageChange(currentPage - 1)}
           disabled={currentPage === 1}
-          className="hover:bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-full disabled:opacity-50"
+          className="hover:bg-neutral-1100/3 text-purple-1000 h-8 w-8 rounded-full disabled:opacity-50"
         >
           <LeftIcon className="h-5 w-5" />
         </Button>
@@ -190,7 +190,7 @@ const TablePagination = ({
                 key={`ellipsis-${index}`}
                 className="flex h-8 items-center justify-center px-3.5"
               >
-                <span className="text-sm font-semibold text-[#435886]">
+                <span className="text-neutral-1100/49 text-sm font-semibold">
                   ...
                 </span>
               </div>
@@ -203,10 +203,10 @@ const TablePagination = ({
               variant={isActive ? "secondary" : "default"}
               onClick={() => handlePageChange(page)}
               className={cn(
-                "h-8 min-w-8 rounded border px-3 text-sm font-semibold transition-all duration-300",
+                "text-neutral-1100 h-8 min-w-8 rounded border px-3 text-sm font-semibold transition-all duration-300",
                 isActive
-                  ? "text-neutral-1100 bg-neutral-1100/14 border-neutral-400/30"
-                  : "text-neutral-1100 hover:bg-neutral-1100/6 border-transparent bg-transparent",
+                  ? "bg-neutral-1100/14 border-neutral-400/30"
+                  : "hover:bg-neutral-1100/6 border-transparent bg-transparent",
               )}
             >
               {page}
@@ -218,7 +218,7 @@ const TablePagination = ({
           size="icon"
           onClick={() => handlePageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className="hover:bg-neutral-1100/3 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
+          className="hover:bg-neutral-1100/3 text-purple-1000 h-8 w-8 rounded-full disabled:opacity-50"
         >
           <RightIcon className="h-5 w-5" />
         </Button>
@@ -227,7 +227,7 @@ const TablePagination = ({
           size="icon"
           onClick={() => handlePageChange(totalPages)}
           disabled={currentPage === totalPages}
-          className="hover:bg-neutral-1100/3 h-8 w-8 rounded-full text-[#13084D] disabled:opacity-50"
+          className="hover:bg-neutral-1100/3 text-purple-1000 h-8 w-8 rounded-full disabled:opacity-50"
         >
           <DoubleRightIcon className="h-5 w-5" />
         </Button>

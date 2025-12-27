@@ -1,22 +1,94 @@
-import * as React from "react"
+import * as React from "react";
+import { cva } from "class-variance-authority";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
-const Table = React.forwardRef(({ className, ...props }, ref) => (
-  <div className="relative w-full overflow-auto scrollbar-hide">
+const tableVariants = cva("w-full caption-bottom text-sm", {
+  variants: {
+    variant: {
+      default: "",
+      primary:
+        "font-archivo border-separate border-spacing-x-0 border-spacing-y-1",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
+const tableHeaderVariants = cva("", {
+  variants: {
+    variant: {
+      default: "[&_tr]:border-b",
+      primary: "border-neutral-1100/6 border-b",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
+const tableRowVariants = cva("transition-colors", {
+  variants: {
+    variant: {
+      default: "border-b hover:bg-muted/50 data-[state=selected]:bg-muted",
+      primary: "group cursor-pointer border-none transition-all duration-300",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
+const tableHeadVariants = cva("text-left align-middle font-medium", {
+  variants: {
+    variant: {
+      default:
+        "h-10 px-2 text-muted-foreground [&:has([role=checkbox])]:pr-0 *:[[role=checkbox]]:translate-y-[2px]",
+      primary:
+        "h-fit border-b border-[rgba(9,30,66,0.06)] px-2 py-1 text-xs font-semibold text-neutral-700",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
+const tableCellVariants = cva("align-middle", {
+  variants: {
+    variant: {
+      default:
+        "p-2 [&:has([role=checkbox])]:pr-0 *:[[role=checkbox]]:translate-y-[2px]",
+      primary:
+        "p-2 bg-transparent group-hover:bg-neutral-1100/6 first:rounded-l-md last:rounded-r-md",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
+const Table = React.forwardRef(({ className, variant, ...props }, ref) => (
+  <div className="scrollbar-hide relative w-full overflow-auto">
     <table
       ref={ref}
-      className={cn("w-full caption-bottom text-sm", className)}
+      className={cn(tableVariants({ variant }), className)}
       {...props}
     />
   </div>
-))
-Table.displayName = "Table"
+));
+Table.displayName = "Table";
 
-const TableHeader = React.forwardRef(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn("[&_tr]:border-b", className)} {...props} />
-))
-TableHeader.displayName = "TableHeader"
+const TableHeader = React.forwardRef(
+  ({ className, variant, ...props }, ref) => (
+    <thead
+      ref={ref}
+      className={cn(tableHeaderVariants({ variant }), className)}
+      {...props}
+    />
+  ),
+);
+TableHeader.displayName = "TableHeader";
 
 const TableBody = React.forwardRef(({ className, ...props }, ref) => (
   <tbody
@@ -24,68 +96,64 @@ const TableBody = React.forwardRef(({ className, ...props }, ref) => (
     className={cn("[&_tr:last-child]:border-0", className)}
     {...props}
   />
-))
-TableBody.displayName = "TableBody"
+));
+TableBody.displayName = "TableBody";
 
 const TableFooter = React.forwardRef(({ className, ...props }, ref) => (
   <tfoot
     ref={ref}
     className={cn(
-      "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
-      className
+      "bg-muted/50 border-t font-medium [&>tr]:last:border-b-0",
+      className,
     )}
     {...props}
   />
-))
-TableFooter.displayName = "TableFooter"
+));
+TableFooter.displayName = "TableFooter";
 
-const TableRow = React.forwardRef(({ className, ...props }, ref) => (
+const TableRow = React.forwardRef(({ className, variant, ...props }, ref) => (
   <tr
     ref={ref}
-    className={cn(
-      "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
-      className
-    )}
+    className={cn(tableRowVariants({ variant }), className)}
     {...props}
   />
-))
-TableRow.displayName = "TableRow"
+));
+TableRow.displayName = "TableRow";
 
-const TableHead = React.forwardRef(({ className, ...props }, ref) => (
+const TableHead = React.forwardRef(({ className, variant, ...props }, ref) => (
   <th
     ref={ref}
-    className={cn(
-      "h-10 px-2 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0 *:[[role=checkbox]]:translate-y-[2px]",
-      className
-    )}
+    className={cn(tableHeadVariants({ variant }), className)}
     {...props}
   />
-))
-TableHead.displayName = "TableHead"
+));
+TableHead.displayName = "TableHead";
 
-const TableCell = React.forwardRef(({ className, ...props }, ref) => (
+const TableCell = React.forwardRef(({ className, variant, ...props }, ref) => (
   <td
     ref={ref}
-    className={cn(
-      "p-2 align-middle [&:has([role=checkbox])]:pr-0 *:[[role=checkbox]]:translate-y-[2px]",
-      className
-    )}
+    className={cn(tableCellVariants({ variant }), className)}
     {...props}
   />
-))
-TableCell.displayName = "TableCell"
+));
+TableCell.displayName = "TableCell";
 
 const TableCaption = React.forwardRef(({ className, ...props }, ref) => (
   <caption
     ref={ref}
-    className={cn("mt-4 text-sm text-muted-foreground", className)}
+    className={cn("text-muted-foreground mt-4 text-sm", className)}
     {...props}
   />
-))
-TableCaption.displayName = "TableCaption"
+));
+TableCaption.displayName = "TableCaption";
 
 export {
-  Table, TableBody, TableCaption, TableCell, TableFooter,
-  TableHead, TableHeader, TableRow
-}
-
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+};

@@ -5,7 +5,7 @@ import TablePagination from "@/components/shared/tablePagination";
 import TableActionBar from "@/components/shared/tableActionBar";
 import { Button } from "@/components/ui/button";
 import StatusBadge from "@/components/shared/statusBadge";
-import { Checkbox } from "@/components/ui/checkbox";
+import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,7 +23,6 @@ import {
 import { customersData } from "@/data/customers.data";
 import { invoicesData } from "@/data/invoices.data";
 import { paymentsData } from "@/data/payments.data";
-import { cn } from "@/lib/utils";
 import { EllipsisVertical } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -95,51 +94,53 @@ const InvoicesTableSection = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedInvoices.length]);
 
+  const allSelected = useMemo(
+    () =>
+      paginatedInvoices.length > 0 &&
+      paginatedInvoices.every((invoice) =>
+        selectedInvoices.includes(invoice.id),
+      ),
+    [paginatedInvoices, selectedInvoices],
+  );
+
+  const toggleAll = () => {
+    if (allSelected) {
+      setSelectedInvoices([]);
+    } else {
+      setSelectedInvoices(paginatedInvoices.map((invoice) => invoice.id));
+    }
+  };
+
   return (
     <>
-      <div className="px-6 pb-16">
-        <div className="mb-6">
-          <TableActionBar
-            searchQuery={searchQuery}
-            onSearchChange={(value) => {
-              setSearchQuery(value);
-              setCurrentPage(1);
-            }}
-            isFilterOpen={isFilterOpen}
-            onFilterOpenChange={setIsFilterOpen}
-            filterContent={
-              <AddFiltersPage onClose={() => setIsFilterOpen(false)} />
-            }
-            addNewHref="/sales/invoices/new-invoice"
-            addNewLabel="Create New Sale"
-            selectedCount={selectedInvoices.length}
-            onClearSelection={() => setSelectedInvoices([])}
-            onChangeStatus={() => setIsStatusModalOpen(true)}
-            onTagClick={() => setIsTagModalOpen(true)}
-          />
-        </div>
+      <div className="flex grow flex-col px-6 pb-4">
+        <TableActionBar
+          searchQuery={searchQuery}
+          onSearchChange={(value) => {
+            setSearchQuery(value);
+            setCurrentPage(1);
+          }}
+          isFilterOpen={isFilterOpen}
+          onFilterOpenChange={setIsFilterOpen}
+          filterContent={
+            <AddFiltersPage onClose={() => setIsFilterOpen(false)} />
+          }
+          addNewHref="/sales/invoices/new-invoice"
+          addNewLabel="Create New Sale"
+          selectedCount={selectedInvoices.length}
+          onClearSelection={() => setSelectedInvoices([])}
+          onChangeStatus={() => setIsStatusModalOpen(true)}
+          onTagClick={() => setIsTagModalOpen(true)}
+        />
 
-        <div ref={tableRef} className="overflow-hidden">
-          <Table className="font-archivo">
-            <TableHeader className="flex flex-col">
-              <TableRow className="border-neutral-1100/6 border-b bg-transparent">
-                <TableHead className="w-12 px-2 py-1 align-middle">
-                  <Checkbox
-                    checked={
-                      paginatedInvoices.length > 0 &&
-                      selectedInvoices.length === paginatedInvoices.length
-                    }
-                    onChange={(e) => {
-                      e.stopPropagation();
-                      if (
-                        selectedInvoices.length === paginatedInvoices.length
-                      ) {
-                        setSelectedInvoices([]);
-                      } else {
-                        setSelectedInvoices(paginatedInvoices.map((i) => i.id));
-                      }
-                    }}
-                    className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded"
+        <div ref={tableRef} className="mt-4 overflow-hidden">
+          <Table variant="primary">
+            <TableHeader variant="primary">
+              <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
+                <TableHead variant="primary" className="w-12">
+                  <CheckboxWithLabel
+                    checked={allSelected}
+                    onCheckedChange={toggleAll}
                   />
                 </TableHead>
                 {[
@@ -153,92 +154,92 @@ const InvoicesTableSection = () => {
                 ].map((col) => (
                   <TableHead
                     key={col.label}
-                    className={`${col.min} group px-2 py-1 align-middle`}
+                    variant="primary"
+                    className="group"
                   >
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <div
-                          className={`group/data flex items-center gap-1 rounded-md py-1 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100 ${col.right ? "justify-end" : ""}`}
+                          className={`group/data flex items-center justify-between gap-1 rounded pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100 ${col.right ? "justify-end" : ""}`}
                         >
                           <span
-                            className={`text-xs font-semibold tracking-[0.24px] text-neutral-700 ${col.right ? "text-right" : "flex-1"}`}
+                            className={`text-xs font-semibold text-neutral-700 ${col.right ? "text-right" : "flex-1"}`}
                           >
                             {col.label}
                           </span>
                           <Button
                             variant="ghost"
-                            className="mr-1 h-8 w-8 p-0 opacity-0 transition-opacity group-hover:opacity-100 group-data-[state=open]:opacity-100 hover:bg-purple-200"
+                            className="bg-neutral-1100/6 h-8 w-8 rounded-l-none p-0 text-purple-700 opacity-0 transition-opacity group-hover/data:opacity-100 group-data-[state=open]/data:opacity-100"
                           >
-                            <ArrowSwapIcon className="text-neutral-1100 h-5 w-5" />
+                            <ArrowSwapIcon />
                           </Button>
                         </div>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent
-                        align="end"
-                        className="pop-shadow-sm text-neutral-1100 border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
-                      >
-                        <DropdownMenuItem className="hover:bg-neutral-1100/6">
-                          Newest First
-                        </DropdownMenuItem>
-                        <DropdownMenuItem className="hover:bg-neutral-1100/6">
-                          Oldest First
-                        </DropdownMenuItem>
+                      <DropdownMenuContent align="end" variant="purple">
+                        <DropdownMenuItem>Newest First</DropdownMenuItem>
+                        <DropdownMenuItem>Oldest First</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableHead>
                 ))}
-                <TableHead className="w-full min-w-12" />
+                <TableHead variant="primary" />
               </TableRow>
             </TableHeader>
 
-            <TableBody className="flex flex-col gap-0.5 pt-1">
+            <TableBody>
               {paginatedInvoices.map((invoice) => {
-                const isChecked = selectedInvoices.includes(invoice.id);
+                const isSelected = selectedInvoices.includes(invoice.id);
                 return (
                   <TableRow
                     key={invoice.id}
+                    variant="primary"
                     onClick={() => handleRowClick(invoice)}
-                    className={cn(
-                      "group cursor-pointer rounded-md border-none transition-all duration-300",
-                      isChecked
-                        ? "bg-purple-100"
-                        : "hover:bg-neutral-1100/6 bg-transparent",
-                    )}
                   >
                     <TableCell
-                      className="w-12 px-2 py-4 align-middle"
+                      variant="primary"
+                      className={`w-12 overflow-visible ${isSelected ? "bg-purple-100" : ""} rounded-l-md`}
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <Checkbox
-                        checked={isChecked}
-                        onChange={(e) => {
-                          e.stopPropagation();
-                          toggleInvoiceSelection(invoice.id);
-                        }}
-                        className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded"
+                      <CheckboxWithLabel
+                        checked={selectedInvoices.includes(invoice.id)}
+                        onCheckedChange={() =>
+                          toggleInvoiceSelection(invoice.id)
+                        }
                       />
                     </TableCell>
-                    <TableCell className="min-w-32 px-2 py-4 align-middle">
-                      <span className="block max-w-[12ch] truncate text-sm font-semibold text-purple-700 uppercase">
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <span className="text-sm leading-none font-semibold text-purple-700 uppercase">
                         {invoice.id}
                       </span>
                     </TableCell>
-                    <TableCell className="min-w-50 px-2 py-4 align-middle">
-                      <div className="flex flex-col gap-0.5">
-                        <span className="text-sm font-semibold text-purple-700">
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <div className="flex flex-col gap-1">
+                        <span className="text-sm leading-none font-semibold text-purple-700">
                           {invoice.customer}
                         </span>
-                        <span className="text-[10px] font-medium tracking-wide text-neutral-700 uppercase">
+                        <span className="text-[10px] leading-none font-medium text-neutral-700 uppercase">
                           {invoice.platform}
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="min-w-60 px-2 py-4 align-middle">
-                      <span className="text-neutral-1100 text-sm">
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <span className="text-neutral-1100 text-sm leading-none">
                         {invoice.date}
                       </span>
                     </TableCell>
-                    <TableCell className="min-w-60 px-2 py-4 align-middle">
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
                       <div className="flex items-center gap-2">
                         {(Array.isArray(invoice.statuses)
                           ? invoice.statuses
@@ -248,22 +249,32 @@ const InvoicesTableSection = () => {
                         ))}
                       </div>
                     </TableCell>
-                    <TableCell className="text-neutral-1100 min-w-60 py-4 pr-12 text-right align-middle text-base">
+                    <TableCell
+                      variant="primary"
+                      className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                    >
                       ${Number(invoice.amount ?? 0).toLocaleString()}
                     </TableCell>
-                    <TableCell className="text-neutral-1100 min-w-60 py-4 pr-12 text-right align-middle text-base">
+                    <TableCell
+                      variant="primary"
+                      className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                    >
                       ${Number(invoice.paid ?? 0).toLocaleString()}
                     </TableCell>
-                    <TableCell className="text-neutral-1100 min-w-60 py-4 pr-12 text-right align-middle text-base">
+                    <TableCell
+                      variant="primary"
+                      className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                    >
                       ${Number(invoice.due ?? 0).toLocaleString()}
                     </TableCell>
                     <TableCell
-                      className="w-full min-w-12 px-2 py-4 align-middle"
+                      variant="primary"
+                      className={`${isSelected ? "bg-purple-100" : ""} rounded-r-md`}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <div className="flex w-full justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
+                          <div className="flex justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
                             <Button
                               variant="ghost"
                               size="icon"
@@ -275,7 +286,7 @@ const InvoicesTableSection = () => {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent
                           align="end"
-                          className="pop-shadow-sm border-neutral-1100/6 w-57.5 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
+                          className="pop-shadow-sm border-neutral-1100/6 w-57.5 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm leading-none font-semibold"
                         >
                           <DropdownMenuItem className="hover:bg-purple-100">
                             Edit
@@ -320,6 +331,16 @@ const InvoicesTableSection = () => {
           {({ close }) => (
             <ChangeStatusModal variant="invoices" onClose={close} />
           )}
+        </ModalBase>
+        <ModalBase
+          isModalOpen={isTagModalOpen}
+          setIsModalOpen={setIsTagModalOpen}
+          alignX="center"
+          alignY="center"
+          from="bottom"
+          maxWidth="max-w-120"
+        >
+          {({ close }) => <AddTagModal onClose={close} />}
         </ModalBase>
       </div>
       <TablePagination

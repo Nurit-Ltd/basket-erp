@@ -51,10 +51,11 @@ const TableActionBar = ({
         <div className="flex items-center gap-3">
           <form className="relative" onSubmit={(e) => e.preventDefault()}>
             <Input
+              variant="primary"
               placeholder={searchPlaceholder}
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="font-archivo text-neutral-1100 h-8 w-full max-w-[200px] rounded-sm border border-neutral-200/6 bg-white pr-9 text-sm tracking-[0.02em] placeholder:text-neutral-500 focus:ring-1 focus:ring-purple-900"
+              className="pr-9 pl-3"
             />
             <Button className="absolute top-1 right-1 bottom-1 h-6 w-6 rounded-xs bg-neutral-100 px-0 py-0">
               <Search size={16} />

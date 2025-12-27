@@ -140,6 +140,10 @@
   --color-lime-800: #4c6b1f;
   --color-lime-900: #37471f;
   --color-lime-1000: #28311b;
+
+  /* Shadows */
+
+  --shadow-input-stroke: 0 0 0 4px var(--color-purple-200);
 }
 
 body {
