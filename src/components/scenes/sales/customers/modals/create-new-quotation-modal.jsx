@@ -122,21 +122,33 @@ const CreateNewQuotationModal = ({ onClose }) => {
     ]);
   };
   const calculateSubTotal = () => {
-    return items.reduce((sum, item) => sum + item.total, 0);
+    return items.reduce((sum, item) => sum + (Number(item.total) || 0), 0);
   };
+
   const calculateTotal = () => {
     const subTotal = calculateSubTotal();
+
+    const parseValue = (val) => {
+      const parsed = parseFloat(val);
+      return isNaN(parsed) ? 0 : parsed;
+    };
+
     const discountAmount =
       summaryDiscountType === "%"
-        ? (subTotal * parseFloat(summaryDiscount || "0")) / 100
-        : parseFloat(summaryDiscount || "0");
+        ? (subTotal * parseValue(summaryDiscount)) / 100
+        : parseValue(summaryDiscount);
+
     const shippingAmount =
       shippingChargesType === "%"
-        ? (subTotal * parseFloat(shippingCharges || "0")) / 100
-        : parseFloat(shippingCharges || "0");
-    const adjustmentAmount = parseFloat(adjustment || "0");
+        ? (subTotal * parseValue(shippingCharges)) / 100
+        : parseValue(shippingCharges);
 
-    return subTotal - discountAmount + shippingAmount + adjustmentAmount;
+    const adjustmentAmount = parseValue(adjustment);
+
+    const finalTotal =
+      subTotal - discountAmount + shippingAmount + adjustmentAmount;
+
+    return Math.max(0, finalTotal);
   };
   const handleDrop = (e) => {
     e.preventDefault();

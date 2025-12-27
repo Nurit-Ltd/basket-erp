@@ -70,7 +70,7 @@ export default function OrdersPaymentModal({ onClose, onSave }) {
       >
         <div>
           {/* Header */}
-          <div className="mb-8 flex items-start justify-between px-6 py-6">
+          <div className="flex items-start justify-between px-6 py-6.5">
             <h2 className="text-neutral-1100 text-xl font-semibold">
               Receive Payment
             </h2>
@@ -108,7 +108,7 @@ export default function OrdersPaymentModal({ onClose, onSave }) {
           </div>
 
           {/* Form + Actions */}
-          <form onSubmit={handleSubmit} className="space-y-3">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-4 px-6">
               {/* Payment ID */}
               <div>
@@ -234,7 +234,7 @@ export default function OrdersPaymentModal({ onClose, onSave }) {
                 <Button
                   type="button"
                   onClick={onClose}
-                  className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+                  className="bg-neutral-1100/3 text-neutral-1100 px-6 py-2 text-sm font-semibold"
                 >
                   <span className="relative">
                     Cancel
@@ -243,7 +243,7 @@ export default function OrdersPaymentModal({ onClose, onSave }) {
                 </Button>
                 <Button
                   type="submit"
-                  className="flex w-24 items-center gap-1 rounded-sm bg-purple-800 py-3 text-sm font-semibold text-white"
+                  className="flex items-center gap-1 rounded-sm bg-purple-800 px-6! py-2 text-sm font-semibold text-white"
                 >
                   <SaveCheckIcon className="h-4 w-4" />
                   <span className="relative">
