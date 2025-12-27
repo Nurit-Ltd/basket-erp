@@ -217,7 +217,7 @@ const CustomizeKpiModal = ({ onClose, onSave }) => {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search KPIs..."
-          className="h-8 w-full rounded-none border-2 border-transparent bg-white shadow-none transition-all duration-200 ease-out hover:border-purple-600 focus-visible:shadow-[0_0_0_4px_var(--color-purple-200)] focus-visible:ring-1 focus-visible:ring-purple-600"
+          className="focus-visible:shadow-input-stroke h-8 w-full rounded-none border-2 border-transparent bg-white shadow-none transition-all duration-200 ease-out hover:border-purple-600 focus-visible:ring-1 focus-visible:ring-purple-600"
         />
         <Button
           type="button"

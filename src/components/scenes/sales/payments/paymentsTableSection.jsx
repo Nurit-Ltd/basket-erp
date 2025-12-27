@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { paymentTableData } from "@/data/payments-table-data";
 
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,6 @@ import {
   TableCell,
 } from "@/components/ui/table";
 
-import { cn } from "@/lib/utils";
 import {
   ArrowSwapIcon,
   DropdownEditIcon,
@@ -29,7 +28,7 @@ import {
 } from "@/components/shared/svg";
 import TablePagination from "@/components/shared/tablePagination";
 import TableActionBar from "@/components/shared/tableActionBar";
-import { Checkbox } from "@/components/ui/checkbox";
+import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 import AddTagModal from "@/components/shared/add-tag-modal";
 
 import PaymentsFilter from "./payments-filter";
@@ -50,31 +49,38 @@ const PaymentsTableSection = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const toggleAll = (checked) => {
-    if (checked) {
-      setSelected(paginatedData.map((q) => q.id));
-    } else {
-      setSelected([]);
-    }
-  };
-
-  const handleRowClick = (payments) => {
-    setSelectedpayments(payments);
-    setIsPaymentsDetailsOpen(true);
-  };
-
-  const toggleOne = (id, checked) => {
-    setSelected((prev) =>
-      checked ? [...prev, id] : prev.filter((x) => x !== id),
-    );
-  };
-
   const totalItems = paymentTableData.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
   const paginatedData = paymentTableData.slice(
     startIndex,
     startIndex + itemsPerPage,
   );
+
+  const allSelected = useMemo(
+    () =>
+      paginatedData.length > 0 &&
+      paginatedData.every((payment) => selected.includes(payment.id)),
+    [paginatedData, selected],
+  );
+
+  const toggleAll = () => {
+    if (allSelected) {
+      setSelected([]);
+    } else {
+      setSelected(paginatedData.map((payment) => payment.id));
+    }
+  };
+
+  const toggleOne = (id) => {
+    setSelected((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
+  };
+
+  const handleRowClick = (payments) => {
+    setSelectedpayments(payments);
+    setIsPaymentsDetailsOpen(true);
+  };
 
   const handlePageChange = (page) => {
     setCurrentPage(page);
@@ -98,189 +104,202 @@ const PaymentsTableSection = () => {
 
   return (
     <>
-      <div className="px-6 pb-16">
-        <div className="mb-2">
-          <TableActionBar
-            searchQuery={searchQuery}
-            onSearchChange={(value) => {
-              setSearchQuery(value);
-              setCurrentPage(1);
-            }}
-            isFilterOpen={isFilterOpen}
-            onFilterOpenChange={setIsFilterOpen}
-            filterContent={
-              <PaymentsFilter onClose={() => setIsFilterOpen(false)} />
-            }
-            addNewHref="/sales/payments/new-payments"
-            addNewLabel="Receive Payment"
-            selectedCount={selected.length}
-            onClearSelection={() => setSelected([])}
-            onChangeStatus={() => setIsStatusModalOpen(true)}
-            onTagClick={() => setIsTagModalOpen(true)}
-          />
-        </div>
+      <div className="flex grow flex-col px-6 pb-4">
+        <TableActionBar
+          searchQuery={searchQuery}
+          onSearchChange={(value) => {
+            setSearchQuery(value);
+            setCurrentPage(1);
+          }}
+          isFilterOpen={isFilterOpen}
+          onFilterOpenChange={setIsFilterOpen}
+          filterContent={
+            <PaymentsFilter onClose={() => setIsFilterOpen(false)} />
+          }
+          addNewHref="/sales/payments/new-payments"
+          addNewLabel="Receive Payment"
+          selectedCount={selected.length}
+          onClearSelection={() => setSelected([])}
+          onChangeStatus={() => setIsStatusModalOpen(true)}
+          onTagClick={() => setIsTagModalOpen(true)}
+        />
 
-        <Table ref={tableRef} className="font-archivo overflow-hidden">
-          <TableHeader className="flex flex-col">
-            <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
-              <TableHead className="w-12 px-2 py-1 align-middle">
-                <Checkbox
-                  checked={
-                    paginatedData.length > 0 &&
-                    selected.length === paginatedData.length
-                  }
-                  onCheckedChange={toggleAll}
-                  className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded"
-                />
-              </TableHead>
-              {[
-                { label: "ID #", min: "min-w-32" },
-                { label: "From", min: "min-w-50" },
-                { label: "Date", min: "min-w-55" },
-                { label: "Amount", min: "min-w-55", right: true },
-                { label: "Deposit To", min: "min-w-55" },
-                { label: "Reference", min: "min-w-55" },
-                { label: "Source", min: "min-w-55" },
-              ].map((col) => (
-                <TableHead
-                  key={col.label}
-                  className={`${col.min} group px-2 py-1 align-middle`}
-                >
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <div
-                        className={`group/data flex items-center gap-1 rounded-md py-1 pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100 ${col.right ? "justify-end" : ""}`}
-                      >
-                        <span
-                          className={`text-xs font-semibold tracking-[0.24px] text-neutral-700 ${col.right ? "text-right" : "flex-1"}`}
-                        >
-                          {col.label}
-                        </span>
-                        <Button
-                          variant="ghost"
-                          className="mr-1 h-8 w-8 p-0 opacity-0 transition-opacity group-hover:opacity-100 group-data-[state=open]:opacity-100 hover:bg-purple-200"
-                        >
-                          <ArrowSwapIcon className="text-neutral-1100 h-5 w-5" />
-                        </Button>
-                      </div>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent
-                      align="end"
-                      className="pop-shadow-sm border-neutral-1100/6 text-neutral-1100 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
-                    >
-                      <DropdownMenuItem className="hover:bg-neutral-1100/6">
-                        Newest First
-                      </DropdownMenuItem>
-                      <DropdownMenuItem className="hover:bg-neutral-1100/6">
-                        Oldest First
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+        <div ref={tableRef} className="mt-4 overflow-hidden">
+          <Table variant="primary">
+            <TableHeader variant="primary">
+              <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
+                <TableHead variant="primary" className="w-12">
+                  <CheckboxWithLabel
+                    checked={allSelected}
+                    onCheckedChange={toggleAll}
+                  />
                 </TableHead>
-              ))}
-              <TableHead className="w-full min-w-12" />
-            </TableRow>
-          </TableHeader>
-
-          <TableBody className="flex flex-col gap-0.5 pt-1">
-            {paginatedData.map((payments, index) => {
-              const isChecked = selected.includes(payments.id);
-              return (
-                <TableRow
-                  key={`${payments.id}-${index}`}
-                  onClick={() => handleRowClick(payments)}
-                  className={cn(
-                    "group cursor-pointer rounded-md border-none transition-all duration-300",
-                    isChecked
-                      ? "bg-purple-100"
-                      : "hover:bg-neutral-1100/6 bg-transparent",
-                  )}
-                >
-                  <TableCell className="w-12 px-2 py-4 align-middle">
-                    <Checkbox
-                      checked={isChecked}
-                      onCheckedChange={(checked) =>
-                        toggleOne(payments.id, checked)
-                      }
-                      onClick={(e) => e.stopPropagation()}
-                      className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded"
-                    />
-                  </TableCell>
-                  <TableCell className="min-w-32 px-2 py-4 align-middle">
-                    <span className="block max-w-[12ch] truncate text-sm font-semibold text-purple-700 uppercase">
-                      {payments.id}
-                    </span>
-                  </TableCell>
-                  <TableCell className="min-w-50 px-2 py-4 align-middle">
-                    <div className="flex flex-col gap-0.5">
-                      <span className="text-sm font-semibold text-purple-700">
-                        {payments.from}
-                      </span>
-                      <span className="text-xs font-medium tracking-wide text-neutral-700 uppercase">
-                        {payments.subFrom}
-                      </span>
-                    </div>
-                  </TableCell>
-                  <TableCell className="min-w-55 px-2 py-4 align-middle">
-                    <span className="text-neutral-1100 text-sm">
-                      {payments.date}
-                    </span>
-                  </TableCell>
-                  <TableCell className="text-neutral-1100 min-w-55 py-4 pr-12 text-right align-middle text-base">
-                    ${Number(payments.amount).toLocaleString()}
-                  </TableCell>
-                  <TableCell className="min-w-55 px-2 py-4 align-middle">
-                    <span className="text-neutral-1100 text-sm">
-                      {payments.depositTo}
-                    </span>
-                  </TableCell>
-                  <TableCell className="min-w-55 px-2 py-4 align-middle">
-                    <span className="text-neutral-1100 text-sm">
-                      {payments.reference}
-                    </span>
-                  </TableCell>
-                  <TableCell className="text-neutral-1100 min-w-55 py-4 pr-12 align-middle text-base">
-                    {payments.source}
-                  </TableCell>
-                  <TableCell className="w-full min-w-12 px-2 py-4 align-middle">
+                {[
+                  { label: "ID #" },
+                  { label: "From" },
+                  { label: "Date" },
+                  { label: "Amount", right: true },
+                  { label: "Deposit To" },
+                  { label: "Reference" },
+                  { label: "Source" },
+                ].map((col) => (
+                  <TableHead
+                    key={col.label}
+                    variant="primary"
+                    className="group"
+                  >
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <div className="flex w-full justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
+                        <div
+                          className={`group/data flex items-center justify-between gap-1 rounded pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100 ${col.right ? "justify-end" : ""}`}
+                        >
+                          <span
+                            className={`text-xs font-semibold text-neutral-700 ${col.right ? "text-right" : "flex-1"}`}
+                          >
+                            {col.label}
+                          </span>
                           <Button
                             variant="ghost"
-                            size="icon"
-                            className="h-8 w-8 rounded-full bg-purple-800"
+                            className="bg-neutral-1100/6 h-8 w-8 rounded-l-none p-0 text-purple-700 opacity-0 transition-opacity group-hover/data:opacity-100 group-data-[state=open]/data:opacity-100"
                           >
-                            <EllipsisVertical className="h-4 w-4 text-white" />
+                            <ArrowSwapIcon />
                           </Button>
                         </div>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent
-                        align="end"
-                        className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
-                      >
-                        <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer gap-2">
-                          <DropdownEditIcon className="text-neutral-500" /> Edit
-                        </DropdownMenuItem>
-                        <div className="bg-neutral-1100/6 my-1 h-px" />
-                        <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer gap-2">
-                          <MailIcon className="text-neutral-500!" /> Send Email
-                        </DropdownMenuItem>
-                        <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer gap-2">
-                          <PrintIcon className="text-neutral-500" /> Print
-                        </DropdownMenuItem>
-                        <div className="bg-neutral-1100/6 my-1 h-px" />
-                        <DropdownMenuItem className="flex cursor-pointer gap-2 pt-2 text-red-700 hover:bg-red-100">
-                          <DropdownTrashIcon className="text-red-500" /> Delete
-                        </DropdownMenuItem>
+                      <DropdownMenuContent align="end" variant="purple">
+                        <DropdownMenuItem>Newest First</DropdownMenuItem>
+                        <DropdownMenuItem>Oldest First</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
+                  </TableHead>
+                ))}
+                <TableHead variant="primary" />
+              </TableRow>
+            </TableHeader>
+
+            <TableBody>
+              {paginatedData.map((payments, index) => {
+                const isSelected = selected.includes(payments.id);
+                return (
+                  <TableRow
+                    key={`${payments.id}-${index}`}
+                    variant="primary"
+                    onClick={() => handleRowClick(payments)}
+                  >
+                    <TableCell
+                      variant="primary"
+                      className={`w-12 overflow-visible ${isSelected ? "bg-purple-100" : ""} rounded-l-md`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <CheckboxWithLabel
+                        checked={selected.includes(payments.id)}
+                        onCheckedChange={() => toggleOne(payments.id)}
+                      />
+                    </TableCell>
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <span className="text-sm leading-none font-semibold text-purple-700 uppercase">
+                        {payments.id}
+                      </span>
+                    </TableCell>
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <div className="flex flex-col gap-1">
+                        <span className="text-sm leading-none font-semibold text-purple-700">
+                          {payments.from}
+                        </span>
+                        <span className="text-[10px] leading-none font-medium text-neutral-700 uppercase">
+                          {payments.subFrom}
+                        </span>
+                      </div>
+                    </TableCell>
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <span className="text-neutral-1100 text-sm leading-none">
+                        {payments.date}
+                      </span>
+                    </TableCell>
+                    <TableCell
+                      variant="primary"
+                      className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                    >
+                      ${Number(payments.amount).toLocaleString()}
+                    </TableCell>
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <span className="text-neutral-1100 text-sm leading-none">
+                        {payments.depositTo}
+                      </span>
+                    </TableCell>
+                    <TableCell
+                      variant="primary"
+                      className={isSelected ? "bg-purple-100" : ""}
+                    >
+                      <span className="text-neutral-1100 text-sm leading-none">
+                        {payments.reference}
+                      </span>
+                    </TableCell>
+                    <TableCell
+                      variant="primary"
+                      className={`text-neutral-1100 text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                    >
+                      {payments.source}
+                    </TableCell>
+                    <TableCell
+                      variant="primary"
+                      className={`${isSelected ? "bg-purple-100" : ""} rounded-r-md`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <div className="flex justify-end opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8 rounded-full bg-purple-800"
+                            >
+                              <EllipsisVertical className="h-4 w-4 text-white" />
+                            </Button>
+                          </div>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent
+                          align="end"
+                          className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm leading-none font-semibold"
+                        >
+                          <DropdownMenuItem className="flex cursor-pointer gap-2 hover:bg-purple-100">
+                            <DropdownEditIcon className="text-neutral-500" />{" "}
+                            Edit
+                          </DropdownMenuItem>
+                          <div className="bg-neutral-1100/6 my-1 h-px" />
+                          <DropdownMenuItem className="flex cursor-pointer gap-2 hover:bg-purple-100">
+                            <MailIcon className="text-neutral-500!" /> Send
+                            Email
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="flex cursor-pointer gap-2 hover:bg-purple-100">
+                            <PrintIcon className="text-neutral-500" /> Print
+                          </DropdownMenuItem>
+                          <div className="bg-neutral-1100/6 my-1 h-px" />
+                          <DropdownMenuItem className="flex cursor-pointer gap-2 pt-2 text-red-700 hover:bg-red-100">
+                            <DropdownTrashIcon className="text-red-500" />{" "}
+                            Delete
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </div>
 
         <ModalBase
           isModalOpen={isPaymentsDetailsOpen}
@@ -306,6 +325,16 @@ const PaymentsTableSection = () => {
           {({ close }) => (
             <ChangeStatusModal variant="payments" onClose={close} />
           )}
+        </ModalBase>
+        <ModalBase
+          isModalOpen={isTagModalOpen}
+          setIsModalOpen={setIsTagModalOpen}
+          alignX="center"
+          alignY="center"
+          from="bottom"
+          maxWidth="max-w-120"
+        >
+          {({ close }) => <AddTagModal onClose={close} />}
         </ModalBase>
       </div>
       <TablePagination
