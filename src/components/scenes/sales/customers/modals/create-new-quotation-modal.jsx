@@ -57,7 +57,12 @@ import React, { useRef, useState } from "react";
 import { InitialItems, CustomerList } from "@/data/invoice-form-data";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const CreateNewQuotationModal = ({ onClose }) => {
   const [items, setItems] = useState([
@@ -181,13 +186,13 @@ const CreateNewQuotationModal = ({ onClose }) => {
     <div className="relative flex h-screen w-full flex-col justify-between rounded-l-xl bg-white">
       <div className="flex-1 overflow-y-auto rounded-tl-xl">
         <div className="px-6 py-7.5">
-          <h1 className="text-neutral-1100  text-xl font-semibold">
-          Create New Quotation
-        </h1>
+          <h1 className="text-neutral-1100 text-xl font-semibold">
+            Create New Quotation
+          </h1>
         </div>
-        <div >
-          <div className="space-y-4 bg-neutral-100 py-6 px-6">
-            <div className="flex w-full items-center gap-1 ">
+        <div>
+          <div className="space-y-4 bg-neutral-100 px-6 py-6">
+            <div className="flex w-full items-center gap-1">
               <div>
                 <Label
                   htmlFor="customer"
@@ -313,7 +318,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
               </Button>
             </div>
 
-            <div className="grid grid-cols-1 gap-4  md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
                 <Label className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium">
                   Quotation Number <span className="-ml-1 text-red-500">*</span>
@@ -475,7 +480,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
                 </Dialog>
               </div>
             </div>
-            <div className="flex items-center gap-6 ">
+            <div className="flex items-center gap-6">
               <div>
                 <Label
                   htmlFor="invoice-date"
@@ -488,7 +493,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
                     <Button
                       id="invoice-date"
                       variant="outline"
-                      className="border-neutral-1100/31 bg-white text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm text-sm"
+                      className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm bg-white text-sm"
                     >
                       {date ? format(date, "dd MMM yyyy") : "Select date"}
                       <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
@@ -555,7 +560,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
             </div>
           </div>
 
-          <div className="font-archivo h-full w-full space-y-4 px-6 py-6 ">
+          <div className="font-archivo h-full w-full space-y-4 px-6 py-6">
             <div className="space-y-4">
               <div className="mb-0 flex items-center justify-between">
                 <h3 className="text-neutral-1100 text-lg font-semibold">
@@ -1097,40 +1102,40 @@ const CreateNewQuotationModal = ({ onClose }) => {
           </span>
         </Button>
         <div className="flex items-center gap-0.5">
-              <Button className="rounded-sm rounded-r-none bg-purple-800 px-6 py-2 text-white hover:bg-purple-500">
-                <span className="relative">
-                  Save Invoice
-                  <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                </span>
+          <Button className="rounded-sm rounded-r-none bg-purple-800 px-6 py-2 text-white hover:bg-purple-500">
+            <span className="relative">
+              Save Invoice
+              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+            </span>
+          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button className="rounded-sm rounded-l-none border-l border-purple-700 bg-purple-800 px-3 py-2 text-white hover:bg-purple-500">
+                <ChevronDown className="h-4 w-4" />
               </Button>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button className="rounded-sm rounded-l-none border-l border-purple-700 bg-purple-800 px-3 py-2 text-white hover:bg-purple-500">
-                    <ChevronDown className="h-4 w-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="end"
-                  className="text-neutral-1100 pop-shadow-sm w-50 border-4 border-neutral-200 bg-white px-2 text-sm font-semibold"
-                >
-                  <DropdownMenuItem className="border-neutral-1100/6 hover:bg-neutral-1100/6 cursor-pointer border-b pb-2">
-                    Save as New
-                  </DropdownMenuItem>
-                  <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer items-center gap-2">
-                    <PrintIcon className="text-neutral-500" />
-                    Save and Print
-                  </DropdownMenuItem>
-                  <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer items-center gap-2">
-                    <MailIcon className="text-neutral-500" />
-                    Save & Send Mail
-                  </DropdownMenuItem>
-                  <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer items-center gap-2">
-                    <SmsIcon className="text-neutral-500" />
-                    Save & Send SMS
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              className="text-neutral-1100 pop-shadow-sm w-50 border-4 border-neutral-200 bg-white px-2 text-sm font-semibold"
+            >
+              <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 hover:bg-purple-100">
+                Save as New
+              </DropdownMenuItem>
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+                <PrintIcon className="text-neutral-500" />
+                Save and Print
+              </DropdownMenuItem>
+              <DropdownMenuItem className="hover:bg-bg-purple-100 flex cursor-pointer items-center gap-2">
+                <MailIcon className="text-neutral-500" />
+                Save & Send Mail
+              </DropdownMenuItem>
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+                <SmsIcon className="text-neutral-500" />
+                Save & Send SMS
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
       <Button
         onClick={onClose}

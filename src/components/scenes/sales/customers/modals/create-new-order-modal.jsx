@@ -1128,18 +1128,18 @@ const CreateNewOrderModal = ({ onClose }) => {
               align="end"
               className="text-neutral-1100 pop-shadow-sm w-50 border-4 border-neutral-200 bg-white px-2 text-sm font-semibold"
             >
-              <DropdownMenuItem className="border-neutral-1100/6 hover:bg-neutral-1100/6 cursor-pointer border-b pb-2">
+              <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 hover:bg-purple-100">
                 Save as New
               </DropdownMenuItem>
-              <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer items-center gap-2">
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
                 <PrintIcon className="text-neutral-500" />
                 Save and Print
               </DropdownMenuItem>
-              <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer items-center gap-2">
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
                 <MailIcon className="text-neutral-500" />
                 Save & Send Mail
               </DropdownMenuItem>
-              <DropdownMenuItem className="hover:bg-neutral-1100/6 flex cursor-pointer items-center gap-2">
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
                 <SmsIcon className="text-neutral-500" />
                 Save & Send SMS
               </DropdownMenuItem>
