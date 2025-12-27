@@ -12,7 +12,9 @@ import {
 } from "lucide-react";
 import {
   BalanceScaleIcon,
+  BankIcon,
   BrowesSmallIcon,
+  CalendarIcon,
   CalendarSmallIcon,
   CartIcon,
   ChangeStatusIcon,
@@ -29,6 +31,7 @@ import {
   PhoneSmallIcon,
   PrintIcon,
   SaveCheckIcon,
+  ShowLink,
   TagSmallIcon,
   UserSmallIcon,
   WalletUserIcon,
@@ -75,7 +78,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
         <div>
           {/* Header Section */}
           <div className="bg-neutral-100 px-6 py-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-2">
                 <h1 className="text-neutral-1100 text-xl font-semibold tracking-tight">
                   {order.id}
@@ -226,7 +229,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
           </div>
 
           {/* Tabs */}
-          <Tabs defaultValue="item-details" className="mt-6">
+          <Tabs defaultValue="item-details" className="mt-6 gap-0">
             {/* Tab Buttons */}
             <div className="border-neutral-1100/6 border-b px-2">
               <TabsList className="flex items-center justify-center rounded-none bg-transparent p-0">
@@ -249,30 +252,30 @@ const OrderDetailsModal = ({ order, onClose }) => {
             </div>
 
             {/* Tab Content */}
-            <TabsContent value="item-details" className="px-2">
-              <div className="">
-                <div className="rounded-lg bg-white">
+            <TabsContent value="item-details">
+              <div>
+                <div className="overflow-visible rounded-lg">
                   {/* Table */}
-                  <div className="overflow-x-auto">
-                    <table className="w-full border-separate border-spacing-y-1">
-                      <thead className="">
-                        <tr>
-                          <th className="px-4 py-3 text-left text-xs font-semibold text-neutral-700">
+                  <div className="relative overflow-visible overflow-x-auto">
+                    <table className="w-full border-separate border-spacing-y-1 px-3 py-3">
+                      <thead>
+                        <tr className="text-xs text-neutral-700">
+                          <th className="px-6 text-left font-semibold">
                             Items/Services
                           </th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-700">
+                          <th className="px-6 text-right font-semibold">
                             Quantity
                           </th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-700">
+                          <th className="min-w-24 text-right font-semibold">
                             Unit Price
                           </th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-700">
+                          <th className="w-full px-3.5 py-1 text-right font-semibold">
                             Tax %
                           </th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-700">
+                          <th className="px-6 py-1 text-right font-semibold">
                             Discount
                           </th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-700">
+                          <th className="px-6 py-1 text-right font-semibold">
                             Total
                           </th>
                         </tr>
@@ -282,10 +285,10 @@ const OrderDetailsModal = ({ order, onClose }) => {
                           ? order.purchaseList
                           : []
                         ).map((item, idx) => (
-                          <tr key={idx} className="rounded-sm bg-neutral-100">
-                            <td className="px-4 py-4">
+                          <tr key={idx} className="bg-neutral-100">
+                            <td className="rounded-sm px-3 py-3">
                               <div>
-                                <p className="text-neutral-1100 line-clamp-1 text-sm font-medium">
+                                <p className="text-neutral-1100 block max-w-[38ch] truncate text-sm font-medium">
                                   {item.itemName}
                                 </p>
                                 <p className="text-xs text-neutral-700">
@@ -293,19 +296,19 @@ const OrderDetailsModal = ({ order, onClose }) => {
                                 </p>
                               </div>
                             </td>
-                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                            <td className="text-neutral-1100 px-6 py-5 text-right text-sm font-medium">
                               {Number(item.quantity).toLocaleString()}
                             </td>
-                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                            <td className="text-neutral-1100 py-5 text-right text-sm font-medium">
                               {Number(item.unitPrice).toLocaleString()}
                             </td>
-                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                            <td className="text-neutral-1100 px-3.5 py-5 text-right text-sm font-medium">
                               {Number(item.taxRate).toLocaleString()}
                             </td>
-                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                            <td className="text-neutral-1100 rounded-r-sm px-6 py-5 text-right text-sm font-medium">
                               {Number(item.discount ?? 0).toLocaleString()}
                             </td>
-                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                            <td className="text-neutral-1100 rounded-r-sm px-6 py-5 text-right text-sm font-medium">
                               {Number(
                                 item.total ??
                                   Number(item.quantity) *
@@ -319,43 +322,45 @@ const OrderDetailsModal = ({ order, onClose }) => {
                   </div>
                 </div>
               </div>
-              <div className="px-6 py-4 pb-7">
+              <div className="ml-auto py-3">
                 <div className="flex justify-end px-5">
-                  <div className="w-full max-w-md space-y-3">
-                    <div className="border-neutral-1100/6 flex justify-between border-b pb-2 text-sm">
+                  <div className="w-full max-w-101 space-y-2">
+                    <div className="flex justify-between text-sm">
                       <span className="text-neutral-1100 text-sm font-bold">
                         Sub Total
                       </span>
                       <span className="text-neutral-1100 text-sm font-bold">
-                        {order.amount}
+                        {order.amount}.00
                       </span>
                     </div>
+                    <div className="bg-neutral-1100/6 my-2 h-px w-full"></div>
                     <div className="text-neutral-1100 flex justify-between text-sm">
                       <span>Discount</span>
                       <span>
-                        {Number(order.discount ?? 0).toLocaleString()}
+                        {Number(order.discount ?? 0).toLocaleString()}.00
                       </span>
                     </div>
                     <div className="text-neutral-1100 flex justify-between text-sm">
                       <span>Shipping Charges</span>
-                      <span>0</span>
+                      <span>0.00</span>
                     </div>
                     <div className="text-neutral-1100 flex justify-between text-sm">
                       <span>Adjustments</span>
                       <span>
-                        {Number(order.adjustments ?? 0).toLocaleString()}
+                        {Number(order.adjustments ?? 0).toLocaleString()}.00
                       </span>
                     </div>
                     <div className="text-neutral-1100 flex justify-between text-sm">
                       <span>Paid</span>
-                      <span>{order.paid}</span>
+                      <span>{order.paid}.00</span>
                     </div>
-                    <div className="border-neutral-1100/6 flex justify-between border-t pt-3 text-base font-semibold">
+                    <div className="bg-neutral-1100/6 my-2 h-px w-full"></div>
+                    <div className="flex justify-between text-sm">
                       <span className="font-bold text-blue-700">
                         Total (BDT)
                       </span>
                       <span className="font-bold text-blue-700">
-                        {order.amount}
+                        {order.amount}.00
                       </span>
                     </div>
                   </div>
@@ -364,43 +369,49 @@ const OrderDetailsModal = ({ order, onClose }) => {
             </TabsContent>
 
             <TabsContent value="customer" className="px-2">
-              {customerModalData.map((customer, index) => (
+              {customerModalData.map((order, index) => (
                 <div
                   key={index}
-                  className="px-6 py-4 font-medium text-neutral-700"
+                  className="px-6 py-6 font-medium text-neutral-700"
                 >
                   <div className="mx-auto max-w-6xl space-y-5">
-                    <div className="items-start gap-6 space-y-4 *:grid-cols-[128px_1fr]">
+                    <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
                       {/* Mobile */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Mobile</span>
+                          <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Mobile
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
-                          {customer.mobile}
+                          {order.mobile}
                         </div>
                       </div>
 
                       {/* Email */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <MailSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Email</span>
+                          <MailSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Email
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
-                          {customer.email}
+                          {order.email}
                         </div>
                       </div>
 
                       {/* Address */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Address</span>
+                          <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Address
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
-                          {customer.address}
+                          {order.address}
                         </div>
                       </div>
                     </div>
@@ -413,76 +424,84 @@ const OrderDetailsModal = ({ order, onClose }) => {
                       {/* Name */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <UserSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Name</span>
+                          <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">Name</span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
-                          {customer.name}
+                          {order.name}
                         </div>
                       </div>
 
                       {/* Customer ID */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <HashSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Customer ID</span>
+                          <HashSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Customer ID
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
-                          {customer.customerId}
+                          {order.customerId}
                         </div>
                       </div>
 
                       {/* Customer Type */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Customer Type</span>
+                          <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Customer Type
+                          </span>
                         </div>
                         <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
-                          {customer.customerType}
+                          {order.customerType}
                         </Badge>
                       </div>
 
                       {/* Status */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Status</span>
+                          <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Status
+                          </span>
                         </div>
                         <Badge
-                          className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
-                            customer.status === "Active"
+                          className={`flex w-fit items-center gap-2 rounded-sm px-2 text-sm font-medium shadow-none ${
+                            order.status === "Active"
                               ? "bg-green-100 text-green-800"
                               : ""
                           }`}
                         >
                           <span
-                            className={`h-2 w-2 rounded-full ${
-                              customer.status === "Active" ? "bg-green-600" : ""
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              order.status === "Active" ? "bg-green-600" : ""
                             }`}
                           />
-                          {customer.status}
+                          {order.status}
                         </Badge>
                       </div>
 
                       {/* Dates */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Dates</span>
+                          <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Dates
+                          </span>
                         </div>
                         <div className="text-neutral-1100 flex flex-wrap gap-6 text-sm font-medium">
                           <span>
                             <span className="text-neutral-500">
                               Created date:
                             </span>
-                            {customer.createdDate}
+                            {order.createdDate}
                           </span>
                           <span>
                             <span className="text-neutral-500">
                               Last purchase date:
                             </span>
-                            {customer.lastDate}
+                            {order.lastDate}
                           </span>
                         </div>
                       </div>
@@ -490,15 +509,17 @@ const OrderDetailsModal = ({ order, onClose }) => {
                       {/* Source */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Source</span>
+                          <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Source
+                          </span>
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="text-3xl font-bold text-purple-700">
                             <WooIcon />
                           </span>
                           <span className="text-neutral-1100 text-sm font-medium">
-                            {customer.source}
+                            {order.source}
                           </span>
                         </div>
                       </div>
@@ -506,11 +527,11 @@ const OrderDetailsModal = ({ order, onClose }) => {
                       {/* Tags */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <TagSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Tags </span>
+                          <TagSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">Tags</span>
                         </div>
-                        <div className="flex flex-wrap gap-1">
-                          {(customer.tag || []).map((tag) => (
+                        <div className="flex flex-wrap gap-0.5">
+                          {(order.tag || []).map((tag) => (
                             <Badge
                               key={tag}
                               className="text-neutral-1100 bg-neutral-1100/3 rounded-sm px-2 py-1 text-sm leading-none font-medium shadow-none"
@@ -525,52 +546,49 @@ const OrderDetailsModal = ({ order, onClose }) => {
                 </div>
               ))}
             </TabsContent>
-            <TabsContent value="courier" className="px-2">
-              <div className="rounded-lg bg-white p-6">
+            <TabsContent value="courier" className="px-2 py-6">
+              <div className="rounded-lg bg-white px-4">
                 <div className="flex gap-30">
                   {/* Left Column */}
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-1">
-                      <CartIcon className="h-3.5 w-3.5 text-neutral-700" />
-
-                      <span className="text-sm font-medium text-neutral-700">
-                        Courier
-                      </span>
-                      <span className="text-neutral-1100 ml-auto rounded-sm bg-neutral-100 px-2 py-1 text-sm font-medium">
-                        Pathao
-                      </span>
+                  <div className="grid grid-cols-[128px_1fr] gap-x-6 gap-y-3">
+                    {/* Courier */}
+                    <div className="flex items-center gap-1 text-sm font-medium text-neutral-700">
+                      <CartIcon className="h-3.5 w-3.5 text-neutral-500" />
+                      Courier
                     </div>
 
-                    <div className="flex items-center gap-1">
-                      <LocationPinIcon className="h-3.5 w-3.5 text-neutral-700" />
+                    <span className="text-neutral-1100 w-fit rounded-sm bg-neutral-100 px-2 py-1 text-sm font-medium">
+                      Pathao
+                    </span>
 
-                      <span className="text-sm font-medium text-neutral-700">
-                        Tracking Number
-                      </span>
-                      <span className="text-neutral-1100 ml-6 text-sm font-medium">
-                        DA020654E4R7
-                      </span>
+                    {/* Tracking Number */}
+                    <div className="flex items-center gap-1 text-sm font-medium text-neutral-700">
+                      <LocationPinIcon className="h-3.5 w-3.5 text-neutral-500" />
+                      Tracking Number
                     </div>
 
-                    <div className="flex items-center gap-1">
-                      <InfoCircleIcon className="h-3.5 w-3.5 text-neutral-700" />
+                    <span className="text-neutral-1100 text-sm font-medium">
+                      DA020654E4R7
+                    </span>
 
-                      <span className="text-sm font-medium text-neutral-700">
-                        Status
-                      </span>
-                      <Badge
-                        variant="secondary"
-                        className="ml-auto bg-blue-100 text-sm font-medium text-blue-700"
-                      >
-                        In Transit
-                      </Badge>
+                    {/* Status */}
+                    <div className="flex items-center gap-1 text-sm font-medium text-neutral-700">
+                      <InfoCircleIcon className="h-3.5 w-3.5 text-neutral-500" />
+                      Status
                     </div>
+
+                    <Badge
+                      variant="secondary"
+                      className="w-fit rounded-sm bg-blue-100 text-sm font-medium text-blue-700"
+                    >
+                      In Transit
+                    </Badge>
                   </div>
 
                   {/* Right Column */}
-                  <div className="space-y-6">
+                  <div className="space-y-3">
                     <div className="flex items-center gap-1">
-                      <BalanceScaleIcon className="h-3.5 w-3.5 text-neutral-700" />
+                      <BalanceScaleIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span className="text-sm font-medium text-neutral-700">
                         Weight
                       </span>
@@ -580,7 +598,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
                     </div>
 
                     <div className="flex items-center gap-1">
-                      <WalletUserIcon className="h-3.5 w-3.5 text-neutral-700" />
+                      <WalletUserIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span className="text-sm font-medium text-neutral-700">
                         Shipping Charge
                       </span>
@@ -590,7 +608,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
                     </div>
 
                     <div className="flex items-center gap-1">
-                      <WalletUserIcon className="h-3.5 w-3.5 text-neutral-700" />
+                      <WalletUserIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span className="text-sm font-medium text-neutral-700">
                         COD Charge
                       </span>
@@ -601,10 +619,10 @@ const OrderDetailsModal = ({ order, onClose }) => {
                   </div>
                 </div>
               </div>
-              <div className="bg-neutral-1100/6 my-4 h-px w-full"></div>
-              <div className="rounded-lg bg-white p-6">
-                <div className="mb-6 flex items-center justify-between">
-                  <h1 className="text-neutral-1100 text-xs font-bold">
+              <div className="bg-neutral-1100/6 my-6 h-px w-full"></div>
+              <div className="rounded-lg bg-white px-6">
+                <div className="mb-4 flex items-center justify-between">
+                  <h1 className="text-neutral-1100 flex items-center gap-0.5 text-xs font-bold">
                     Parcel Updates
                     <span className="font-normal text-neutral-700">
                       (Synced from Pathao)
@@ -615,10 +633,10 @@ const OrderDetailsModal = ({ order, onClose }) => {
                   </p>
                 </div>
 
-                <div className="space-y-6">
-                  <div className="flex gap-4">
+                <div className="space-y-4">
+                  <div className="flex gap-3">
                     <div className="w-0.5 bg-neutral-500" />
-                    <div className="flex-1 pb-4">
+                    <div className="flex-1">
                       <h2 className="text-neutral-1100 text-sm font-medium">
                         Out for delivery by Alom Hossain (01785412549)
                       </h2>
@@ -644,8 +662,36 @@ const OrderDetailsModal = ({ order, onClose }) => {
             </TabsContent>
 
             <TabsContent value="payments" className="px-2">
-              <div className="flex justify-end px-4 py-4">
-                <Button className="inline-flex items-center gap-1 rounded-sm border border-purple-600 px-6 py-3 font-semibold text-purple-700 transition-colors hover:bg-purple-100">
+              <div className="flex justify-between px-3 py-6">
+                <div className="grid grid-cols-[80px_1fr] items-center gap-y-3">
+                  {/* Status */}
+                  <div className="flex items-center gap-1 text-sm font-medium text-neutral-700">
+                    <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                    <span>Status</span>
+                  </div>
+
+                  <div className="flex">
+                    <div className="flex h-6 w-24.5 items-center justify-center rounded-sm bg-yellow-100">
+                      <span className="text-sm font-medium text-yellow-800">
+                        Partially Paid
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* COD */}
+                  <div className="flex items-center gap-1 text-sm font-medium text-neutral-700">
+                    <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                    <span>COD</span>
+                  </div>
+
+                  <div className="text-neutral-1100 flex cursor-default items-center text-sm font-medium">
+                    <span>$ 400</span>
+                    <span className="text-neutral-1100 mx-2">|</span>
+                    <span>to be collected by Pathao</span>
+                  </div>
+                </div>
+
+                <Button className="inline-flex items-center gap-1 rounded-sm border border-purple-600 px-3 py-2 font-semibold text-purple-700 transition-colors hover:bg-purple-100">
                   <span>
                     <CreateNewPlusIcon className="h-4 w-4 text-purple-700" />
                   </span>
@@ -655,39 +701,51 @@ const OrderDetailsModal = ({ order, onClose }) => {
                   </span>
                 </Button>
               </div>
-              <div className="flex w-full flex-col gap-1">
-                {(order.payments || []).map((payment) => (
-                  <div
-                    key={payment.paymentId}
-                    className="flex items-center justify-between gap-2 rounded-sm bg-neutral-100 px-6 py-4"
-                  >
-                    <div className="">
-                      <Link
-                        href={`#`}
-                        className="leading-no hover:text-purple-1000 hover:after:bg-purple-1000 relative flex items-center gap-1 text-sm font-semibold text-purple-700 duration-300 after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-purple-700 after:duration-300 after:content-['']"
-                      >
-                        {payment.paymentId} <ExternalLink size={16} />
-                      </Link>
+              <div className="px-1 py-4">
+                <div className="rounded-sm bg-neutral-200 px-4 py-4">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <div className="group flex items-center gap-1">
+                          <Link
+                            href="#"
+                            className="group-hover:text-purple-1000 text-sm font-semibold text-purple-700 duration-500"
+                          >
+                            <span className="relative">
+                              PMT885541125
+                              <span className="group-hover:bg-purple-1000 absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
+                            </span>
+                          </Link>
 
-                      <p className="mt-2 text-sm text-neutral-700">
-                        <span>Reference:</span> <span>{payment.reference}</span>
-                      </p>
-                      <div className="mt-4 flex items-center gap-3">
-                        <div className="text-neutral-1100 flex items-center gap-1 text-sm">
-                          <CalendarSmallIcon className="h-auto w-3.5 text-neutral-500" />
-                          {payment.date}
+                          <ShowLink className="group-hover:text-purple-1000 h-4 w-4 cursor-pointer text-purple-700 duration-500" />
                         </div>
-                        <div className="text-neutral-1100 flex items-center gap-1 text-sm">
-                          <CreditCardIcon className="h-auto w-3.5 text-neutral-500" />
-                          {payment.paymentMethod} ({payment.accountNumber})
+
+                        <div className="text-neutral-700">
+                          Reference : Advance payment. Customers bank account
+                          number 11225569887455
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-3 text-sm">
+                        <div className="flex items-center gap-1">
+                          <CalendarIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-neutral-1100">12 Nov 2025</span>
+                        </div>
+
+                        <div className="flex items-center gap-1">
+                          <BankIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-neutral-1100">
+                            Bank (125425695234)
+                          </span>
                         </div>
                       </div>
                     </div>
-                    <span className="text-neutral-1100 text-xl font-semibold">
-                      ${payment.amount}
-                    </span>
+
+                    <div className="text-neutral-1100 font-archivo text-xl font-semibold">
+                      $ 100
+                    </div>
                   </div>
-                ))}
+                </div>
               </div>
             </TabsContent>
 
@@ -702,7 +760,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
                 >
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <AlertFillIcon />
+                      <AlertFillIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Status</span>
                     </div>
                     <div className="flex gap-1">
@@ -721,7 +779,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <DocumentIcon />
+                      <DocumentIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Invoice</span>
                     </div>
                     <div className="flex gap-1">
@@ -732,7 +790,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <UserIcon />
+                      <UserIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Sales Person</span>
                     </div>
                     <div className="flex gap-1">
@@ -743,7 +801,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <FileIcon />
+                      <FileIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Created By</span>
                     </div>
                     <div className="flex gap-1">
@@ -754,11 +812,11 @@ const OrderDetailsModal = ({ order, onClose }) => {
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <MessageSquareIcon />
-                      <span>Internal Notes</span>
+                    <div className="flex h-7 items-center gap-1.5 text-sm font-medium text-neutral-700">
+                      <MessageSquareIcon className="h-3.5 w-3.5 text-neutral-500" />
+                      <span> Notes</span>
                     </div>
-                    <div className="text-neutral-1100 text-sm font-medium">
+                    <div className="text-neutral-1100 max-w-141.5 text-sm font-medium">
                       {others.internal}
                     </div>
                   </div>
@@ -782,14 +840,11 @@ const OrderDetailsModal = ({ order, onClose }) => {
           </span>
         </Button>
         <Button
-          size="lg"
-          className="rounded-sm bg-purple-800 text-white hover:bg-purple-600"
+          onClick={onClose}
+          className="bg-purple-800 px-3 py-2 text-white duration-500 hover:bg-purple-400"
         >
-          <span>
-            <SaveCheckIcon />
-          </span>
           <span className="relative">
-            Save Changes
+            Next : Send for Shipping
             <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
           </span>
         </Button>
