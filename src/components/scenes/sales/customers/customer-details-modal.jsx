@@ -79,10 +79,10 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
             <div className="bg-neutral-100 px-6 py-6">
               <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                 <div className="space-y-2">
-                  <h1 className="text-neutral-1100 text-xl font-semibold tracking-tight">
+                  <h1 className="text-neutral-1100 text-xl leading-none font-semibold tracking-tight">
                     {customer.name}
                   </h1>
-                  <div className="flex items-center text-xs text-neutral-700">
+                  <div className="flex items-center text-xs leading-none text-neutral-700">
                     <span># {customer.Id}</span>
                   </div>
                 </div>
@@ -720,7 +720,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
 
         <Button
           onClick={onClose}
-          className="border-neutral-1100/16 text-purple-1000 absolute top-11 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
+          className="border-neutral-1100/16 text-purple-1000 absolute top-21 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
         >
           <ChevronRight className="h-5! w-auto!" />
         </Button>

@@ -21,6 +21,7 @@ import {
 import {
   AllocateIcon,
   ArrowSwapIcon,
+  DocumentIcon,
   DropdownTrashIcon,
   EllipsisVertical,
   MailIcon,
@@ -36,6 +37,7 @@ import CreditNotesFilter from "./credit-notes-filter";
 import ModalBase from "@/components/shared/modalBase";
 import CreditNotesDetailsModal from "./credit-notes-details-modal";
 import ChangeStatusModal from "@/components/shared/changeStatusModal";
+import { BankNotesIcon } from "@/components/shared/svgs";
 
 const CreditNotesTableSection = () => {
   const [selected, setSelected] = useState([]);
@@ -299,26 +301,31 @@ const CreditNotesTableSection = () => {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent
                           align="end"
-                          className="pop-shadow-sm border-neutral-1100/6 w-60 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm leading-none font-semibold"
+                          className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm leading-none font-semibold"
                         >
-                          <DropdownMenuItem className="flex cursor-pointer gap-2 hover:bg-purple-100">
-                            <AllocateIcon className="text-neutral-500" />{" "}
+                          <DropdownMenuItem className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100">
+                            <DocumentIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
                             Allocate to Invoice
                           </DropdownMenuItem>
-                          <DropdownMenuItem className="flex cursor-pointer gap-2 hover:bg-purple-100">
-                            <WalletUserIcon className="text-neutral-500" />{" "}
+                          <DropdownMenuItem className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100">
+                            <BankNotesIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
                             Apply for Refund
                           </DropdownMenuItem>
                           <div className="bg-neutral-1100/6 my-1 h-px" />
-                          <DropdownMenuItem className="flex cursor-pointer gap-2 hover:bg-purple-100">
-                            <MailIcon className="text-neutral-500!" /> Send
-                            Email
+                          <DropdownMenuItem className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100">
+                            <MailIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Send Email
                           </DropdownMenuItem>
-                          <DropdownMenuItem className="flex cursor-pointer gap-2 hover:bg-purple-100">
-                            <PrintIcon className="text-neutral-500" /> Print
+                          <DropdownMenuItem className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100">
+                            <MailIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Send SMS
+                          </DropdownMenuItem>
+                          <DropdownMenuItem className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100">
+                            <PrintIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
+                            Print
                           </DropdownMenuItem>
                           <div className="bg-neutral-1100/6 my-1 h-px" />
-                          <DropdownMenuItem className="flex cursor-pointer gap-2 pt-2 text-red-700 hover:bg-red-100">
+                          <DropdownMenuItem className="flex cursor-pointer gap-2 pt-2 text-red-700 duration-200 ease-out hover:bg-red-100">
                             <DropdownTrashIcon className="text-red-500" />{" "}
                             Delete
                           </DropdownMenuItem>
