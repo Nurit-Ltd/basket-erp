@@ -5,11 +5,14 @@ import {
   CustomerPlusIcon,
   CustomIcon,
   CustomizeViewIcon,
+  MailIcon,
   MailSmallIcon,
   PhoneSmallIcon,
+  PrintIcon,
   ScanIcon,
   SearchIcon,
   SidebarChevronDown,
+  SmsIcon,
   UploadCircleIcon,
   UploadCircleIconHover,
   ValidIcon,
@@ -48,14 +51,23 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Check, ChevronRight, Plus, X } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, Plus, X } from "lucide-react";
 import Image from "next/image";
 import React, { useRef, useState } from "react";
 import { InitialItems, CustomerList } from "@/data/invoice-form-data";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const CreateNewQuotationModal = ({ onClose }) => {
+  const [items, setItems] = useState([
+    { id: 1, name: "", price: 0, discount: "%" },
+  ]);
   const [selectedCustomer, setSelectedCustomer] = useState("");
   const [inputValue, setInputValue] = useState("");
   const customerList = CustomerList;
@@ -67,7 +79,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
   const [nextNumber, setNextNumber] = useState("005");
   const [date, setDate] = useState(new Date());
   const [dueDate, setDueDate] = useState(new Date());
-  const [items, setItems] = useState(InitialItems);
+
   const [openD, setOpenD] = useState(false);
   const [value, setValue] = useState("");
   const [summaryDiscount, setSummaryDiscount] = useState("0.00");
@@ -115,21 +127,33 @@ const CreateNewQuotationModal = ({ onClose }) => {
     ]);
   };
   const calculateSubTotal = () => {
-    return items.reduce((sum, item) => sum + item.total, 0);
+    return items.reduce((sum, item) => sum + (Number(item.total) || 0), 0);
   };
+
   const calculateTotal = () => {
     const subTotal = calculateSubTotal();
+
+    const parseValue = (val) => {
+      const parsed = parseFloat(val);
+      return isNaN(parsed) ? 0 : parsed;
+    };
+
     const discountAmount =
       summaryDiscountType === "%"
-        ? (subTotal * parseFloat(summaryDiscount || "0")) / 100
-        : parseFloat(summaryDiscount || "0");
+        ? (subTotal * parseValue(summaryDiscount)) / 100
+        : parseValue(summaryDiscount);
+
     const shippingAmount =
       shippingChargesType === "%"
-        ? (subTotal * parseFloat(shippingCharges || "0")) / 100
-        : parseFloat(shippingCharges || "0");
-    const adjustmentAmount = parseFloat(adjustment || "0");
+        ? (subTotal * parseValue(shippingCharges)) / 100
+        : parseValue(shippingCharges);
 
-    return subTotal - discountAmount + shippingAmount + adjustmentAmount;
+    const adjustmentAmount = parseValue(adjustment);
+
+    const finalTotal =
+      subTotal - discountAmount + shippingAmount + adjustmentAmount;
+
+    return Math.max(0, finalTotal);
   };
   const handleDrop = (e) => {
     e.preventDefault();
@@ -161,12 +185,14 @@ const CreateNewQuotationModal = ({ onClose }) => {
   return (
     <div className="relative flex h-screen w-full flex-col justify-between rounded-l-xl bg-white">
       <div className="flex-1 overflow-y-auto rounded-tl-xl">
-        <h1 className="text-neutral-1100 px-6 py-6 text-2xl font-semibold">
-          Create New Quotation
-        </h1>
+        <div className="px-6 py-7.5">
+          <h1 className="text-neutral-1100 text-xl font-semibold">
+            Create New Quotation
+          </h1>
+        </div>
         <div>
-          <div className="space-y-6">
-            <div className="flex w-full items-center gap-1 px-4">
+          <div className="space-y-4 bg-neutral-100 px-6 py-6">
+            <div className="flex w-full items-center gap-1">
               <div>
                 <Label
                   htmlFor="customer"
@@ -292,7 +318,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
               </Button>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 px-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
                 <Label className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium">
                   Quotation Number <span className="-ml-1 text-red-500">*</span>
@@ -454,7 +480,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
                 </Dialog>
               </div>
             </div>
-            <div className="flex items-center gap-6 px-4">
+            <div className="flex items-center gap-6">
               <div>
                 <Label
                   htmlFor="invoice-date"
@@ -532,543 +558,539 @@ const CreateNewQuotationModal = ({ onClose }) => {
                 </Popover>
               </div>
             </div>
-            <div className="font-archivo h-full w-full space-y-4 bg-neutral-100 px-4 pt-6 pb-2">
-              <div className="space-y-4">
-                <div className="mb-0 flex items-center justify-between">
-                  <h3 className="text-neutral-1100 text-lg font-semibold">
-                    Item Table
-                  </h3>
-                  <div className="flex items-center gap-3">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="font-semibold text-purple-700 hover:text-purple-600"
-                    >
-                      <ScanIcon className="h-4 w-4" />
-                      <span className="relative">
-                        Scan Item
-                        <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
-                      </span>
-                    </Button>
-                  </div>
+          </div>
+
+          <div className="font-archivo h-full w-full space-y-4 px-6 py-6">
+            <div className="space-y-4">
+              <div className="mb-0 flex items-center justify-between">
+                <h3 className="text-neutral-1100 text-lg font-semibold">
+                  Item Table
+                </h3>
+                <div className="flex items-center gap-3">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="font-semibold text-purple-700 hover:text-purple-600"
+                  >
+                    <ScanIcon className="h-4 w-4" />
+                    <span className="relative">
+                      Scan Item
+                      <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
+                    </span>
+                  </Button>
                 </div>
+              </div>
 
-                <div className="overflow-hidden rounded-lg">
-                  <div className="overflow-x-auto">
-                    <table className="w-full">
-                      <thead className="bg-neutral-1100/3 rounded-tl-lg rounded-tr-lg">
-                        <tr>
-                          <th className="w-6 py-3"></th>
-                          <th className="text-neutral-1100 flex w-96 justify-start px-4 py-3.5 text-sm font-medium">
-                            Items/Services
-                          </th>
-                          <th className="text-neutral-1100 w-28.5 px-4 py-3.5 text-right text-sm font-medium">
-                            Quantity
-                          </th>
-                          <th className="text-neutral-1100 w-28.5 px-4 py-3.5 text-right text-sm font-medium">
-                            Unit Price
-                          </th>
-                          <th className="text-neutral-1100 w-28.5 px-4 py-3.5 text-right text-sm font-medium">
-                            Tax %
-                          </th>
-                          <th className="text-neutral-1100 w-28.5 px-4 py-3.5 text-right text-sm font-medium">
-                            Discount
-                          </th>
-                          <th className="text-neutral-1100 w-28.5 px-4 py-3.5 text-right text-sm font-medium">
-                            Total
-                          </th>
-                          <th className="w-8 px-4 py-3"></th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-gray-200">
-                        {items.map((item, index) => {
-                          const quantity = Number(item.quantity) || 0;
-                          const unitPrice = Number(item.unitPrice) || 0;
-                          const discountValue = Number(item.amount) || 0;
-                          const taxRate = Number(item.taxRate) || 0;
+              <div className="overflow-hidden rounded-lg">
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="bg-neutral-1100/3 rounded-tl-lg rounded-tr-lg">
+                      <tr>
+                        <th className="w-6 py-3"></th>
+                        <th className="text-neutral-1100 flex w-96 justify-start px-4 py-3.5 text-sm font-medium">
+                          Items/Services
+                        </th>
+                        <th className="text-neutral-1100 w-28.5 px-4 py-3.5 text-right text-sm font-medium">
+                          Quantity
+                        </th>
+                        <th className="text-neutral-1100 w-28.5 px-4 py-3.5 text-right text-sm font-medium">
+                          Unit Price
+                        </th>
+                        <th className="text-neutral-1100 w-28.5 px-4 py-3.5 text-right text-sm font-medium">
+                          Tax %
+                        </th>
+                        <th className="text-neutral-1100 w-28.5 px-4 py-3.5 text-right text-sm font-medium">
+                          Discount
+                        </th>
+                        <th className="text-neutral-1100 w-28.5 px-4 py-3.5 text-right text-sm font-medium">
+                          Total
+                        </th>
+                        <th className="w-8 px-4 py-3"></th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-neutral-200">
+                      {items.map((item, index) => {
+                        const quantity = Number(item.quantity) || 0;
+                        const unitPrice = Number(item.unitPrice) || 0;
+                        const discountValue = Number(item.amount) || 0;
+                        const taxRate = Number(item.taxRate) || 0;
 
-                          let total = quantity * unitPrice;
-                          total += (total * taxRate) / 100;
-                          if (item.discount === "%")
-                            total -= (total * discountValue) / 100;
+                        let total = quantity * unitPrice;
+                        total += (total * taxRate) / 100;
+                        if (item.discount === "%")
+                          total -= (total * discountValue) / 100;
 
-                          return (
-                            <tr key={item.id}>
-                              <td className="h-0 max-w-0 pr-3 pb-15">
-                                <Button className="max-w-0! cursor-move text-gray-400 hover:text-gray-600">
-                                  <CustomIcon className="h-8!" />
-                                </Button>
-                              </td>
+                        return (
+                          <tr key={item.id}>
+                            <td className="h-0 max-w-0 pr-3 pb-15">
+                              <Button className="max-w-0! cursor-move text-neutral-500">
+                                <CustomIcon className="h-8!" />
+                              </Button>
+                            </td>
 
-                              <td className="py-1.5">
-                                <div className="space-y-2">
-                                  <Popover
-                                    openD={openD}
-                                    onOpenChange={setOpenD}
-                                  >
-                                    <PopoverTrigger asChild>
-                                      <Button
-                                        variant="outline"
-                                        role="combobox"
-                                        aria-expanded={openD}
-                                        className="mb-0 h-9 w-full justify-between rounded-tr-none rounded-br-none rounded-bl-none border-neutral-300 bg-white text-sm text-neutral-500"
-                                      >
-                                        {value
-                                          ? itemOptions.find(
-                                              (opt) => opt.value === value,
-                                            )?.label
-                                          : "Type or click to select an item or service"}
-                                        <div className="bg-neutral-1100/6 -mr-2 flex h-6.5 w-6.5 items-center justify-center rounded-xs">
-                                          <SidebarChevronDown className="text-neutral-1100 size-4" />
-                                        </div>
-                                      </Button>
-                                    </PopoverTrigger>
-                                    <PopoverContent className="text-neutral-1100 pop-shadow-sm min-w-full border-none bg-white p-0">
-                                      <Command>
-                                        <CommandInput
-                                          placeholder="Search item..."
-                                          className="h-9"
-                                        />
-                                        <CommandList>
-                                          <CommandEmpty className="">
-                                            No item found.
-                                          </CommandEmpty>
-                                          <CommandGroup>
-                                            {itemOptions.map((opt) => (
-                                              <CommandItem
-                                                key={opt.value}
-                                                value={opt.value}
-                                                onSelect={() =>
-                                                  handleSelect(opt.value, index)
-                                                }
-                                              >
-                                                {opt.label}
-                                                <Check
-                                                  className={cn(
-                                                    "ml-auto",
-                                                    value === opt.value
-                                                      ? "opacity-100"
-                                                      : "opacity-0",
-                                                  )}
-                                                />
-                                              </CommandItem>
-                                            ))}
-                                          </CommandGroup>
-                                        </CommandList>
-                                      </Command>
-                                    </PopoverContent>
-                                  </Popover>
-                                  <Textarea
-                                    placeholder="Optional text for clarity"
-                                    name={`items[${index}].optionalText`}
-                                    value={item.optionalText || ""}
-                                    onChange={(e) => {
-                                      const newItems = [...items];
-                                      newItems[index].optionalText =
-                                        e.target.value;
-                                      setItems(newItems);
-                                    }}
-                                    className="text-neutral-1100 min-h-[60px] rounded-sm rounded-tl-none rounded-tr-none rounded-br-none border-t-0 border-neutral-300 bg-white text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                            <td className="py-1.5">
+                              <div className="space-y-2">
+                                <Popover openD={openD} onOpenChange={setOpenD}>
+                                  <PopoverTrigger asChild>
+                                    <Button
+                                      variant="outline"
+                                      role="combobox"
+                                      aria-expanded={openD}
+                                      className="mb-0 h-9 w-full justify-between rounded-tr-none rounded-br-none rounded-bl-none border-neutral-300 bg-white text-sm text-neutral-500"
+                                    >
+                                      {value
+                                        ? itemOptions.find(
+                                            (opt) => opt.value === value,
+                                          )?.label
+                                        : "Type or click to select an item or service"}
+                                      <div className="bg-neutral-1100/6 -mr-2 flex h-6.5 w-6.5 items-center justify-center rounded-xs">
+                                        <SidebarChevronDown className="text-neutral-1100 size-4" />
+                                      </div>
+                                    </Button>
+                                  </PopoverTrigger>
+                                  <PopoverContent className="text-neutral-1100 pop-shadow-sm min-w-full border-none bg-white p-0">
+                                    <Command>
+                                      <CommandInput
+                                        placeholder="Search item..."
+                                        className="h-9"
+                                      />
+                                      <CommandList>
+                                        <CommandEmpty className="">
+                                          No item found.
+                                        </CommandEmpty>
+                                        <CommandGroup>
+                                          {itemOptions.map((opt) => (
+                                            <CommandItem
+                                              key={opt.value}
+                                              value={opt.value}
+                                              onSelect={() =>
+                                                handleSelect(opt.value, index)
+                                              }
+                                            >
+                                              {opt.label}
+                                              <Check
+                                                className={cn(
+                                                  "ml-auto",
+                                                  value === opt.value
+                                                    ? "opacity-100"
+                                                    : "opacity-0",
+                                                )}
+                                              />
+                                            </CommandItem>
+                                          ))}
+                                        </CommandGroup>
+                                      </CommandList>
+                                    </Command>
+                                  </PopoverContent>
+                                </Popover>
+                                <Textarea
+                                  placeholder="Optional text for clarity"
+                                  name={`items[${index}].optionalText`}
+                                  value={item.optionalText || ""}
+                                  onChange={(e) => {
+                                    const newItems = [...items];
+                                    newItems[index].optionalText =
+                                      e.target.value;
+                                    setItems(newItems);
+                                  }}
+                                  className="text-neutral-1100 min-h-[60px] rounded-sm rounded-tl-none rounded-tr-none rounded-br-none border-t-0 border-neutral-300 bg-white text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                                />
+                              </div>
+                            </td>
+
+                            {/* Quantity */}
+                            <td className="py-1.5">
+                              <Textarea
+                                name={`items[${index}].quantity`}
+                                value={item.quantity}
+                                onChange={(e) => {
+                                  const cleaned = e.target.value.replace(
+                                    /[^0-9.]/g,
+                                    "",
+                                  );
+                                  const finalValue =
+                                    cleaned.split(".").length > 2
+                                      ? cleaned.replace(/\.+$/, "")
+                                      : cleaned;
+                                  const newItems = [...items];
+                                  newItems[index].quantity = finalValue;
+                                  setItems(newItems);
+                                }}
+                                className="text-neutral-1100 h-24 w-full resize-none rounded-none border-l-0 border-neutral-300 bg-white pt-2 text-right placeholder:text-neutral-500 focus-visible:ring-0"
+                              />
+                            </td>
+
+                            {/* Unit Price */}
+                            <td className="py-1.5">
+                              <Textarea
+                                name={`items[${index}].unitPrice`}
+                                value={item.unitPrice}
+                                onChange={(e) => {
+                                  const cleaned = e.target.value.replace(
+                                    /[^0-9.]/g,
+                                    "",
+                                  );
+                                  const finalValue =
+                                    cleaned.split(".").length > 2
+                                      ? cleaned.replace(/\.+$/, "")
+                                      : cleaned;
+                                  const newItems = [...items];
+                                  newItems[index].unitPrice = finalValue;
+                                  setItems(newItems);
+                                }}
+                                className="text-neutral-1100 h-24 w-full resize-none rounded-none border-l-0 border-neutral-300 bg-white pt-2 text-right placeholder:text-neutral-500 focus-visible:ring-0"
+                              />
+                            </td>
+
+                            {/* Tax % */}
+                            <td className="py-1.5">
+                              <Select
+                                value={item.taxRate || "0"}
+                                onValueChange={(value) => {
+                                  const newItems = [...items];
+                                  newItems[index].taxRate = value;
+                                  setItems(newItems);
+                                }}
+                              >
+                                <SelectTrigger className="text-neutral-1100 h-24! w-full flex-col items-end justify-normal gap-5 rounded-none border-l-0 border-neutral-300 bg-white pr-4 placeholder:text-neutral-500 focus-visible:ring-0">
+                                  <SelectValue
+                                    placeholder="Select a tax"
+                                    className="text-sm font-medium text-neutral-500"
                                   />
-                                </div>
-                              </td>
+                                </SelectTrigger>
+                                <SelectContent className="border-neutral-1100/6 bg-white">
+                                  <SelectItem
+                                    value="0"
+                                    className="hover:bg-neutral-100"
+                                  >
+                                    0%
+                                  </SelectItem>
+                                  <SelectItem
+                                    value="5"
+                                    className="hover:bg-neutral-100"
+                                  >
+                                    5%
+                                  </SelectItem>
+                                  <SelectItem
+                                    value="10"
+                                    className="hover:bg-neutral-100"
+                                  >
+                                    10%
+                                  </SelectItem>
+                                  <SelectItem
+                                    value="15"
+                                    className="hover:bg-neutral-100"
+                                  >
+                                    15%
+                                  </SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </td>
 
-                              {/* Quantity */}
-                              <td className="py-1.5">
-                                <Textarea
-                                  name={`items[${index}].quantity`}
-                                  value={item.quantity}
+                            {/* Discount % */}
+                            <td className="py-1.5">
+                              <div className="relative flex h-24 w-full flex-col items-end overflow-visible border border-l-0 border-neutral-300 bg-white">
+                                <Input
+                                  type="number"
+                                  value={item.amount || ""}
                                   onChange={(e) => {
-                                    const cleaned = e.target.value.replace(
-                                      /[^0-9.]/g,
-                                      "",
-                                    );
-                                    const finalValue =
-                                      cleaned.split(".").length > 2
-                                        ? cleaned.replace(/\.+$/, "")
-                                        : cleaned;
-                                    const newItems = [...items];
-                                    newItems[index].quantity = finalValue;
-                                    setItems(newItems);
+                                    const updated = [...items];
+                                    updated[index].amount = e.target.value;
+                                    setItems(updated);
                                   }}
-                                  className="text-neutral-1100 h-24 w-full resize-none rounded-none border-l-0 border-neutral-300 bg-white pt-2 text-right placeholder:text-neutral-500 focus-visible:ring-0"
+                                  placeholder="0.00"
+                                  className="text-neutral-1100 w-full border-none bg-transparent py-1 pr-2 text-right text-sm font-medium shadow-none outline-none focus-visible:ring-0"
                                 />
-                              </td>
 
-                              {/* Unit Price */}
-                              <td className="py-1.5">
-                                <Textarea
-                                  name={`items[${index}].unitPrice`}
-                                  value={item.unitPrice}
-                                  onChange={(e) => {
-                                    const cleaned = e.target.value.replace(
-                                      /[^0-9.]/g,
-                                      "",
-                                    );
-                                    const finalValue =
-                                      cleaned.split(".").length > 2
-                                        ? cleaned.replace(/\.+$/, "")
-                                        : cleaned;
-                                    const newItems = [...items];
-                                    newItems[index].unitPrice = finalValue;
-                                    setItems(newItems);
-                                  }}
-                                  className="text-neutral-1100 h-24 w-full resize-none rounded-none border-l-0 border-neutral-300 bg-white pt-2 text-right placeholder:text-neutral-500 focus-visible:ring-0"
-                                />
-                              </td>
-
-                              {/* Tax % */}
-                              <td className="py-1.5">
                                 <Select
-                                  value={item.taxRate || "0"}
+                                  value={item.discount || "%"}
                                   onValueChange={(value) => {
-                                    const newItems = [...items];
-                                    newItems[index].taxRate = value;
-                                    setItems(newItems);
+                                    const updated = [...items];
+                                    updated[index].discount = value;
+                                    setItems(updated);
                                   }}
                                 >
-                                  <SelectTrigger className="text-neutral-1100 h-24! w-full flex-col items-end justify-normal gap-5 rounded-none border-l-0 border-neutral-300 bg-white pr-4 placeholder:text-neutral-500 focus-visible:ring-0">
-                                    <SelectValue
-                                      placeholder="Select a tax"
-                                      className="text-sm font-medium text-neutral-500"
-                                    />
+                                  <SelectTrigger className="mt-3 mr-2 flex h-6.5! w-12.5 items-center justify-between rounded-sm border-none bg-neutral-200 px-2 text-xs text-neutral-900 shadow-none focus:ring-0">
+                                    <SelectValue>
+                                      {item.discount || "%"}
+                                    </SelectValue>
                                   </SelectTrigger>
-                                  <SelectContent className="border-neutral-1100/6 bg-white">
-                                    <SelectItem
-                                      value="0"
-                                      className="hover:bg-neutral-100"
-                                    >
-                                      0%
-                                    </SelectItem>
-                                    <SelectItem
-                                      value="5"
-                                      className="hover:bg-neutral-100"
-                                    >
-                                      5%
-                                    </SelectItem>
-                                    <SelectItem
-                                      value="10"
-                                      className="hover:bg-neutral-100"
-                                    >
-                                      10%
-                                    </SelectItem>
-                                    <SelectItem
-                                      value="15"
-                                      className="hover:bg-neutral-100"
-                                    >
-                                      15%
-                                    </SelectItem>
+                                  <SelectContent
+                                    align="end"
+                                    className="border-neutral-1100/3 pop-shadow-sm w-20 border-4 bg-white shadow-lg"
+                                  >
+                                    <SelectItem value="%">%</SelectItem>
+                                    <SelectItem value="$">$</SelectItem>
                                   </SelectContent>
                                 </Select>
-                              </td>
+                              </div>
+                            </td>
 
-                              {/* Discount % */}
-                              <td className="py-1.5">
-                                <div className="relative flex h-24 w-full flex-col items-end overflow-visible border border-l-0 border-neutral-300 bg-white">
-                                  <Input
-                                    type="number"
-                                    value={item.amount || ""}
-                                    onChange={(e) => {
-                                      const updated = [...items];
-                                      updated[index].amount = e.target.value;
-                                      setItems(updated);
-                                    }}
-                                    placeholder="0.00"
-                                    className="text-neutral-1100 w-full border-none bg-transparent py-1 pr-2 text-right text-sm font-medium shadow-none outline-none focus-visible:ring-0"
-                                  />
-
-                                  <Select
-                                    value={item.discount || "%"}
-                                    onValueChange={(value) => {
-                                      const updated = [...items];
-                                      updated[index].discount = value;
-                                      setItems(updated);
-                                    }}
-                                  >
-                                    <SelectTrigger className="bg-neutral-1100/3 mt-2 mr-2 flex h-10 w-12.5 items-center justify-between rounded-sm border-none px-2 text-xs text-neutral-900 shadow-none focus:ring-0">
-                                      <SelectValue placeholder="%" />
-                                    </SelectTrigger>
-                                    <SelectContent
-                                      align="end"
-                                      side="bottom"
-                                      className="w-20 rounded-md border-none bg-white text-sm shadow-lg"
-                                    >
-                                      <SelectItem value="%">%</SelectItem>
-                                    </SelectContent>
-                                  </Select>
+                            {/* Total */}
+                            <td className="py-1.5">
+                              <div className="h-24 rounded-tr-sm rounded-br-sm border border-l-0 border-neutral-300 bg-white pt-2 pr-4">
+                                <div className="text-right text-sm text-neutral-500">
+                                  {total.toFixed(2)}
                                 </div>
-                              </td>
+                              </div>
+                            </td>
 
-                              {/* Total */}
-                              <td className="py-1.5">
-                                <div className="h-24 rounded-tr-sm rounded-br-sm border border-l-0 border-neutral-300 bg-white pt-2 pr-4">
-                                  <div className="text-right text-sm text-neutral-500">
-                                    {total.toFixed(2)}
-                                  </div>
-                                </div>
-                              </td>
-
-                              {/* Actions */}
-                              <td className="w-0 px-1 py-3">
-                                <div className="-mt-12 flex flex-col gap-1">
-                                  <Button
-                                    onClick={() => removeRow(item.id)}
-                                    className="w-0 text-red-500 hover:text-red-700"
-                                  >
-                                    <X className="h-4 w-4" />
-                                  </Button>
-                                </div>
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <div className="flex items-center gap-3 px-4 py-3">
-                    <Button
-                      onClick={addRow}
-                      variant="outline"
-                      size="sm"
-                      className="rounded-sm text-purple-700 hover:bg-purple-100"
-                    >
-                      <Plus className="h-4 w-4" />
-                      <span className="relative">
-                        More Item
-                        <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700 font-semibold"></span>
-                      </span>
-                    </Button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <div className="mt-41 space-y-6">
-                  <div>
-                    <div className="mb-3 flex items-center gap-2">
-                      <Label className="text-neutral-1100 -mb-3 ml-1 text-sm font-medium">
-                        Sales Person
-                      </Label>
-                    </div>
-                    <Select>
-                      <SelectTrigger className="border-neutral-1100/31 h-8 w-95 bg-white">
-                        <SelectValue placeholder="" />
-                      </SelectTrigger>
-                      <SelectContent className="border-none bg-white">
-                        <SelectItem value="person1">Sales Person 1</SelectItem>
-                        <SelectItem value="person2">Sales Person 2</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div>
-                    <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
-                      Customer Notes
-                    </Label>
-                    <Textarea className="border-neutral-1100/31 h-16 w-95 rounded-sm border bg-white focus-visible:ring-0" />
-                  </div>
+                            {/* Actions */}
+                            <td className="w-0 px-1 py-3">
+                              <div className="-mt-12 flex flex-col gap-1">
+                                <Button
+                                  onClick={() => removeRow(item.id)}
+                                  className="w-0 text-red-500 hover:text-red-700"
+                                >
+                                  <X className="h-4 w-4" />
+                                </Button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
                 </div>
 
-                <div className="border-neutral-1100/3 w-full max-w-[516px] rounded-lg border">
-                  <div className="rounded-lg bg-gray-50">
-                    <h3 className="text-neutral-1100 mb-4 px-6 pt-5 pb-2 text-lg font-semibold">
-                      Summary
-                    </h3>
-
-                    <div className="text-neutral-1100 flex w-127 items-center justify-between px-6 py-2">
-                      <span className="text-sm font-bold">Sub Total</span>
-                      <span className="text-sm font-bold">
-                        {calculateSubTotal().toFixed(2)}
-                      </span>
-                    </div>
-
-                    <div className="text-neutral-1100 flex items-center px-6 py-2">
-                      <span className="w-50 text-sm">Discount</span>
-                      <div className="flex items-center">
-                        <Input
-                          type="text"
-                          value={summaryDiscount}
-                          onChange={(e) => setSummaryDiscount(e.target.value)}
-                          className="border-neutral-1100/31 h-8 w-21.5 rounded-sm rounded-r-none border-r-0 text-left text-sm placeholder:text-neutral-500 focus-visible:ring-0"
-                        />
-
-                        <Select
-                          value={summaryDiscountType}
-                          onValueChange={(value) =>
-                            setSummaryDiscountType(value)
-                          }
-                        >
-                          <SelectTrigger className="text-neutral-1100 border-neutral-1100/31 flex h-8! w-16 items-center justify-between rounded-sm rounded-l-none border-l-0 bg-neutral-200 text-sm">
-                            <div className="flex items-center gap-1">
-                              <SelectValue placeholder="%" />
-                            </div>
-                          </SelectTrigger>
-
-                          <SelectContent className="border-none bg-white">
-                            <SelectItem value="%">%</SelectItem>
-                            <SelectItem value="fixed">$</SelectItem>
-                          </SelectContent>
-                        </Select>
-
-                        <span className="ml-2 w-25.5 text-right text-sm">
-                          0.00
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center px-6 py-2">
-                      <span className="text-neutral-1100 w-50 text-sm">
-                        Shipping Charges
-                      </span>
-                      <div className="flex items-center">
-                        <Input
-                          type="text"
-                          value={shippingCharges}
-                          onChange={(e) => setShippingCharges(e.target.value)}
-                          className="border-neutral-1100/31 h-8 w-21.5 rounded-sm rounded-r-none border-r-0 text-left text-sm placeholder:text-neutral-500 focus-visible:ring-0"
-                        />
-
-                        <Select
-                          value={shippingChargesType}
-                          onValueChange={(value) =>
-                            setShippingChargesType(value)
-                          }
-                        >
-                          <SelectTrigger className="text-neutral-1100 border-neutral-1100/31 flex h-8! w-16 items-center justify-between rounded-sm rounded-l-none border-l-0 bg-neutral-200 text-sm">
-                            <div className="flex items-center gap-1">
-                              <SelectValue placeholder="%" />
-                            </div>
-                          </SelectTrigger>
-
-                          <SelectContent className="border-none bg-white">
-                            <SelectItem value="%">%</SelectItem>
-                            <SelectItem value="fixed">$</SelectItem>
-                          </SelectContent>
-                        </Select>
-
-                        <span className="text-neutral-1100 ml-2 w-25.5 text-right text-sm">
-                          0.00
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center px-6 py-2 pb-4">
-                      <div className="flex w-50 items-center gap-1">
-                        <Input
-                          type="text"
-                          placeholder="Adjustment"
-                          className="border-neutral-1100/31 text-neutral-1100 placeholder:text-neutral-1100 h-8 w-32 rounded-sm text-sm focus-visible:ring-0"
-                        />
-                        <Button className="bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-sm hover:text-gray-600">
-                          <AdjustmentInfoIcon className="h-4 w-4" />
-                        </Button>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Input
-                          type="text"
-                          value={adjustment}
-                          onChange={(e) => setAdjustment(e.target.value)}
-                          className="border-neutral-1100/31 h-8 w-44 text-right text-sm focus-visible:ring-0"
-                        />
-                        <span className="text-neutral-1100 w-19 text-right text-sm">
-                          0.00
-                        </span>
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="flex h-17 items-center justify-between rounded-lg rounded-tl-none rounded-tr-none bg-purple-100 px-6 py-4">
-                        <span className="text-neutral-1100 text-lg font-bold">
-                          Total (BDT)
-                        </span>
-                        <span className="text-neutral-1100 text-lg font-bold">
-                          {calculateTotal().toFixed(2)}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="w-full space-y-4 pt-10">
-                <div>
-                  <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
-                    Terms and Conditions
-                  </Label>
-                  <Textarea
-                    placeholder="Write delivery terms, payment terms, or any conditions"
-                    className="border-neutral-1100/31 h-16 w-full rounded-sm border bg-white text-sm placeholder:text-neutral-500 focus-visible:ring-0"
-                  />
-                </div>
-                <div>
-                  <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
-                    Attach File(s) to Invoice
-                  </Label>
-
-                  <div
-                    className="group border-neutral-1100/31 mx-auto h-24 cursor-pointer rounded-lg border-2 border-dashed bg-white py-2 text-center transition-colors hover:border-neutral-500 hover:bg-purple-100"
-                    onDragOver={(e) => e.preventDefault()}
-                    onDrop={handleDrop}
-                    onClick={() => fileInputRef.current.click()}
+                <div className="flex items-center gap-3 px-1">
+                  <Button
+                    onClick={addRow}
+                    variant="outline"
+                    size="sm"
+                    className="rounded-sm text-purple-700 hover:bg-purple-100"
                   >
-                    <Input
-                      type="file"
-                      multiple
-                      ref={fileInputRef}
-                      className="hidden"
-                      onChange={(e) => handleFiles(e.target.files)}
-                    />
-
-                    <div className="flex flex-col items-center">
-                      <div className="border-px relative cursor-pointer rounded-full border-purple-200 p-2">
-                        <UploadCircleIcon className="h-6 w-6 text-purple-600 opacity-100 transition-all duration-300 ease-in-out group-hover:opacity-0 group-active:opacity-0" />
-                        <UploadCircleIconHover className="absolute inset-0 m-auto h-6 w-6 text-purple-700 opacity-0 transition-all duration-300 ease-in-out group-hover:opacity-100 group-active:opacity-100" />
-                      </div>
-
-                      <div className="flex items-center gap-1 text-sm">
-                        <Button className="font-semibold text-purple-700">
-                          Click to Upload
-                        </Button>
-                        <span className="text-neutral-1100 -ml-3">
-                          or Drag & Drop
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-1">
-                    <p className="text-xs font-medium text-neutral-700">
-                      You can upload one file only, up to 5MB in size
-                    </p>
-                  </div>
-
-                  {files.length > 0 && (
-                    <div className="mt-4 space-y-2">
-                      {files.map((file, index) => (
-                        <div
-                          key={index}
-                          className="border-neutral-1100/31 flex items-center justify-between rounded-lg border bg-white px-3 py-2"
-                        >
-                          <p className="text-neutral-1100 max-w-[80%] truncate text-sm">
-                            {file.name}
-                          </p>
-
-                          <Button
-                            onClick={() => removeFile(index)}
-                            className="text-gray-500 hover:text-red-500"
-                          >
-                            <X className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                    <Plus className="h-4 w-4" />
+                    <span className="relative">
+                      More Item
+                      <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700 font-semibold"></span>
+                    </span>
+                  </Button>
                 </div>
+              </div>
+            </div>
+
+            <div className="-mt-11.5 flex items-center justify-between">
+              <div className="mt-41 space-y-4">
+                <div>
+                  <div className="mb-3 flex items-center gap-2">
+                    <Label className="text-neutral-1100 -mb-3 ml-1 text-sm font-medium">
+                      Sales Person
+                    </Label>
+                  </div>
+                  <Select>
+                    <SelectTrigger className="border-neutral-1100/31 text-neutral-1100 h-8 w-95 rounded-sm bg-white">
+                      <SelectValue placeholder="" />
+                    </SelectTrigger>
+                    <SelectContent className="border-none bg-white">
+                      <SelectItem value="person1">Sales Person 1</SelectItem>
+                      <SelectItem value="person2">Sales Person 2</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
+                    Customer Notes
+                  </Label>
+                  <Textarea className="border-neutral-1100/31 h-16 w-95 rounded-sm border bg-white focus-visible:ring-0" />
+                </div>
+              </div>
+
+              <div className="border-neutral-1100/3 w-full max-w-129 rounded-lg border">
+                <div className="rounded-lg bg-white">
+                  <h3 className="text-neutral-1100 mb-4 px-6 pt-5 pb-2 text-lg font-semibold">
+                    Summary
+                  </h3>
+
+                  <div className="text-neutral-1100 flex w-127 items-center justify-between px-6 py-2">
+                    <span className="text-sm font-bold">Sub Total</span>
+                    <span className="text-sm font-bold">
+                      {calculateSubTotal().toFixed(2)}
+                    </span>
+                  </div>
+
+                  <div className="text-neutral-1100 flex items-center px-6 py-2">
+                    <span className="w-50 text-sm">Discount</span>
+                    <div className="flex items-center">
+                      <Input
+                        type="text"
+                        value={summaryDiscount}
+                        onChange={(e) => setSummaryDiscount(e.target.value)}
+                        className="border-neutral-1100/31 h-8 w-21.5 rounded-sm rounded-r-none border-r-0 text-left text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                      />
+
+                      <Select
+                        value={summaryDiscountType}
+                        onValueChange={(value) => setSummaryDiscountType(value)}
+                      >
+                        <SelectTrigger className="text-neutral-1100 border-neutral-1100/31 flex h-8! w-16 items-center justify-between rounded-sm rounded-l-none border-l-0 bg-neutral-200 text-sm">
+                          <div className="flex items-center gap-1">
+                            <SelectValue placeholder="%" />
+                          </div>
+                        </SelectTrigger>
+
+                        <SelectContent className="border-none bg-white">
+                          <SelectItem value="%">%</SelectItem>
+                          <SelectItem value="fixed">$</SelectItem>
+                        </SelectContent>
+                      </Select>
+
+                      <span className="ml-2 w-25.5 text-right text-sm">
+                        0.00
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center px-6 py-2">
+                    <span className="text-neutral-1100 w-50 text-sm">
+                      Shipping Charges
+                    </span>
+                    <div className="flex items-center">
+                      <Input
+                        type="text"
+                        value={shippingCharges}
+                        onChange={(e) => setShippingCharges(e.target.value)}
+                        className="border-neutral-1100/31 h-8 w-21.5 rounded-sm rounded-r-none border-r-0 text-left text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                      />
+
+                      <Select
+                        value={shippingChargesType}
+                        onValueChange={(value) => setShippingChargesType(value)}
+                      >
+                        <SelectTrigger className="text-neutral-1100 border-neutral-1100/31 flex h-8! w-16 items-center justify-between rounded-sm rounded-l-none border-l-0 bg-neutral-200 text-sm">
+                          <div className="flex items-center gap-1">
+                            <SelectValue placeholder="%" />
+                          </div>
+                        </SelectTrigger>
+
+                        <SelectContent className="border-none bg-white">
+                          <SelectItem value="%">%</SelectItem>
+                          <SelectItem value="fixed">$</SelectItem>
+                        </SelectContent>
+                      </Select>
+
+                      <span className="text-neutral-1100 ml-2 w-25.5 text-right text-sm">
+                        0.00
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center px-6 py-2 pb-4">
+                    <div className="flex w-50 items-center gap-1">
+                      <Input
+                        type="text"
+                        placeholder="Adjustment"
+                        className="border-neutral-1100/31 text-neutral-1100 placeholder:text-neutral-1100 h-8 w-32 rounded-sm text-sm focus-visible:ring-0"
+                      />
+                      <Button className="bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-sm">
+                        <AdjustmentInfoIcon className="h-4 w-4" />
+                      </Button>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Input
+                        type="text"
+                        value={adjustment}
+                        onChange={(e) => setAdjustment(e.target.value)}
+                        className="border-neutral-1100/31 h-8 w-44 text-right text-sm focus-visible:ring-0"
+                      />
+                      <span className="text-neutral-1100 w-19 text-right text-sm">
+                        0.00
+                      </span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex h-17 items-center justify-between rounded-lg rounded-tl-none rounded-tr-none bg-purple-100 px-6 py-4">
+                      <span className="text-neutral-1100 text-lg font-bold">
+                        Total (BDT)
+                      </span>
+                      <span className="text-neutral-1100 text-lg font-bold">
+                        {calculateTotal().toFixed(2)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="w-full space-y-4 pt-6">
+              <div>
+                <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
+                  Terms and Conditions
+                </Label>
+                <Textarea
+                  placeholder="Write delivery terms, payment terms, or any conditions"
+                  className="border-neutral-1100/31 h-16 w-full rounded-sm border bg-white text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                />
+              </div>
+              <div>
+                <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
+                  Attach File(s) to Invoice
+                </Label>
+
+                <div
+                  className="group border-neutral-1100/31 mx-auto h-24 cursor-pointer rounded-lg border-2 border-dashed bg-white py-2 text-center transition-colors hover:border-neutral-500 hover:bg-purple-100"
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={handleDrop}
+                  onClick={() => fileInputRef.current.click()}
+                >
+                  <Input
+                    type="file"
+                    multiple
+                    ref={fileInputRef}
+                    className="hidden"
+                    onChange={(e) => handleFiles(e.target.files)}
+                  />
+
+                  <div className="flex flex-col items-center">
+                    <div className="border-px relative cursor-pointer rounded-full border-purple-200 p-2">
+                      <UploadCircleIcon className="h-6 w-6 text-purple-600 opacity-100 transition-all duration-300 ease-in-out group-hover:opacity-0 group-active:opacity-0" />
+                      <UploadCircleIconHover className="absolute inset-0 m-auto h-6 w-6 text-purple-700 opacity-0 transition-all duration-300 ease-in-out group-hover:opacity-100 group-active:opacity-100" />
+                    </div>
+
+                    <div className="flex items-center gap-1 text-sm">
+                      <Button className="font-semibold text-purple-700">
+                        Click to Upload
+                      </Button>
+                      <span className="text-neutral-1100 -ml-3">
+                        or Drag & Drop
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-1">
+                  <p className="text-xs font-medium text-neutral-700">
+                    You can upload one file only, up to 5MB in size
+                  </p>
+                </div>
+
+                {files.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    {files.map((file, index) => (
+                      <div
+                        key={index}
+                        className="border-neutral-1100/31 flex items-center justify-between rounded-lg border bg-white px-3 py-2"
+                      >
+                        <p className="text-neutral-1100 max-w-[80%] truncate text-sm">
+                          {file.name}
+                        </p>
+
+                        <Button
+                          onClick={() => removeFile(index)}
+                          className="text-neutral-500 hover:text-red-500"
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
+      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-6">
         <Button
           onClick={onClose}
           variant="ghost"
@@ -1079,15 +1101,41 @@ const CreateNewQuotationModal = ({ onClose }) => {
             <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
           </span>
         </Button>
-        <Button
-          size="lg"
-          className="rounded-sm bg-purple-800 text-white hover:bg-purple-600"
-        >
-          <span className="relative">
-            Save Quotation
-            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-          </span>
-        </Button>
+        <div className="flex items-center gap-0.5">
+          <Button className="rounded-sm rounded-r-none bg-purple-800 px-6 py-2 text-white hover:bg-purple-500">
+            <span className="relative">
+              Save Invoice
+              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+            </span>
+          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button className="rounded-sm rounded-l-none border-l border-purple-700 bg-purple-800 px-3 py-2 text-white hover:bg-purple-500">
+                <ChevronDown className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              className="text-neutral-1100 pop-shadow-sm w-50 border-4 border-neutral-200 bg-white px-2 text-sm font-semibold"
+            >
+              <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 hover:bg-purple-100">
+                Save as New
+              </DropdownMenuItem>
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+                <PrintIcon className="text-neutral-500" />
+                Save and Print
+              </DropdownMenuItem>
+              <DropdownMenuItem className="hover:bg-bg-purple-100 flex cursor-pointer items-center gap-2">
+                <MailIcon className="text-neutral-500" />
+                Save & Send Mail
+              </DropdownMenuItem>
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+                <SmsIcon className="text-neutral-500" />
+                Save & Send SMS
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
       <Button
         onClick={onClose}

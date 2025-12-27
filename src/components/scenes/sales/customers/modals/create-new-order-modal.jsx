@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import OrdersPaymentModal from "../../orders/new-orders/orders-payment-modal";
-import OrdersPaymentList from "../../orders/new-orders/orders-payment-list";
+import OrdersPaymentModal from "@/components/scenes/sales/orders/new-orders/orders-payment-modal";
+import OrdersPaymentList from "@/components/scenes/sales/orders/new-orders/orders-payment-list";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -20,14 +20,17 @@ import {
   CustomerPlusIcon,
   CustomIcon,
   CustomizeViewIcon,
+  MailIcon,
   MailSmallIcon,
   PhoneSmallIcon,
+  PrintIcon,
   ScanIcon,
   SearchIcon,
   SidebarChevronDown,
+  SmsIcon,
 } from "@/components/shared/svg";
 import { Textarea } from "@/components/ui/textarea";
-import { Check, ChevronRight, Plus, X } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, Plus, X } from "lucide-react";
 import {
   Popover,
   PopoverContent,
@@ -55,6 +58,12 @@ import { initialPayments } from "@/data/initial-payments-data";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { InitialItems, CustomerList } from "@/data/invoice-form-data";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const CreateNewOrderModal = ({ onClose }) => {
   const customerList = CustomerList;
@@ -78,7 +87,14 @@ const CreateNewOrderModal = ({ onClose }) => {
   const [selectedCustomer, setSelectedCustomer] = useState("");
   const [value, setValue] = useState("");
   const [openD, setOpenD] = useState(false);
-  const [items, setItems] = useState(InitialItems);
+  const [items, setItems] = useState([
+    {
+      id: 1,
+      name: "0",
+
+      discount: "%",
+    },
+  ]);
   const [courier, setCourier] = useState("Redx");
   const [cashOnDelivery, setCashOnDelivery] = useState(false);
   const [showModal, setShowModal] = useState(false);
@@ -120,22 +136,33 @@ const CreateNewOrderModal = ({ onClose }) => {
     ]);
   };
   const calculateSubTotal = () => {
-    return items.reduce((sum, item) => sum + item.total, 0);
+    return items.reduce((sum, item) => sum + (Number(item.total) || 0), 0);
   };
 
   const calculateTotal = () => {
     const subTotal = calculateSubTotal();
+
+    const parseValue = (val) => {
+      const parsed = parseFloat(val);
+      return isNaN(parsed) ? 0 : parsed;
+    };
+
     const discountAmount =
       summaryDiscountType === "%"
-        ? (subTotal * parseFloat(summaryDiscount || "0")) / 100
-        : parseFloat(summaryDiscount || "0");
+        ? (subTotal * parseValue(summaryDiscount)) / 100
+        : parseValue(summaryDiscount);
+
     const shippingAmount =
       shippingChargesType === "%"
-        ? (subTotal * parseFloat(shippingCharges || "0")) / 100
-        : parseFloat(shippingCharges || "0");
-    const adjustmentAmount = parseFloat(adjustment || "0");
+        ? (subTotal * parseValue(shippingCharges)) / 100
+        : parseValue(shippingCharges);
 
-    return subTotal - discountAmount + shippingAmount + adjustmentAmount;
+    const adjustmentAmount = parseValue(adjustment);
+
+    const finalTotal =
+      subTotal - discountAmount + shippingAmount + adjustmentAmount;
+
+    return Math.max(0, finalTotal);
   };
   const removeRow = (id) => {
     setItems(items.filter((item) => item.id !== id));
@@ -169,20 +196,22 @@ const CreateNewOrderModal = ({ onClose }) => {
   return (
     <div className="relative flex h-screen w-full flex-col justify-between rounded-l-xl bg-white">
       <div className="flex-1 overflow-y-auto rounded-tl-xl">
-        <h1 className="text-neutral-1100 px-6 py-6 text-2xl font-semibold">
-          Create New Order
-        </h1>
-        <div className="space-y-4">
-          <div className="space-y-4 bg-neutral-100 px-4 py-4">
-            <div className="flex items-center gap-2">
-              <div className="px-4">
+        <div className="px-6 py-7.5">
+          <h1 className="text-neutral-1100 text-xl font-semibold">
+            Create New Invoice
+          </h1>
+        </div>
+        <div className="space-y-6">
+          <div className="space-y-4 bg-neutral-100 px-6 py-6">
+            <div className="flex items-center gap-6">
+              <div>
                 <div className="mb-3 flex items-center gap-2">
                   <Label className="text-neutral-1100 -mb-3 ml-1 text-sm font-medium">
-                    Order Source <span className="-ml-1 text-red-500">*</span>
+                    Order Source <span className="-ml-1 text-red-600">*</span>
                   </Label>
                 </div>
                 <Select>
-                  <SelectTrigger className="border-neutral-1100/31 h-8! w-95 bg-white">
+                  <SelectTrigger className="border-neutral-1100/31 h-8! min-w-95 rounded-sm bg-white">
                     <SelectValue placeholder="" />
                   </SelectTrigger>
                   <SelectContent className="border-none bg-white">
@@ -202,10 +231,10 @@ const CreateNewOrderModal = ({ onClose }) => {
                     value={invoiceNumber}
                     onChange={(e) => setInvoiceNumber(e.target.value)}
                     disabled={!isManual && mode === "auto"}
-                    className={`text-neutral-1100 h-8 w-95 rounded-sm border border-neutral-500 bg-white pr-10 text-sm focus-visible:ring-0 ${
+                    className={`text-neutral-1100 h-8! rounded-sm border border-neutral-500 bg-white pr-10 text-sm focus-visible:ring-0 ${
                       !isManual && mode === "auto"
                         ? "cursor-not-allowed bg-white "
-                        : "border-neutral-1100/31 border"
+                        : "border-neutral-1100/31 border bg-white"
                     }`}
                   />
 
@@ -352,7 +381,7 @@ const CreateNewOrderModal = ({ onClose }) => {
                 </Dialog>
               </div>
             </div>
-            <div className="px-4">
+            <div className="">
               <Label
                 htmlFor="invoice-date"
                 className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium"
@@ -383,7 +412,7 @@ const CreateNewOrderModal = ({ onClose }) => {
                 </PopoverContent>
               </Popover>
             </div>
-            <div className="flex w-full items-center gap-1 px-4">
+            <div className="flex w-full items-center gap-1">
               <div>
                 <Label
                   htmlFor="customer"
@@ -504,13 +533,13 @@ const CreateNewOrderModal = ({ onClose }) => {
                   </SelectContent>
                 </Select>
               </div>
-              <Button className="mt-5.5 flex h-8 w-8 items-center justify-center rounded-sm border border-purple-600">
+              <Button className="mt-5.5 flex h-8 w-8 items-center justify-center rounded-sm border border-purple-600 duration-500 hover:bg-purple-100">
                 <CustomerPlusIcon className="h-4 w-4 text-purple-700" />
               </Button>
             </div>
           </div>
 
-          <div className="font-archivo h-full w-full space-y-4 px-6 pt-6 pb-2">
+          <div className="font-archivo h-full w-full space-y-4 px-6 py-6">
             <div className="space-y-4">
               <div className="mb-0 flex items-center justify-between">
                 <h3 className="text-neutral-1100 text-lg font-semibold">
@@ -558,7 +587,7 @@ const CreateNewOrderModal = ({ onClose }) => {
                         <th className="w-8 px-4 py-3"></th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-200">
+                    <tbody className="divide-y divide-neutral-200">
                       {items.map((item, index) => {
                         const quantity = Number(item.quantity) || 0;
                         const unitPrice = Number(item.unitPrice) || 0;
@@ -573,7 +602,7 @@ const CreateNewOrderModal = ({ onClose }) => {
                         return (
                           <tr key={item.id}>
                             <td className="h-0 max-w-0 pr-3 pb-15">
-                              <Button className="max-w-0! cursor-move text-gray-400 hover:text-gray-600">
+                              <Button className="max-w-0! cursor-move text-neutral-500">
                                 <CustomIcon className="h-8!" />
                               </Button>
                             </td>
@@ -651,6 +680,7 @@ const CreateNewOrderModal = ({ onClose }) => {
                             {/* Quantity */}
                             <td className="py-1.5">
                               <Textarea
+                                placeholder="0.00"
                                 name={`items[${index}].quantity`}
                                 value={item.quantity}
                                 onChange={(e) => {
@@ -673,6 +703,7 @@ const CreateNewOrderModal = ({ onClose }) => {
                             {/* Unit Price */}
                             <td className="py-1.5">
                               <Textarea
+                                placeholder="0.00"
                                 name={`items[${index}].unitPrice`}
                                 value={item.unitPrice}
                                 onChange={(e) => {
@@ -702,10 +733,10 @@ const CreateNewOrderModal = ({ onClose }) => {
                                   setItems(newItems);
                                 }}
                               >
-                                <SelectTrigger className="text-neutral-1100 h-24! w-full flex-col items-end justify-normal gap-5 rounded-none border-l-0 border-neutral-300 bg-white pr-4 placeholder:text-neutral-500 focus-visible:ring-0">
+                                <SelectTrigger className="text-neutral-1100 h-24! w-full flex-col items-end justify-normal gap-5 rounded-none border-l-0 border-neutral-300 bg-white pr-4 placeholder:text-neutral-500! focus-visible:ring-0">
                                   <SelectValue
                                     placeholder="Select a tax"
-                                    className="text-sm font-medium text-neutral-500"
+                                    className="text-sm text-neutral-500"
                                   />
                                 </SelectTrigger>
                                 <SelectContent className="border-neutral-1100/6 bg-white">
@@ -749,7 +780,7 @@ const CreateNewOrderModal = ({ onClose }) => {
                                     setItems(updated);
                                   }}
                                   placeholder="0.00"
-                                  className="text-neutral-1100 w-full border-none bg-transparent py-1 pr-2 text-right text-sm font-medium shadow-none outline-none focus-visible:ring-0"
+                                  className="text-neutral-1100 w-full border-none bg-transparent py-1 pr-2 text-right text-sm shadow-none outline-none placeholder:text-neutral-500 focus-visible:ring-0"
                                 />
 
                                 <Select
@@ -760,7 +791,7 @@ const CreateNewOrderModal = ({ onClose }) => {
                                     setItems(updated);
                                   }}
                                 >
-                                  <SelectTrigger className="bg-neutral-1100/3 mt-2 mr-2 flex h-10 w-12.5 items-center justify-between rounded-sm border-none px-2 text-xs text-neutral-900 shadow-none focus:ring-0">
+                                  <SelectTrigger className="bg-neutral-1100/3 mt-3 mr-2 flex h-6.5! w-12.5 items-center justify-between rounded-sm border-none px-2 text-xs text-neutral-900 shadow-none focus:ring-0">
                                     <SelectValue placeholder="%" />
                                   </SelectTrigger>
                                   <SelectContent
@@ -769,6 +800,7 @@ const CreateNewOrderModal = ({ onClose }) => {
                                     className="w-20 rounded-md border-none bg-white text-sm shadow-lg"
                                   >
                                     <SelectItem value="%">%</SelectItem>
+                                    <SelectItem value="$">$</SelectItem>
                                   </SelectContent>
                                 </Select>
                               </div>
@@ -801,7 +833,7 @@ const CreateNewOrderModal = ({ onClose }) => {
                   </table>
                 </div>
 
-                <div className="flex items-center gap-3 px-4 py-3">
+                <div className="flex items-center gap-3 px-1">
                   <Button
                     onClick={addRow}
                     variant="outline"
@@ -818,8 +850,8 @@ const CreateNewOrderModal = ({ onClose }) => {
               </div>
             </div>
 
-            <div className="flex items-center justify-between">
-              <div className="mt-41 space-y-6">
+            <div className="-mt-11.5 flex items-center justify-between gap-2">
+              <div className="mt-41 space-y-4">
                 <div>
                   <div className="mb-3 flex items-center gap-2">
                     <Label className="text-neutral-1100 -mb-3 ml-1 text-sm font-medium">
@@ -845,8 +877,8 @@ const CreateNewOrderModal = ({ onClose }) => {
                 </div>
               </div>
 
-              <div className="border-neutral-1100/3 w-full max-w-[516px] rounded-lg border">
-                <div className="rounded-lg bg-gray-50">
+              <div className="border-neutral-1100/3 w-full max-w-129 rounded-lg border">
+                <div className="rounded-lg bg-white">
                   <h3 className="text-neutral-1100 mb-4 px-6 pt-5 pb-2 text-lg font-semibold">
                     Summary
                   </h3>
@@ -931,7 +963,7 @@ const CreateNewOrderModal = ({ onClose }) => {
                         placeholder="Adjustment"
                         className="border-neutral-1100/31 text-neutral-1100 placeholder:text-neutral-1100 h-8 w-32 rounded-sm text-sm focus-visible:ring-0"
                       />
-                      <Button className="bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-sm hover:text-gray-600">
+                      <Button className="bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-sm">
                         <AdjustmentInfoIcon className="h-4 w-4" />
                       </Button>
                     </div>
@@ -961,14 +993,14 @@ const CreateNewOrderModal = ({ onClose }) => {
                 </div>
               </div>
             </div>
-            <div className="bg-neutral-1100/6 my-8 h-px w-full"></div>
-            <div className="w-full space-y-4">
-              <div className="mx-auto max-w-7xl">
+            <div className="bg-neutral-1100/6 my-6 h-px w-full"></div>
+            <div className="w-full space-y-6">
+              <div className="space-y-4">
                 <h1 className="text-neutral-1100 mb-4 text-lg font-semibold">
                   Courier
                 </h1>
 
-                <div className="flex gap-10">
+                <div className="flex">
                   <div className="space-y-4">
                     <Label className="text-neutral-1100 mb-1 ml-1 text-sm font-medium">
                       Courier/Deliver By
@@ -985,7 +1017,7 @@ const CreateNewOrderModal = ({ onClose }) => {
                       </SelectContent>
                     </Select>
 
-                    <div className="mt-5 flex items-center space-x-2 px-2">
+                    <div className="flex items-center space-x-2 px-2">
                       <Checkbox
                         className="bg-white"
                         id="cash-on-delivery"
@@ -1003,12 +1035,12 @@ const CreateNewOrderModal = ({ onClose }) => {
                     </div>
                   </div>
 
-                  <div className="border-neutral-1100/6 h-fit border-l pl-8">
-                    <h2 className="text-neutral-1100 mb-4 text-sm font-medium">
+                  <div className="border-neutral-1100/6 ml-4 h-fit border-l pl-4">
+                    <h2 className="text-neutral-1100 mb-2 text-sm font-medium">
                       Address Formatted for Redx
                     </h2>
 
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                       <div className="grid grid-cols-[180px_1fr] gap-4">
                         <span className="text-sm font-medium text-neutral-700">
                           District
@@ -1051,9 +1083,9 @@ const CreateNewOrderModal = ({ onClose }) => {
               </div>
             </div>
 
-            <div className="bg-neutral-1100/6 my-8 h-px w-full"></div>
+            <div className="bg-neutral-1100/6 my-6 h-px w-full"></div>
 
-            <div className="pb-6">
+            <div className="">
               <OrdersPaymentList
                 payments={payments}
                 onReceivePayment={() => setShowModal(true)}
@@ -1068,7 +1100,7 @@ const CreateNewOrderModal = ({ onClose }) => {
           </div>
         </div>
       </div>
-      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
+      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-6">
         <Button
           onClick={onClose}
           variant="ghost"
@@ -1079,15 +1111,41 @@ const CreateNewOrderModal = ({ onClose }) => {
             <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
           </span>
         </Button>
-        <Button
-          size="lg"
-          className="rounded-sm bg-purple-800 text-white hover:bg-purple-600"
-        >
-          <span className="relative">
-            Save Order
-            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-          </span>
-        </Button>
+        <div className="flex items-center gap-0.5">
+          <Button className="rounded-sm rounded-r-none bg-purple-800 px-6 py-2 text-white hover:bg-purple-500">
+            <span className="relative">
+              Save Invoice
+              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+            </span>
+          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button className="rounded-sm rounded-l-none border-l border-purple-700 bg-purple-800 px-3 py-2 text-white hover:bg-purple-500">
+                <ChevronDown className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              className="text-neutral-1100 pop-shadow-sm w-50 border-4 border-neutral-200 bg-white px-2 text-sm font-semibold"
+            >
+              <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 hover:bg-purple-100">
+                Save as New
+              </DropdownMenuItem>
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+                <PrintIcon className="text-neutral-500" />
+                Save and Print
+              </DropdownMenuItem>
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+                <MailIcon className="text-neutral-500" />
+                Save & Send Mail
+              </DropdownMenuItem>
+              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+                <SmsIcon className="text-neutral-500" />
+                Save & Send SMS
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
       <Button
         onClick={onClose}
