@@ -63,14 +63,14 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
   if (!credit) return null;
 
   return (
-    <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-none bg-white p-0 shadow-none">
+    <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white p-0 shadow-none">
       <div className="flex-1 overflow-y-auto rounded-tl-xl">
         <div>
           {/* Header Section */}
           <div className="bg-neutral-100 px-6 py-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-2">
-                <h1 className="text-neutral-1100 text-xl font-semibold tracking-tight">
+                <h1 className="text-neutral-1100 text-xl leading-none font-semibold tracking-tight">
                   {credit.id}
                 </h1>
                 <div className="flex items-center gap-1 text-sm">
@@ -84,7 +84,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                       </Badge>
                     ),
                   )}
-                  <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs text-neutral-700">
+                  <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs leading-none text-neutral-700">
                     <span>{credit.name} -</span>
                     <span className="ml-1">
                       {credit.id.length > 10
@@ -605,7 +605,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
 
       <Button
         onClick={onClose}
-        className="border-neutral-1100/16 text-purple-1000 absolute top-11 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
+        className="border-neutral-1100/16 text-purple-1000 absolute top-22 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
       >
         <ChevronRight className="h-5! w-auto!" />
       </Button>
@@ -626,10 +626,16 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
           />
         )}
       </ModalBase>
-      <RefundModal
+      <ModalBase
         isModalOpen={isRefundOpen}
         setIsModalOpen={setIsRefundOpen}
-      />
+        alignX="center"
+        alignY="center"
+        from="bottom"
+        maxWidth="max-w-2xl"
+      >
+        {({ close }) => <RefundModal onClose={close} />}
+      </ModalBase>
     </div>
   );
 };
