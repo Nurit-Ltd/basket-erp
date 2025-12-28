@@ -102,7 +102,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                   <DropdownMenuTrigger asChild>
                     <Button
                       variant="outline"
-                      className="bg-neutral-1100/3 text-neutral-1100 gap-2 border-none px-3 py-2 font-semibold hover:bg-neutral-300 focus-visible:ring-0"
+                      className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 gap-2 border-none px-3 py-2 font-semibold focus-visible:ring-0"
                     >
                       <span className="relative">
                         Apply Credit
@@ -132,7 +132,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <Button className="bg-neutral-1100/3 rounded-sm p-1.5 hover:bg-neutral-300">
+                <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm p-1.5">
                   <DownloadIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
                 <DropdownMenu>
@@ -140,7 +140,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="bg-neutral-1100/3 p-1.5 hover:bg-neutral-300"
+                      className="bg-neutral-1100/3 hover:bg-neutral-1100/14 p-1.5"
                     >
                       <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
                     </Button>

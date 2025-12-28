@@ -134,7 +134,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                 <div className="flex items-center gap-1">
                   <Button
                     variant="outline"
-                    className="bg-neutral-1100/3 text-neutral-1100 gap-2 rounded-sm border-none px-8.5 py-2 font-semibold duration-500 hover:bg-neutral-300 focus-visible:ring-0"
+                    className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 gap-2 rounded-sm border-none px-8.5 py-2 font-semibold duration-200 ease-out focus-visible:ring-0"
                   >
                     <span className="relative">
                       Edit
@@ -148,7 +148,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                     }
                   >
                     <DropdownMenuTrigger asChild>
-                      <Button className="bg-neutral-1100/3 rounded-sm px-1.5 py-1.5 duration-500 hover:bg-neutral-300">
+                      <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm px-1.5 py-1.5 duration-200 ease-out">
                         <DefineConditionPlusIcon className="text-neutral-1100 h-5 w-5" />
                       </Button>
                     </DropdownMenuTrigger>
@@ -193,7 +193,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                     }
                   >
                     <DropdownMenuTrigger asChild>
-                      <Button className="bg-neutral-1100/3 rounded-sm px-1.5 py-1.5 duration-500 hover:bg-neutral-300 focus-visible:ring-0">
+                      <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm px-1.5 py-1.5 duration-200 ease-out focus-visible:ring-0">
                         <MoreVertical className="text-neutral-1100 h-5 w-5" />
                       </Button>
                     </DropdownMenuTrigger>

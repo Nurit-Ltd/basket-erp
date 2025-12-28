@@ -92,14 +92,14 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
               <div className="flex items-center gap-1">
                 <Button
                   variant="outline"
-                  className="bg-neutral-1100/3 text-neutral-1100 gap-2 border-none px-3 py-2 font-semibold hover:bg-neutral-300 focus-visible:ring-0"
+                  className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 gap-2 border-none px-3 py-2 font-semibold duration-200 ease-out focus-visible:ring-0"
                 >
                   <span className="relative">
                     Edit Return
                     <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
                   </span>
                 </Button>
-                <Button className="bg-neutral-1100/3 rounded-sm p-1.5 hover:bg-neutral-300">
+                <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm p-1.5 duration-200 ease-out">
                   <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
                 <DropdownMenu>
@@ -107,7 +107,7 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="bg-neutral-1100/3 p-1.5 hover:bg-neutral-300"
+                      className="bg-neutral-1100/3 hover:bg-neutral-1100/14 p-1.5 duration-200 ease-out"
                     >
                       <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
                     </Button>

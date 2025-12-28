@@ -79,6 +79,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { cn } from "@/lib/utils";
+import Attachment from "@/components/shared/attachment";
 
 export default function NewInvoiceForm() {
   const [items, setItems] = useState([
@@ -1085,63 +1086,11 @@ export default function NewInvoiceForm() {
                   Attach File(s) to Invoice
                 </Label>
 
-                <div
-                  className="group border-neutral-1100/31 mx-auto h-24 cursor-pointer rounded-lg border-2 border-dashed bg-white py-2 text-center transition-colors hover:border-neutral-500 hover:bg-purple-100"
-                  onDragOver={(e) => e.preventDefault()}
-                  onDrop={handleDrop}
-                  onClick={() => fileInputRef.current.click()}
-                >
-                  <Input
-                    type="file"
-                    multiple
-                    ref={fileInputRef}
-                    className="hidden"
-                    onChange={(e) => handleFiles(e.target.files)}
-                  />
-
-                  <div className="flex flex-col items-center">
-                    <div className="border-px relative cursor-pointer rounded-full border-purple-200 p-2">
-                      <UploadCircleIcon className="h-6 w-6 text-purple-600 opacity-100 transition-all duration-300 ease-in-out group-hover:opacity-0 group-active:opacity-0" />
-                      <UploadCircleIconHover className="absolute inset-0 m-auto h-6 w-6 text-purple-700 opacity-0 transition-all duration-300 ease-in-out group-hover:opacity-100 group-active:opacity-100" />
-                    </div>
-
-                    <div className="flex items-center gap-1 text-sm">
-                      <Button className="font-semibold text-purple-700">
-                        Click to Upload
-                      </Button>
-                      <span className="text-neutral-1100 -ml-3">
-                        or Drag & Drop
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-1">
-                  <p className="text-xs font-medium text-neutral-700">
-                    You can upload one file only, up to 5MB in size
-                  </p>
-                </div>
-
-                {files.length > 0 && (
-                  <div className="mt-4 space-y-2">
-                    {files.map((file, index) => (
-                      <div
-                        key={index}
-                        className="border-neutral-1100/31 flex items-center justify-between rounded-lg border bg-white px-3 py-2"
-                      >
-                        <p className="text-neutral-1100 max-w-[80%] truncate text-sm">
-                          {file.name}
-                        </p>
-
-                        <Button
-                          onClick={() => removeFile(index)}
-                          className="text-neutral-500 hover:text-red-500"
-                        >
-                          <X className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                <Attachment
+                  accept=".pdf,.docx,.jpg,.png"
+                  maxSizeMB={5}
+                  onFilesChange={(files) => console.log(files)}
+                />
               </div>
             </div>
 

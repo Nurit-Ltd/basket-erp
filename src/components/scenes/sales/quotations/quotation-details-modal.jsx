@@ -167,7 +167,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                   }
                 >
                   <DropdownMenuTrigger asChild>
-                    <Button className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold duration-200 ease-out hover:bg-neutral-300 focus-visible:ring-0">
+                    <Button className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 gap-2 border-none px-3 py-2 font-semibold duration-200 ease-out focus-visible:ring-0">
                       <span className="relative">
                         Change Status
                         <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3" />
@@ -197,7 +197,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                   }
                 >
                   <DropdownMenuTrigger asChild>
-                    <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm duration-200 ease-out hover:bg-neutral-300 focus-visible:ring-0">
+                    <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm p-1.5 duration-200 ease-out focus-visible:ring-0">
                       <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -225,7 +225,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                   onOpenChange={(open) => setOpenDropdown(open ? "more" : null)}
                 >
                   <DropdownMenuTrigger asChild>
-                    <Button className="bg-neutral-1100/3 h-8 w-8 duration-200 ease-out hover:bg-neutral-300 focus-visible:ring-0">
+                    <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 p-1.5 duration-200 ease-out focus-visible:ring-0">
                       <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
                     </Button>
                   </DropdownMenuTrigger>

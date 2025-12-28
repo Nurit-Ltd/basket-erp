@@ -484,7 +484,7 @@ const NewCustomerModal = ({ onClose }) => {
             <div className="flex items-center gap-3">
               <Button
                 variant="ghost"
-                className="bg-neutral-1100/3 text-neutral-1100 px-4 py-3 text-sm font-semibold hover:bg-neutral-300"
+                className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 px-4 py-3 text-sm font-semibold"
               >
                 <span className="relative">
                   Cancel

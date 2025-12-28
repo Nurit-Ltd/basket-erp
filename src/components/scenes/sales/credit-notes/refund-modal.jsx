@@ -234,7 +234,7 @@ export default function RefundModal({ onClose }) {
         <div className="flex h-20 justify-end gap-2 px-6 pt-5">
           <Button
             onClick={onClose}
-            className="bg-neutral-1100/3 text-neutral-1100 px-4 text-sm font-semibold hover:bg-neutral-300"
+            className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 px-4 text-sm font-semibold"
           >
             <span className="relative">
               Cancel
