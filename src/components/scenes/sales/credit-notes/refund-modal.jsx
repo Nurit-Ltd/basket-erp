@@ -26,14 +26,14 @@ import {
 } from "@/components/ui/select";
 
 export default function RefundModal({ onClose }) {
-  const [paymentId, setPaymentId] = useState("PMT-202500123");
+  const [paymentId, setPaymentId] = useState("RFD001");
   const [date, setDate] = useState(null);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
   return (
-    <div className="border-neutral-1100/6 flex max-h-[90vh] w-full flex-col rounded-lg border-4 bg-white">
+    <div className="border-neutral-1100/6 flex max-h-[90vh] w-140 flex-col rounded-lg border-4 bg-white">
       {/* Header - Fixed */}
-      <div className="flex items-start justify-between px-6 pt-6 pb-4">
+      <div className="flex items-start justify-between px-6 py-6.5">
         <h2 className="text-neutral-1100 text-xl leading-none font-semibold">
           Refund Customer
         </h2>
@@ -76,7 +76,7 @@ export default function RefundModal({ onClose }) {
         </div>
 
         {/* Form Layout */}
-        <div className="space-y-6 py-6">
+        <div className="space-y-4 py-6">
           <div className="grid grid-cols-2 gap-6">
             {/* Payment ID */}
             <div className="px-6">
@@ -84,24 +84,28 @@ export default function RefundModal({ onClose }) {
                 Refund ID
                 <span className="ml-1 text-red-700">*</span>
               </Label>
-              <div className="relative">
+              <div className="relative w-61">
                 <Input
                   variant="primary"
                   value={paymentId}
                   onChange={(e) => setPaymentId(e.target.value)}
-                  className="border-neutral-1100/31 text-neutral-1100 h-8 rounded-sm border px-3 text-sm"
+                  className="border-neutral-1100/20 text-neutral-1100 h-8 w-full rounded-sm border pr-9 pl-3 text-sm focus:border-indigo-500 focus:ring-0"
                 />
-                <Button className="absolute top-1/2 right-1 h-6.5 w-6.5 -translate-y-1/2 rounded-xs bg-neutral-100">
-                  <CustomizeViewIcon className="text-neutral-1100 h-4 w-4" />
+
+                <Button
+                  type="button"
+                  className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-sm bg-neutral-100 hover:bg-neutral-200"
+                >
+                  <CustomizeViewIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
               </div>
             </div>
 
             {/* Date */}
-            <div className="px-4">
+            <div className="">
               <Label
                 htmlFor="invoice-date"
-                className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium"
+                className="text-neutral-1100 ml-1 text-sm font-medium"
               >
                 Receive Date <span className="-ml-1 text-red-500">*</span>
               </Label>
@@ -111,7 +115,7 @@ export default function RefundModal({ onClose }) {
                   <Button
                     id="invoice-date"
                     variant="outline"
-                    className={`border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-full items-center justify-between gap-2 rounded-sm bg-white text-left text-sm font-normal duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600 ${isCalendarOpen ? "shadow-input-stroke border-transparent ring-1 ring-purple-600" : ""}`}
+                    className={`border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-61 items-center justify-between gap-2 rounded-sm bg-white text-left text-sm font-normal duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600 ${isCalendarOpen ? "shadow-input-stroke border-transparent ring-1 ring-purple-600" : ""}`}
                   >
                     <span
                       className={
@@ -180,7 +184,7 @@ export default function RefundModal({ onClose }) {
           </div>
 
           {/* Reference */}
-          <div className="px-6">
+          <div className="mb-0 px-6">
             <Label
               htmlFor="refund-note"
               className="text-neutral-1100 ml-1 block text-sm font-medium"
@@ -188,6 +192,7 @@ export default function RefundModal({ onClose }) {
               Refund Note
             </Label>
             <Textarea
+              className="h-16"
               variant="primary"
               id="refund-note"
               name="refundNote"
@@ -196,8 +201,8 @@ export default function RefundModal({ onClose }) {
           </div>
 
           <div className="px-6">
-            <div className="w-full py-3">
-              <div className="mt-3 space-y-3 rounded-sm bg-purple-100 p-6">
+            <div className="w-full">
+              <div className="mt-3 space-y-4 rounded-sm bg-purple-100 px-4 py-6">
                 <div className="flex items-center justify-between">
                   <span className="text-neutral-1100 text-sm">
                     Credit Available
