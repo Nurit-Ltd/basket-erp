@@ -8,7 +8,7 @@ const tableVariants = cva("w-full caption-bottom text-sm", {
     variant: {
       default: "",
       primary:
-        "font-archivo border-separate border-spacing-x-0 border-spacing-y-1",
+        "font-archivo border-separate border-spacing-x-0 border-spacing-y-0.5",
     },
   },
   defaultVariants: {

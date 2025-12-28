@@ -1,14 +1,26 @@
+import { customersData } from "./customers.data";
+
+// Helper function to find customer by name
+const findCustomerByName = (name) => {
+  return customersData.find((c) => c.name.toLowerCase() === name.toLowerCase());
+};
+
 export const quotationsData = [
   {
     id: "QUO-0099150",
-    customer: "Ahsan Habib",
+    customer: "Isabella Martinez",
     platform: "SYSTEM",
     date: "25 Sep 2025",
     validUntil: "15 Sep 2025",
     amount: 12000,
     statuses: ["Pending"],
-
+    salesPerson: "Fahim Mohammad Azhar",
+    createdBy: "Admin User",
+    note: "Priority customer - handle with care",
     invoice: null,
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Complete website development with Framer premium plan",
@@ -52,14 +64,19 @@ export const quotationsData = [
   },
   {
     id: "QUO-00009",
-    customer: "Abdul Rahman",
+    customer: "Henry Gonzalez",
     platform: "WOOCOMMERCE",
     date: "22 Sep 2025",
     validUntil: "15 Sep 2025",
     amount: 1500,
     statuses: ["Pending"],
-
+    salesPerson: "John Doe",
+    createdBy: "System",
+    note: "",
     invoice: null,
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "WooCommerce Theme",
@@ -83,14 +100,19 @@ export const quotationsData = [
   },
   {
     id: "QUO-00008",
-    customer: "Green Leaf Traders",
+    customer: "Olivia Williams",
     platform: "SYSTEM",
     date: "22 Sep 2025",
     validUntil: "15 Sep 2025",
     amount: 500,
     statuses: ["Pending"],
-
+    salesPerson: "Jane Smith",
+    createdBy: "Fahim Mohammad Azhar",
+    note: "Follow up next week",
     invoice: null,
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Initial Consultation",
@@ -114,14 +136,19 @@ export const quotationsData = [
   },
   {
     id: "QUO-00007",
-    customer: "Sarah Johnson",
+    customer: "Charlotte Miller",
     platform: "SYSTEM",
     date: "21 Sep 2025",
     validUntil: "15 Sep 2025",
     amount: 1200,
     statuses: ["Accepted"],
-
+    salesPerson: "Fahim Mohammad Azhar",
+    createdBy: "Admin User",
+    note: "",
     invoice: null,
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Logo Design",
@@ -145,14 +172,19 @@ export const quotationsData = [
   },
   {
     id: "QUO-00006",
-    customer: "TechNova Ltd.",
+    customer: "William Rodriguez",
     platform: "WOOCOMMERCE",
     date: "20 Sep 2025",
     validUntil: "15 Sep 2025",
     amount: 5500,
-    statuses: [["Accepted"], "Invoiced"],
-
+    statuses: ["Accepted", "Invoiced"],
+    salesPerson: "John Doe",
+    createdBy: "System",
+    note: "Invoice sent to customer",
     invoice: "INV-125963254185",
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Smartphone",
@@ -176,14 +208,19 @@ export const quotationsData = [
   },
   {
     id: "QUO-00005",
-    customer: "Happy Mart",
+    customer: "Liam Gonzalez",
     platform: "SYSTEM",
     date: "17 Sep 2025",
     validUntil: "15 Sep 2025",
     amount: 3000,
-    statuses: [["Accepted"]],
-
+    statuses: ["Accepted"],
+    salesPerson: "Jane Smith",
+    createdBy: "Fahim Mohammad Azhar",
+    note: "",
     invoice: null,
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Rice (50kg)",
@@ -207,14 +244,19 @@ export const quotationsData = [
   },
   {
     id: "QUO-00004",
-    customer: "Rajesh Gupta",
+    customer: "Lucas Martinez",
     platform: "FACEBOOK",
     date: "17 Sep 2025",
     validUntil: "15 Sep 2025",
     amount: 2000,
-    statuses: [["Accepted"], "Invoiced"],
-
+    statuses: ["Accepted", "Invoiced"],
+    salesPerson: "Fahim Mohammad Azhar",
+    createdBy: "Admin User",
+    note: "Payment received",
     invoice: "INV-125963254185",
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Ad Setup",
@@ -238,14 +280,19 @@ export const quotationsData = [
   },
   {
     id: "QUO-00003",
-    customer: "Bright Future NGO",
+    customer: "Elijah Anderson",
     platform: "SYSTEM",
     date: "17 Sep 2025",
     validUntil: "15 Sep 2025",
     amount: 3000,
-    statuses: [["Accepted"], "Invoiced"],
-
+    statuses: ["Accepted", "Invoiced"],
+    salesPerson: "John Doe",
+    createdBy: "System",
+    note: "",
     invoice: "INV-125963254185",
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "General Fund",
@@ -269,14 +316,19 @@ export const quotationsData = [
   },
   {
     id: "QUO-00002",
-    customer: "Maria Fernandez",
+    customer: "Benjamin Moore",
     platform: "SYSTEM",
     date: "16 Sep 2025",
     validUntil: "15 Sep 2025",
     amount: 2800,
     statuses: ["Expired"],
-
+    salesPerson: "Jane Smith",
+    createdBy: "Fahim Mohammad Azhar",
+    note: "Customer did not respond",
     invoice: null,
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Module Development",
@@ -300,14 +352,19 @@ export const quotationsData = [
   },
   {
     id: "QUO-00001",
-    customer: "Zenith Manufacturing",
+    customer: "Emma Miller",
     platform: "FACEBOOK",
     date: "15 Sep 2025",
     validUntil: "15 Sep 2025",
     amount: 750,
     statuses: ["Declined"],
-
+    salesPerson: "Fahim Mohammad Azhar",
+    createdBy: "Admin User",
+    note: "Customer found cheaper alternative",
     invoice: null,
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Banner Design",

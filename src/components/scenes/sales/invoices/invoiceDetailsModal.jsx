@@ -104,14 +104,14 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
   if (!invoice) return null;
 
   return (
-    <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-none bg-white p-0 shadow-none">
+    <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white p-0 shadow-none">
       <div className="flex-1 overflow-y-auto rounded-tl-xl">
         <div>
           {/* Header Section */}
           <div className="bg-neutral-100 px-6 py-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-2">
-                <h1 className="text-neutral-1100 text-xl font-semibold tracking-tight">
+                <h1 className="text-neutral-1100 text-xl leading-none font-semibold tracking-tight">
                   {invoice.id}
                 </h1>
                 <div className="flex items-center gap-1 text-sm">
@@ -126,7 +126,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                       showDot={false}
                     />
                   ))}
-                  <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs text-neutral-700">
+                  <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs leading-none text-neutral-700">
                     <span>{invoice.customer} -</span>
                     <span className="ml-1">
                       {invoice.id.length > 10
@@ -687,62 +687,67 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     />
                   </div>
                 </div>
-                <hr className="border-neutral-1100/6" />
-                <div className="p-6">
-                  <p className="text-neutral-1100 -mb-1 text-sm font-medium tracking-[0.02em]">
-                    Attachments
-                  </p>
-                  <div className="mt-2 grid grid-cols-3 gap-1">
-                    {(invoice.attachments || []).map((attachment) => {
-                      const fileType = getFileType(attachment.name);
-                      return (
-                        <a
-                          href={attachment.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          key={attachment.id}
-                          className="border-neutral-1100/6 hover:bg-neutral-1100/3 flex cursor-pointer items-center gap-3 overflow-hidden rounded-sm border bg-transparent text-sm font-medium duration-300 hover:border-purple-600"
-                        >
-                          <div className="h-16 w-16 shrink-0 overflow-hidden">
-                            {fileType === "image" ? (
-                              <Image
-                                src={attachment.url}
-                                alt={attachment.name}
-                                width={64}
-                                height={64}
-                                unoptimized
-                                className="h-full w-full object-cover"
-                              />
-                            ) : fileType === "pdf" ? (
-                              <div className="flex h-full w-full flex-col items-center justify-center bg-purple-100">
-                                <FileIcon className="h-5 w-5 text-purple-600" />
-                                <span className="mt-1 text-[10px] font-bold text-purple-600">
-                                  PDF
+                {invoice.attachments && (
+                  <>
+                    <hr className="border-neutral-1100/6" />
+
+                    <div className="p-6">
+                      <p className="text-neutral-1100 -mb-1 text-sm font-medium tracking-[0.02em]">
+                        Attachments
+                      </p>
+                      <div className="mt-2 grid grid-cols-3 gap-1">
+                        {(invoice.attachments || []).map((attachment) => {
+                          const fileType = getFileType(attachment.name);
+                          return (
+                            <a
+                              href={attachment.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              key={attachment.id}
+                              className="border-neutral-1100/6 hover:bg-neutral-1100/3 flex cursor-pointer items-center gap-3 overflow-hidden rounded-sm border bg-transparent text-sm font-medium duration-200 ease-out hover:border-purple-600"
+                            >
+                              <div className="h-16 w-16 shrink-0 overflow-hidden">
+                                {fileType === "image" ? (
+                                  <Image
+                                    src={attachment.url}
+                                    alt={attachment.name}
+                                    width={64}
+                                    height={64}
+                                    unoptimized
+                                    className="h-full w-full object-cover"
+                                  />
+                                ) : fileType === "pdf" ? (
+                                  <div className="flex h-full w-full flex-col items-center justify-center bg-purple-100">
+                                    <FileIcon className="h-5 w-5 text-purple-600" />
+                                    <span className="mt-1 text-[10px] font-bold text-purple-600">
+                                      PDF
+                                    </span>
+                                  </div>
+                                ) : (
+                                  <div className="flex h-full w-full items-center justify-center bg-neutral-200">
+                                    <FileIcon className="h-6 w-6 text-neutral-500" />
+                                  </div>
+                                )}
+                              </div>
+
+                              <div className="flex flex-col overflow-hidden">
+                                <p
+                                  className="text-neutral-1100 truncate text-sm font-semibold tracking-[0.02em]"
+                                  title={attachment.name}
+                                >
+                                  {attachment.name}
+                                </p>
+                                <span className="text-[11px] font-medium tracking-[0.02em] text-neutral-500">
+                                  {formatFileSize(attachment.size)}
                                 </span>
                               </div>
-                            ) : (
-                              <div className="flex h-full w-full items-center justify-center bg-neutral-200">
-                                <FileIcon className="h-6 w-6 text-neutral-500" />
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="flex flex-col overflow-hidden">
-                            <p
-                              className="text-neutral-1100 truncate text-sm font-semibold tracking-[0.02em]"
-                              title={attachment.name}
-                            >
-                              {attachment.name}
-                            </p>
-                            <span className="text-[11px] font-medium tracking-[0.02em] text-neutral-500">
-                              {formatFileSize(attachment.size)}
-                            </span>
-                          </div>
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             </TabsContent>
           </Tabs>
@@ -776,7 +781,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
 
       <Button
         onClick={onClose}
-        className="border-neutral-1100/16 text-purple-1000 absolute top-11 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
+        className="border-neutral-1100/16 text-purple-1000 absolute top-21 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
       >
         <ChevronRight className="h-5! w-auto!" />
       </Button>

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { paymentTableData } from "@/data/payments-table-data";
+import { paymentsData } from "@/data/payments.data";
+import { invoicesData } from "@/data/invoices.data";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -49,17 +50,22 @@ const PaymentsTableSection = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const totalItems = paymentTableData.length;
+  const totalItems = paymentsData.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const paginatedData = paymentTableData.slice(
+  const paginatedData = paymentsData.slice(
     startIndex,
     startIndex + itemsPerPage,
   );
 
+  // Helper to get invoice details by invoiceId
+  const getInvoiceDetails = (invoiceId) => {
+    return invoicesData.find((inv) => inv.id === invoiceId) || {};
+  };
+
   const allSelected = useMemo(
     () =>
       paginatedData.length > 0 &&
-      paginatedData.every((payment) => selected.includes(payment.id)),
+      paginatedData.every((payment) => selected.includes(payment.paymentId)),
     [paginatedData, selected],
   );
 
@@ -67,7 +73,7 @@ const PaymentsTableSection = () => {
     if (allSelected) {
       setSelected([]);
     } else {
-      setSelected(paginatedData.map((payment) => payment.id));
+      setSelected(paginatedData.map((payment) => payment.paymentId));
     }
   };
 
@@ -77,8 +83,25 @@ const PaymentsTableSection = () => {
     );
   };
 
-  const handleRowClick = (payments) => {
-    setSelectedpayments(payments);
+  const handleRowClick = (payment) => {
+    const invoice = getInvoiceDetails(payment.invoiceId);
+    // Transform payment data to match modal's expected format
+    const transformedPayment = {
+      id: payment.paymentId,
+      from: invoice.customer || "Unknown",
+      subFrom: invoice.customerId || payment.invoiceId,
+      date: payment.date,
+      amount: payment.amount,
+      depositTo: `${payment.paymentMethod} (${payment.accountNumber})`,
+      reference: payment.reference,
+      source: invoice.platform || "System",
+      statuses: invoice.statuses || [],
+      // Include original data for reference
+      invoiceId: payment.invoiceId,
+      paymentMethod: payment.paymentMethod,
+      accountNumber: payment.accountNumber,
+    };
+    setSelectedpayments(transformedPayment);
     setIsPaymentsDetailsOpen(true);
   };
 
@@ -178,13 +201,14 @@ const PaymentsTableSection = () => {
             </TableHeader>
 
             <TableBody>
-              {paginatedData.map((payments, index) => {
-                const isSelected = selected.includes(payments.id);
+              {paginatedData.map((payment, index) => {
+                const isSelected = selected.includes(payment.paymentId);
+                const invoice = getInvoiceDetails(payment.invoiceId);
                 return (
                   <TableRow
-                    key={`${payments.id}-${index}`}
+                    key={`${payment.paymentId}-${index}`}
                     variant="primary"
-                    onClick={() => handleRowClick(payments)}
+                    onClick={() => handleRowClick(payment)}
                   >
                     <TableCell
                       variant="primary"
@@ -192,8 +216,8 @@ const PaymentsTableSection = () => {
                       onClick={(e) => e.stopPropagation()}
                     >
                       <CheckboxWithLabel
-                        checked={selected.includes(payments.id)}
-                        onCheckedChange={() => toggleOne(payments.id)}
+                        checked={selected.includes(payment.paymentId)}
+                        onCheckedChange={() => toggleOne(payment.paymentId)}
                       />
                     </TableCell>
                     <TableCell
@@ -201,7 +225,7 @@ const PaymentsTableSection = () => {
                       className={isSelected ? "bg-purple-100" : ""}
                     >
                       <span className="text-sm leading-none font-semibold text-purple-700 uppercase">
-                        {payments.id}
+                        {payment.paymentId}
                       </span>
                     </TableCell>
                     <TableCell
@@ -210,10 +234,10 @@ const PaymentsTableSection = () => {
                     >
                       <div className="flex flex-col gap-1">
                         <span className="text-sm leading-none font-semibold text-purple-700">
-                          {payments.from}
+                          {invoice.customer || "Unknown"}
                         </span>
                         <span className="text-[10px] leading-none font-medium text-neutral-700 uppercase">
-                          {payments.subFrom}
+                          {invoice.customerId || payment.invoiceId}
                         </span>
                       </div>
                     </TableCell>
@@ -222,21 +246,21 @@ const PaymentsTableSection = () => {
                       className={isSelected ? "bg-purple-100" : ""}
                     >
                       <span className="text-neutral-1100 text-sm leading-none">
-                        {payments.date}
+                        {payment.date}
                       </span>
                     </TableCell>
                     <TableCell
                       variant="primary"
                       className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
                     >
-                      ${Number(payments.amount).toLocaleString()}
+                      ${Number(payment.amount).toLocaleString()}
                     </TableCell>
                     <TableCell
                       variant="primary"
                       className={isSelected ? "bg-purple-100" : ""}
                     >
                       <span className="text-neutral-1100 text-sm leading-none">
-                        {payments.depositTo}
+                        {payment.paymentMethod} ({payment.accountNumber})
                       </span>
                     </TableCell>
                     <TableCell
@@ -244,14 +268,14 @@ const PaymentsTableSection = () => {
                       className={isSelected ? "bg-purple-100" : ""}
                     >
                       <span className="text-neutral-1100 text-sm leading-none">
-                        {payments.reference}
+                        {payment.reference}
                       </span>
                     </TableCell>
                     <TableCell
                       variant="primary"
                       className={`text-neutral-1100 text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
                     >
-                      {payments.source}
+                      {invoice.platform || "System"}
                     </TableCell>
                     <TableCell
                       variant="primary"
