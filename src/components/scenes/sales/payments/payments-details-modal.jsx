@@ -78,7 +78,7 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
         <div>
           {/* Header Section */}
           <div className="bg-neutral-100 px-6 py-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-2">
                 <h1 className="text-neutral-1100 text-xl font-semibold tracking-tight">
                   {payments.id}
@@ -111,22 +111,22 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
               <div className="flex items-center gap-1">
                 <Button
                   variant="outline"
-                  className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold hover:bg-neutral-300 focus-visible:ring-0"
+                  className="bg-neutral-1100/3 text-neutral-1100 gap-2 border-none px-3 py-2 font-semibold hover:bg-neutral-300 focus-visible:ring-0"
                 >
                   <span className="relative">
                     Edit Payment
                     <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
                   </span>
                 </Button>
-                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm hover:bg-neutral-300">
-                  <DownloadIcon className="text-neutral-1100 h-3.5 w-3.5" />
+                <Button className="bg-neutral-1100/3 rounded-sm p-1.5 hover:bg-neutral-300">
+                  <DownloadIcon className="text-neutral-1100 h-5 w-5" />
                 </Button>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="bg-neutral-1100/3 h-8 w-8 hover:bg-neutral-300"
+                      className="bg-neutral-1100/3 p-1.5 hover:bg-neutral-300"
                     >
                       <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
                     </Button>
@@ -157,7 +157,7 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
           </div>
 
           {/* Info Cards */}
-          <div className="mt-2 grid grid-cols-3 gap-2 px-2">
+          <div className="mt-2 grid grid-cols-3 gap-1 px-2">
             <Card className="justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
               <p className="text-xs text-neutral-700">Payment Date</p>
               <p className="text-neutral-1100 mt-2 text-2xl font-light">
@@ -200,12 +200,12 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
 
             {/* Tab Content */}
             <TabsContent value="details" className="px-2">
-              <div className="px-4 py-4">
+              <div className="py-6">
                 <div>
                   {/* Table */}
-                  <div className="mb-2 overflow-visible rounded-lg">
+                  <div className="overflow-visible rounded-lg">
                     <div className="relative overflow-visible overflow-x-auto">
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 px-4">
                         <h1 className="text-neutral-1100 text-lg font-semibold">
                           Paid Invoices
                         </h1>
@@ -213,22 +213,22 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                           Invoices that are paid through this payment
                         </p>
                       </div>
-                      <table className="w-full border-separate border-spacing-y-2">
+                      <table className="w-full border-separate border-spacing-y-1 px-1">
                         <thead>
                           <tr className="text-xs text-neutral-700">
-                            <th className="px-6 py-4 text-left font-semibold">
+                            <th className="px-6 pt-6 text-left font-semibold">
                               Invoice #
                             </th>
 
-                            <th className="px-6 py-4 text-right font-medium">
+                            <th className="px-6 pt-6 text-right font-medium">
                               Total Amount
                             </th>
 
-                            <th className="px-6 py-4 text-right font-medium">
+                            <th className="px-6 pt-6 text-right font-medium">
                               Due
                             </th>
 
-                            <th className="relative overflow-visible px-6 py-4 text-right font-medium">
+                            <th className="relative overflow-visible px-6 pt-6 text-right font-medium">
                               <div className="flex items-center justify-end gap-1">
                                 <span className="group relative inline-flex items-center">
                                   <span className="text-neutral-1100 flex h-5 w-5 cursor-pointer items-center justify-center">
@@ -249,7 +249,7 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                               </div>
                             </th>
 
-                            <th className="px-6 py-4 text-right font-medium">
+                            <th className="px-6 pt-6 text-right font-medium">
                               Remains
                             </th>
                           </tr>
@@ -258,7 +258,7 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                         <tbody>
                           {paymentsModalData.map((payments, index) => (
                             <tr key={index} className="bg-neutral-100">
-                              <td className="rounded-l-sm px-6 py-5">
+                              <td className="rounded-l-sm px-3 py-3">
                                 <div className="text-neutral-1100 text-sm font-medium">
                                   {payments.id}
                                 </div>
@@ -289,7 +289,7 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                     </div>
                   </div>
 
-                  <div className="mb-4 flex justify-end">
+                  <div className="flex justify-end py-3">
                     <div className="border-neutral-1100/6 w-full max-w-101 rounded-sm border px-4 py-4">
                       <div className="space-y-4">
                         <div className="flex justify-between">
@@ -334,19 +334,21 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
               </div>
             </TabsContent>
 
-            <TabsContent value="customer" className="px-2">
+            <TabsContent value="customer">
               {customerModalData.map((customer, index) => (
                 <div
                   key={index}
-                  className="px-6 py-4 font-medium text-neutral-700"
+                  className="px-6 py-6 font-medium text-neutral-700"
                 >
-                  <div className="mx-auto max-w-6xl space-y-5">
-                    <div className="items-start gap-6 space-y-4 *:grid-cols-[128px_1fr]">
+                  <div className="mx-auto max-w-6xl space-y-6">
+                    <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
                       {/* Mobile */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Mobile</span>
+                          <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Mobile
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {customer.mobile}
@@ -356,8 +358,10 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                       {/* Email */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <MailSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Email</span>
+                          <MailSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Email
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {customer.email}
@@ -367,8 +371,10 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                       {/* Address */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Address</span>
+                          <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Address
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {customer.address}
@@ -384,8 +390,8 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                       {/* Name */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <UserSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Name</span>
+                          <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">Name</span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {customer.name}
@@ -395,8 +401,10 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                       {/* Customer ID */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <HashSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Customer ID</span>
+                          <HashSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Customer ID
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {customer.customerId}
@@ -406,8 +414,10 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                       {/* Customer Type */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Customer Type</span>
+                          <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Customer Type
+                          </span>
                         </div>
                         <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
                           {customer.customerType}
@@ -417,8 +427,10 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                       {/* Status */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Status</span>
+                          <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Status
+                          </span>
                         </div>
                         <Badge
                           className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
@@ -439,8 +451,10 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                       {/* Dates */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Dates</span>
+                          <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Dates
+                          </span>
                         </div>
                         <div className="text-neutral-1100 flex flex-wrap gap-6 text-sm font-medium">
                           <span>
@@ -461,8 +475,10 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                       {/* Source */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Source</span>
+                          <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Source
+                          </span>
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="text-3xl font-bold text-purple-700">
@@ -477,8 +493,10 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                       {/* Tags */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <TagSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Tags </span>
+                          <TagSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Tags{" "}
+                          </span>
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {(customer.tag || []).map((tag) => (
@@ -505,7 +523,7 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                 >
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <FileIcon />
+                      <FileIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Created By</span>
                     </div>
                     <div className="flex gap-1">
@@ -516,7 +534,7 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <MessageSquareIcon />
+                      <MessageSquareIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Reference</span>
                     </div>
                     <div className="flex gap-1">
@@ -526,11 +544,11 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <MessageSquareIcon />
+                    <div className="flex h-7 items-center gap-1.5 text-sm font-medium text-neutral-700">
+                      <MessageSquareIcon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Internal Notes</span>
                     </div>
-                    <div className="text-neutral-1100 text-sm font-medium">
+                    <div className="text-neutral-1100 max-w-141.5 text-sm font-medium">
                       {others.internal}
                     </div>
                   </div>
@@ -542,7 +560,7 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
           {/* Footer Buttons */}
         </div>
       </div>
-      <div className="border-neutral-1100/6 -mt-4 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
+      <div className="border-neutral-1100/6 -mt-4 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-6">
         <Button
           onClick={onClose}
           variant="ghost"

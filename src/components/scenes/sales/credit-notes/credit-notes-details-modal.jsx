@@ -68,7 +68,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
         <div>
           {/* Header Section */}
           <div className="bg-neutral-100 px-6 py-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-2">
                 <h1 className="text-neutral-1100 text-xl font-semibold tracking-tight">
                   {credit.id}
@@ -102,7 +102,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                   <DropdownMenuTrigger asChild>
                     <Button
                       variant="outline"
-                      className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold hover:bg-neutral-300 focus-visible:ring-0"
+                      className="bg-neutral-1100/3 text-neutral-1100 gap-2 border-none px-3 py-2 font-semibold hover:bg-neutral-300 focus-visible:ring-0"
                     >
                       <span className="relative">
                         Apply Credit
@@ -132,7 +132,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm hover:bg-neutral-300">
+                <Button className="bg-neutral-1100/3 rounded-sm p-1.5 hover:bg-neutral-300">
                   <DownloadIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
                 <DropdownMenu>
@@ -140,7 +140,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="bg-neutral-1100/3 h-8 w-8 hover:bg-neutral-300"
+                      className="bg-neutral-1100/3 p-1.5 hover:bg-neutral-300"
                     >
                       <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
                     </Button>
@@ -171,7 +171,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
           </div>
 
           {/* Info Cards */}
-          <div className="mt-2 grid grid-cols-3 gap-2 px-2">
+          <div className="mt-2 grid grid-cols-3 gap-1 px-2">
             <Card className="justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
               <p className="text-xs text-neutral-700">Credit Amount</p>
               <p className="text-neutral-1100 mt-2 text-2xl font-light">
@@ -191,7 +191,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
           </div>
 
           {/* Tabs */}
-          <Tabs defaultValue="overview" className="mt-6">
+          <Tabs defaultValue="overview" className="mt-6 gap-0">
             {/* Tab Buttons */}
             <div className="border-neutral-1100/6 border-b px-2">
               <TabsList className="flex items-center justify-center rounded-none bg-transparent p-0">
@@ -214,7 +214,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
 
             {/* Tab Content */}
             <TabsContent value="overview" className="px-6">
-              <div className="mt-6 grid w-150 grid-cols-2 gap-x-16 gap-y-6">
+              <div className="mt-6 grid w-150 grid-cols-2 gap-x-16 gap-y-3">
                 <div className="flex items-start justify-between">
                   <span className="text-sm font-medium text-neutral-700">
                     Return ID
@@ -254,7 +254,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
               </div>
 
               {/* Allocated to Invoice Section */}
-              <div className="mt-6 space-y-6 rounded-lg bg-neutral-100 px-4 py-4">
+              <div className="mt-6 space-y-3 rounded-lg bg-neutral-100 px-3 py-3">
                 <div className="border-neutral-1100/6 flex items-center justify-between border-b pb-2">
                   <h2 className="text-neutral-1100 text-base font-medium">
                     Allocated to Invoice
@@ -267,20 +267,20 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                 <table className="w-full">
                   <thead>
                     <tr>
-                      <th className="pb-3 text-left text-xs font-semibold text-neutral-700">
+                      <th className="text-left text-xs font-semibold text-neutral-700">
                         Invoice
                       </th>
-                      <th className="pb-3 text-left text-xs font-semibold text-neutral-700">
+                      <th className="text-left text-xs font-semibold text-neutral-700">
                         Date
                       </th>
-                      <th className="pb-3 text-right text-xs font-semibold text-neutral-700">
+                      <th className="text-right text-xs font-semibold text-neutral-700">
                         Allocated Amount
                       </th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <td className="py-3">
+                  <tbody className="space-y-3">
+                    <tr className="mb-0">
+                      <td className="pt-3">
                         <Link
                           href="#"
                           className="hover:text-purple-1000 flex items-center gap-2 font-medium text-purple-700 duration-500"
@@ -289,15 +289,15 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                           <ShowLink className="h-4 w-4" />
                         </Link>
                       </td>
-                      <td className="text-neutral-1100 py-3 text-sm font-medium">
+                      <td className="text-neutral-1100 pt-3 text-sm font-medium">
                         25 Dec 2025
                       </td>
-                      <td className="text-neutral-1100 py-3 text-right text-sm font-medium">
+                      <td className="text-neutral-1100 pt-3 text-right text-sm font-medium">
                         300
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-3">
+                      <td className="pt-3">
                         <Link
                           href="#"
                           className="hover:text-purple-1000 flex items-center gap-2 font-medium text-purple-700 duration-500"
@@ -306,10 +306,10 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                           <ShowLink className="h-4 w-4" />
                         </Link>
                       </td>
-                      <td className="text-neutral-1100 py-3 text-sm font-medium">
+                      <td className="text-neutral-1100 pt-3 text-sm font-medium">
                         25 Dec 2025
                       </td>
-                      <td className="text-neutral-1100 py-3 text-right text-sm font-medium">
+                      <td className="text-neutral-1100 pt-3 text-right text-sm font-medium">
                         600
                       </td>
                     </tr>
@@ -318,8 +318,8 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
               </div>
 
               {/* Refunds Section */}
-              <div className="mt-2 mb-9 space-y-6 rounded-lg bg-neutral-100 px-4 py-4">
-                <div className="border-neutral-1000/6 flex items-center justify-between border-b pb-2">
+              <div className="mt-1 mb-9 space-y-3 rounded-lg bg-neutral-100 px-3 py-3">
+                <div className="flex items-center justify-between">
                   <h2 className="text-neutral-1100 text-base font-medium">
                     Refunds
                   </h2>
@@ -327,30 +327,31 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     300
                   </span>
                 </div>
+                <div className="bg-neutral-1100/6 h-px w-full"></div>
 
                 <table className="w-full">
                   <thead>
                     <tr>
-                      <th className="pb-3 text-left text-xs font-semibold text-neutral-700">
+                      <th className="text-left text-xs font-semibold text-neutral-700">
                         Refund Account
                       </th>
-                      <th className="pb-3 text-left text-xs font-semibold text-neutral-700">
+                      <th className="text-left text-xs font-semibold text-neutral-700">
                         Date
                       </th>
-                      <th className="pb-3 text-right text-xs font-semibold text-neutral-700">
+                      <th className="text-right text-xs font-semibold text-neutral-700">
                         Allocated Amount
                       </th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td className="text-neutral-1100 py-3 text-sm font-medium">
+                      <td className="text-neutral-1100 pt-3 text-sm font-medium">
                         Cash
                       </td>
-                      <td className="text-neutral-1100 py-3 text-sm font-medium">
+                      <td className="text-neutral-1100 pt-3 text-sm font-medium">
                         25 Dec 2025
                       </td>
-                      <td className="text-neutral-1100 py-3 text-right text-sm font-medium">
+                      <td className="text-neutral-1100 pt-3 text-right text-sm font-medium">
                         300
                       </td>
                     </tr>
@@ -359,19 +360,21 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
               </div>
             </TabsContent>
 
-            <TabsContent value="customer" className="px-2">
+            <TabsContent value="customer">
               {customerModalData.map((credit, index) => (
                 <div
                   key={index}
-                  className="px-6 py-4 font-medium text-neutral-700"
+                  className="px-6 py-6 font-medium text-neutral-700"
                 >
-                  <div className="mx-auto max-w-6xl space-y-5">
-                    <div className="items-start gap-6 space-y-4 *:grid-cols-[128px_1fr]">
+                  <div className="mx-auto max-w-6xl space-y-6">
+                    <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
                       {/* Mobile */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Mobile</span>
+                          <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Mobile
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {credit.mobile}
@@ -381,8 +384,10 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                       {/* Email */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <MailSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Email</span>
+                          <MailSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Email
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {credit.email}
@@ -392,8 +397,10 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                       {/* Address */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Address</span>
+                          <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Address
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {credit.address}
@@ -409,8 +416,8 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                       {/* Name */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <UserSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Name</span>
+                          <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">Name</span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {credit.name}
@@ -420,8 +427,10 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                       {/* Customer ID */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <HashSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Customer ID</span>
+                          <HashSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Customer ID
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {credit.customerId}
@@ -431,8 +440,10 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                       {/* Customer Type */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Customer Type</span>
+                          <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Customer Type
+                          </span>
                         </div>
                         <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
                           {credit.customerType}
@@ -442,8 +453,10 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                       {/* Status */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Status</span>
+                          <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Status
+                          </span>
                         </div>
                         <Badge
                           className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
@@ -464,8 +477,10 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                       {/* Dates */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Dates</span>
+                          <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Dates
+                          </span>
                         </div>
                         <div className="text-neutral-1100 flex flex-wrap gap-6 text-sm font-medium">
                           <span>
@@ -486,8 +501,10 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                       {/* Source */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Source</span>
+                          <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Source
+                          </span>
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="text-3xl font-bold text-purple-700">
@@ -502,8 +519,10 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                       {/* Tags */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <TagSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Tags </span>
+                          <TagSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Tags{" "}
+                          </span>
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {(credit.tag || []).map((tag) => (
@@ -530,7 +549,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                 >
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <UserIcon />
+                      <UserIcon className="text-neutral-500" />
                       <span>Sales Person</span>
                     </div>
                     <div className="flex gap-1">
@@ -541,7 +560,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <FileIcon />
+                      <FileIcon className="text-neutral-500" />
                       <span>Created By</span>
                     </div>
                     <div className="flex gap-1">
@@ -551,8 +570,8 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     </div>
                   </div>
                   <div>
-                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <MessageSquareIcon />
+                    <div className="flex h-7 items-center gap-1.5 text-sm font-medium text-neutral-700">
+                      <MessageSquareIcon className="text-neutral-500" />
                       <span>Note</span>
                     </div>
                     <div className="mt-1 gap-1">

@@ -59,7 +59,7 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
         <div>
           {/* Header Section */}
           <div className="bg-neutral-100 px-6 py-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-2">
                 <h1 className="text-neutral-1100 text-xl font-semibold tracking-tight">
                   {returns.id}
@@ -92,14 +92,14 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
               <div className="flex items-center gap-1">
                 <Button
                   variant="outline"
-                  className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold hover:bg-neutral-300 focus-visible:ring-0"
+                  className="bg-neutral-1100/3 text-neutral-1100 gap-2 border-none px-3 py-2 font-semibold hover:bg-neutral-300 focus-visible:ring-0"
                 >
                   <span className="relative">
                     Edit Return
                     <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
                   </span>
                 </Button>
-                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm hover:bg-neutral-300">
+                <Button className="bg-neutral-1100/3 rounded-sm p-1.5 hover:bg-neutral-300">
                   <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
                 <DropdownMenu>
@@ -107,7 +107,7 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="bg-neutral-1100/3 h-8 w-8 hover:bg-neutral-300"
+                      className="bg-neutral-1100/3 p-1.5 hover:bg-neutral-300"
                     >
                       <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
                     </Button>
@@ -138,7 +138,7 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
           </div>
 
           {/* Info Cards */}
-          <div className="mt-2 grid grid-cols-3 gap-2 px-2">
+          <div className="mt-2 grid grid-cols-3 gap-1 px-2">
             <Card className="justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
               <p className="text-xs text-neutral-700">Requested Date</p>
               <p className="text-neutral-1100 mt-2 text-2xl font-light">
@@ -160,7 +160,7 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
           </div>
 
           {/* Tabs */}
-          <Tabs defaultValue="item-details" className="mt-6">
+          <Tabs defaultValue="item-details" className="mt-6 gap-0">
             {/* Tab Buttons */}
             <div className="border-neutral-1100/6 border-b px-2">
               <TabsList className="flex items-center justify-center rounded-none bg-transparent p-0">
@@ -183,27 +183,27 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
 
             {/* Tab Content */}
             <TabsContent value="item-details" className="px-2">
-              <div className="-mt-2">
+              <div className="">
                 <div>
                   {/* Table */}
-                  <div className="mb-2 overflow-visible rounded-lg">
+                  <div className="overflow-visible rounded-lg">
                     <div className="relative overflow-visible overflow-x-auto">
-                      <table className="w-full border-separate border-spacing-y-1 pt-4">
+                      <table className="w-full border-separate border-spacing-y-1 pt-6">
                         <thead>
                           <tr className="text-xs text-neutral-700">
-                            <th className="px-6 py-1 text-left font-semibold">
+                            <th className="px-6 text-left font-semibold">
                               Items
                             </th>
 
-                            <th className="px-6 py-1 text-right font-medium">
+                            <th className="px-6 text-right font-medium">
                               Sold Quantity
                             </th>
 
-                            <th className="px-6 py-1 text-right font-medium">
+                            <th className="px-6 text-right font-medium">
                               Sold Rate
                             </th>
 
-                            <th className="relative overflow-visible px-6 py-1 text-right font-medium">
+                            <th className="relative overflow-visible px-6 text-right font-medium">
                               <span className="text-sm font-medium text-neutral-700">
                                 Returned Quantity
                               </span>
@@ -217,7 +217,7 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                             : []
                           ).map((item, idx) => (
                             <tr key={idx} className="bg-neutral-100">
-                              <td className="rounded-l-sm px-6 py-5">
+                              <td className="rounded-sm p-3">
                                 <div className="text-neutral-1100 text-sm font-medium">
                                   {item.itemName}
                                 </div>
@@ -241,15 +241,16 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                     </div>
                   </div>
 
-                  <div className="mb-4 flex justify-end">
-                    <div className="border-neutral-1100/6 w-full max-w-101 rounded-sm border px-4 py-4">
+                  <div className="flex justify-end py-3">
+                    <div className="border-neutral-1100/6 w-full max-w-101 rounded-sm border px-4 py-6">
                       <div className="space-y-4">
-                        <div className="border-neutral-1100/6 flex justify-between border-b pt-2 pb-4">
+                        <div className="flex justify-between">
                           <span className="text-neutral-1100 text-sm">
                             Total Item
                           </span>
                           <span className="text-neutral-1100 text-sm">2</span>
                         </div>
+                        <div className="bg-neutral-1100/6 my-4 h-px w-full"></div>
 
                         <div className="flex justify-between">
                           <span className="text-neutral-1100 text-sm">
@@ -275,19 +276,21 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
               </div>
             </TabsContent>
 
-            <TabsContent value="customer" className="px-2">
+            <TabsContent value="customer">
               {customerModalData.map((returns, index) => (
                 <div
                   key={index}
-                  className="px-6 py-4 font-medium text-neutral-700"
+                  className="px-6 py-6 font-medium text-neutral-700"
                 >
                   <div className="mx-auto max-w-6xl space-y-5">
-                    <div className="items-start gap-6 space-y-4 *:grid-cols-[128px_1fr]">
+                    <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
                       {/* Mobile */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Mobile</span>
+                          <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Mobile
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {returns.mobile}
@@ -297,8 +300,10 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                       {/* Email */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <MailSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Email</span>
+                          <MailSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Email
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {returns.email}
@@ -308,8 +313,10 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                       {/* Address */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Address</span>
+                          <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Address
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {returns.address}
@@ -325,8 +332,8 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                       {/* Name */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <UserSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Name</span>
+                          <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">Name</span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {returns.name}
@@ -336,8 +343,10 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                       {/* Customer ID */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <HashSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Customer ID</span>
+                          <HashSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Customer ID
+                          </span>
                         </div>
                         <div className="text-neutral-1100 text-sm font-medium">
                           {returns.customerId}
@@ -347,8 +356,10 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                       {/* Customer Type */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Customer Type</span>
+                          <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Customer Type
+                          </span>
                         </div>
                         <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
                           {returns.customerType}
@@ -358,8 +369,10 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                       {/* Status */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Status</span>
+                          <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Status
+                          </span>
                         </div>
                         <Badge
                           className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
@@ -380,8 +393,10 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                       {/* Dates */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Dates</span>
+                          <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Dates
+                          </span>
                         </div>
                         <div className="text-neutral-1100 flex flex-wrap gap-6 text-sm font-medium">
                           <span>
@@ -402,8 +417,10 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                       {/* Source */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Source</span>
+                          <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Source
+                          </span>
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="text-3xl font-bold text-purple-700">
@@ -418,8 +435,10 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                       {/* Tags */}
                       <div className="grid items-start gap-6">
                         <div className="flex items-center gap-2">
-                          <TagSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                          <span className="text-sm">Tags </span>
+                          <TagSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                          <span className="text-sm text-neutral-700">
+                            Tags{" "}
+                          </span>
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {(returns.tag || []).map((tag) => (
@@ -440,93 +459,100 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
 
             <TabsContent value="others">
               {othersModalData.map((others, index) => (
-                <div
-                  key={index}
-                  className="space-y-3 p-6 *:grid *:grid-cols-[128px_1fr] *:gap-x-6"
-                >
-                  <div>
-                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <span>Invoice</span>
-                    </div>
-                    <div className="flex gap-1">
-                      <div className="hover:text-purple-1000 group flex cursor-pointer items-center gap-1 text-sm font-semibold text-purple-700 duration-500">
-                        <span className="relative flex">
-                          {others.invoice}
-                          <span className="group-hover:bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
-                        </span>
-                        <ShowLink />
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <span>Reason for Return</span>
-                    </div>
-                    <div className="flex gap-1">
-                      <div className="text-neutral-1100 cursor-default text-sm font-medium">
-                        {others.returnReason}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="border-neutral-1100/6 border-b pb-4">
-                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <FileIcon />
-                      <span>Created By</span>
-                    </div>
-                    <div className="flex gap-1">
-                      <div className="text-neutral-1100 bg-neutral-1100/3 cursor-default rounded-sm px-2 py-1 text-sm font-medium">
-                        {others.createdBy}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col space-y-4">
-                    <div className="text-neutral-1100 text-sm font-semibold">
-                      Received Details
-                    </div>
-                    <div className="flex w-60 items-center justify-between">
+                <div key={index}>
+                  <div className="space-y-3 px-6 pt-6 *:grid *:grid-cols-[128px_1fr] *:gap-x-6">
+                    <div>
                       <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                        <span>Status</span>
+                        <span>Invoice</span>
                       </div>
-                      <div className="flex justify-end gap-1">
-                        {(Array.isArray(returns.statuses)
-                          ? returns.statuses
-                          : []
-                        ).map((s) => (
-                          <Badge
-                            key={s}
-                            className={`rounded-sm px-2 py-1 shadow-none ${statusBadge(s)}`}
-                          >
-                            {s}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="border-neutral-1100/6 space-y-4 border-b pb-5">
-                      <div className="flex w-39 items-center justify-between text-sm font-medium text-neutral-700">
-                        <div>Received From</div>
-                        <div>-</div>
-                      </div>
-                      <div className="flex w-39 items-center justify-between text-sm font-medium text-neutral-700">
-                        <div>Received Date</div>
-                        <div>-</div>
-                      </div>
-                      <div className="flex w-39 items-center justify-between text-sm font-medium text-neutral-700">
-                        <div>Damaged</div>
-                        <div>-</div>
+                      <div className="flex gap-1">
+                        <div className="hover:text-purple-1000 group flex cursor-pointer items-center gap-1 text-sm font-semibold text-purple-700 duration-500">
+                          <span className="relative flex">
+                            {others.invoice}
+                            <span className="group-hover:bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
+                          </span>
+                          <ShowLink />
+                        </div>
                       </div>
                     </div>
                     <div>
-                      <div className="text-neutral-1100 text-sm font-medium">
+                      <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                        <span>Reason for Return</span>
+                      </div>
+                      <div className="flex gap-1">
+                        <div className="text-neutral-1100 cursor-default text-sm font-medium">
+                          {others.returnReason}
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                        <FileIcon />
+                        <span>Created By</span>
+                      </div>
+                      <div className="flex gap-1">
+                        <div className="text-neutral-1100 bg-neutral-1100/3 cursor-default rounded-sm px-2 py-1 text-sm font-medium">
+                          {others.createdBy}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="bg-neutral-1100/6 my-4 h-px w-full"></div>
+                    <div className="flex flex-col">
+                      <div className="space-y-4">
+                        <h1 className="text-neutral-1100 text-sm font-semibold">
+                          Received Details
+                        </h1>
+                        <div className="space-y-4">
+                          <div className="flex w-60 items-center justify-between">
+                            <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                              <span>Status</span>
+                            </div>
+                            <div className="flex justify-end gap-1">
+                              {(Array.isArray(returns.statuses)
+                                ? returns.statuses
+                                : []
+                              ).map((s) => (
+                                <Badge
+                                  key={s}
+                                  className={`rounded-sm px-2 py-1 shadow-none ${statusBadge(s)}`}
+                                >
+                                  {s}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="flex w-39 items-center justify-between text-sm font-medium text-neutral-700">
+                            <div>Received From</div>
+                            <div>-</div>
+                          </div>
+                          <div className="flex w-39 items-center justify-between text-sm font-medium text-neutral-700">
+                            <div>Received Date</div>
+                            <div>-</div>
+                          </div>
+                          <div className="flex w-39 items-center justify-between text-sm font-medium text-neutral-700">
+                            <div>Damaged</div>
+                            <div>-</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="bg-neutral-1100/6 my-4 h-px w-full"></div>
+                  </div>
+                  <div className="w-full px-6">
+                    <div>
+                      <div className="text-neutral-1100 text-sm font-semibold">
                         Return Cost
                       </div>
-                      <div className="space-y-1 py-4">
-                        <div className="text-neutral-1100 flex justify-between rounded-sm bg-neutral-100 px-4 py-3 text-sm font-medium">
+
+                      <div className="space-y-1 pt-4">
+                        <div className="text-neutral-1100 flex items-center justify-between rounded-md bg-neutral-100 px-3 py-3 text-sm font-medium">
                           <span>Return Charge</span>
-                          <span>$ 50</span>
+                          <span className="font-semibold">$ 50</span>
                         </div>
-                        <div className="text-neutral-1100 flex justify-between rounded-sm bg-neutral-100 px-4 py-3 text-sm font-medium">
+
+                        <div className="text-neutral-1100 flex items-center justify-between rounded-md bg-neutral-100 px-3 py-3 text-sm font-medium">
                           <span>Additional Charge</span>
-                          <span>$ 10</span>
+                          <span className="font-semibold">$ 10</span>
                         </div>
                       </div>
                     </div>
