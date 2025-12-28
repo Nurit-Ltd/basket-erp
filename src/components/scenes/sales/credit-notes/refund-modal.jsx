@@ -1,3 +1,4 @@
+"use client";
 import {
   CalendarIcon,
   CustomizeViewIcon,
@@ -24,35 +25,30 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-export default function RefundModal({ isModalOpen, setIsModalOpen }) {
-  if (!isModalOpen) return null;
+export default function RefundModal({ onClose }) {
   const [paymentId, setPaymentId] = useState("PMT-202500123");
   const [date, setDate] = useState(null);
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
   return (
-    <div
-      className="fixed inset-0 flex items-center justify-center p-4"
-      onClick={() => setIsModalOpen(false)}
-    >
-      <div
-        className="border-neutral-1100/6 scrollbar-hide relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border-4 bg-white"
-        onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside
-      >
-        {/* Header */}
-        <div className="mb-8 flex items-start justify-between px-6 pt-6">
-          <h2 className="text-neutral-1100 text-xl font-semibold">
-            Refund Customer
-          </h2>
-          <Button
-            onClick={() => setIsModalOpen(false)}
-            className="h-6 w-6 rounded-sm border border-red-500 text-red-500 hover:bg-red-100"
-          >
-            <X />
-          </Button>
-        </div>
+    <div className="border-neutral-1100/6 flex max-h-[90vh] w-full flex-col rounded-lg border-4 bg-white">
+      {/* Header - Fixed */}
+      <div className="flex items-start justify-between px-6 pt-6 pb-4">
+        <h2 className="text-neutral-1100 text-xl leading-none font-semibold">
+          Refund Customer
+        </h2>
+        <Button
+          onClick={onClose}
+          className="h-6 w-6 rounded-sm border border-red-500 text-red-500 hover:bg-red-100"
+        >
+          <X />
+        </Button>
+      </div>
 
+      {/* Scrollable Content */}
+      <div className="scrollbar-hide flex-1 overflow-y-auto">
         {/* Customer Info */}
-        <div className="mb-8 bg-neutral-100 px-6 py-3">
+        <div className="bg-neutral-100 px-6 py-3">
           <div className="grid grid-cols-2 gap-8">
             <div>
               <div className="text-xs font-medium text-neutral-700">
@@ -80,7 +76,7 @@ export default function RefundModal({ isModalOpen, setIsModalOpen }) {
         </div>
 
         {/* Form Layout */}
-        <div className="space-y-6">
+        <div className="space-y-6 py-6">
           <div className="grid grid-cols-2 gap-6">
             {/* Payment ID */}
             <div className="px-6">
@@ -90,9 +86,10 @@ export default function RefundModal({ isModalOpen, setIsModalOpen }) {
               </Label>
               <div className="relative">
                 <Input
+                  variant="primary"
                   value={paymentId}
                   onChange={(e) => setPaymentId(e.target.value)}
-                  className="border-neutral-1100/31 text-neutral-1100 h-8 rounded-sm border px-3 text-sm focus-visible:ring-0"
+                  className="border-neutral-1100/31 text-neutral-1100 h-8 rounded-sm border px-3 text-sm"
                 />
                 <Button className="absolute top-1/2 right-1 h-6.5 w-6.5 -translate-y-1/2 rounded-xs bg-neutral-100">
                   <CustomizeViewIcon className="text-neutral-1100 h-4 w-4" />
@@ -109,27 +106,37 @@ export default function RefundModal({ isModalOpen, setIsModalOpen }) {
                 Receive Date <span className="-ml-1 text-red-500">*</span>
               </Label>
 
-              <Popover>
+              <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
                 <PopoverTrigger asChild>
                   <Button
                     id="invoice-date"
                     variant="outline"
-                    className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm bg-white text-sm"
+                    className={`border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-full items-center justify-between gap-2 rounded-sm bg-white text-left text-sm font-normal duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600 ${isCalendarOpen ? "shadow-input-stroke border-transparent ring-1 ring-purple-600" : ""}`}
                   >
-                    {date ? format(date, "dd MMM yyyy") : "Select date"}
-                    <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
-                      <CalendarIcon className="h-4 w-4" />
+                    <span
+                      className={
+                        date ? "text-neutral-1100" : "text-neutral-500"
+                      }
+                    >
+                      {date ? format(date, "dd MMM yyyy") : "Select date"}
+                    </span>
+                    <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
+                      <CalendarIcon className="text-neutral-1100 h-4 w-4" />
                     </div>
                   </Button>
                 </PopoverTrigger>
 
-                <PopoverContent className="placeholder:font-archivo border-neutral-1100/6 w-auto bg-white p-0">
+                <PopoverContent
+                  className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
+                  align="start"
+                  side="auto"
+                >
                   <Calendar
                     mode="single"
                     selected={date}
                     onSelect={setDate}
                     initialFocus
-                    className="font-archivo"
+                    variant="purple"
                   />
                 </PopoverContent>
               </Popover>
@@ -142,9 +149,10 @@ export default function RefundModal({ isModalOpen, setIsModalOpen }) {
               Refund Amount
             </Label>
             <Input
+              variant="primary"
               type="number"
               placeholder="0"
-              className="border-neutral-1100/31 text-neutral-1100 h-8 rounded-sm border px-4 py-4 text-sm focus-visible:ring-0"
+              className="border-neutral-1100/31 text-neutral-1100 h-8 rounded-sm px-3 text-sm"
             />
           </div>
 
@@ -158,14 +166,11 @@ export default function RefundModal({ isModalOpen, setIsModalOpen }) {
             </Label>
 
             <Select defaultValue="Cash">
-              <SelectTrigger
-                id="paying-from"
-                className="border-neutral-1100/31 text-neutral-1100 w-full rounded-sm border bg-white px-3 py-2 text-sm focus-visible:ring-0"
-              >
+              <SelectTrigger id="paying-from" variant="purple" size="sm">
                 <SelectValue placeholder="Select payment method" />
               </SelectTrigger>
 
-              <SelectContent className="border-neutral-1100/3 border-4 bg-white">
+              <SelectContent variant="purple">
                 <SelectItem value="Cash">Cash</SelectItem>
                 <SelectItem value="Bank Transfer">Bank Transfer</SelectItem>
                 <SelectItem value="Credit Card">Credit Card</SelectItem>
@@ -183,10 +188,10 @@ export default function RefundModal({ isModalOpen, setIsModalOpen }) {
               Refund Note
             </Label>
             <Textarea
+              variant="primary"
               id="refund-note"
               name="refundNote"
               rows={4}
-              className="border-neutral-1100/31 h-16 rounded-sm border px-4 py-4 text-sm focus-visible:ring-0"
             />
           </div>
 
@@ -216,31 +221,31 @@ export default function RefundModal({ isModalOpen, setIsModalOpen }) {
               </div>
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* Actions */}
-          <div className="border-neutral-1100/6 sticky bottom-0 border-t bg-neutral-100">
-            <div className="flex h-20 justify-end gap-2 px-6 pt-5">
-              <Button
-                onClick={() => setIsModalOpen(false)}
-                className="bg-neutral-1100/3 text-neutral-1100 px-4 text-sm font-semibold hover:bg-neutral-300"
-              >
-                <span className="relative">
-                  Cancel
-                  <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                </span>
-              </Button>
-              <Button
-                onClick={() => setIsModalOpen(false)}
-                className="flex items-center gap-1 rounded-sm bg-purple-800 px-2 text-sm font-semibold text-white hover:bg-purple-400"
-              >
-                <SaveCheckIcon className="h-4 w-4" />
-                <span className="relative">
-                  Save Refund
-                  <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                </span>
-              </Button>
-            </div>
-          </div>
+      {/* Footer - Fixed */}
+      <div className="border-neutral-1100/6 border-t bg-neutral-100">
+        <div className="flex h-20 justify-end gap-2 px-6 pt-5">
+          <Button
+            onClick={onClose}
+            className="bg-neutral-1100/3 text-neutral-1100 px-4 text-sm font-semibold hover:bg-neutral-300"
+          >
+            <span className="relative">
+              Cancel
+              <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+            </span>
+          </Button>
+          <Button
+            onClick={onClose}
+            className="flex items-center gap-1 rounded-sm bg-purple-800 px-2 text-sm font-semibold text-white hover:bg-purple-400"
+          >
+            <SaveCheckIcon className="h-4 w-4" />
+            <span className="relative">
+              Save Refund
+              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
+            </span>
+          </Button>
         </div>
       </div>
     </div>
