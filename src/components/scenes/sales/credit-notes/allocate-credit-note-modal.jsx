@@ -62,21 +62,23 @@ const AllocateCreditNoteModal = ({ onClose }) => {
     <div className="h-screen w-full overflow-y-scroll rounded-l-xl bg-white">
       <div className="">
         {/* Header */}
-        <h1 className="text-neutral-1100 px-4 py-6 text-xl font-semibold">
+        <h1 className="text-neutral-1100 px-6 py-7.5 text-xl font-semibold">
           Allocate Credit Note to Invoice
         </h1>
 
         {/* Customer and Credit Note Info */}
-        <div className="mb-4 grid grid-cols-2 gap-8 rounded-lg bg-gray-50 px-6 py-4">
+        <div className="mb-6 grid grid-cols-2 gap-8 rounded-lg bg-gray-50 px-6 py-6">
           <div>
-            <p className="text-xs font-medium text-neutral-700">Customer :</p>
+            <p className="mb-1 text-xs font-medium text-neutral-700">
+              Customer :
+            </p>
             <p className="text-neutral-1100 text-sm font-medium">Ahsan Habib</p>
             <p className="text-sm font-medium text-neutral-700">
               CST5566221145
             </p>
           </div>
           <div>
-            <p className="text-xs font-medium text-neutral-700">
+            <p className="mb-1 text-xs font-medium text-neutral-700">
               Credit Note :
             </p>
             <p className="text-neutral-1100 text-sm font-medium">$ 1,000</p>
@@ -85,7 +87,7 @@ const AllocateCreditNoteModal = ({ onClose }) => {
         </div>
 
         {/* Form Fields */}
-        <div className="mb-8 space-y-6 px-6">
+        <div className="mb-6 space-y-4 px-6">
           {/* Credits Apply Date */}
           <div>
             <Label
