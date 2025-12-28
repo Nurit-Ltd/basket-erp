@@ -109,7 +109,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
         <div>
           {/* Header Section */}
           <div className="bg-neutral-100 px-6 py-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-2">
                 <h1 className="text-neutral-1100 text-xl font-semibold tracking-tight">
                   {invoice.id}
@@ -142,14 +142,14 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
               <div className="flex items-center gap-1">
                 <Button
                   variant="outline"
-                  className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold focus-visible:ring-0"
+                  className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold duration-500 hover:bg-neutral-300 focus-visible:ring-0"
                 >
                   <span className="relative">
                     Change Status
                     <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
                   </span>
                 </Button>
-                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm">
+                <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm duration-500 hover:bg-neutral-300">
                   <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
 
@@ -158,7 +158,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="bg-neutral-1100/3 h-8 w-8"
+                      className="bg-neutral-1100/3 h-8 w-8 duration-500 hover:bg-neutral-300"
                     >
                       <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
                     </Button>
@@ -200,20 +200,19 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
 
           {/* Info Cards */}
           <div className="mt-2 flex items-center gap-1 px-2">
-            <Card className="shrink-0 justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
+            <Card className="shrink-0 justify-center gap-0 rounded-lg border-none bg-neutral-100 px-4 py-4 shadow-none">
               <p className="text-xs text-neutral-700">Issue Date</p>
               <p className="text-neutral-1100 mt-2 text-2xl font-light">
                 {invoice.date}
               </p>
             </Card>
-            <Card className="shrink-0 justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
+            <Card className="shrink-0 justify-center gap-0 rounded-lg border-none bg-neutral-100 px-4 py-4 shadow-none">
               <p className="text-xs text-neutral-700">Due Date</p>
               <p className="text-neutral-1100 mt-2 text-2xl font-light">
-                {/* Due date logic could go here, for now keeping placeholder or using invoice date */}
                 {invoice.date}
               </p>
             </Card>
-            <Card className="w-full justify-center gap-0 rounded-lg border-none bg-purple-100 px-6 py-4 text-purple-700 shadow-none">
+            <Card className="w-full justify-center gap-0 rounded-lg border-none bg-purple-100 px-4 py-4 text-purple-700 shadow-none">
               <p className="text-xs">Due Amount</p>
               <p className="mt-2 text-2xl font-light">
                 ${Number(invoice.due ?? 0).toLocaleString()}
@@ -245,42 +244,42 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
 
             {/* Tab Content */}
             <TabsContent value="item-details">
-              <div className="">
-                <div className="rounded-lg bg-white">
+              <div>
+                <div className="overflow-visible rounded-lg">
                   {/* Table */}
-                  <div className="overflow-x-auto">
-                    <table className="w-full border-separate border-spacing-y-1">
-                      <thead className="">
-                        <tr>
-                          <th className="px-4 py-3 text-left text-xs font-semibold text-neutral-700">
+                  <div className="relative overflow-visible overflow-x-auto">
+                    <table className="w-full border-separate border-spacing-y-1 px-3 py-3">
+                      <thead>
+                        <tr className="text-xs text-neutral-700">
+                          <th className="min-w-72.5 px-6 text-left font-semibold">
                             Items/Services
                           </th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-700">
+                          <th className="min-w-24 px-3.5 py-1 text-right font-semibold">
                             Quantity
                           </th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-700">
+                          <th className="min-w-24 px-3.5 py-1 text-right font-semibold">
                             Unit Price
                           </th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-700">
+                          <th className="min-w-24 px-3.5 py-1 text-right font-semibold">
                             Tax %
                           </th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-700">
+                          <th className="min-w-24 px-3.5 py-1 text-right font-semibold">
                             Discount
                           </th>
-                          <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-700">
+                          <th className="min-w-24 px-3.5 py-1 text-right font-semibold">
                             Total
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="">
+                      <tbody>
                         {(Array.isArray(invoice.purchaseList)
                           ? invoice.purchaseList
                           : []
                         ).map((item, idx) => (
-                          <tr key={idx} className="rounded-sm bg-neutral-100">
-                            <td className="px-4 py-4">
+                          <tr key={idx} className="bg-neutral-100">
+                            <td className="min-w-72.5 rounded-sm px-3 py-3">
                               <div>
-                                <p className="text-neutral-1100 line-clamp-1 text-sm font-medium">
+                                <p className="text-neutral-1100 block max-w-[38ch] truncate text-sm font-medium">
                                   {item.itemName}
                                 </p>
                                 <p className="text-xs text-neutral-700">
@@ -288,19 +287,19 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                                 </p>
                               </div>
                             </td>
-                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                            <td className="text-neutral-1100 px-6 py-5 text-right text-sm font-medium">
                               {Number(item.quantity).toLocaleString()}
                             </td>
-                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                            <td className="text-neutral-1100 py-5 text-right text-sm font-medium">
                               {Number(item.unitPrice).toLocaleString()}
                             </td>
-                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                            <td className="text-neutral-1100 px-3.5 py-5 text-right text-sm font-medium">
                               {Number(item.taxRate).toLocaleString()}
                             </td>
-                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                            <td className="text-neutral-1100 rounded-r-sm px-6 py-5 text-right text-sm font-medium">
                               {Number(item.discount ?? 0).toLocaleString()}
                             </td>
-                            <td className="text-neutral-1100 px-6 py-4 text-right font-medium">
+                            <td className="text-neutral-1100 font-medi rounded-r-sm px-6 py-5 text-right text-sm">
                               {Number(
                                 item.total ??
                                   Number(item.quantity) *
@@ -314,45 +313,47 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                   </div>
                 </div>
               </div>
-              <div className="px-6 py-4 pb-7">
+              <div className="ml-auto pb-3">
                 <div className="flex justify-end px-5">
-                  <div className="w-full max-w-md space-y-3">
-                    <div className="border-neutral-1100/6 flex justify-between border-b pb-2 text-sm">
+                  <div className="w-full max-w-101 space-y-2">
+                    <div className="flex justify-between text-sm">
                       <span className="text-neutral-1100 text-sm font-bold">
                         Sub Total
                       </span>
                       <span className="text-neutral-1100 text-sm font-bold">
-                        {invoice.amount}
+                        {invoice.amount}.00
                       </span>
                     </div>
+                    <div className="bg-neutral-1100/6 my-2 h-px w-full"></div>
                     <div className="text-neutral-1100 flex justify-between text-sm">
                       <span>Discount</span>
                       <span>
-                        {Number(invoice.discount ?? 0).toLocaleString()}
+                        {Number(invoice.discount ?? 0).toLocaleString()}.00
                       </span>
                     </div>
                     <div className="text-neutral-1100 flex justify-between text-sm">
                       <span>Shipping Charges</span>
                       <span>
-                        {Number(invoice.shipping ?? 0).toLocaleString()}
+                        {Number(invoice.shipping ?? 0).toLocaleString()}.00
                       </span>
                     </div>
                     <div className="text-neutral-1100 flex justify-between text-sm">
                       <span>Adjustments</span>
                       <span>
-                        {Number(invoice.adjustments ?? 0).toLocaleString()}
+                        {Number(invoice.adjustments ?? 0).toLocaleString()}.00
                       </span>
                     </div>
                     <div className="text-neutral-1100 flex justify-between text-sm">
                       <span>Paid</span>
-                      <span>{invoice.paid}</span>
+                      <span>{invoice.paid}.00</span>
                     </div>
-                    <div className="border-neutral-1100/6 flex justify-between border-t pt-3 text-base font-semibold">
+                    <div className="bg-neutral-1100/6 my-2 h-px w-full"></div>
+                    <div className="flex justify-between text-sm">
                       <span className="font-bold text-blue-700">
                         Total (BDT)
                       </span>
                       <span className="font-bold text-blue-700">
-                        {invoice.amount}
+                        {invoice.amount}.00
                       </span>
                     </div>
                   </div>
@@ -361,15 +362,15 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
             </TabsContent>
 
             <TabsContent value="customer">
-              <div className="px-6 py-4 font-medium text-neutral-700">
+              <div className="px-6 py-6 font-medium text-neutral-700">
                 <div className="mx-auto max-w-6xl space-y-5">
                   {/* CONTACT INFO */}
-                  <div className="items-start gap-6 space-y-4 *:flex *:*:w-full *:*:first:max-w-32 *:*:first:shrink-0">
+                  <div className="items-start gap-6 space-y-3 *:flex *:*:w-full *:*:first:max-w-32 *:*:first:shrink-0">
                     {/* Mobile */}
                     <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                        <span className="text-sm">Mobile</span>
+                        <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Mobile</span>
                       </div>
                       <InlineEditableField
                         value={customerDetails.phone}
@@ -384,8 +385,8 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     {/* Email */}
                     <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <MailSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                        <span className="text-sm">Email</span>
+                        <MailSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Email</span>
                       </div>
                       <InlineEditableField
                         value={customerDetails.email}
@@ -400,8 +401,10 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     {/* Address */}
                     <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                        <span className="text-sm">Address</span>
+                        <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">
+                          Address
+                        </span>
                       </div>
                       <InlineEditableField
                         value={customerDetails.address}
@@ -422,8 +425,8 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     {/* Name */}
                     <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <UserSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                        <span className="text-sm">Name</span>
+                        <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Name</span>
                       </div>
                       <InlineEditableField
                         value={customerDetails.name}
@@ -438,8 +441,10 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     {/* Customer ID */}
                     <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <HashSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                        <span className="text-sm">Customer ID</span>
+                        <HashSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">
+                          Customer ID
+                        </span>
                       </div>
                       <div className="text-neutral-1100 text-sm font-medium">
                         {invoice.customerDetails?.Id || "N/A"}
@@ -449,8 +454,10 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     {/* Customer Type */}
                     <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-700" />
-                        <span className="text-sm">Customer Type</span>
+                        <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">
+                          Customer Type
+                        </span>
                       </div>
                       <div className="flex">
                         <BadgeSelect
@@ -470,8 +477,8 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     {/* Status */}
                     <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                        <span className="text-sm">Status</span>
+                        <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Status</span>
                       </div>
                       <div className="flex">
                         <BadgeSelect
@@ -490,8 +497,8 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     {/* Dates */}
                     <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                        <span className="text-sm">Dates</span>
+                        <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Dates</span>
                       </div>
                       <div className="text-neutral-1100 flex flex-wrap gap-6 text-sm font-medium">
                         <span>
@@ -512,8 +519,8 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     {/* Source */}
                     <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                        <span className="text-sm">Source</span>
+                        <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Source</span>
                       </div>
                       <div className="flex items-center gap-3">
                         <span className="text-3xl font-bold text-purple-700">
@@ -528,8 +535,8 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     {/* Tags */}
                     <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <TagSmallIcon className="h-3.5 w-3.5 text-neutral-700" />
-                        <span className="text-sm">Tags </span>
+                        <TagSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Tags </span>
                       </div>
                       <div className="flex flex-wrap gap-1">
                         {(invoice.customerDetails?.tags || []).map((tag) => (
@@ -548,7 +555,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
             </TabsContent>
 
             <TabsContent value="payments">
-              <div className="flex justify-end px-4 py-4">
+              <div className="flex justify-end px-4 pb-4">
                 <Button className="inline-flex items-center gap-1 rounded-sm border border-purple-600 px-6 py-3 font-semibold text-purple-700 transition-colors hover:bg-purple-100">
                   <span>
                     <CreateNewPlusIcon className="h-4 w-4 text-purple-700" />
@@ -600,7 +607,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                 <div className="space-y-3 p-6 *:grid *:grid-cols-[128px_1fr] *:gap-x-6">
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <AlertFillIcon />
+                      <AlertFillIcon className="text-neutral-500" />
                       <span>Status</span>
                     </div>
                     <div className="flex gap-1">
@@ -631,7 +638,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <UserIcon />
+                      <UserIcon className="text-neutral-500" />
                       <span>Sales Person</span>
                     </div>
                     <div className="flex gap-1">
@@ -650,7 +657,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <FileIcon />
+                      <FileIcon className="text-neutral-500" />
                       <span>Created By</span>
                     </div>
                     <div className="flex gap-1">
@@ -669,7 +676,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <MessageSquareIcon />
+                      <MessageSquareIcon className="text-neutral-500" />
                       <span>Customer Note</span>
                     </div>
                     <InlineEditableField
@@ -682,7 +689,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                 </div>
                 <hr className="border-neutral-1100/6" />
                 <div className="p-6">
-                  <p className="text-neutral-1100 text-sm font-medium tracking-[0.02em]">
+                  <p className="text-neutral-1100 -mb-1 text-sm font-medium tracking-[0.02em]">
                     Attachments
                   </p>
                   <div className="mt-2 grid grid-cols-3 gap-1">
@@ -743,7 +750,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
           {/* Footer Buttons */}
         </div>
       </div>
-      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
+      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-6">
         <Button
           onClick={onClose}
           variant="ghost"
@@ -759,7 +766,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
           className="rounded-sm bg-purple-800 text-white hover:bg-purple-600"
         >
           <span className="relative">
-            Next: Receive Payment
+            Save Changes
             <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
           </span>
         </Button>
