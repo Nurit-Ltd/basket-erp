@@ -1,17 +1,30 @@
+import { customersData } from "./customers.data";
+
+// Helper function to find customer by name
+const findCustomerByName = (name) => {
+  return customersData.find((c) => c.name.toLowerCase() === name.toLowerCase());
+};
+
 export const ordersData = [
   {
     id: "ORD-6099195000000131019",
-    customer: "Ahsan Habib",
+    customer: "Isabella Martinez",
     phone: "01711223344",
     platform: "System",
     date: "15 Sep 2025",
-
     amount: 12000,
     paid: "$0",
-    due: "$0",
+    due: "$12000",
     shipping: "Pathao",
     paymentMethod: "COD",
     statuses: ["Draft"],
+    salesPerson: "Fahim Mohammad Azhar",
+    createdBy: "Admin User",
+    note: "Priority order - handle with care",
+    invoice: null,
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Complete website development with Framer premium plan",
@@ -35,17 +48,23 @@ export const ordersData = [
   },
   {
     id: "ORD-00009",
-    customer: "Abdur Rahman",
+    customer: "Henry Gonzalez",
     phone: "01856687788",
     platform: "Facebook",
     date: "15 Sep 2025",
-
     amount: 1500,
     paid: "$0",
-    due: "$0",
+    due: "$1500",
     shipping: "Own Delivery",
     paymentMethod: "COD",
     statuses: ["Pending"],
+    salesPerson: "John Doe",
+    createdBy: "System",
+    note: "",
+    invoice: null,
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "WooCommerce Theme",
@@ -69,17 +88,23 @@ export const ordersData = [
   },
   {
     id: "ORD-00008",
-    customer: "Green Leaf Traders",
+    customer: "Olivia Williams",
     phone: "01798877768",
     platform: "WooCommerce",
     date: "15 Sep 2025",
-
     amount: 500,
     paid: "$100",
     due: "$400",
     shipping: "Pathao",
     paymentMethod: "COD",
     statuses: ["Confirmed", "Partially Paid"],
+    salesPerson: "Jane Smith",
+    createdBy: "Fahim Mohammad Azhar",
+    note: "Follow up next week",
+    invoice: "INV-125963254185",
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Initial Consultation",
@@ -103,17 +128,23 @@ export const ordersData = [
   },
   {
     id: "ORD-00007",
-    customer: "Sarah Johnson",
+    customer: "Charlotte Miller",
     phone: "01822889944",
     platform: "Facebook",
     date: "15 Sep 2025",
-
     amount: 1200,
     paid: "$100",
     due: "$1100",
     shipping: "Redx",
     paymentMethod: "COD",
     statuses: ["Shipping", "Partially Paid"],
+    salesPerson: "Fahim Mohammad Azhar",
+    createdBy: "Admin User",
+    note: "",
+    invoice: null,
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Logo Design",
@@ -137,17 +168,23 @@ export const ordersData = [
   },
   {
     id: "ORD-00006",
-    customer: "TechNova Ltd.",
+    customer: "William Rodriguez",
     phone: "01856687788",
     platform: "System",
     date: "15 Sep 2025",
-
     amount: 5500,
     paid: "$100",
     due: "$5400",
     shipping: "Redx",
     paymentMethod: "COD",
     statuses: ["Delivered", "Partially Paid"],
+    salesPerson: "John Doe",
+    createdBy: "System",
+    note: "Delivered successfully",
+    invoice: "INV-125963254186",
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Smartphone",
@@ -171,17 +208,23 @@ export const ordersData = [
   },
   {
     id: "ORD-00005",
-    customer: "Happy Mart.",
+    customer: "Liam Gonzalez",
     phone: "01855667788",
     platform: "Facebook",
     date: "15 Sep 2025",
-
     amount: 3000,
     paid: "$0",
     due: "$0",
     shipping: "Pathao",
     paymentMethod: "COD",
     statuses: ["Cancelled"],
+    salesPerson: "Jane Smith",
+    createdBy: "Fahim Mohammad Azhar",
+    note: "Customer cancelled the order",
+    invoice: null,
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Rice (50kg)",
@@ -205,17 +248,23 @@ export const ordersData = [
   },
   {
     id: "ORD-00004",
-    customer: "Rajesh Gupta",
+    customer: "Lucas Martinez",
     phone: "01799887766",
     platform: "WooCommerce",
     date: "15 Sep 2025",
-
     amount: 2000,
     paid: "$100",
     due: "$0",
     shipping: "Redx",
     paymentMethod: "COD",
-    statuses: ["Returned ", "Partially Paid"],
+    statuses: ["Returned", "Partially Paid"],
+    salesPerson: "Fahim Mohammad Azhar",
+    createdBy: "Admin User",
+    note: "Product returned due to defect",
+    invoice: "INV-125963254187",
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Ad Setup",
@@ -239,17 +288,23 @@ export const ordersData = [
   },
   {
     id: "ORD-00003",
-    customer: "Bright Future NGO",
+    customer: "Elijah Anderson",
     phone: "01622889944",
     platform: "Shopify",
     date: "15 Sep 2025",
-
     amount: 2000,
-    paid: "$100",
+    paid: "$2000",
     due: "$0",
     shipping: "Redx",
     paymentMethod: "COD",
     statuses: ["Delivered", "Paid"],
+    salesPerson: "John Doe",
+    createdBy: "System",
+    note: "",
+    invoice: "INV-125963254188",
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "General Fund",
@@ -273,17 +328,23 @@ export const ordersData = [
   },
   {
     id: "ORD-00002",
-    customer: "Maria Fernandez",
+    customer: "Benjamin Moore",
     phone: "01855667788",
     platform: "WooCommerce",
     date: "15 Sep 2025",
-
     amount: 2800,
     paid: "$2800",
     due: "$0",
     shipping: "Redx",
     paymentMethod: "COD",
     statuses: ["Delivered", "Paid"],
+    salesPerson: "Jane Smith",
+    createdBy: "Fahim Mohammad Azhar",
+    note: "Completed successfully",
+    invoice: "INV-125963254189",
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Module Development",
@@ -307,17 +368,23 @@ export const ordersData = [
   },
   {
     id: "ORD-00001",
-    customer: "Zenith Manufacturing",
+    customer: "Emma Miller",
     phone: "01799887766",
     platform: "WooCommerce",
     date: "15 Sep 2025",
-
     amount: 750,
     paid: "$0",
     due: "$0",
     shipping: "Own Delivery",
     paymentMethod: "COD",
     statuses: ["Returned", "Refunded"],
+    salesPerson: "Fahim Mohammad Azhar",
+    createdBy: "Admin User",
+    note: "Full refund processed",
+    invoice: null,
+    get customerDetails() {
+      return findCustomerByName(this.customer);
+    },
     purchaseList: [
       {
         itemName: "Banner Design",

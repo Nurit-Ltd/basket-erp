@@ -43,12 +43,16 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
-import { customerModalData, transactions } from "@/data/customer-modal-data";
+import { transactions } from "@/data/customer-modal-data";
 
 import ModalBase from "@/components/shared/modalBase";
 import { BankNotesIcon, TrashFillIcon } from "@/components/shared/svgs";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import InlineEditableField from "@/components/shared/inlineEditableField";
+import BadgeSelect from "@/components/shared/badgeSelect";
+import StatusBadge from "@/components/shared/statusBadge";
+import { customerTypesData } from "@/data/customer-types.data";
 import CreateNewQuotationModal from "./modals/create-new-quotation-modal";
 import CreateNewOrderModal from "./modals/create-new-order-modal";
 import CreateNewInvoiceModal from "./modals/create-new-invoice-modal";
@@ -60,6 +64,47 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
   const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+
+  // Control which dropdown is open (only one at a time)
+  const [openDropdown, setOpenDropdown] = useState(null);
+
+  // Editable customer details state
+  const [customerDetails, setCustomerDetails] = useState({
+    mobile: customer?.phone || "",
+    email: customer?.email || "",
+    address: customer?.address || "",
+    name: customer?.name || "",
+  });
+  const [customerType, setCustomerType] = useState(
+    customer?.type || "Individual",
+  );
+  const [customerStatus, setCustomerStatus] = useState(
+    Array.isArray(customer?.status)
+      ? customer.status[0]
+      : customer?.status || "Active",
+  );
+  const [notes, setNotes] = useState("");
+  const [creditNoteOption, setCreditNoteOption] = useState(
+    Array.isArray(customer?.creditNoteStatus)
+      ? customer.creditNoteStatus[0]
+      : customer?.creditNoteStatus || "Allowed",
+  );
+
+  const creditNoteOptions = [
+    { label: "Allowed", onClick: () => setCreditNoteOption("Allowed") },
+    { label: "Blocked", onClick: () => setCreditNoteOption("Blocked") },
+  ];
+
+  const customerStatusOptions = [
+    { label: "Active", onClick: () => setCustomerStatus("Active") },
+    { label: "Inactive", onClick: () => setCustomerStatus("Inactive") },
+    { label: "Overdue", onClick: () => setCustomerStatus("Overdue") },
+    { label: "Blocked", onClick: () => setCustomerStatus("Blocked") },
+  ];
+
+  const handleCustomerDetailChange = (field, value) => {
+    setCustomerDetails((prev) => ({ ...prev, [field]: value }));
+  };
 
   const toggleAll = (checked) => {
     if (checked) {
@@ -96,7 +141,12 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                       <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
                     </span>
                   </Button>
-                  <DropdownMenu>
+                  <DropdownMenu
+                    open={openDropdown === "actions"}
+                    onOpenChange={(open) =>
+                      setOpenDropdown(open ? "actions" : null)
+                    }
+                  >
                     <DropdownMenuTrigger asChild>
                       <Button className="bg-neutral-1100/3 rounded-sm px-1.5 py-1.5 duration-500 hover:bg-neutral-300">
                         <DefineConditionPlusIcon className="text-neutral-1100 h-5 w-5" />
@@ -136,7 +186,12 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
-                  <DropdownMenu>
+                  <DropdownMenu
+                    open={openDropdown === "more"}
+                    onOpenChange={(open) =>
+                      setOpenDropdown(open ? "more" : null)
+                    }
+                  >
                     <DropdownMenuTrigger asChild>
                       <Button className="bg-neutral-1100/3 rounded-sm px-1.5 py-1.5 duration-500 hover:bg-neutral-300 focus-visible:ring-0">
                         <MoreVertical className="text-neutral-1100 h-5 w-5" />
@@ -306,211 +361,239 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                   </Card>
                 </div>
                 <div className="border-neutral-1100/6 border-b">
-                  {customerModalData.map((customer, index) => (
-                    <div
-                      key={index}
-                      className="px-6 py-6 font-medium text-neutral-700"
-                    >
-                      <div className="mx-auto max-w-6xl space-y-5">
-                        <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
-                          {/* Mobile */}
-                          <div className="grid items-start gap-6">
-                            <div className="flex items-center gap-2">
-                              <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                              <span className="text-sm text-neutral-700">
-                                Mobile
-                              </span>
-                            </div>
-                            <div className="text-neutral-1100 text-sm font-medium">
-                              {customer.mobile}
-                            </div>
+                  <div className="px-6 py-6 font-medium text-neutral-700">
+                    <div className="mx-auto max-w-6xl space-y-5">
+                      <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
+                        {/* Mobile */}
+                        <div className="grid items-start gap-6">
+                          <div className="flex items-center gap-2">
+                            <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                            <span className="text-sm text-neutral-700">
+                              Mobile
+                            </span>
                           </div>
+                          <InlineEditableField
+                            value={customerDetails.mobile}
+                            onSave={(val) =>
+                              handleCustomerDetailChange("mobile", val)
+                            }
+                            placeholder="N/A"
+                            inputClassName="text-neutral-1100 font-medium"
+                          />
+                        </div>
 
-                          {/* Email */}
-                          <div className="grid items-start gap-6">
-                            <div className="flex items-center gap-2">
-                              <MailSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                              <span className="text-sm text-neutral-700">
-                                Email
-                              </span>
-                            </div>
-                            <div className="text-neutral-1100 text-sm font-medium">
-                              {customer.email}
-                            </div>
+                        {/* Email */}
+                        <div className="grid items-start gap-6">
+                          <div className="flex items-center gap-2">
+                            <MailSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                            <span className="text-sm text-neutral-700">
+                              Email
+                            </span>
                           </div>
+                          <InlineEditableField
+                            value={customerDetails.email}
+                            onSave={(val) =>
+                              handleCustomerDetailChange("email", val)
+                            }
+                            placeholder="N/A"
+                            inputClassName="text-neutral-1100 font-medium"
+                          />
+                        </div>
 
-                          {/* Address */}
-                          <div className="grid items-start gap-6">
-                            <div className="flex items-center gap-2">
-                              <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                              <span className="text-sm text-neutral-700">
-                                Address
-                              </span>
-                            </div>
-                            <div className="text-neutral-1100 text-sm font-medium">
-                              {customer.address}
-                            </div>
+                        {/* Address */}
+                        <div className="grid items-start gap-6">
+                          <div className="flex items-center gap-2">
+                            <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                            <span className="text-sm text-neutral-700">
+                              Address
+                            </span>
+                          </div>
+                          <InlineEditableField
+                            value={customerDetails.address}
+                            onSave={(val) =>
+                              handleCustomerDetailChange("address", val)
+                            }
+                            placeholder="N/A"
+                            inputClassName="text-neutral-1100 font-medium"
+                          />
+                        </div>
+                      </div>
+
+                      {/* DIVIDER */}
+                      <hr className="border-neutral-1100/6" />
+
+                      {/* CUSTOMER PROFILE */}
+                      <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
+                        {/* Name */}
+                        <div className="grid items-start gap-6">
+                          <div className="flex items-center gap-2">
+                            <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                            <span className="text-sm text-neutral-700">
+                              Name
+                            </span>
+                          </div>
+                          <InlineEditableField
+                            value={customerDetails.name}
+                            onSave={(val) =>
+                              handleCustomerDetailChange("name", val)
+                            }
+                            placeholder="N/A"
+                            inputClassName="text-neutral-1100 font-medium"
+                          />
+                        </div>
+
+                        {/* Customer ID */}
+                        <div className="grid items-start gap-6">
+                          <div className="flex items-center gap-2">
+                            <HashSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                            <span className="text-sm text-neutral-700">
+                              Customer ID
+                            </span>
+                          </div>
+                          <div className="text-neutral-1100 text-sm font-medium">
+                            {customer?.Id || "N/A"}
                           </div>
                         </div>
 
-                        {/* DIVIDER */}
-                        <hr className="border-neutral-1100/6" />
-
-                        {/* CUSTOMER PROFILE */}
-                        <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
-                          {/* Name */}
-                          <div className="grid items-start gap-6">
-                            <div className="flex items-center gap-2">
-                              <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                              <span className="text-sm text-neutral-700">
-                                Name
-                              </span>
-                            </div>
-                            <div className="text-neutral-1100 text-sm font-medium">
-                              {customer.name}
-                            </div>
+                        {/* Customer Type */}
+                        <div className="grid items-start gap-6">
+                          <div className="flex items-center gap-2">
+                            <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-500" />
+                            <span className="text-sm text-neutral-700">
+                              Customer Type
+                            </span>
                           </div>
-
-                          {/* Customer ID */}
-                          <div className="grid items-start gap-6">
-                            <div className="flex items-center gap-2">
-                              <HashSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                              <span className="text-sm text-neutral-700">
-                                Customer ID
-                              </span>
-                            </div>
-                            <div className="text-neutral-1100 text-sm font-medium">
-                              {customer.customerId}
-                            </div>
-                          </div>
-
-                          {/* Customer Type */}
-                          <div className="grid items-start gap-6">
-                            <div className="flex items-center gap-2">
-                              <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-500" />
-                              <span className="text-sm text-neutral-700">
-                                Customer Type
-                              </span>
-                            </div>
-                            <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
-                              {customer.customerType}
-                            </Badge>
-                          </div>
-
-                          {/* Status */}
-                          <div className="grid items-start gap-6">
-                            <div className="flex items-center gap-2">
-                              <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                              <span className="text-sm text-neutral-700">
-                                Status
-                              </span>
-                            </div>
-                            <Badge
-                              className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
-                                customer.status === "Active"
-                                  ? "bg-green-100 text-green-800"
-                                  : ""
-                              }`}
+                          <div className="flex">
+                            <BadgeSelect
+                              defaultValue={customerType}
+                              options={customerTypesData.map((type) => ({
+                                label: type.label,
+                                onClick: () => setCustomerType(type.label),
+                              }))}
                             >
-                              <span
-                                className={`h-2 w-2 rounded-full ${
-                                  customer.status === "Active"
-                                    ? "bg-green-600"
-                                    : ""
-                                }`}
+                              <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                                {customerType}
+                              </Badge>
+                            </BadgeSelect>
+                          </div>
+                        </div>
+
+                        {/* Status */}
+                        <div className="grid items-start gap-6">
+                          <div className="flex items-center gap-2">
+                            <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                            <span className="text-sm text-neutral-700">
+                              Status
+                            </span>
+                          </div>
+                          <div className="flex">
+                            <BadgeSelect
+                              defaultValue={customerStatus}
+                              options={customerStatusOptions}
+                            >
+                              <StatusBadge
+                                status={customerStatus}
+                                variant="default"
+                                showDot={true}
                               />
-                              {customer.status}
-                            </Badge>
+                            </BadgeSelect>
                           </div>
+                        </div>
 
-                          {/* Credit Note */}
-                          <div className="grid items-start gap-6">
-                            <div className="flex items-center gap-2">
-                              <BankNotesIcon className="h-3.5 w-3.5 text-neutral-500" />
-                              <span className="text-sm text-neutral-700">
-                                Credit Note
-                              </span>
-                            </div>
-                            <Badge
-                              className={`bg-neutral-1100/3 flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none`}
+                        {/* Credit Note */}
+                        <div className="grid items-start gap-6">
+                          <div className="flex items-center gap-2">
+                            <BankNotesIcon className="h-3.5 w-3.5 text-neutral-500" />
+                            <span className="text-sm text-neutral-700">
+                              Credit Note
+                            </span>
+                          </div>
+                          <div className="flex">
+                            <BadgeSelect
+                              defaultValue={creditNoteOption}
+                              options={creditNoteOptions}
                             >
-                              Allowed
-                            </Badge>
+                              <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                                {creditNoteOption}
+                              </Badge>
+                            </BadgeSelect>
                           </div>
+                        </div>
 
-                          {/* Dates */}
-                          <div className="grid items-start gap-6">
-                            <div className="flex items-center gap-2">
-                              <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                              <span className="text-sm text-neutral-700">
-                                Dates
-                              </span>
-                            </div>
-                            <div className="text-neutral-1100 flex flex-wrap gap-6 text-sm font-medium">
-                              <span>
-                                <span className="text-neutral-500">
-                                  Created date:
-                                </span>
-                                {customer.createdDate}
-                              </span>
-                              <span>
-                                <span className="text-neutral-500">
-                                  Last purchase date:
-                                </span>
-                                {customer.lastDate}
-                              </span>
-                            </div>
+                        {/* Dates */}
+                        <div className="grid items-start gap-6">
+                          <div className="flex items-center gap-2">
+                            <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                            <span className="text-sm text-neutral-700">
+                              Dates
+                            </span>
                           </div>
-
-                          {/* Source */}
-                          <div className="grid items-start gap-6">
-                            <div className="flex items-center gap-2">
-                              <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                              <span className="text-sm text-neutral-700">
-                                Source
+                          <div className="text-neutral-1100 flex flex-wrap gap-6 text-sm font-medium">
+                            <span>
+                              <span className="text-neutral-500">
+                                Created date:{" "}
                               </span>
-                            </div>
-                            <div className="flex items-center gap-3">
-                              <span className="text-3xl font-bold text-purple-700">
-                                <WooIcon />
+                              {customer?.createdDate || "N/A"}
+                            </span>
+                            <span>
+                              <span className="text-neutral-500">
+                                Last purchase date:{" "}
                               </span>
-                              <span className="text-neutral-1100 text-sm font-medium">
-                                {customer.source}
-                              </span>
-                            </div>
+                              {customer?.lastPurchaseDate || "N/A"}
+                            </span>
                           </div>
+                        </div>
 
-                          {/* Tags */}
-                          <div className="grid items-start gap-6">
-                            <div className="flex items-center gap-2">
-                              <TagSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                              <span className="text-sm text-neutral-700">
-                                Tags{" "}
-                              </span>
-                            </div>
-                            <div className="flex flex-wrap gap-1">
-                              {(customer.tag || []).map((tag) => (
-                                <Badge
-                                  key={tag}
-                                  className="text-neutral-1100 bg-neutral-1100/3 rounded-sm px-2 py-1 text-sm leading-none font-medium shadow-none"
-                                >
-                                  {tag}
-                                </Badge>
-                              ))}
-                            </div>
+                        {/* Source */}
+                        <div className="grid items-start gap-6">
+                          <div className="flex items-center gap-2">
+                            <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                            <span className="text-sm text-neutral-700">
+                              Source
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <span className="text-3xl font-bold text-purple-700">
+                              <WooIcon />
+                            </span>
+                            <span className="text-neutral-1100 text-sm font-medium">
+                              {customer?.source || "N/A"}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Tags */}
+                        <div className="grid items-start gap-6">
+                          <div className="flex items-center gap-2">
+                            <TagSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                            <span className="text-sm text-neutral-700">
+                              Tags{" "}
+                            </span>
+                          </div>
+                          <div className="flex flex-wrap gap-1">
+                            {(customer?.tags || []).map((tag) => (
+                              <Badge
+                                key={tag}
+                                className="text-neutral-1100 bg-neutral-1100/3 rounded-sm px-2 py-1 text-sm leading-none font-medium shadow-none"
+                              >
+                                {tag}
+                              </Badge>
+                            ))}
                           </div>
                         </div>
                       </div>
                     </div>
-                  ))}
+                  </div>
                 </div>
                 <div className="px-6 py-6">
                   <Label className="text-neutral-1100 mb-1 ml-1 block text-sm font-medium">
                     Notes
                   </Label>
-                  <Textarea
+                  <InlineEditableField
+                    value={notes}
+                    onSave={(val) => setNotes(val)}
                     placeholder="Type details or reminders that help your team know this customer better"
-                    className="border-neutral-1100/31 h-16 w-full rounded-sm border bg-white text-sm placeholder:text-neutral-500 focus-visible:ring-0"
+                    inputClassName="text-neutral-1100 font-medium"
                   />
                 </div>
               </TabsContent>

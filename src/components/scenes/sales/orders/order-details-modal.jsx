@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -48,13 +49,16 @@ import {
   UserIcon,
 } from "@/components/shared/svgs";
 
-import { customerModalData, othersModalData } from "@/data/payment-modal-data";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import InlineEditableField from "@/components/shared/inlineEditableField";
+import BadgeSelect from "@/components/shared/badgeSelect";
+import StatusBadge from "@/components/shared/statusBadge";
+import { customerTypesData } from "@/data/customer-types.data";
 
 const statusBadge = (status) => {
   if (status === "Draft") return "bg-neutral-1100/3 text-neutral-700";
@@ -70,6 +74,69 @@ const statusBadge = (status) => {
 };
 
 const OrderDetailsModal = ({ order, onClose }) => {
+  // Get customer details from the order (linked from customers.data.js)
+  const customerData = order?.customerDetails;
+
+  // Control which dropdown is open (only one at a time)
+  const [openDropdown, setOpenDropdown] = useState(null);
+
+  // Editable customer details state
+  const [customerDetails, setCustomerDetails] = useState({
+    mobile: customerData?.phone || order?.phone || "",
+    email: customerData?.email || "",
+    address: customerData?.address || "",
+    name: customerData?.name || order?.customer || "",
+  });
+  const [customerType, setCustomerType] = useState(
+    customerData?.type || "Individual",
+  );
+  const [customerStatus, setCustomerStatus] = useState(
+    Array.isArray(customerData?.status)
+      ? customerData.status[0]
+      : customerData?.status || "Active",
+  );
+  const [orderStatuses, setOrderStatuses] = useState(
+    Array.isArray(order?.statuses) ? order.statuses : [],
+  );
+  const [salesPerson, setSalesPerson] = useState(order?.salesPerson || "N/A");
+  const [createdBy, setCreatedBy] = useState(order?.createdBy || "N/A");
+  const [customerNote, setCustomerNote] = useState(order?.note || "");
+
+  const orderStatusOptions = [
+    { label: "Draft" },
+    { label: "Pending" },
+    { label: "Confirmed" },
+    { label: "Partially Paid" },
+    { label: "Shipping" },
+    { label: "Delivered" },
+    { label: "Cancelled" },
+    { label: "Returned" },
+    { label: "Paid" },
+  ];
+
+  const customerStatusOptions = [
+    { label: "Active", onClick: () => setCustomerStatus("Active") },
+    { label: "Inactive", onClick: () => setCustomerStatus("Inactive") },
+    { label: "Overdue", onClick: () => setCustomerStatus("Overdue") },
+    { label: "Blocked", onClick: () => setCustomerStatus("Blocked") },
+  ];
+
+  const salesPersonsList = [
+    { label: "Fahim Mohammad Azhar" },
+    { label: "John Doe" },
+    { label: "Jane Smith" },
+  ];
+
+  const createdByList = [
+    { label: "Fahim Mohammad Azhar" },
+    { label: "Admin User" },
+    { label: "System" },
+  ];
+
+  const handleCustomerDetailChange = (field, value) => {
+    setCustomerDetails((prev) => ({ ...prev, [field]: value }));
+  };
+
   if (!order) return null;
 
   return (
@@ -116,12 +183,14 @@ const OrderDetailsModal = ({ order, onClose }) => {
                 </div>
               </div>
               <div className="flex items-center gap-1">
-                <DropdownMenu>
+                <DropdownMenu
+                  open={openDropdown === "status"}
+                  onOpenChange={(open) =>
+                    setOpenDropdown(open ? "status" : null)
+                  }
+                >
                   <DropdownMenuTrigger asChild>
-                    <Button
-                      variant="outline"
-                      className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold hover:bg-neutral-300 focus-visible:ring-0"
-                    >
+                    <Button className="bg-neutral-1100/3 text-neutral-1100 h-8 gap-2 border-none font-semibold duration-200 ease-out hover:bg-neutral-300 focus-visible:ring-0">
                       <span className="relative">
                         Change Status
                         <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
@@ -158,7 +227,10 @@ const OrderDetailsModal = ({ order, onClose }) => {
                 <Button className="bg-neutral-1100/3 h-8 w-8 rounded-sm hover:bg-neutral-300">
                   <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
                 </Button>
-                <DropdownMenu>
+                <DropdownMenu
+                  open={openDropdown === "more"}
+                  onOpenChange={(open) => setOpenDropdown(open ? "more" : null)}
+                >
                   <DropdownMenuTrigger asChild>
                     <Button
                       variant="ghost"
@@ -369,182 +441,195 @@ const OrderDetailsModal = ({ order, onClose }) => {
             </TabsContent>
 
             <TabsContent value="customer" className="px-2">
-              {customerModalData.map((order, index) => (
-                <div
-                  key={index}
-                  className="px-6 py-6 font-medium text-neutral-700"
-                >
-                  <div className="mx-auto max-w-6xl space-y-5">
-                    <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
-                      {/* Mobile */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Mobile
-                          </span>
-                        </div>
-                        <div className="text-neutral-1100 text-sm font-medium">
-                          {order.mobile}
-                        </div>
+              <div className="px-6 py-6 font-medium text-neutral-700">
+                <div className="mx-auto max-w-6xl space-y-5">
+                  <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
+                    {/* Mobile */}
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Mobile</span>
                       </div>
+                      <InlineEditableField
+                        value={customerDetails.mobile}
+                        onSave={(val) =>
+                          handleCustomerDetailChange("mobile", val)
+                        }
+                        placeholder="N/A"
+                        inputClassName="text-neutral-1100 font-medium"
+                      />
+                    </div>
 
-                      {/* Email */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <MailSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Email
-                          </span>
-                        </div>
-                        <div className="text-neutral-1100 text-sm font-medium">
-                          {order.email}
-                        </div>
+                    {/* Email */}
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <MailSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Email</span>
                       </div>
+                      <InlineEditableField
+                        value={customerDetails.email}
+                        onSave={(val) =>
+                          handleCustomerDetailChange("email", val)
+                        }
+                        placeholder="N/A"
+                        inputClassName="text-neutral-1100 font-medium"
+                      />
+                    </div>
 
-                      {/* Address */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Address
-                          </span>
-                        </div>
-                        <div className="text-neutral-1100 text-sm font-medium">
-                          {order.address}
-                        </div>
+                    {/* Address */}
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">
+                          Address
+                        </span>
+                      </div>
+                      <InlineEditableField
+                        value={customerDetails.address}
+                        onSave={(val) =>
+                          handleCustomerDetailChange("address", val)
+                        }
+                        placeholder="N/A"
+                        inputClassName="text-neutral-1100 font-medium"
+                      />
+                    </div>
+                  </div>
+
+                  {/* DIVIDER */}
+                  <hr className="border-neutral-1100/6" />
+
+                  {/* CUSTOMER PROFILE */}
+                  <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
+                    {/* Name */}
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Name</span>
+                      </div>
+                      <InlineEditableField
+                        value={customerDetails.name}
+                        onSave={(val) =>
+                          handleCustomerDetailChange("name", val)
+                        }
+                        placeholder="N/A"
+                        inputClassName="text-neutral-1100 font-medium"
+                      />
+                    </div>
+
+                    {/* Customer ID */}
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <HashSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">
+                          Customer ID
+                        </span>
+                      </div>
+                      <div className="text-neutral-1100 text-sm font-medium">
+                        {customerData?.Id || "N/A"}
                       </div>
                     </div>
 
-                    {/* DIVIDER */}
-                    <hr className="border-neutral-1100/6" />
-
-                    {/* CUSTOMER PROFILE */}
-                    <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
-                      {/* Name */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">Name</span>
-                        </div>
-                        <div className="text-neutral-1100 text-sm font-medium">
-                          {order.name}
-                        </div>
+                    {/* Customer Type */}
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">
+                          Customer Type
+                        </span>
                       </div>
-
-                      {/* Customer ID */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <HashSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Customer ID
-                          </span>
-                        </div>
-                        <div className="text-neutral-1100 text-sm font-medium">
-                          {order.customerId}
-                        </div>
-                      </div>
-
-                      {/* Customer Type */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Customer Type
-                          </span>
-                        </div>
-                        <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
-                          {order.customerType}
-                        </Badge>
-                      </div>
-
-                      {/* Status */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Status
-                          </span>
-                        </div>
-                        <Badge
-                          className={`flex w-fit items-center gap-2 rounded-sm px-2 text-sm font-medium shadow-none ${
-                            order.status === "Active"
-                              ? "bg-green-100 text-green-800"
-                              : ""
-                          }`}
+                      <div className="flex">
+                        <BadgeSelect
+                          defaultValue={customerType}
+                          options={customerTypesData.map((type) => ({
+                            label: type.label,
+                            onClick: () => setCustomerType(type.label),
+                          }))}
                         >
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full ${
-                              order.status === "Active" ? "bg-green-600" : ""
-                            }`}
+                          <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                            {customerType}
+                          </Badge>
+                        </BadgeSelect>
+                      </div>
+                    </div>
+
+                    {/* Status */}
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Status</span>
+                      </div>
+                      <div className="flex">
+                        <BadgeSelect
+                          defaultValue={customerStatus}
+                          options={customerStatusOptions}
+                        >
+                          <StatusBadge
+                            status={customerStatus}
+                            variant="default"
+                            showDot={true}
                           />
-                          {order.status}
-                        </Badge>
+                        </BadgeSelect>
                       </div>
+                    </div>
 
-                      {/* Dates */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Dates
-                          </span>
-                        </div>
-                        <div className="text-neutral-1100 flex flex-wrap gap-6 text-sm font-medium">
-                          <span>
-                            <span className="text-neutral-500">
-                              Created date:
-                            </span>
-                            {order.createdDate}
-                          </span>
-                          <span>
-                            <span className="text-neutral-500">
-                              Last purchase date:
-                            </span>
-                            {order.lastDate}
-                          </span>
-                        </div>
+                    {/* Dates */}
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Dates</span>
                       </div>
-
-                      {/* Source */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Source
+                      <div className="text-neutral-1100 flex flex-wrap gap-6 text-sm font-medium">
+                        <span>
+                          <span className="text-neutral-500">
+                            Created date:{" "}
                           </span>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <span className="text-3xl font-bold text-purple-700">
-                            <WooIcon />
+                          {customerData?.createdDate || "N/A"}
+                        </span>
+                        <span>
+                          <span className="text-neutral-500">
+                            Last purchase date:{" "}
                           </span>
-                          <span className="text-neutral-1100 text-sm font-medium">
-                            {order.source}
-                          </span>
-                        </div>
+                          {customerData?.lastPurchaseDate || "N/A"}
+                        </span>
                       </div>
+                    </div>
 
-                      {/* Tags */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <TagSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">Tags</span>
-                        </div>
-                        <div className="flex flex-wrap gap-0.5">
-                          {(order.tag || []).map((tag) => (
-                            <Badge
-                              key={tag}
-                              className="text-neutral-1100 bg-neutral-1100/3 rounded-sm px-2 py-1 text-sm leading-none font-medium shadow-none"
-                            >
-                              {tag}
-                            </Badge>
-                          ))}
-                        </div>
+                    {/* Source */}
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Source</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="text-3xl font-bold text-purple-700">
+                          <WooIcon />
+                        </span>
+                        <span className="text-neutral-1100 text-sm font-medium">
+                          {customerData?.source || order?.platform || "N/A"}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Tags */}
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <TagSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Tags</span>
+                      </div>
+                      <div className="flex flex-wrap gap-0.5">
+                        {(customerData?.tags || []).map((tag) => (
+                          <Badge
+                            key={tag}
+                            className="text-neutral-1100 bg-neutral-1100/3 rounded-sm px-2 py-1 text-sm leading-none font-medium shadow-none"
+                          >
+                            {tag}
+                          </Badge>
+                        ))}
                       </div>
                     </div>
                   </div>
                 </div>
-              ))}
+              </div>
             </TabsContent>
             <TabsContent value="courier" className="px-2 py-6">
               <div className="rounded-lg bg-white px-4">
@@ -753,75 +838,111 @@ const OrderDetailsModal = ({ order, onClose }) => {
               value="others"
               className="border-neutral-1100/6 border-b"
             >
-              {othersModalData.map((others, index) => (
-                <div
-                  key={index}
-                  className="space-y-3 p-6 *:grid *:grid-cols-[128px_1fr] *:gap-x-6"
-                >
-                  <div>
-                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <AlertFillIcon className="h-3.5 w-3.5 text-neutral-500" />
-                      <span>Status</span>
-                    </div>
-                    <div className="flex gap-1">
-                      {(Array.isArray(order.statuses)
-                        ? order.statuses
-                        : []
-                      ).map((s) => (
-                        <Badge
-                          key={s}
-                          className={`rounded-sm px-2 py-1 shadow-none ${statusBadge(s)}`}
-                        >
-                          {s}
-                        </Badge>
-                      ))}
-                    </div>
+              <div className="space-y-3 p-6 *:grid *:grid-cols-[128px_1fr] *:gap-x-6">
+                <div>
+                  <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                    <AlertFillIcon className="h-3.5 w-3.5 text-neutral-500" />
+                    <span>Status</span>
                   </div>
-                  <div>
-                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <DocumentIcon className="h-3.5 w-3.5 text-neutral-500" />
-                      <span>Invoice</span>
-                    </div>
-                    <div className="flex gap-1">
-                      <div className="text-neutral-1100 cursor-default rounded-sm px-2 py-1 text-sm font-medium">
-                        {others.invoice}
+                  <div className="flex gap-1">
+                    <BadgeSelect
+                      multiple
+                      defaultValue={orderStatuses}
+                      options={orderStatusOptions}
+                      onChange={setOrderStatuses}
+                    >
+                      <div className="flex flex-wrap gap-1">
+                        {orderStatuses.length > 0 ? (
+                          orderStatuses.map((s) => (
+                            <StatusBadge
+                              key={s}
+                              status={s}
+                              variant="order"
+                              showDot={false}
+                            />
+                          ))
+                        ) : (
+                          <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                            N/A
+                          </Badge>
+                        )}
                       </div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <UserIcon className="h-3.5 w-3.5 text-neutral-500" />
-                      <span>Sales Person</span>
-                    </div>
-                    <div className="flex gap-1">
-                      <div className="text-neutral-1100 bg-neutral-1100/3 cursor-default rounded-sm px-2 py-1 text-sm font-medium">
-                        {others.createdBy}
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <FileIcon className="h-3.5 w-3.5 text-neutral-500" />
-                      <span>Created By</span>
-                    </div>
-                    <div className="flex gap-1">
-                      <div className="text-neutral-1100 bg-neutral-1100/3 cursor-default rounded-sm px-2 py-1 text-sm font-medium">
-                        {others.createdBy}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="flex h-7 items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <MessageSquareIcon className="h-3.5 w-3.5 text-neutral-500" />
-                      <span> Notes</span>
-                    </div>
-                    <div className="text-neutral-1100 max-w-141.5 text-sm font-medium">
-                      {others.internal}
-                    </div>
+                    </BadgeSelect>
                   </div>
                 </div>
-              ))}
+                <div>
+                  <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                    <DocumentIcon className="h-3.5 w-3.5 text-neutral-500" />
+                    <span>Invoice</span>
+                  </div>
+                  <div className="flex gap-1">
+                    {order?.invoice ? (
+                      <div className="hover:text-purple-1000 group flex cursor-pointer items-center gap-1 rounded-sm px-2 py-1 text-sm font-semibold text-purple-700 duration-500">
+                        <span className="relative flex">
+                          {order.invoice}
+                          <span className="group-hover:bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
+                        </span>
+                        <ShowLink className="group-hover:text-purple-1000 h-3.5 w-3.5 text-purple-700 duration-500" />
+                      </div>
+                    ) : (
+                      <span className="text-neutral-1100 text-sm font-medium">
+                        N/A
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <div>
+                  <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                    <UserIcon className="h-3.5 w-3.5 text-neutral-500" />
+                    <span>Sales Person</span>
+                  </div>
+                  <div className="flex gap-1">
+                    <BadgeSelect
+                      defaultValue={salesPerson}
+                      options={salesPersonsList.map((person) => ({
+                        label: person.label,
+                        onClick: () => setSalesPerson(person.label),
+                      }))}
+                    >
+                      <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                        {salesPerson}
+                      </Badge>
+                    </BadgeSelect>
+                  </div>
+                </div>
+                <div>
+                  <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                    <FileIcon className="h-3.5 w-3.5 text-neutral-500" />
+                    <span>Created By</span>
+                  </div>
+                  <div className="flex gap-1">
+                    <BadgeSelect
+                      defaultValue={createdBy}
+                      options={createdByList.map((person) => ({
+                        label: person.label,
+                        onClick: () => setCreatedBy(person.label),
+                      }))}
+                    >
+                      <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                        {createdBy}
+                      </Badge>
+                    </BadgeSelect>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex h-7 items-center gap-1.5 text-sm font-medium text-neutral-700">
+                    <MessageSquareIcon className="h-3.5 w-3.5 text-neutral-500" />
+                    <span> Notes</span>
+                  </div>
+                  <InlineEditableField
+                    value={customerNote}
+                    onSave={(val) => setCustomerNote(val)}
+                    placeholder="N/A"
+                    inputClassName="text-neutral-1100 font-medium"
+                  />
+                </div>
+              </div>
             </TabsContent>
           </Tabs>
 
