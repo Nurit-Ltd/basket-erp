@@ -201,7 +201,7 @@ const AllocateCreditNoteModal = ({ onClose }) => {
               <tbody className="">
                 {/* Invoice 1 */}
                 <tr>
-                  <td className="min-w-42 px-3 py-4">
+                  <td className="min-w-42 px-3 ">
                     <div className="text-neutral-1100 text-sm font-medium">
                       INV-66551122447
                     </div>
@@ -209,16 +209,16 @@ const AllocateCreditNoteModal = ({ onClose }) => {
                       Date : 01 Sep 2025
                     </div>
                   </td>
-                  <td className="text-neutral-1100 min-w-42 px-3 py-4 text-sm font-medium">
+                  <td className="text-neutral-1100 min-w-42 px-3  text-sm font-medium">
                     INV-66551122447
                   </td>
-                  <td className="text-neutral-1100 min-w-42 px-3 py-4 text-sm font-medium">
+                  <td className="text-neutral-1100 min-w-42 px-3  text-sm font-medium">
                     1,000
                   </td>
-                  <td className="text-neutral-1100 min-w-42 px-3 py-4 text-sm font-medium">
+                  <td className="text-neutral-1100 min-w-42 px-3  text-sm font-medium">
                     1,000
                   </td>
-                  <td className="min-w-42 px-3 pt-9">
+                  <td className="min-w-42 px-3 py-3 ">
                     <Input
                       type="number"
                       value={creditAmounts.invoice1}
@@ -240,8 +240,8 @@ const AllocateCreditNoteModal = ({ onClose }) => {
                 </tr>
 
                 {/* Invoice 2 */}
-                <tr>
-                  <td className="min-w-42 px-3 py-4">
+                <tr className="mt-1">
+                  <td className="min-w-42 px-3">
                     <div className="text-neutral-1100 text-sm font-medium">
                       INV-66551122447
                     </div>
@@ -249,16 +249,16 @@ const AllocateCreditNoteModal = ({ onClose }) => {
                       Date : 01 Sep 2025
                     </div>
                   </td>
-                  <td className="text-neutral-1100 min-w-42 px-3 py-4 text-sm font-medium">
+                  <td className="text-neutral-1100 min-w-42 px-3 text-sm font-medium">
                     INV-66551122447
                   </td>
-                  <td className="text-neutral-1100 min-w-42 px-3 py-4 text-sm font-medium">
+                  <td className="text-neutral-1100 min-w-42 px-3 text-sm font-medium">
                     1,000
                   </td>
-                  <td className="text-neutral-1100 min-w-42 px-3 py-4 text-sm font-medium">
+                  <td className="text-neutral-1100 min-w-42 px-3 text-sm font-medium">
                     500
                   </td>
-                  <td className="min-w-42 px-3 py-4">
+                  <td className="min-w-42 px-3">
                     <Input
                       type="number"
                       value={creditAmounts.invoice2}
