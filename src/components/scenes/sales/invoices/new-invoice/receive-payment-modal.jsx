@@ -35,6 +35,16 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
     reference: "",
   }));
 
+  const [errors, setErrors] = useState({
+    amount: false,
+    depositTo: false,
+  });
+
+  const [touched, setTouched] = useState({
+    amount: false,
+    depositTo: false,
+  });
+
   const depositAccounts = [
     "Bank (125425695234)",
     "bKash (01718965124)",
@@ -51,12 +61,35 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.amount || !formData.depositTo) {
-      alert("Amount and Deposit To are required!");
-      return;
-    }
+
+    // Mark all fields as touched when submitting
+    setTouched({
+      amount: true,
+      depositTo: true,
+    });
+
+    const newErrors = {
+      amount: !formData.amount,
+      depositTo: !formData.depositTo,
+    };
+    setErrors(newErrors);
+
+    if (Object.values(newErrors).some(Boolean)) return;
+
     onSave(formData);
-    onClose(); // optional: close modal after save
+    onClose();
+  };
+
+  const handleDepositFocus = () => {
+    if (!formData.amount) {
+      setTouched((prev) => ({ ...prev, amount: true }));
+    }
+  };
+
+  const handleCalendarOpen = () => {
+    if (!formData.amount) {
+      setTouched((prev) => ({ ...prev, amount: true }));
+    }
   };
 
   return (
@@ -65,7 +98,7 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
       onClick={onClose}
     >
       <div
-        className="scrollbar-hide border-neutral-1100/6 w-xl overflow-y-auto rounded-lg border-4 bg-white"
+        className="scrollbar-hide border-neutral-1100/6 w-xl max-w-full overflow-y-auto rounded-lg border-4 bg-white"
         onClick={(e) => e.stopPropagation()}
       >
         <div>
@@ -140,7 +173,10 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
                 <Popover>
                   <PopoverTrigger asChild>
                     <div className="relative">
-                      <Button className="border-neutral-1100/31 text-neutral-1100 flex h-8 w-full items-center justify-between rounded-sm border px-4 py-4 text-left text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0">
+                      <Button
+                        onClick={handleCalendarOpen}
+                        className="border-neutral-1100/31 text-neutral-1100 flex h-8 w-full items-center justify-between rounded-sm border px-4 py-4 text-left text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
+                      >
                         {formData.date
                           ? format(formData.date, "PPP")
                           : "Select date"}
@@ -171,13 +207,22 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
               <Input
                 type="number"
                 value={formData.amount}
-                onChange={(e) =>
-                  setFormData({ ...formData, amount: e.target.value })
-                }
-                className="border-neutral-1100/31 h-8 w-full rounded-sm border px-4 py-4 text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
+                onChange={(e) => {
+                  setFormData({ ...formData, amount: e.target.value });
+                  if (e.target.value)
+                    setErrors((prev) => ({ ...prev, amount: false }));
+                }}
+                onBlur={() => setTouched((prev) => ({ ...prev, amount: true }))}
+                className={`border-neutral-1100/31 h-8 w-full rounded-sm border px-4 py-4 text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0 ${
+                  errors.amount && touched.amount ? "border-red-500" : ""
+                }`}
                 placeholder="0"
-                required
               />
+              {errors.amount && touched.amount && (
+                <p className="mt-1 text-xs text-red-500">
+                  Please fill out this field.
+                </p>
+              )}
             </div>
 
             {/* Deposit To */}
@@ -188,14 +233,17 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
               <div className="w-full">
                 <Select
                   value={formData.depositTo || ""}
-                  onValueChange={(value) =>
-                    setFormData({ ...formData, depositTo: value })
-                  }
+                  onValueChange={(value) => {
+                    setFormData({ ...formData, depositTo: value });
+                    if (value)
+                      setErrors((prev) => ({ ...prev, depositTo: false }));
+                  }}
+                  onOpenChange={handleDepositFocus}
                 >
                   <SelectTrigger className="border-neutral-1100/31 h-8 w-full rounded-sm border bg-white px-4 py-4 text-left text-sm focus:border-indigo-500 focus:ring-0">
                     <SelectValue placeholder="Select deposit account" />
                   </SelectTrigger>
-                  <SelectContent className="max-h-60 overflow-auto border-none bg-white">
+                  <SelectContent className="text-neutral-1100 max-h-60 overflow-auto border-none bg-white">
                     {depositAccounts.map((account) => (
                       <SelectItem
                         key={account}
@@ -210,6 +258,11 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
                     ))}
                   </SelectContent>
                 </Select>
+                {errors.depositTo && touched.depositTo && (
+                  <p className="mt-1 text-xs text-red-500">
+                    Please select a deposit account.
+                  </p>
+                )}
               </div>
             </div>
 
@@ -228,7 +281,7 @@ export default function ReceivePaymentModal({ onClose, onSave }) {
               />
             </div>
 
-            {/* Actions (moved inside form) */}
+            {/* Actions */}
             <div className="border-neutral-1100/6 border-t bg-neutral-100">
               <div className="flex h-20 justify-end gap-2 px-6 py-6">
                 <Button
