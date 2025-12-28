@@ -59,7 +59,7 @@ const AllocateCreditNoteModal = ({ onClose }) => {
   const creditRemains = 1000 - totalCreditsApplied;
 
   return (
-    <div className="h-screen w-full overflow-y-scroll rounded-l-xl bg-white">
+    <div className="h-screen w-239 overflow-y-scroll rounded-l-xl bg-white">
       <div className="">
         {/* Header */}
         <h1 className="text-neutral-1100 px-6 py-7.5 text-xl font-semibold">
@@ -143,7 +143,7 @@ const AllocateCreditNoteModal = ({ onClose }) => {
 
         {/* Unpaid Invoices Section */}
         <div className="mb-6 px-6">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-6 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h2 className="text-neutral-1100 text-lg font-semibold">
                 Unpaid Invoices
@@ -155,16 +155,17 @@ const AllocateCreditNoteModal = ({ onClose }) => {
             <div className="flex items-center">
               <Button
                 onClick={handleDistributeAmount}
-                className="hover:text-purple-1000 group text-sm font-semibold text-purple-700 duration-500"
+                className="hover:text-purple-1000 group px-0 text-sm font-semibold text-purple-700 duration-500"
               >
                 <span className="relative">
                   Distribute Amount
                   <span className="group-hover:bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
                 </span>
               </Button>
+              <div className="bg-neutral-1100/6 mx-3 h-4 w-px"></div>
               <Button
                 onClick={handleClearAppliedAmount}
-                className="hover:text-red-1000 group flex items-center gap-1 text-sm font-medium text-red-700 duration-500"
+                className="hover:text-red-1000 group flex items-center gap-1 px-0! text-sm font-medium text-red-700 duration-500"
               >
                 <X className="h-4 w-4" />
                 <span className="relative">
@@ -180,19 +181,19 @@ const AllocateCreditNoteModal = ({ onClose }) => {
             <table className="w-full">
               <thead className="rounded-sm bg-neutral-100">
                 <tr>
-                  <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
+                  <th className="text-neutral-1100 min-w-42 px-3 py-3 text-left text-sm font-medium">
                     #
                   </th>
-                  <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
+                  <th className="text-neutral-1100 min-w-42 px-3 py-3 text-left text-sm font-medium">
                     #
                   </th>
-                  <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
+                  <th className="text-neutral-1100 min-w-42 px-3 py-3 text-left text-sm font-medium">
                     Total Amount
                   </th>
-                  <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
+                  <th className="text-neutral-1100 min-w-42 px-3 py-3 text-left text-sm font-medium">
                     Due
                   </th>
-                  <th className="text-neutral-1100 px-6 py-3 text-left text-sm font-medium">
+                  <th className="text-neutral-1100 min-w-42 px-3 py-3 text-left text-sm font-medium">
                     Credit Amount
                   </th>
                 </tr>
@@ -200,7 +201,7 @@ const AllocateCreditNoteModal = ({ onClose }) => {
               <tbody className="">
                 {/* Invoice 1 */}
                 <tr>
-                  <td className="px-6 py-4">
+                  <td className="min-w-42 px-3 py-4">
                     <div className="text-neutral-1100 text-sm font-medium">
                       INV-66551122447
                     </div>
@@ -208,12 +209,16 @@ const AllocateCreditNoteModal = ({ onClose }) => {
                       Date : 01 Sep 2025
                     </div>
                   </td>
-                  <td className="text-neutral-1100 px-6 py-4 text-sm">
+                  <td className="text-neutral-1100 min-w-42 px-3 py-4 text-sm font-medium">
                     INV-66551122447
                   </td>
-                  <td className="text-neutral-1100 px-6 py-4 text-sm">1,000</td>
-                  <td className="text-neutral-1100 px-6 py-4 text-sm">1,000</td>
-                  <td className="px-6 pt-9">
+                  <td className="text-neutral-1100 min-w-42 px-3 py-4 text-sm font-medium">
+                    1,000
+                  </td>
+                  <td className="text-neutral-1100 min-w-42 px-3 py-4 text-sm font-medium">
+                    1,000
+                  </td>
+                  <td className="min-w-42 px-3 pt-9">
                     <Input
                       type="number"
                       value={creditAmounts.invoice1}
@@ -236,20 +241,24 @@ const AllocateCreditNoteModal = ({ onClose }) => {
 
                 {/* Invoice 2 */}
                 <tr>
-                  <td className="px-6 py-4">
+                  <td className="min-w-42 px-3 py-4">
                     <div className="text-neutral-1100 text-sm font-medium">
                       INV-66551122447
                     </div>
-                    <div className="text-xs text-neutral-700">
+                    <div className="mt-1 text-xs text-neutral-700">
                       Date : 01 Sep 2025
                     </div>
                   </td>
-                  <td className="text-neutral-1100 px-6 py-4 text-sm">
+                  <td className="text-neutral-1100 min-w-42 px-3 py-4 text-sm font-medium">
                     INV-66551122447
                   </td>
-                  <td className="text-neutral-1100 px-6 py-4 text-sm">1,000</td>
-                  <td className="text-neutral-1100 px-6 py-4 text-sm">500</td>
-                  <td className="px-6 py-4">
+                  <td className="text-neutral-1100 min-w-42 px-3 py-4 text-sm font-medium">
+                    1,000
+                  </td>
+                  <td className="text-neutral-1100 min-w-42 px-3 py-4 text-sm font-medium">
+                    500
+                  </td>
+                  <td className="min-w-42 px-3 py-4">
                     <Input
                       type="number"
                       value={creditAmounts.invoice2}
@@ -274,8 +283,8 @@ const AllocateCreditNoteModal = ({ onClose }) => {
           </div>
 
           {/* Summary Box */}
-          <div className="ml-auto w-114 py-2">
-            <div className="mb-20 space-y-3 rounded-sm bg-purple-100 p-6">
+          <div className="ml-auto w-114 py-6">
+            <div className="mb-20 space-y-4 rounded-sm bg-purple-100 px-4 py-6">
               <div className="flex items-center justify-between">
                 <span className="text-neutral-1100 text-sm">
                   Invoice Due Before

@@ -616,7 +616,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
         alignX="right"
         alignY="top"
         from="right"
-        maxWidth="max-w-210"
+        maxWidth="max-w-239"
       >
         {({ close }) => (
           <AllocateCreditNoteModal
