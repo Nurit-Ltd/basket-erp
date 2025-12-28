@@ -214,7 +214,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
 
             {/* Tab Content */}
             <TabsContent value="overview" className="px-6">
-              <div className="mt-6 grid w-150 grid-cols-2 gap-x-16 gap-y-6">
+              <div className="mt-6 grid w-150 grid-cols-2 gap-x-16 gap-y-3">
                 <div className="flex items-start justify-between">
                   <span className="text-sm font-medium text-neutral-700">
                     Return ID
