@@ -620,7 +620,6 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
       >
         {({ close }) => (
           <AllocateCreditNoteModal
-            // invoice={selectedInvoice}
             isOpen={isInvoiceDetailsOpen}
             onClose={close}
           />
