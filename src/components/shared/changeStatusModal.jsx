@@ -315,10 +315,10 @@ const ChangeStatusModal = ({
                 value={statusValues[status.key]}
                 onValueChange={(value) => handleStatusChange(status.key, value)}
               >
-                <SelectTrigger variant="purple" className="h-8! w-50">
+                <SelectTrigger variant="primary" className="h-8! w-50">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent variant="purple">
+                <SelectContent variant="primary">
                   {status.options.map((option) => (
                     <SelectItem key={option.value} value={option.value}>
                       {option.label}

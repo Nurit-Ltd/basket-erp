@@ -449,7 +449,7 @@ const CustomersTableSection = () => {
                             </Button>
                           </div>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" variant="purple">
+                        <DropdownMenuContent align="end" variant="primary">
                           {items.map((item) => (
                             <DropdownMenuItem
                               key={item.label}

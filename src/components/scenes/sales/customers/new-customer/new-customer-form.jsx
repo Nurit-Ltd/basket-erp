@@ -26,14 +26,17 @@ import {
   BreadcrumbItem,
   BreadcrumbLink,
 } from "@/components/ui/breadcrumb";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import {
+  RadioGroup,
+  RadioGroupItemWithLabel,
+} from "@/components/ui/radio-group";
 
 import Link from "next/link";
+import PageHeader from "@/components/shared/pageHeader";
 
 export default function NewCustomerForm() {
   const [phoneFields, setPhoneFields] = useState([
     { id: "1", country: "BD", number: "" },
-    { id: "2", country: "BD", number: "" },
   ]);
 
   const COUNTRIES = {
@@ -92,29 +95,7 @@ export default function NewCustomerForm() {
   return (
     <div className="font-archivo pt-6">
       <div className="mb-6 px-6">
-        <Breadcrumb className="mb-1 flex gap-2">
-          <BreadcrumbItem>
-            <BreadcrumbLink
-              className="text-xs font-semibold text-neutral-500"
-              href="/"
-            >
-              Home
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <span className="text-xs font-semibold text-neutral-500">/</span>
-          <BreadcrumbItem>
-            <BreadcrumbLink
-              className="text-xs font-semibold text-neutral-500"
-              href="/sales/customers"
-            >
-              Customers
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-        </Breadcrumb>
-
-        <h1 className="text-neutral-1100 text-2xl font-semibold">
-          Create New Customer
-        </h1>
+        <PageHeader title="Create New Customer" />
       </div>
       <div className="space-y-6 bg-linear-to-b from-neutral-100 to-white px-6 pb-6">
         {/* Customer Name and ID Row */}
@@ -125,9 +106,10 @@ export default function NewCustomerForm() {
               Customer Name
             </Label>
             <Input
+              variant="primary"
               type="text"
               placeholder="e.g., John Doe or ABC Traders"
-              className="border-neutral-1100/31 text-neutral-1100 h-8 max-w-196.5 rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
+              className="border-neutral-1100/31 text-neutral-1100 h-8 max-w-196.5 rounded-sm bg-white px-3 placeholder:text-neutral-500"
             />
           </div>
 
@@ -139,10 +121,11 @@ export default function NewCustomerForm() {
 
             <div className="relative w-50">
               <Input
+                variant="primary"
                 type="text"
                 value={customerID}
                 onChange={(e) => setCustomerID(e.target.value)}
-                className="text-neutral-1100 border-neutral-1100/31 h-8 w-50 rounded-sm bg-white pr-10 text-sm focus-visible:ring-0"
+                className="text-neutral-1100 border-neutral-1100/31 h-8 w-50 rounded-sm bg-white pr-10 pl-3 text-sm"
               />
 
               <Button
@@ -168,38 +151,22 @@ export default function NewCustomerForm() {
             onValueChange={setCustomerType}
             className="flex gap-6"
           >
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="individual" id="individual" />
-              <Label
-                htmlFor="individual"
-                className="text-neutral-1100 cursor-pointer text-sm font-medium"
-              >
-                Individual
-              </Label>
-            </div>
-            <div className="flex items-center space-x-2">
-              <RadioGroupItem value="business" id="business" />
-              <Label
-                htmlFor="business"
-                className="text-neutral-1100 cursor-pointer text-sm font-medium"
-              >
-                Business
-              </Label>
-            </div>
+            <RadioGroupItemWithLabel value="individual" label="Individual" />
+            <RadioGroupItemWithLabel value="business" label="Business" />
           </RadioGroup>
         </div>
       </div>
       <div className="bg-neutral-100 px-6 py-6">
         <div className="space-y-12.5">
           <div className="flex flex-col items-start gap-5 xl:flex-row xl:gap-6">
-            <div className="space-y-1">
+            <div className="w-full max-w-96 space-y-1">
               <Label className="text-neutral-1100 text-sm font-medium">
                 Phone / Mobile <span className="text-red-500">*</span>
               </Label>
 
               {phoneFields.map((field) => (
                 <div key={field.id} className="flex items-center gap-1">
-                  <div className="border-neutral-1100/31 flex h-8 w-86 items-center rounded-sm border bg-white px-2">
+                  <div className="flex h-8 w-full items-center rounded-sm bg-white">
                     {/* Country Select */}
                     <Select
                       value={field.country}
@@ -211,13 +178,17 @@ export default function NewCustomerForm() {
                         )
                       }
                     >
-                      <SelectTrigger className="h-8 w-23 border-none px-1 shadow-none focus:ring-0">
+                      <SelectTrigger
+                        variant="primary"
+                        size="sm"
+                        className="border-neutral-1100/31 h-8 w-24 rounded-r-none border-r-transparent px-1 shadow-none hover:z-10 data-[state='open']:z-10"
+                      >
                         <SelectValue asChild>
                           <div className="flex items-center text-sm">
                             <Image
                               src={COUNTRIES[field.country].flag}
-                              width={24}
-                              height={24}
+                              width={22}
+                              height={18}
                               alt={COUNTRIES[field.country].label}
                             />
                             <span className="text-neutral-1100">
@@ -227,13 +198,16 @@ export default function NewCustomerForm() {
                         </SelectValue>
                       </SelectTrigger>
 
-                      <SelectContent className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white">
+                      <SelectContent
+                        variant="primary"
+                        className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
+                      >
                         <SelectItem value="BD" className="hover:bg-purple-100">
                           <div className="flex items-center gap-2">
                             <Image
                               src={COUNTRIES.BD.flag}
-                              width={24}
-                              height={24}
+                              width={22}
+                              height={18}
                               alt="BD"
                             />
                             <span>BD</span>
@@ -244,8 +218,8 @@ export default function NewCustomerForm() {
                           <div className="flex items-center gap-2">
                             <Image
                               src={COUNTRIES.IND.flag}
-                              width={24}
-                              height={24}
+                              width={22}
+                              height={18}
                               alt="IND"
                             />
                             <span>IND</span>
@@ -254,12 +228,11 @@ export default function NewCustomerForm() {
                       </SelectContent>
                     </Select>
 
-                    <div className="bg-neutral-1100/31 mx-2 h-8 w-px" />
-
                     <Input
+                      variant="primary"
                       type="tel"
                       placeholder="+880 1XXXX XXXXX"
-                      className="text-neutral-1100 h-8 flex-1 border-none text-sm shadow-none placeholder:text-neutral-500 focus-visible:ring-0"
+                      className="text-neutral-1100 border-neutral-1100/31 h-8 w-full flex-1 rounded-sm rounded-l-none border-l-transparent px-3 text-sm shadow-none placeholder:text-neutral-500 hover:z-10 focus:z-10 focus-visible:z-10"
                       value={field.number}
                       onChange={(e) =>
                         setPhoneFields(
@@ -295,7 +268,7 @@ export default function NewCustomerForm() {
                 </span>
               </Button>
             </div>
-            <div className="mt-0 space-y-1 xl:mt-1">
+            <div className="w-full max-w-96">
               <Label className="text-neutral-1100 mb-0 text-sm font-medium">
                 Email
               </Label>
@@ -303,9 +276,10 @@ export default function NewCustomerForm() {
               {emailFields.map((field) => (
                 <div key={field.id} className="flex items-center gap-1">
                   <Input
+                    variant="primary"
                     type="email"
                     placeholder="e.g., john@example.com"
-                    className="border-neutral-1100/31 text-neutral-1100 h-8 w-86 rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
+                    className="border-neutral-1100/31 text-neutral-1100 h-8 w-full rounded-sm bg-white px-3 placeholder:text-neutral-500"
                     value={field.value}
                     onChange={(e) =>
                       setEmailFields(
@@ -356,10 +330,17 @@ export default function NewCustomerForm() {
                   Country
                 </Label>
                 <Select defaultValue="bangladesh">
-                  <SelectTrigger className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white">
+                  <SelectTrigger
+                    variant="primary"
+                    size="sm"
+                    className="border-neutral-1100/31 text-neutral-1100 w-full max-w-96 rounded-sm bg-white"
+                  >
                     <SelectValue placeholder="Select country" />
                   </SelectTrigger>
-                  <SelectContent className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white">
+                  <SelectContent
+                    variant="primary"
+                    className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
+                  >
                     <SelectItem
                       className="hover:bg-purple-100"
                       value="bangladesh"
@@ -375,10 +356,17 @@ export default function NewCustomerForm() {
                   District
                 </Label>
                 <Select>
-                  <SelectTrigger className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white placeholder:text-neutral-500">
+                  <SelectTrigger
+                    variant="primary"
+                    size="sm"
+                    className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white placeholder:text-neutral-500"
+                  >
                     <SelectValue placeholder="e.g., Dhaka, Chattogram" />
                   </SelectTrigger>
-                  <SelectContent className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white">
+                  <SelectContent
+                    variant="primary"
+                    className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
+                  >
                     <SelectItem className="hover:bg-purple-100" value="dhaka">
                       Dhaka
                     </SelectItem>
@@ -403,10 +391,17 @@ export default function NewCustomerForm() {
                   City / Town
                 </Label>
                 <Select>
-                  <SelectTrigger className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white placeholder:text-neutral-500">
+                  <SelectTrigger
+                    variant="primary"
+                    size="sm"
+                    className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white placeholder:text-neutral-500"
+                  >
                     <SelectValue placeholder="e.g., Dhaka" />
                   </SelectTrigger>
-                  <SelectContent className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white">
+                  <SelectContent
+                    variant="primary"
+                    className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
+                  >
                     <SelectItem className="hover:bg-purple-100" value="dhaka">
                       Dhaka
                     </SelectItem>
@@ -419,7 +414,8 @@ export default function NewCustomerForm() {
                   Post Code
                 </Label>
                 <Input
-                  className="border-neutral-1100/31 text-neutral-1100 h-8 w-28 rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
+                  variant="primary"
+                  className="border-neutral-1100/31 text-neutral-1100 h-8 w-28 rounded-sm bg-white px-3 placeholder:text-neutral-500"
                   placeholder="e.g., 1209"
                 />
               </div>
@@ -429,8 +425,9 @@ export default function NewCustomerForm() {
                   Street / Area
                 </Label>
                 <Textarea
-                  rows={4}
-                  className="border-neutral-1100/31 text-neutral-1100 h-16 max-w-196.5 rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
+                  variant="primary"
+                  rows={3}
+                  className="border-neutral-1100/31 text-neutral-1100 max-w-196.5 rounded-sm bg-white placeholder:text-neutral-500"
                   placeholder="House 12, Road 5, Dhanmondi"
                 />
               </div>
@@ -476,7 +473,8 @@ export default function NewCustomerForm() {
             </div>
 
             <Input
-              className="border-neutral-1100/31 text-neutral-1100 -mt-2 h-8 max-w-196.5 rounded-sm bg-white focus-visible:ring-0"
+              variant="primary"
+              className="border-neutral-1100/31 text-neutral-1100 -mt-2 h-8 max-w-196.5 rounded-sm bg-white"
               value={tagInput}
               onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={handleTagInput}
@@ -511,22 +509,22 @@ export default function NewCustomerForm() {
               <span className="text-neutral-700">Need more fields?</span>
               <Link
                 href="#"
-                className="font-semibold text-purple-600 hover:text-purple-700"
+                className="group leading-none font-semibold text-purple-700 duration-200 ease-out hover:text-purple-900"
               >
                 <span className="relative">
                   Customize Form
-                  <span className="absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
+                  <span className="absolute bottom-0 left-0 h-px w-3 bg-purple-700 duration-200 ease-out group-hover:bg-purple-900"></span>
                 </span>
               </Link>
             </div>
             <div className="bg-neutral-1100/6 h-4 w-px"></div>
 
-            <Button className="-ml-3 flex items-center gap-2 text-sm text-purple-700">
-              <CustomizeViewIcon className="h-4 w-4 text-purple-700" />
+            <Button className="group -ml-3 flex items-center gap-2 text-sm leading-none text-purple-700 duration-200 ease-out hover:text-purple-900">
+              <CustomizeViewIcon className="h-4 w-4 duration-200 ease-out" />
               <span>
                 <span className="relative">
                   Settings
-                  <span className="absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
+                  <span className="absolute bottom-0 left-0 h-px w-3 bg-purple-700 duration-200 ease-out group-hover:bg-purple-900"></span>
                 </span>
               </span>
             </Button>

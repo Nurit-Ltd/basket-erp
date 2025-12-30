@@ -77,7 +77,8 @@ const AddTagModal = ({ onClose }) => {
           </div>
 
           <Input
-            className="border-neutral-1100/31 text-neutral-1100 -mt-2 h-8 max-w-196.5 rounded-sm bg-white focus-visible:ring-0"
+            variant="primary"
+            className="rounded-sm px-3"
             value={tagInput}
             onChange={(e) => setTagInput(e.target.value)}
             onKeyDown={handleTagInput}
@@ -104,25 +105,12 @@ const AddTagModal = ({ onClose }) => {
       </div>
 
       <div className="border-neutral-1100/6 bg-neutral-1100/6 flex items-center justify-end gap-4 border-t px-8 py-4">
-        <Button
-          variant="ghost"
-          onClick={onClose}
-          className="text-neutral-1100 hover:bg-neutral-1100/6 bg-neutral-1100/3 w-24 px-3 py-2 text-sm font-semibold"
-        >
-          <span className="relative">
-            Cancel
-            <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-          </span>
+        <Button variant="secondaryCustom" onClick={onClose} className="px-6">
+          Cancel
         </Button>
 
-        <Button
-          onClick={onClose}
-          className="h-8 rounded-sm bg-purple-800 px-6 text-white hover:bg-purple-400"
-        >
-          <span className="relative">
-            Add Tags
-            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-          </span>
+        <Button variant="primary" onClick={onClose} className="px-4">
+          Add Tags
         </Button>
       </div>
     </div>

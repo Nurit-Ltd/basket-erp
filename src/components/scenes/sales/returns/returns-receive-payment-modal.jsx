@@ -165,31 +165,25 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
                   <span className="text-red-800"> *</span>
                 </Label>
                 <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-full max-w-72.5 items-center justify-between rounded-sm px-3 pr-9 text-left text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
-                    >
-                      <span className="truncate">
-                        {formData.date
-                          ? format(formData.date, "PPP")
-                          : "Select date"}
-                      </span>
-
-                      <span className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
-                        <CalendarIcon className="text-neutral-1100 h-4 w-4" />
-                      </span>
-                    </Button>
+                  <PopoverTrigger variant="calendarTrigger">
+                    <span className="truncate">
+                      {formData.date ? format(formData.date, "PPP") : "Select date"}
+                    </span>
+                    <span className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
+                      <CalendarIcon className="text-neutral-1100 h-4 w-4" />
+                    </span>
                   </PopoverTrigger>
 
-                  <PopoverContent className="w-fit border-none bg-white p-0">
+                  <PopoverContent
+                    className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
+                    align="start"
+                    side="auto"
+                  >
                     <Calendar
                       mode="single"
                       selected={formData.date}
-                      onSelect={(d) =>
-                        d && setFormData({ ...formData, date: d })
-                      }
+                      onSelect={(d) => d && setFormData({ ...formData, date: d })}
+                      variant="primary"
                     />
                   </PopoverContent>
                 </Popover>
@@ -449,33 +443,25 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
                                 <span className="text-red-500">*</span>
                               </Label>
                               <Popover>
-                                <PopoverTrigger asChild>
-                                  <Button
-                                    variant={"outline"}
-                                    className={cn(
-                                      "border-neutral-1100/31 text-neutral-1100 h-8 w-48 justify-between rounded-sm text-left font-normal focus:ring-0",
-                                      !date && "text-muted-foreground",
-                                    )}
-                                  >
-                                    {date ? (
-                                      format(date, "dd MMM yyyy")
-                                    ) : (
-                                      <span>Pick a date</span>
-                                    )}
-                                    <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
-                                      <CalendarIcon className="h-4 w-4" />
-                                    </div>
-                                  </Button>
+                                <PopoverTrigger variant="calendarTrigger">
+                                  <span className={cn(!date && "text-neutral-500")}>
+                                    {date ? format(date, "dd MMM yyyy") : "Pick a date"}
+                                  </span>
+                                  <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
+                                    <CalendarIcon className="h-4 w-4" />
+                                  </div>
                                 </PopoverTrigger>
                                 <PopoverContent
-                                  className="w-auto border-none bg-white p-0"
+                                  className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
                                   align="start"
+                                  side="auto"
                                 >
                                   <Calendar
                                     mode="single"
                                     selected={date}
                                     onSelect={setDate}
                                     initialFocus
+                                    variant="primary"
                                   />
                                 </PopoverContent>
                               </Popover>

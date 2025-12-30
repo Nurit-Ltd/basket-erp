@@ -59,7 +59,6 @@ import CreateNewInvoiceModal from "./modals/create-new-invoice-modal";
 import ReceivePaymentModal from "./modals/receive-payment-modal";
 
 const CustomerDetailsModal = ({ customer, onClose }) => {
-  const [selected, setSelected] = useState([]);
   const [isQuotationModalOpen, setIsQuotationModalOpen] = useState(false);
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
   const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false);
@@ -106,13 +105,6 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
     setCustomerDetails((prev) => ({ ...prev, [field]: value }));
   };
 
-  const toggleAll = (checked) => {
-    if (checked) {
-      setSelected(transactions.map((t) => t.refId));
-    } else {
-      setSelected([]);
-    }
-  };
   if (!customer) return null;
 
   return (
@@ -132,14 +124,8 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
-                  <Button
-                    variant="outline"
-                    className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 gap-2 rounded-sm border-none px-8.5 py-2 font-semibold duration-200 ease-out focus-visible:ring-0"
-                  >
-                    <span className="relative">
-                      Edit
-                      <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                    </span>
+                  <Button variant="secondaryCustom" className="px-8.5">
+                    Edit
                   </Button>
                   <DropdownMenu
                     open={openDropdown === "actions"}
@@ -155,7 +141,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
 
                     <DropdownMenuContent
                       align="end"
-                      variant="purple"
+                      variant="primary"
                       className="w-50"
                     >
                       <DropdownMenuItem
@@ -200,7 +186,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
 
                     <DropdownMenuContent
                       align="end"
-                      variant="purple"
+                      variant="primary"
                       className="w-57.5"
                     >
                       <DropdownMenuItem className="group px-3 py-2">
@@ -226,7 +212,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
             </div>
 
             {/* Tabs */}
-            <Tabs defaultValue="overview" className="gap-0">
+            <Tabs defaultValue="overview" className="h-full gap-0">
               {/* Tab Buttons */}
               <div className="border-neutral-1100/6 border-b px-2">
                 <TabsList className="flex items-center justify-center rounded-none bg-transparent p-0">
@@ -237,7 +223,8 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                     <TabsTrigger
                       key={tab.value}
                       value={tab.value}
-                      className="data-[state=active]:text-neutral-1100 data-[state=inactive]:hover:border-neutral-1100/14 data-[state=inactive]:hover:text-neutral-1100 rounded-none border-t-0 border-r-0 border-b-2 border-l-0 px-4 py-2 text-center font-semibold text-neutral-700 transition-all duration-300 data-[state=active]:border-purple-700 data-[state=active]:shadow-none"
+                      variant="primaryTab"
+                      className="h-fit"
                     >
                       {tab.label}
                     </TabsTrigger>
@@ -599,7 +586,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
               </TabsContent>
 
               <TabsContent value="accounts">
-                <div className="min-h-screen bg-white px-2 py-2">
+                <div className="h-full bg-white px-2 py-2">
                   <div>
                     <div className="mb-px flex items-center justify-between gap-4 rounded-lg rounded-br-none rounded-bl-none bg-neutral-100 px-1 py-1">
                       <Tabs defaultValue="all" className="flex-1">
@@ -642,127 +629,139 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                     </div>
 
                     {/* Table */}
-                    <div className="">
-                      <Table className="font-archivo overflow-hidden">
-                        <TableHeader className="flex flex-col gap-2">
-                          <TableRow className="h-8 rounded-lg rounded-tl-none rounded-tr-none border-none bg-neutral-100">
+                    <div className="h-full">
+                      <Table variant="primary">
+                        <TableHeader variant="primary" className="border-none">
+                          <TableRow className="border-none bg-neutral-100">
                             {[
-                              { label: "Date", min: "min-w-32" },
-                              { label: "Type", min: "min-w-36.5" },
-                              { label: "Ref. ID#", min: "min-w-32" },
-                              {
-                                label: "Amount",
-                                min: "min-w-40",
-                                right: true,
-                              },
-                              { label: "Status", min: "min-w-40" },
-                            ].map((col) => (
-                              <TableHead
-                                key={col.label}
-                                className={`${col.min} h-8 px-1 py-2 text-left ${
-                                  col.right ? "text-right" : ""
-                                }`}
-                              >
-                                {["Date", "Type"].includes(col.label) ? (
+                              { label: "Date", sortable: false },
+                              { label: "Type", sortable: false },
+                              { label: "Ref. ID#", sortable: true },
+                              { label: "Amount", right: true, sortable: true },
+                              { label: "Status", sortable: true },
+                            ].map((col, index, arr) =>
+                              !col.sortable ? (
+                                <TableHead
+                                  key={col.label}
+                                  variant="primary"
+                                  className={cn(
+                                    "border-none bg-neutral-100 py-0",
+                                    index === 0 && "rounded-bl-lg",
+                                    index === arr.length - 1 && "rounded-br-lg",
+                                  )}
+                                >
                                   <div
                                     className={cn(
-                                      "-mt-2 flex items-center gap-1 rounded-md pr-0 pl-2",
+                                      "flex items-center gap-1 rounded-md pr-0 pl-2",
                                       col.right ? "justify-end" : "",
                                     )}
                                   >
                                     <span
                                       className={cn(
-                                        "text-xs font-semibold tracking-[0.24px] text-neutral-700",
+                                        "text-xs font-semibold text-neutral-700",
                                         col.right ? "text-right" : "flex-1",
                                       )}
                                     >
                                       {col.label}
                                     </span>
                                   </div>
-                                ) : (
+                                </TableHead>
+                              ) : (
+                                <TableHead
+                                  key={col.label}
+                                  variant="primary"
+                                  className={cn(
+                                    "border-none bg-neutral-100 py-0",
+                                    index === 0 && "rounded-bl-lg",
+                                    index === arr.length - 1 && "rounded-br-lg",
+                                  )}
+                                >
                                   <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
-                                      <div className="group -mt-2 flex h-8 items-center gap-2 rounded-sm pl-2 hover:bg-purple-100">
-                                        <span className="flex-1 text-xs font-semibold text-neutral-700">
+                                      <div
+                                        className={cn(
+                                          "group/data flex items-center justify-between gap-1 rounded-sm pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100",
+                                          col.right ? "justify-end" : "",
+                                        )}
+                                      >
+                                        <span
+                                          className={cn(
+                                            "text-xs font-semibold text-neutral-700",
+                                            col.right ? "text-right" : "flex-1",
+                                          )}
+                                        >
                                           {col.label}
                                         </span>
-
                                         <Button
                                           variant="ghost"
-                                          className="hover:bg-neutral-1100/6 h-8 rounded-none rounded-r-sm opacity-0 transition-opacity group-hover:opacity-100"
+                                          className="text-purple-1000 h-8 w-8 rounded-l-none p-0 opacity-0 transition-opacity group-hover/data:opacity-100 group-data-[state=open]/data:opacity-100"
                                         >
-                                          <ArrowSwapIcon className="h-5 w-5 text-neutral-600 hover:text-purple-700!" />
+                                          <ArrowSwapIcon className="h-5 w-5" />
                                         </Button>
                                       </div>
                                     </DropdownMenuTrigger>
-
                                     <DropdownMenuContent
                                       align="end"
-                                      className="pop-shadow-sm border-neutral-1100/6 text-neutral-1100 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold"
+                                      variant="primary"
                                     >
-                                      <DropdownMenuItem className="hover:bg-purple-100">
+                                      <DropdownMenuItem>
                                         Newest First
                                       </DropdownMenuItem>
-                                      <DropdownMenuItem className="hover:bg-purple-100">
+                                      <DropdownMenuItem>
                                         Oldest First
                                       </DropdownMenuItem>
                                     </DropdownMenuContent>
                                   </DropdownMenu>
-                                )}
-                              </TableHead>
-                            ))}
+                                </TableHead>
+                              ),
+                            )}
                           </TableRow>
                         </TableHeader>
 
-                        <TableBody className="flex flex-col gap-0.5 pt-1">
-                          {transactions.map((transaction, index) => {
-                            const isChecked = selected.includes(
-                              transaction.refId,
-                            );
+                        <TableBody>
+                          {transactions.map((transaction, index) => (
+                            <TableRow
+                              key={transaction.refId || index}
+                              variant="primary"
+                            >
+                              {/* Date */}
+                              <TableCell variant="primary" className="py-3">
+                                <span className="text-neutral-1100 text-sm">
+                                  {transaction.date}
+                                </span>
+                              </TableCell>
 
-                            return (
-                              <TableRow
-                                key={transaction.refId || index}
-                                className={cn(
-                                  "group hover:bg-neutral-1100/6 cursor-pointer rounded-md border-none bg-white transition-all duration-300",
-                                )}
+                              {/* Type */}
+                              <TableCell variant="primary" className="py-3">
+                                <span className="text-neutral-1100 text-sm">
+                                  {transaction.type}
+                                </span>
+                              </TableCell>
+
+                              {/* Ref ID */}
+                              <TableCell variant="primary" className="py-3">
+                                <span className="w-[12ch] truncate text-sm font-semibold text-purple-700 uppercase">
+                                  {transaction.refId}
+                                </span>
+                              </TableCell>
+
+                              {/* Amount */}
+                              <TableCell
+                                variant="primary"
+                                className="text-neutral-1100 py-3 pr-10 text-right text-base"
                               >
-                                {/* Date */}
-                                <TableCell className="min-w-32 px-2 py-4 align-middle">
-                                  <span className="text-neutral-1100 text-sm">
-                                    {transaction.date}
-                                  </span>
-                                </TableCell>
+                                {transaction.amount}
+                              </TableCell>
 
-                                {/* Type */}
-                                <TableCell className="min-w-36.5 px-2 py-4 align-middle">
-                                  <span className="text-neutral-1100 text-sm">
-                                    {transaction.type}
-                                  </span>
-                                </TableCell>
-
-                                {/* Ref ID */}
-                                <TableCell className="min-w-32 px-2 py-4 align-middle">
-                                  <span className="text-sm font-semibold text-purple-700 uppercase">
-                                    {transaction.refId}
-                                  </span>
-                                </TableCell>
-
-                                {/* Amount */}
-                                <TableCell className="text-neutral-1100 min-w-40 py-4 pr-12 text-right align-middle text-base">
-                                  {transaction.amount}
-                                </TableCell>
-
-                                {/* Status */}
-                                <TableCell className="min-w-40 px-2 py-4 align-middle">
-                                  <Badge className="rounded-sm border-0 bg-green-100 text-sm font-normal text-green-800 shadow-none">
-                                    <span className="mr-1 h-1.5 w-1.5 rounded-full bg-green-600" />
-                                    {transaction.status}
-                                  </Badge>
-                                </TableCell>
-                              </TableRow>
-                            );
-                          })}
+                              {/* Status */}
+                              <TableCell variant="primary" className="py-3">
+                                <Badge className="rounded-sm border-0 bg-green-100 text-sm font-normal text-green-800 shadow-none">
+                                  <span className="mr-1 h-1.5 w-1.5 rounded-full bg-green-600" />
+                                  {transaction.status}
+                                </Badge>
+                              </TableCell>
+                            </TableRow>
+                          ))}
                         </TableBody>
                       </Table>
                     </div>
@@ -775,27 +774,15 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
           </div>
         </div>
         <div className="border-neutral-1100/6 -mt-4 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
-          <Button
-            onClick={onClose}
-            variant="ghost"
-            className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
-          >
-            <span className="relative">
-              Cancel
-              <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-            </span>
+          <Button variant="secondaryCustom" onClick={onClose} className="px-6">
+            Cancel
           </Button>
           <Button
-            size="lg"
-            className="rounded-sm bg-purple-800 text-white hover:bg-purple-600"
+            variant="primary"
+            icon={<SaveCheckIcon />}
+            iconPosition="left"
           >
-            <span>
-              <SaveCheckIcon />
-            </span>
-            <span className="relative">
-              Save Changes
-              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-            </span>
+            Save Changes
           </Button>
         </div>
 

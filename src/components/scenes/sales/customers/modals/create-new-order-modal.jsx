@@ -389,26 +389,20 @@ const CreateNewOrderModal = ({ onClose }) => {
                 Order Date <span className="-ml-1 text-red-500">*</span>
               </Label>
               <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    id="invoice-date"
-                    variant="outline"
-                    className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm bg-white text-sm"
-                  >
+                <PopoverTrigger id="invoice-date" variant="calendarTrigger" className="mt-1.5">
+                  <span className={date ? "text-neutral-1100" : "text-neutral-500"}>
                     {date ? format(date, "dd MMM yyyy") : "Select date"}
-                    <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
-                      <CalendarIcon className="h-4 w-4" />
-                    </div>
-                  </Button>
+                  </span>
+                  <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
+                    <CalendarIcon className="h-4 w-4" />
+                  </div>
                 </PopoverTrigger>
-                <PopoverContent className="placeholder:font-archivo border-neutral-1100/6 w-auto bg-white p-0">
-                  <Calendar
-                    mode="single"
-                    selected={date}
-                    onSelect={setDate}
-                    initialFocus
-                    className="font-archivo"
-                  />
+                <PopoverContent
+                  className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
+                  align="start"
+                  side="auto"
+                >
+                  <Calendar mode="single" selected={date} onSelect={setDate} initialFocus variant="primary" />
                 </PopoverContent>
               </Popover>
             </div>

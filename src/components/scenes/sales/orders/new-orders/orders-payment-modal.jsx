@@ -159,25 +159,24 @@ export default function OrdersPaymentModal({ onClose, onSave }) {
                   Date
                 </Label>
                 <Popover>
-                  <PopoverTrigger asChild>
-                    <div className="relative">
-                      <Button className="border-neutral-1100/31 text-neutral-1100 flex h-8 w-full items-center justify-between rounded-sm border px-4 py-4 text-left text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0">
-                        {formData.date
-                          ? format(formData.date, "PPP")
-                          : "Select date"}
-                        <div className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
-                          <CalendarIcon className="text-neutral-1100 h-4 w-4" />
-                        </div>
-                      </Button>
+                  <PopoverTrigger variant="calendarTrigger">
+                    <span className="truncate">
+                      {formData.date ? format(formData.date, "PPP") : "Select date"}
+                    </span>
+                    <div className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
+                      <CalendarIcon className="text-neutral-1100 h-4 w-4" />
                     </div>
                   </PopoverTrigger>
-                  <PopoverContent className="w-fit border-none bg-white p-0">
+                  <PopoverContent
+                    className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
+                    align="start"
+                    side="auto"
+                  >
                     <Calendar
                       mode="single"
                       selected={formData.date}
-                      onSelect={(d) =>
-                        d && setFormData({ ...formData, date: d })
-                      }
+                      onSelect={(d) => d && setFormData({ ...formData, date: d })}
+                      variant="primary"
                     />
                   </PopoverContent>
                 </Popover>
