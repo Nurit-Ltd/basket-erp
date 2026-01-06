@@ -82,10 +82,10 @@ const NewCustomerModal = ({ onClose }) => {
     }
   };
   return (
-    <div className="relative flex h-screen flex-col rounded-l-xl bg-white">
+    <div className="border-neutral-1100/16 relative flex h-screen flex-col rounded-l-xl border-4 border-r-0 bg-white">
       <div className="font-archivo flex-1 overflow-y-auto">
         <div className="space-y-6 py-6">
-          <h1 className="text-neutral-1100 px-4 text-xl font-semibold">
+          <h1 className="text-neutral-1100 px-4 py-1.5 text-xl leading-none font-semibold">
             Create New Customer
           </h1>
           <div className="bg-neutral-100 px-4 py-6">
@@ -160,7 +160,7 @@ const NewCustomerModal = ({ onClose }) => {
         </div>
         <div className="px-4 py-4">
           <div className="space-y-12">
-            <div className="flex flex-col items-start gap-5 xl:flex-row xl:gap-3">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:flex-row xl:gap-3">
               <div className="space-y-1">
                 <Label className="text-neutral-1100 text-sm font-medium">
                   Phone / Mobile <span className="text-red-500">*</span>
@@ -168,7 +168,7 @@ const NewCustomerModal = ({ onClose }) => {
 
                 {phoneFields.map((field) => (
                   <div key={field.id} className="flex items-center gap-1">
-                    <div className="border-neutral-1100/31 flex h-8 w-86 items-center rounded-md border bg-white px-2">
+                    <div className="border-neutral-1100/31 flex h-8 w-full items-center rounded-md border bg-white px-2">
                       <Select
                         value={field.country}
                         onValueChange={(value) =>
@@ -269,7 +269,7 @@ const NewCustomerModal = ({ onClose }) => {
                   </span>
                 </Button>
               </div>
-              <div className="mt-0 space-y-1 xl:mt-1">
+              <div className="mt-0 w-full space-y-1 xl:mt-1">
                 <Label className="text-neutral-1100 mb-0 text-sm font-medium">
                   Email
                 </Label>
@@ -279,7 +279,7 @@ const NewCustomerModal = ({ onClose }) => {
                     <Input
                       type="email"
                       placeholder="e.g., john@example.com"
-                      className="border-neutral-1100/31 text-neutral-1100 h-8 w-86 rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
+                      className="border-neutral-1100/31 text-neutral-1100 h-8 w-full rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
                       value={field.value}
                       onChange={(e) =>
                         setEmailFields(
@@ -507,7 +507,7 @@ const NewCustomerModal = ({ onClose }) => {
       </div>
       <Button
         onClick={onClose}
-        className="border-neutral-1100/16 text-purple-1000 absolute top-11 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
+        className="border-neutral-1100/16 text-purple-1000 absolute top-19 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
       >
         <ChevronRight className="h-5! w-auto!" />
       </Button>

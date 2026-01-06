@@ -21,7 +21,7 @@ const CustomersPage = () => {
       {/* Page Title */}
 
       <div className="font-archivo bg-linear-to-b from-neutral-100 to-white px-6 pt-6">
-        <PageHeader subtitle="Sales" title="Customers" />
+        <PageHeader title="Customers" showCurrent={false} />
 
         {/* Table View Options */}
 

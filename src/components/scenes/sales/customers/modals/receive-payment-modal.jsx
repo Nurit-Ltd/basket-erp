@@ -309,19 +309,13 @@ const ReceivePaymentModal = ({ onClose }) => {
                       Date
                     </Label>
                     <Popover>
-                      <PopoverTrigger asChild>
-                        <Button
-                          id="due-date"
-                          variant="outline"
-                          className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm bg-white"
-                        >
-                          {dueDate
-                            ? format(dueDate, "dd MMM yyyy")
-                            : "Select date"}
-                          <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
-                            <CalendarIcon className="h-4 w-4" />
-                          </div>
-                        </Button>
+                      <PopoverTrigger id="due-date" variant="calendarTrigger" className="mt-1.5 w-61.5!">
+                        <span className={dueDate ? "text-neutral-1100" : "text-neutral-500"}>
+                          {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
+                        </span>
+                        <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
+                          <CalendarIcon className="h-4 w-4" />
+                        </div>
                       </PopoverTrigger>
 
                       <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">

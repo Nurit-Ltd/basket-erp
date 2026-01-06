@@ -1,3 +1,6 @@
+import NewCustomerModal from "@/components/scenes/sales/customers/new-customer/new-customer-modal";
+import Attachment from "@/components/shared/attachment";
+import ModalBase from "@/components/shared/modalBase";
 import {
   AdjustmentInfoIcon,
   CalendarIcon,
@@ -13,8 +16,6 @@ import {
   SearchIcon,
   SidebarChevronDown,
   SmsIcon,
-  UploadCircleIcon,
-  UploadCircleIconHover,
   ValidIcon,
 } from "@/components/shared/svg";
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -51,19 +58,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { CustomerList } from "@/data/invoice-form-data";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
 import { Check, ChevronDown, ChevronRight, Plus, X } from "lucide-react";
 import Image from "next/image";
-import React, { useRef, useState } from "react";
-import { InitialItems, CustomerList } from "@/data/invoice-form-data";
-import { format } from "date-fns";
-import { cn } from "@/lib/utils";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import Attachment from "@/components/shared/attachment";
+import { useRef, useState } from "react";
 
 const CreateNewQuotationModal = ({ onClose }) => {
   const [items, setItems] = useState([
@@ -72,6 +72,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
   const [selectedCustomer, setSelectedCustomer] = useState("");
   const [inputValue, setInputValue] = useState("");
   const customerList = CustomerList;
+  const [isNewCustomerModalOpen, setIsNewCustomerModalOpen] = useState(false);
   const [invoiceNumber, setInvoiceNumber] = useState("INV-2025-005");
   const [isManual, setIsManual] = useState(false);
   const [mode, setMode] = useState("auto");
@@ -80,6 +81,8 @@ const CreateNewQuotationModal = ({ onClose }) => {
   const [nextNumber, setNextNumber] = useState("005");
   const [date, setDate] = useState(new Date());
   const [dueDate, setDueDate] = useState(new Date());
+  const [isQuotationCalendarOpen, setIsQuotationCalendarOpen] = useState(false);
+  const [isDueCalendarOpen, setIsDueCalendarOpen] = useState(false);
 
   const [openD, setOpenD] = useState(false);
   const [value, setValue] = useState("");
@@ -193,15 +196,15 @@ const CreateNewQuotationModal = ({ onClose }) => {
         </div>
         <div>
           <div className="space-y-4 bg-neutral-100 px-6 py-6">
-            <div className="flex w-full items-center gap-1">
-              <div>
-                <Label
-                  htmlFor="customer"
-                  className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium"
-                >
-                  Customer <span className="-ml-1 text-red-500">*</span>
-                </Label>
+            <div className="flex flex-col gap-2">
+              <Label
+                htmlFor="customer"
+                className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium"
+              >
+                Customer <span className="-ml-1 text-red-500">*</span>
+              </Label>
 
+              <div className="flex items-center gap-1">
                 <Select
                   value={selectedCustomer?.id}
                   onValueChange={(value) => {
@@ -210,8 +213,10 @@ const CreateNewQuotationModal = ({ onClose }) => {
                   }}
                 >
                   <SelectTrigger
+                    variant="primary"
+                    size="sm"
                     id="customer"
-                    className="border-neutral-1100/31 mt-1.5 flex h-8! w-120 items-center gap-2 bg-white"
+                    className="flex w-full max-w-120 gap-2"
                   >
                     {selectedCustomer ? (
                       <div className="flex items-center gap-2">
@@ -247,7 +252,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
                     <SelectGroup>
                       <div className="bg-neutral-1100/6 border-neutral-1100/6 -mt-1 border-b">
                         <div className="flex items-center gap-1 px-1 py-2">
-                          <div className="border-neutral-1100/31 flex h-8 items-center rounded-sm border px-2">
+                          <div className="border-neutral-1100/31 flex h-8 w-full items-center rounded-sm border px-2">
                             <SearchIcon
                               size={16}
                               className="text-neutral-1100/31"
@@ -258,19 +263,18 @@ const CreateNewQuotationModal = ({ onClose }) => {
                               placeholder="Search"
                               value={inputValue}
                               onChange={(e) => setInputValue(e.target.value)}
-                              className="placeholder:text-neutral-1100/31 h-8 w-94 border-none shadow-none focus-visible:ring-0"
+                              className="placeholder:text-neutral-1100/31 h-8 w-full border-none shadow-none focus-visible:ring-0"
                             />
                           </div>
 
                           <Button
-                            onClick={addCustomer}
-                            className="font-archivo flex h-8 w-30 items-center gap-1 rounded-sm bg-purple-800 py-1 text-white duration-500 hover:bg-purple-600"
+                            variant="primary"
+                            onClick={() => setIsNewCustomerModalOpen(true)}
+                            icon={<CreateNewPlusIcon />}
+                            iconPosition="left"
+                            className="flex px-3"
                           >
-                            <CreateNewPlusIcon />
-                            <span className="relative">
-                              Create New
-                              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                            </span>
+                            Create New
                           </Button>
                         </div>
                       </div>
@@ -313,10 +317,13 @@ const CreateNewQuotationModal = ({ onClose }) => {
                     </SelectGroup>
                   </SelectContent>
                 </Select>
+                <Button
+                  onClick={() => setIsNewCustomerModalOpen(true)}
+                  className="flex h-8 w-8 items-center justify-center rounded-sm border border-purple-600 duration-200 ease-out hover:bg-purple-100"
+                >
+                  <CustomerPlusIcon className="h-4 w-4 text-purple-700" />
+                </Button>
               </div>
-              <Button className="mt-5.5 flex h-8 w-8 items-center justify-center rounded-sm border border-purple-600">
-                <CustomerPlusIcon className="h-4 w-4 text-purple-700" />
-              </Button>
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -325,16 +332,15 @@ const CreateNewQuotationModal = ({ onClose }) => {
                   Quotation Number <span className="-ml-1 text-red-500">*</span>
                 </Label>
 
-                <div className="relative mt-1.5 w-95">
+                <div className="relative mt-2 w-full max-w-95">
                   <Input
+                    variant="primary"
                     type="text"
                     value={invoiceNumber}
                     onChange={(e) => setInvoiceNumber(e.target.value)}
                     disabled={!isManual && mode === "auto"}
-                    className={`text-neutral-1100 h-8 w-95 rounded-sm border border-neutral-500 bg-white pr-10 text-sm focus-visible:ring-0 ${
-                      !isManual && mode === "auto"
-                        ? "cursor-not-allowed bg-white "
-                        : "border-neutral-1100/31 border"
+                    className={`pr-10 pl-3 ${
+                      !isManual && mode === "auto" ? "cursor-not-allowed " : ""
                     }`}
                   />
 
@@ -481,7 +487,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
                 </Dialog>
               </div>
             </div>
-            <div className="flex items-center gap-6">
+            <div className="grid max-w-129 grid-cols-2 gap-6">
               <div>
                 <Label
                   htmlFor="invoice-date"
@@ -489,26 +495,36 @@ const CreateNewQuotationModal = ({ onClose }) => {
                 >
                   Quotation Date <span className="-ml-1 text-red-500">*</span>
                 </Label>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      id="invoice-date"
-                      variant="outline"
-                      className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5 justify-between rounded-sm bg-white text-sm"
+                <Popover
+                  open={isQuotationCalendarOpen}
+                  onOpenChange={setIsQuotationCalendarOpen}
+                >
+                  <PopoverTrigger
+                    id="invoice-date"
+                    variant="calendarTrigger"
+                    className="mt-1.5"
+                  >
+                    <span
+                      className={
+                        date ? "text-neutral-1100" : "text-neutral-500"
+                      }
                     >
-                      {date ? format(date, "dd MMM yyyy") : "Select date"}
-                      <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
-                        <CalendarIcon className="h-4 w-4" />
-                      </div>
-                    </Button>
+                      {date ? format(date, "dd MMM, yyyy") : "Select date"}
+                    </span>
+                    <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
+                      <CalendarIcon className="text-neutral-1100 h-4 w-4" />
+                    </div>
                   </PopoverTrigger>
-                  <PopoverContent className="placeholder:font-archivo border-neutral-1100/6 w-auto bg-white p-0">
+                  <PopoverContent
+                    className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
+                    align="start"
+                    side="auto"
+                  >
                     <Calendar
                       mode="single"
                       selected={date}
                       onSelect={setDate}
-                      initialFocus
-                      className="font-archivo"
+                      variant="primary"
                     />
                   </PopoverContent>
                 </Popover>
@@ -533,27 +549,39 @@ const CreateNewQuotationModal = ({ onClose }) => {
                     </span>
                   </span>
                 </Label>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      id="due-date"
-                      variant="outline"
-                      className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm bg-white"
+                <Popover
+                  open={isDueCalendarOpen}
+                  onOpenChange={setIsDueCalendarOpen}
+                >
+                  <PopoverTrigger
+                    id="due-date"
+                    variant="calendarTrigger"
+                    className="mt-1.5"
+                  >
+                    <span
+                      className={
+                        dueDate ? "text-neutral-1100" : "text-neutral-500"
+                      }
                     >
-                      {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
-                      <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
-                        <CalendarIcon className="h-4 w-4" />
-                      </div>
-                    </Button>
+                      {dueDate
+                        ? format(dueDate, "dd MMM, yyyy")
+                        : "Select date"}
+                    </span>
+                    <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
+                      <CalendarIcon className="text-neutral-1100 h-4 w-4" />
+                    </div>
                   </PopoverTrigger>
 
-                  <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">
+                  <PopoverContent
+                    className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
+                    align="start"
+                    side="auto"
+                  >
                     <Calendar
                       mode="single"
                       selected={dueDate}
                       onSelect={setDueDate}
-                      initialFocus
-                      className="font-archivo"
+                      variant="primary"
                     />
                   </PopoverContent>
                 </Popover>
@@ -1050,41 +1078,42 @@ const CreateNewQuotationModal = ({ onClose }) => {
             <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
           </span>
         </Button>
-        <div className="flex items-center gap-0.5">
-          <Button className="rounded-sm rounded-r-none bg-purple-800 px-6 py-2 text-white hover:bg-purple-500">
-            <span className="relative">
-              Save Invoice
-              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-            </span>
+        <DropdownMenu>
+          <Button
+            variant="primarySplit"
+            splitIcon={
+              <DropdownMenuTrigger asChild>
+                <span className="flex h-full w-full items-center justify-center">
+                  <ChevronDown className="size-4" />
+                </span>
+              </DropdownMenuTrigger>
+            }
+            onSplitClick={(e) => e.stopPropagation()}
+          >
+            Save Invoice
           </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button className="rounded-sm rounded-l-none border-l border-purple-700 bg-purple-800 px-3 py-2 text-white hover:bg-purple-500">
-                <ChevronDown className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              className="text-neutral-1100 pop-shadow-sm w-50 border-4 border-neutral-200 bg-white px-2 text-sm font-semibold"
-            >
-              <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 hover:bg-purple-100">
-                Save as New
-              </DropdownMenuItem>
-              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
-                <PrintIcon className="text-neutral-500" />
-                Save and Print
-              </DropdownMenuItem>
-              <DropdownMenuItem className="hover:bg-bg-purple-100 flex cursor-pointer items-center gap-2">
-                <MailIcon className="text-neutral-500" />
-                Save & Send Mail
-              </DropdownMenuItem>
-              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
-                <SmsIcon className="text-neutral-500" />
-                Save & Send SMS
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
+          <DropdownMenuContent
+            align="end"
+            variant="primary"
+            className="w-50 px-2 text-sm font-semibold"
+          >
+            <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 hover:bg-purple-100">
+              Save as New
+            </DropdownMenuItem>
+            <DropdownMenuItem className="group flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+              <PrintIcon className="text-neutral-500 group-hover:text-purple-700" />
+              Save and Print
+            </DropdownMenuItem>
+            <DropdownMenuItem className="group flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+              <MailIcon className="text-neutral-500 group-hover:text-purple-700" />
+              Save & Send Mail
+            </DropdownMenuItem>
+            <DropdownMenuItem className="group flex cursor-pointer items-center gap-2 hover:bg-purple-100">
+              <SmsIcon className="text-neutral-500 group-hover:text-purple-700" />
+              Save & Send SMS
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
       <Button
         onClick={onClose}
@@ -1092,6 +1121,17 @@ const CreateNewQuotationModal = ({ onClose }) => {
       >
         <ChevronRight className="h-5! w-auto!" />
       </Button>
+
+      <ModalBase
+        isModalOpen={isNewCustomerModalOpen}
+        setIsModalOpen={setIsNewCustomerModalOpen}
+        from="right"
+        alignX="right"
+        alignY="top"
+        maxWidth="max-w-196"
+      >
+        <NewCustomerModal onClose={() => setIsNewCustomerModalOpen(false)} />
+      </ModalBase>
     </div>
   );
 };

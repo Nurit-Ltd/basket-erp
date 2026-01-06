@@ -582,26 +582,26 @@ export default function NewQuotationPage() {
                   </span>
                 </Label>
                 <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      id="due-date"
-                      variant="outline"
-                      className="border-neutral-1100/31 text-neutral-1100 mt-1.5 h-8 w-61.5! justify-between rounded-sm bg-white"
-                    >
+                  <PopoverTrigger id="due-date" variant="calendarTrigger" className="mt-1.5">
+                    <span className={dueDate ? "text-neutral-1100" : "text-neutral-500"}>
                       {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
-                      <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
-                        <CalendarIcon className="h-4 w-4" />
-                      </div>
-                    </Button>
+                    </span>
+                    <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
+                      <CalendarIcon className="h-4 w-4" />
+                    </div>
                   </PopoverTrigger>
 
-                  <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">
+                  <PopoverContent
+                    className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
+                    align="start"
+                    side="auto"
+                  >
                     <Calendar
                       mode="single"
                       selected={dueDate}
                       onSelect={setDueDate}
                       initialFocus
-                      className="font-archivo"
+                      variant="primary"
                     />
                   </PopoverContent>
                 </Popover>

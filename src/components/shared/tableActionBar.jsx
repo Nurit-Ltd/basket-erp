@@ -65,11 +65,13 @@ const TableActionBar = ({
 
           <DropdownMenu open={isFilterOpen} onOpenChange={onFilterOpenChange}>
             <DropdownMenuTrigger asChild>
-              <Button className="font-archivo hover:bg-neutral-1100/14 bg-neutral-1100/3 h-8 gap-1 rounded-sm px-5! py-2 font-semibold duration-300">
-                <Funnel size={16} />{" "}
-                <span className="after:bg-neutral-1100 relative leading-[1.1em] after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
-                  Filter
-                </span>
+              <Button
+                variant="secondaryCustom"
+                icon={<Funnel size={16} />}
+                iconPosition="left"
+              >
+                {" "}
+                Filter
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent
@@ -82,17 +84,27 @@ const TableActionBar = ({
         </div>
 
         {showAddNew && addNewHref && (
-          <Link
-            href={addNewHref}
-            className="font-archivo h-8 rounded-sm bg-purple-800 px-3 py-2 text-sm tracking-[0.02em] text-white duration-300 hover:bg-purple-900"
+          <Button
+            variant="primary"
+            icon={<Plus size={16} />}
+            iconPosition="left"
+            onClick={() => (window.location.href = addNewHref)}
+            className="px-3 tracking-[0.02em]"
           >
-            <span className="flex items-center gap-1">
-              <Plus size={16} />
-              <span className="relative leading-[1.1em] after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-white after:content-['']">
-                {addNewLabel}
-              </span>
-            </span>
-          </Link>
+            {addNewLabel}
+          </Button>
+
+          // <Link
+          //   href={addNewHref}
+          //   className="font-archivo h-8 rounded-sm bg-purple-800 px-3 py-2 text-sm tracking-[0.02em] text-white ring-0 duration-200 ease-out hover:bg-purple-900 focus-visible:outline-none"
+          // >
+          //   <span className="flex items-center gap-1">
+          //     <Plus size={16} />
+          //     <span className="relative leading-[1.1em] after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-white after:content-['']">
+          //       {addNewLabel}
+          //     </span>
+          //   </span>
+          // </Link>
         )}
       </div>
     );
@@ -103,12 +115,11 @@ const TableActionBar = ({
       <div className="flex items-center gap-4">
         <div className="flex gap-2">
           <Button
+            variant="secondaryOutline"
             onClick={onChangeStatus}
-            className="font-archivo text-neutral-1100 hover:border-neutral-1100/31 border-neutral-1100/14 h-8 rounded-sm border bg-transparent px-3 py-2 text-sm tracking-[0.02em] duration-300 hover:bg-neutral-200/6"
+            className="px-3"
           >
-            <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
-              Change Status
-            </span>
+            Change Status
           </Button>
           <div className="border-neutral-1100/14 *:hover:bg-neutral-1100/6 *:border-neutral-1100/14 flex h-8 overflow-hidden rounded-sm border *:*:h-auto *:h-full *:*:w-4 *:w-8 *:rounded-none *:text-purple-950 **:duration-300 *:not-last:border-r *:hover:text-purple-700">
             <Button onClick={onTagClick}>

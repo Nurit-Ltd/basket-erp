@@ -60,23 +60,15 @@ export default function ReceiveItemModal({ onClose }) {
               </Label>
 
               <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
-                <PopoverTrigger asChild>
-                  <Button
-                    id="receive-date"
-                    variant="outline"
-                    className={`border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-61 items-center justify-between gap-2 rounded-sm bg-white text-left text-sm font-normal duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600 ${isCalendarOpen ? "shadow-input-stroke border-transparent ring-1 ring-purple-600" : ""}`}
+                <PopoverTrigger id="receive-date" variant="calendarTrigger">
+                  <span
+                    className={date ? "text-neutral-1100" : "text-neutral-500"}
                   >
-                    <span
-                      className={
-                        date ? "text-neutral-1100" : "text-neutral-500"
-                      }
-                    >
-                      {date ? format(date, "dd MMM yyyy") : "Select date"}
-                    </span>
-                    <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
-                      <CalendarIcon className="text-neutral-1100 h-4 w-4" />
-                    </div>
-                  </Button>
+                    {date ? format(date, "dd MMM yyyy") : "Select date"}
+                  </span>
+                  <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
+                    <CalendarIcon className="text-neutral-1100 h-4 w-4" />
+                  </div>
                 </PopoverTrigger>
 
                 <PopoverContent
@@ -89,7 +81,7 @@ export default function ReceiveItemModal({ onClose }) {
                     selected={date}
                     onSelect={setDate}
                     initialFocus
-                    variant="purple"
+                    variant="primary"
                   />
                 </PopoverContent>
               </Popover>

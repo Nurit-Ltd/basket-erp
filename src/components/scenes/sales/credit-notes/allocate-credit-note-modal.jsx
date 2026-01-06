@@ -19,7 +19,6 @@ const AllocateCreditNoteModal = ({ onClose }) => {
   const [creditsApplyDate, setCreditsApplyDate] = useState(
     new Date(2025, 10, 17),
   );
-  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [internalNote, setInternalNote] = useState("");
   const [creditAmounts, setCreditAmounts] = useState({
     invoice1: 1000,
@@ -98,28 +97,26 @@ const AllocateCreditNoteModal = ({ onClose }) => {
               >
                 Credits Apply Date <span className="-ml-1 text-red-500">*</span>
               </Label>
-              <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
-                <PopoverTrigger asChild>
-                  <Button
-                    id="credits-apply-date"
-                    variant="outline"
-                    className={`border-neutral-1100/31 text-neutral-1100 relative mt-1.5 flex h-8 w-72 items-center justify-between gap-2 rounded-sm bg-white text-left text-sm font-normal duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600 ${isCalendarOpen ? "shadow-input-stroke! border-transparent ring-1 ring-purple-600" : ""}`}
+              <Popover>
+                <PopoverTrigger
+                  id="credits-apply-date"
+                  variant="calendarTrigger"
+                  className="mt-1.5 w-72"
+                >
+                  <span
+                    className={
+                      creditsApplyDate
+                        ? "text-neutral-1100"
+                        : "text-neutral-500"
+                    }
                   >
-                    <span
-                      className={
-                        creditsApplyDate
-                          ? "text-neutral-1100"
-                          : "text-neutral-500"
-                      }
-                    >
-                      {creditsApplyDate
-                        ? format(creditsApplyDate, "dd MMM yyyy")
-                        : "Pick a date"}
-                    </span>
-                    <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
-                      <CalendarIcon className="text-neutral-1100 h-4 w-4" />
-                    </div>
-                  </Button>
+                    {creditsApplyDate
+                      ? format(creditsApplyDate, "dd MMM yyyy")
+                      : "Pick a date"}
+                  </span>
+                  <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
+                    <CalendarIcon className="text-neutral-1100 h-4 w-4" />
+                  </div>
                 </PopoverTrigger>
                 <PopoverContent
                   className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
@@ -131,7 +128,7 @@ const AllocateCreditNoteModal = ({ onClose }) => {
                     selected={creditsApplyDate}
                     onSelect={(date) => date && setCreditsApplyDate(date)}
                     initialFocus
-                    variant="purple"
+                    variant="primary"
                   />
                 </PopoverContent>
               </Popover>

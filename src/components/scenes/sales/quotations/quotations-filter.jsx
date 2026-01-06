@@ -56,7 +56,7 @@ const QuotaionsFilter = ({ onClose }) => {
         </span>
         <Button
           onClick={onClose}
-          className="hover:border-neutral-1100/31 hover:bg-neutral-1100/6 text-neutral-1100 h-8 w-8 border border-transparent bg-transparent duration-300"
+          className="hover:border-neutral-1100/31 hover:bg-neutral-1100/6 text-neutral-1100 h-8 w-8 border border-transparent bg-transparent duration-200 ease-out"
         >
           <X size={20} />
         </Button>
@@ -99,24 +99,19 @@ const QuotaionsFilter = ({ onClose }) => {
               open={isQuotationDateOpen}
               onOpenChange={setIsQuotationDateOpen}
             >
-              <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  className={`border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-full items-center justify-between gap-2 rounded-sm bg-white text-left text-sm font-normal duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600 ${isQuotationDateOpen ? "border-transparent shadow-[0_0_0_4px_#dfd8fd] ring-1 ring-purple-600" : ""}`}
+              <PopoverTrigger variant="calendarTrigger">
+                <span
+                  className={
+                    filters.quotationDate?.from
+                      ? "text-neutral-1100"
+                      : "text-neutral-500"
+                  }
                 >
-                  <span
-                    className={
-                      filters.quotationDate?.from
-                        ? "text-neutral-1100"
-                        : "text-neutral-500"
-                    }
-                  >
-                    {formatDateRange(filters.quotationDate)}
-                  </span>
-                  <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
-                    <CalendarIcon className="text-neutral-1100 h-4 w-4" />
-                  </div>
-                </Button>
+                  {formatDateRange(filters.quotationDate)}
+                </span>
+                <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
+                  <CalendarIcon className="text-neutral-1100 h-4 w-4" />
+                </div>
               </PopoverTrigger>
               <PopoverContent
                 className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
@@ -129,7 +124,7 @@ const QuotaionsFilter = ({ onClose }) => {
                     setFilters((prev) => ({ ...prev, quotationDate: range }))
                   }
                   numberOfMonths={2}
-                  variant="purple"
+                  variant="primary"
                 />
               </PopoverContent>
             </Popover>
@@ -148,24 +143,19 @@ const QuotaionsFilter = ({ onClose }) => {
               open={isValidityDateOpen}
               onOpenChange={setIsValidityDateOpen}
             >
-              <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  className={`border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-full items-center justify-between gap-2 rounded-sm bg-white text-left text-sm font-normal duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600 ${isValidityDateOpen ? "border-transparent shadow-[0_0_0_4px_#dfd8fd] ring-1 ring-purple-600" : ""}`}
+              <PopoverTrigger variant="calendarTrigger">
+                <span
+                  className={
+                    filters.validityDate?.from
+                      ? "text-neutral-1100"
+                      : "text-neutral-500"
+                  }
                 >
-                  <span
-                    className={
-                      filters.validityDate?.from
-                        ? "text-neutral-1100"
-                        : "text-neutral-500"
-                    }
-                  >
-                    {formatDateRange(filters.validityDate)}
-                  </span>
-                  <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
-                    <CalendarIcon className="text-neutral-1100 h-4 w-4" />
-                  </div>
-                </Button>
+                  {formatDateRange(filters.validityDate)}
+                </span>
+                <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
+                  <CalendarIcon className="text-neutral-1100 h-4 w-4" />
+                </div>
               </PopoverTrigger>
               <PopoverContent
                 className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
@@ -178,7 +168,7 @@ const QuotaionsFilter = ({ onClose }) => {
                     setFilters((prev) => ({ ...prev, validityDate: range }))
                   }
                   numberOfMonths={2}
-                  variant="purple"
+                  variant="primary"
                 />
               </PopoverContent>
             </Popover>
@@ -199,10 +189,10 @@ const QuotaionsFilter = ({ onClose }) => {
                 setFilters((prev) => ({ ...prev, salesPerson: value }))
               }
             >
-              <SelectTrigger variant="purple" size="sm">
+              <SelectTrigger variant="primary" size="sm">
                 <SelectValue placeholder="Select a salesperson" />
               </SelectTrigger>
-              <SelectContent variant="purple">
+              <SelectContent variant="primary">
                 <SelectItem value="john">John Doe</SelectItem>
                 <SelectItem value="jane">Jane Smith</SelectItem>
                 <SelectItem value="bob">Bob Johnson</SelectItem>
@@ -217,20 +207,18 @@ const QuotaionsFilter = ({ onClose }) => {
         <hr className="border-neutral-1100/6" />
         <div className="flex items-center justify-end gap-2">
           <Button
+            variant="secondaryCustom"
             onClick={handleCancel}
-            className="bg-neutral-1100/3 text-neutral-1100 hover:ring-neutral-1100/6 rounded-sm px-6 text-sm font-semibold duration-300 hover:ring-1"
+            className="px-6"
           >
-            <span className="after:bg-neutral-1100 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:content-['']">
-              Cancel
-            </span>
+            Cancel
           </Button>
           <Button
+            variant="primary"
             onClick={handleApplyFilter}
-            className="h-8 rounded-sm bg-purple-800 px-3 text-white duration-300 hover:bg-purple-900"
+            className="px-3"
           >
-            <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-white after:content-['']">
-              Apply Filter
-            </span>
+            Apply Filter
           </Button>
         </div>
       </div>

@@ -21,7 +21,7 @@ const OrdersPage = () => {
   return (
     <div>
       <div className="font-archivo bg-linear-to-b from-neutral-100 to-white px-6 pt-6">
-        <PageHeader subtitle="Sales" title="Orders" />
+        <PageHeader title="Orders" showCurrent={false} />
 
         <StatusFilterBar
           className="mt-8"

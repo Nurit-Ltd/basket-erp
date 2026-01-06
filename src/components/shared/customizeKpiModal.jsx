@@ -212,12 +212,16 @@ const CustomizeKpiModal = ({ onClose, onSave }) => {
       </div>
 
       {/* Search */}
-      <form className="relative shrink-0" onSubmit={(e) => e.preventDefault()}>
+      <form
+        className="relative bg-white px-0.5"
+        onSubmit={(e) => e.preventDefault()}
+      >
         <Input
+          variant="primary"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search KPIs..."
-          className="focus-visible:shadow-input-stroke h-8 w-full rounded-none border-2 border-transparent bg-white shadow-none transition-all duration-200 ease-out hover:border-purple-600 focus-visible:ring-1 focus-visible:ring-purple-600"
+          className="w-full rounded-none border-transparent bg-white pr-9 pl-3"
         />
         <Button
           type="button"

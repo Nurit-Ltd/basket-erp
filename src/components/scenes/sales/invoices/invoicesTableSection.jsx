@@ -182,7 +182,7 @@ const InvoicesTableSection = () => {
                           </Button>
                         </div>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" variant="purple">
+                      <DropdownMenuContent align="end" variant="primary">
                         <DropdownMenuItem>Newest First</DropdownMenuItem>
                         <DropdownMenuItem>Oldest First</DropdownMenuItem>
                       </DropdownMenuContent>
