@@ -32,7 +32,8 @@ const tableRowVariants = cva("transition-colors", {
   variants: {
     variant: {
       default: "border-b hover:bg-muted/50 data-[state=selected]:bg-muted",
-      primary: "group cursor-pointer border-none transition-all duration-300",
+      primary:
+        "group cursor-pointer border-none transition-all duration-300 data-[selected=true]:pointer-events-auto",
     },
   },
   defaultVariants: {
@@ -60,7 +61,7 @@ const tableCellVariants = cva("align-middle", {
       default:
         "p-2 [&:has([role=checkbox])]:pr-0 *:[[role=checkbox]]:translate-y-[2px]",
       primary:
-        "p-2 bg-transparent group-hover:bg-neutral-1100/6 first:rounded-l-md last:rounded-r-md",
+        "p-2 bg-transparent group-hover:[&:is(.bg-transparent)]:bg-neutral-1100/6 first:rounded-l-md last:rounded-r-md",
     },
   },
   defaultVariants: {

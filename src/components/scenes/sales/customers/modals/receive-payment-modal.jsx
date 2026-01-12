@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useRef, useState } from "react";
 
 import {
   Select,
@@ -15,21 +15,20 @@ import {
 
 import { ChevronDown, ChevronRight, X } from "lucide-react";
 
-import { Calendar } from "@/components/ui/calendar";
-import { format } from "date-fns";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import {
   CalendarIcon,
   CustomizeViewIcon,
   MailIcon,
   PrintIcon,
-  SaveCheckIcon,
   SmsIcon,
 } from "@/components/shared/svg";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { format } from "date-fns";
 
 import {
   Dialog,
@@ -39,23 +38,16 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { RadioGroup } from "@/components/ui/radio-group";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-} from "@/components/ui/breadcrumb";
 
-import { Card } from "@/components/ui/card";
-import { InitialItems } from "@/data/invoice-form-data";
-import Link from "next/link";
-import { unpaidInvoiceData } from "@/data/unpaid-invoice-data";
-import { Textarea } from "@/components/ui/textarea";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Textarea } from "@/components/ui/textarea";
+import { InitialItems } from "@/data/invoice-form-data";
+import { unpaidInvoiceData } from "@/data/unpaid-invoice-data";
 const ReceivePaymentModal = ({ onClose }) => {
   const [items, setItems] = useState(InitialItems);
 
@@ -78,7 +70,7 @@ const ReceivePaymentModal = ({ onClose }) => {
 
   const [value, setValue] = useState("");
   const [openD, setOpenD] = useState(false);
-  const [amountReceived] = useState(600);
+  const [amountReceived, setAmountReceived] = useState(0);
 
   const itemOptions = [
     { value: "item1", label: "Item 1" },
@@ -102,7 +94,14 @@ const ReceivePaymentModal = ({ onClose }) => {
   };
   const handlePaymentAmountChange = (index, value) => {
     const newInvoices = [...invoices];
-    newInvoices[index].paymentAmount = parseFloat(value) || 0;
+    const enteredAmount = parseFloat(value) || 0;
+
+    // Ensure payment amount doesn't exceed the invoice's due amount
+    newInvoices[index].paymentAmount = Math.min(
+      enteredAmount,
+      newInvoices[index].dueAmount,
+    );
+
     setInvoices(newInvoices);
   };
 
@@ -122,7 +121,22 @@ const ReceivePaymentModal = ({ onClose }) => {
   const totals = calculateTotals();
   const handlePayFull = (index) => {
     const newInvoices = [...invoices];
-    newInvoices[index].paymentAmount = newInvoices[index].dueAmount;
+
+    // Calculate already distributed amount (excluding current invoice)
+    const alreadyDistributed = newInvoices.reduce(
+      (sum, inv, i) => (i !== index ? sum + inv.paymentAmount : sum),
+      0,
+    );
+
+    // Calculate available amount from received amount
+    const availableAmount = amountReceived - alreadyDistributed;
+
+    // Pay the minimum of: available amount or invoice due amount
+    newInvoices[index].paymentAmount = Math.min(
+      availableAmount,
+      newInvoices[index].dueAmount,
+    );
+
     setInvoices(newInvoices);
   };
   return (
@@ -138,18 +152,19 @@ const ReceivePaymentModal = ({ onClose }) => {
             <div className="space-y-4 bg-neutral-100 px-6 py-6">
               <div className="space-y-4 pb-2">
                 <div className="flex items-center gap-6">
-                  <div>
-                    <Label className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium">
+                  <div className="w-full max-w-95 space-y-1">
+                    <Label className="text-neutral-1100 text-sm font-medium">
                       Payment ID
                     </Label>
 
-                    <div className="relative mt-1.5 w-95">
+                    <div className="relative w-full">
                       <Input
+                        variant="primary"
                         type="text"
                         value={invoiceNumber}
                         onChange={(e) => setInvoiceNumber(e.target.value)}
                         disabled={!isManual && mode === "auto"}
-                        className={`text-neutral-1100 h-8 w-95 rounded-sm border border-neutral-500 bg-white pr-10 text-sm focus-visible:ring-0 ${
+                        className={`w-full pr-10 pl-3 ${
                           !isManual && mode === "auto"
                             ? "cursor-not-allowed bg-white "
                             : "border-neutral-1100/31 border"
@@ -277,49 +292,51 @@ const ReceivePaymentModal = ({ onClose }) => {
 
                         <DialogFooter className="mt-4 flex justify-end gap-3">
                           <Button
-                            variant="ghost"
+                            variant="secondaryCustom"
                             onClick={() => setOpen(false)}
-                            className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+                            className="px-6"
                           >
-                            <span className="relative">
-                              Cancel
-                              <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                            </span>
+                            Cancel
                           </Button>
 
-                          <Button
-                            onClick={handleSave}
-                            className="bg-purple-700 text-white"
-                          >
-                            <span className="relative">
-                              Save & Apply
-                              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                            </span>
+                          <Button variant="primary" onClick={handleSave}>
+                            Save & Apply
                           </Button>
                         </DialogFooter>
                       </DialogContent>
                     </Dialog>
                   </div>
 
-                  <div>
+                  <div className="w-full max-w-61.5 space-y-1">
                     <Label
                       htmlFor="due-date"
-                      className="text-neutral-1100 -mb-1 ml-1 flex items-center gap-1 text-sm font-medium"
+                      className="text-neutral-1100 flex items-center gap-1 text-sm font-medium"
                     >
                       Date
                     </Label>
                     <Popover>
-                      <PopoverTrigger id="due-date" variant="calendarTrigger" className="mt-1.5 w-61.5!">
-                        <span className={dueDate ? "text-neutral-1100" : "text-neutral-500"}>
-                          {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
+                      <PopoverTrigger
+                        id="due-date"
+                        variant="primary"
+                        className="w-full"
+                      >
+                        <span
+                          className={
+                            dueDate ? "text-neutral-1100" : "text-neutral-500"
+                          }
+                        >
+                          {dueDate
+                            ? format(dueDate, "dd MMM yyyy")
+                            : "Select date"}
                         </span>
-                        <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
+                        <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                           <CalendarIcon className="h-4 w-4" />
                         </div>
                       </PopoverTrigger>
 
                       <PopoverContent className="border-neutral-1100/6 w-auto bg-white p-0">
                         <Calendar
+                          variant="primary"
                           mode="single"
                           selected={dueDate}
                           onSelect={setDueDate}
@@ -331,34 +348,41 @@ const ReceivePaymentModal = ({ onClose }) => {
                   </div>
                 </div>
                 <div className="flex items-center gap-6">
-                  <div className="space-y-1">
+                  <div className="w-full max-w-95 space-y-1">
                     <Label
                       htmlFor="amount"
-                      className="text-neutral-1100 ml-1 text-sm font-medium"
+                      className="text-neutral-1100 text-sm font-medium"
                     >
                       Amount Received
                     </Label>
                     <Input
+                      variant="primary"
                       id="amount"
-                      defaultValue="600"
-                      className="border-neutral-1100/31 text-neutral-1100 h-8 w-95 rounded-sm bg-white focus-visible:ring-0"
+                      type="number"
+                      value={amountReceived}
+                      onChange={(e) =>
+                        setAmountReceived(parseFloat(e.target.value) || 0)
+                      }
+                      placeholder="Enter amount"
+                      className="w-full px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                     />
                   </div>
-                  <div className="space-y-1">
+                  <div className="w-full max-w-129 space-y-1">
                     <Label
                       htmlFor="deposit"
-                      className="text-neutral-1100 ml-1 text-sm font-medium"
+                      className="text-neutral-1100 text-sm font-medium"
                     >
                       Deposit To
                     </Label>
                     <Select>
                       <SelectTrigger
+                        variant="primary"
                         id="deposit"
-                        className="border-neutral-1100/31 text-neutral-1100 h-8! w-129 rounded-sm bg-white"
+                        className="border-neutral-1100/31 text-neutral-1100 w-full rounded-sm bg-white"
                       >
                         <SelectValue placeholder="Select deposit account" />
                       </SelectTrigger>
-                      <SelectContent className="text-neutral-1100 border-none bg-white">
+                      <SelectContent variant="primary">
                         <SelectItem value="account1">Account 1</SelectItem>
                         <SelectItem value="account2">Account 2</SelectItem>
                       </SelectContent>
@@ -375,12 +399,7 @@ const ReceivePaymentModal = ({ onClose }) => {
                   invoices first. The system will work through each invoice in
                   order until the amount is fully utilized.
                 </p>
-                <Button className="rounded-sm bg-purple-800 text-sm font-semibold text-white hover:bg-purple-500">
-                  <span className="relative">
-                    Distribute Amount
-                    <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                  </span>
-                </Button>
+                <Button variant="primary">Distribute Amount</Button>
               </div>
             </div>
             {/* Table */}
@@ -395,14 +414,13 @@ const ReceivePaymentModal = ({ onClose }) => {
                   </p>
                 </div>
                 <Button
+                  variant="primaryLink"
+                  icon={<X className="size-4" />}
+                  iconPosition="left"
                   onClick={handleClearAppliedAmount}
-                  className="flex items-center gap-1 text-sm font-semibold text-red-700 hover:text-red-500"
+                  className="text-red-700 hover:text-red-800"
                 >
-                  <X className="h-4 w-4" />
-                  <span className="relative">
-                    Clear Applied Amount
-                    <span className="absolute bottom-0.5 left-0 h-px w-3 bg-red-700"></span>
-                  </span>
+                  Clear Applied Amount
                 </Button>
               </div>
 
@@ -451,6 +469,7 @@ const ReceivePaymentModal = ({ onClose }) => {
                           <td className="px-3 py-3">
                             <div className="space-y-2">
                               <Input
+                                variant="primary"
                                 type="number"
                                 value={invoice.paymentAmount}
                                 onChange={(e) =>
@@ -459,16 +478,13 @@ const ReceivePaymentModal = ({ onClose }) => {
                                     e.target.value,
                                   )
                                 }
-                                className="border-neutral-1100/31 text-neutral-1100 mb-0 h-8 w-full max-w-47 rounded-sm bg-white focus-visible:ring-0"
+                                className="w-full max-w-47 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                               />
                               <Button
+                                variant="primaryLink"
                                 onClick={() => handlePayFull(index)}
-                                className="group hover:text-purple-1000 -ml-3 flex flex-col text-sm font-semibold text-purple-700"
                               >
-                                <span className="relative inline-block">
-                                  Pay Full
-                                  <span className="group-hover:bg-purple-1000 absolute bottom-0 left-0 h-px w-3 bg-purple-700 transition-colors duration-200" />
-                                </span>
+                                Pay Full
                               </Button>
                             </div>
                           </td>
@@ -523,29 +539,31 @@ const ReceivePaymentModal = ({ onClose }) => {
             </div>
             <div className="bg-neutral-1100/6 mx-6 h-px"></div>
             <div className="grid gap-6 px-6 pb-6 md:grid-cols-2">
-              <div className="space-y-2">
+              <div className="space-y-1">
                 <Label
                   htmlFor="reference"
-                  className="text-neutral-1100 mb-0 ml-1 text-sm font-medium"
+                  className="text-neutral-1100 text-sm font-medium"
                 >
                   Reference
                 </Label>
                 <Textarea
+                  variant="primary"
                   id="reference"
-                  className="border-neutral-1100/31 text-neutral-1100 h-16 w-full bg-white focus-visible:ring-0"
+                  className="h-16 w-full"
                 />
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1">
                 <Label
                   htmlFor="internal-note"
-                  className="text-neutral-1100 mb-0 ml-1 text-sm font-medium"
+                  className="text-neutral-1100 text-sm font-medium"
                 >
                   Internal Note (Not Visible to customer)
                 </Label>
                 <Textarea
+                  variant="primary"
                   id="internal-note"
-                  className="border-neutral-1100/31 text-neutral-1100 h-16 w-full bg-white focus-visible:ring-0"
+                  className="h-16 w-full"
                 />
               </div>
             </div>
@@ -555,49 +573,47 @@ const ReceivePaymentModal = ({ onClose }) => {
       <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-6">
         <Button
           onClick={onClose}
-          variant="ghost"
-          className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+          variant="secondaryCustom"
+          className="w-24 px-6 text-sm font-semibold"
         >
-          <span className="relative">
-            Cancel
-            <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-          </span>
+          Cancel
         </Button>
-        <div className="flex items-center gap-0.5">
-          <Button className="rounded-sm rounded-r-none bg-purple-800 px-6 py-2 text-white hover:bg-purple-500">
-            <span className="relative">
-              Save Invoice
-              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-            </span>
+        <DropdownMenu>
+          <Button
+            variant="primarySplit"
+            splitIcon={
+              <DropdownMenuTrigger asChild>
+                <span className="flex h-full w-full items-center justify-center">
+                  <ChevronDown className="size-4" />
+                </span>
+              </DropdownMenuTrigger>
+            }
+            onSplitClick={(e) => e.stopPropagation()}
+            className="text-sm font-semibold"
+          >
+            Save Payment
           </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button className="rounded-sm rounded-l-none border-l border-purple-700 bg-purple-800 px-3 py-2 text-white hover:bg-purple-500">
-                <ChevronDown className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              className="text-neutral-1100 pop-shadow-sm w-50 border-4 border-neutral-200 bg-white px-2 text-sm font-semibold"
-            >
-              <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 hover:bg-purple-100">
-                Save as New
-              </DropdownMenuItem>
-              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
-                <PrintIcon className="text-neutral-500" />
-                Save and Print
-              </DropdownMenuItem>
-              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
-                <MailIcon className="text-neutral-500" />
-                Save & Send Mail
-              </DropdownMenuItem>
-              <DropdownMenuItem className="flex cursor-pointer items-center gap-2 hover:bg-purple-100">
-                <SmsIcon className="text-neutral-500" />
-                Save & Send SMS
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
+          <DropdownMenuContent
+            align="end"
+            variant="primary"
+            className="space-y-0.5"
+          >
+            <DropdownMenuItem>Save as Draft</DropdownMenuItem>
+            <hr className="border-neutral-1100/6" />
+            <DropdownMenuItem className="group">
+              <PrintIcon className="text-neutral-500 group-hover:text-purple-700" />
+              Save and Print
+            </DropdownMenuItem>
+            <DropdownMenuItem className="group">
+              <MailIcon className="text-neutral-500 group-hover:text-purple-700" />
+              Save & Send Mail
+            </DropdownMenuItem>
+            <DropdownMenuItem className="group">
+              <SmsIcon className="text-neutral-500 group-hover:text-purple-700" />
+              Save & Send SMS
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
       <Button
         onClick={onClose}

@@ -141,7 +141,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
 
   return (
     <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white p-0 shadow-none">
-      <div className="flex-1 overflow-y-auto rounded-tl-xl">
+      <div className="min-h-0 flex-1 overflow-y-auto rounded-tl-xl">
         <div>
           {/* Header Section */}
           <div className="bg-neutral-100 px-6 py-6">
@@ -949,25 +949,12 @@ const OrderDetailsModal = ({ order, onClose }) => {
           {/* Footer Buttons */}
         </div>
       </div>
-      <div className="border-neutral-1100/6 -mt-4 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
-        <Button
-          onClick={onClose}
-          variant="ghost"
-          className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
-        >
-          <span className="relative">
-            Cancel
-            <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-          </span>
+      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
+        <Button onClick={onClose} variant="secondaryCustom" className="px-6">
+          Cancel
         </Button>
-        <Button
-          onClick={onClose}
-          className="bg-purple-800 px-3 py-2 text-white duration-500 hover:bg-purple-400"
-        >
-          <span className="relative">
-            Next : Send for Shipping
-            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-          </span>
+        <Button variant="primary" onClick={onClose}>
+          Next : Send for Shipping
         </Button>
       </div>
 

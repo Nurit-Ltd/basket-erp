@@ -66,7 +66,7 @@ export default function RootLayout({ children }) {
           </aside>
 
           <div className="flex flex-1 flex-col overflow-hidden xl:ml-[292px]">
-            <header className="fixed right-0 z-50">
+            <header className="fixed right-4 z-50">
               <Header />
             </header>
 

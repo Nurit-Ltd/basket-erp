@@ -33,11 +33,11 @@ const buttonVariants = cva(
         primaryLight:
           "h-8 rounded-sm bg-purple-100 text-purple-1000 ring-offset-2 duration-200 ease-out hover:bg-purple-200 focus-visible:ring-1 focus-visible:ring-purple-900 disabled:bg-neutral-1100/3 disabled:text-neutral-1100/14 disabled:opacity-100 disabled:cursor-not-allowed leading-[1.1em]",
         primaryOutline:
-          "h-8 rounded-sm border border-purple-600 bg-transparent text-purple-700 ring-offset-2 duration-200 ease-out hover:bg-purple-100 hover:text-purple-900 focus-visible:ring-1 focus-visible:ring-purple-900 disabled:border-neutral-1100/6 disabled:text-neutral-1100/14 disabled:opacity-100 disabled:cursor-not-allowed leading-[1.1em]",
+          "h-8 rounded-sm border border-purple-600 bg-transparent text-purple-700 ring-offset-2 duration-200 ease-out hover:bg-purple-100 hover:text-purple-900 focus-visible:ring-1 focus-visible:ring-purple-900 disabled:border-neutral-1100/6 disabled:text-neutral-1100/14 disabled:opacity-100 disabled:cursor-not-allowed leading-[1.1em] focus:ring-1 focus:ring-purple-900 focus:outline-none focus-visible:ring-purple-900 focus-visible:outline-none focus-visible:ring-offset-2 focus:ring-offset-2",
         secondaryOutline:
           "h-8 rounded-sm border border-neutral-1100/14 bg-transparent text-neutral-1100 ring-offset-2 duration-200 ease-out hover:bg-neutral-1100/6 hover:border-neutral-1100/31 focus-visible:ring-1 focus-visible:ring-neutral-1100 disabled:border-neutral-1100/6 disabled:text-neutral-1100/14 disabled:opacity-100 disabled:cursor-not-allowed leading-[1.1em]",
         primaryLink:
-          "h-fit rounded-sm bg-transparent p-0 text-purple-700 ring-offset-2 duration-200 ease-out hover:text-purple-900 focus-visible:ring-1 focus-visible:ring-purple-900 disabled:text-neutral-1100/14 disabled:opacity-100 disabled:cursor-not-allowed leading-[1.1em]",
+          "h-fit! rounded-sm bg-transparent p-0! text-purple-700 ring-offset-2 duration-200 ease-out hover:text-purple-900 focus-visible:ring-1 focus-visible:ring-purple-900 disabled:text-neutral-1100/14 disabled:opacity-100 disabled:cursor-not-allowed leading-[1.1em]",
         secondaryLink:
           "h-fit rounded-sm bg-transparent p-0 text-neutral-1100 ring-offset-2 duration-200 ease-out hover:text-purple-700 focus-visible:ring-1 focus-visible:ring-purple-900 disabled:text-neutral-1100/14 disabled:opacity-100 disabled:cursor-not-allowed leading-[1.1em]",
         success:

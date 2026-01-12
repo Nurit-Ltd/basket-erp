@@ -105,7 +105,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
 
   return (
     <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white p-0 shadow-none">
-      <div className="flex-1 overflow-y-auto rounded-tl-xl">
+      <div className="min-h-0 flex-1 overflow-y-auto rounded-tl-xl">
         <div>
           {/* Header Section */}
           <div className="bg-neutral-100 px-6 py-6">
@@ -756,25 +756,10 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
         </div>
       </div>
       <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-6">
-        <Button
-          onClick={onClose}
-          variant="ghost"
-          className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
-        >
-          <span className="relative">
-            Cancel
-            <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-          </span>
+        <Button onClick={onClose} variant="secondaryCustom" className="px-6">
+          Cancel
         </Button>
-        <Button
-          size="lg"
-          className="rounded-sm bg-purple-800 text-white hover:bg-purple-600"
-        >
-          <span className="relative">
-            Save Changes
-            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-          </span>
-        </Button>
+        <Button variant="primary">Save Changes</Button>
       </div>
 
       {/* Close Button */}

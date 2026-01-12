@@ -81,6 +81,7 @@ const returnsBadgeStyles = (status) => {
     "Not Received": "bg-yellow-100 text-yellow-800",
     Received: "bg-green-100 text-green-800",
     Damaged: "bg-neutral-1100/3 text-neutral-700",
+    "Credit Issued": "bg-purple-100 text-purple-800",
   };
   return styles[status] || "bg-neutral-1100/3 text-neutral-700";
 };
@@ -89,11 +90,12 @@ const returnsDotStyles = (status) => {
     "Not Received": "bg-yellow-400",
     Received: "bg-green-600",
     Damaged: "bg-neutral-500",
+    "Credit Issued": "bg-purple-600",
   };
   return styles[status] || "bg-neutral-700";
 };
 // Quotations statuses
-const quotaitonBadgeStyles = (status) => {
+const quotationBadgeStyles = (status) => {
   const styles = {
     "Not Received": "bg-yellow-100 text-yellow-800",
     Invoiced: "bg-purple-100 text-purple-800",
@@ -110,7 +112,7 @@ const quotationDotStyles = (status) => {
     Invoiced: "bg-purple-600",
     Accepted: "bg-green-600",
     Pending: "bg-blue-600",
-    Expired: "bg-yello-400",
+    Expired: "bg-yellow-400",
     Declined: "bg-red-600",
   };
   return styles[status] || "bg-neutral-700";
@@ -141,7 +143,7 @@ const stylePresets = {
   invoice: { badge: invoiceBadgeStyles, dot: invoiceDotStyles },
   order: { badge: orderBadgeStyles, dot: orderDotStyles },
   returns: { badge: returnsBadgeStyles, dot: returnsDotStyles },
-  quotations: { badge: quotaitonBadgeStyles, dot: quotationDotStyles },
+  quotations: { badge: quotationBadgeStyles, dot: quotationDotStyles },
   creditNotes: { badge: creditNotesBadgeStyles, dot: creditNotesDotStyles },
 };
 
@@ -170,7 +172,7 @@ export {
   defaultBadgeStyles as statusBadgeStyles,
   defaultDotStyles as statusDotStyles,
   invoiceBadgeStyles,
-  quotaitonBadgeStyles,
+  quotationBadgeStyles,
   quotationDotStyles,
   invoiceDotStyles,
   orderBadgeStyles,

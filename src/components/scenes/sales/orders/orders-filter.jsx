@@ -137,7 +137,7 @@ const OrderFilter = ({ onClose }) => {
           </span>
           <div className="mt-1">
             <Popover open={isOrderDateOpen} onOpenChange={setIsOrderDateOpen}>
-              <PopoverTrigger variant="calendarTrigger">
+              <PopoverTrigger variant="primary">
                 <span
                   className={
                     filters.orderDate?.from

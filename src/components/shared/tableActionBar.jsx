@@ -93,18 +93,6 @@ const TableActionBar = ({
           >
             {addNewLabel}
           </Button>
-
-          // <Link
-          //   href={addNewHref}
-          //   className="font-archivo h-8 rounded-sm bg-purple-800 px-3 py-2 text-sm tracking-[0.02em] text-white ring-0 duration-200 ease-out hover:bg-purple-900 focus-visible:outline-none"
-          // >
-          //   <span className="flex items-center gap-1">
-          //     <Plus size={16} />
-          //     <span className="relative leading-[1.1em] after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-white after:content-['']">
-          //       {addNewLabel}
-          //     </span>
-          //   </span>
-          // </Link>
         )}
       </div>
     );

@@ -1,5 +1,6 @@
 import NewCustomerModal from "@/components/scenes/sales/customers/new-customer/new-customer-modal";
 import Attachment from "@/components/shared/attachment";
+import CustomerSelectField from "@/components/shared/customerSelectField";
 import ModalBase from "@/components/shared/modalBase";
 import {
   AdjustmentInfoIcon,
@@ -9,11 +10,8 @@ import {
   CustomIcon,
   CustomizeViewIcon,
   MailIcon,
-  MailSmallIcon,
-  PhoneSmallIcon,
   PrintIcon,
   ScanIcon,
-  SearchIcon,
   SidebarChevronDown,
   SmsIcon,
   ValidIcon,
@@ -196,135 +194,30 @@ const CreateNewQuotationModal = ({ onClose }) => {
         </div>
         <div>
           <div className="space-y-4 bg-neutral-100 px-6 py-6">
-            <div className="flex flex-col gap-2">
-              <Label
-                htmlFor="customer"
-                className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium"
-              >
-                Customer <span className="-ml-1 text-red-500">*</span>
-              </Label>
-
-              <div className="flex items-center gap-1">
-                <Select
-                  value={selectedCustomer?.id}
-                  onValueChange={(value) => {
-                    const selected = customerList.find((c) => c.id === value);
-                    setSelectedCustomer(selected);
-                  }}
-                >
-                  <SelectTrigger
-                    variant="primary"
-                    size="sm"
-                    id="customer"
-                    className="flex w-full max-w-120 gap-2"
-                  >
-                    {selectedCustomer ? (
-                      <div className="flex items-center gap-2">
-                        {selectedCustomer.image ? (
-                          <Image
-                            width={28}
-                            height={28}
-                            src={selectedCustomer.image}
-                            className="h-7 w-7 rounded-full object-cover"
-                            alt="avatar"
-                          />
-                        ) : (
-                          <div className="text-neutral-1100 flex items-center justify-center text-xs font-semibold">
-                            {selectedCustomer.name?.[0] ?? "?"}
-                          </div>
-                        )}
-
-                        <span className="text-neutral-1100 text-sm font-medium">
-                          {selectedCustomer.name}
-                        </span>
-                      </div>
-                    ) : (
-                      <span className="text-sm text-neutral-500">
-                        Select the customer for this invoice
-                      </span>
-                    )}
-                  </SelectTrigger>
-
-                  <SelectContent
-                    align="start"
-                    className="border-neutral-1100/6 w-138 rounded-lg border-4 bg-white"
-                  >
-                    <SelectGroup>
-                      <div className="bg-neutral-1100/6 border-neutral-1100/6 -mt-1 border-b">
-                        <div className="flex items-center gap-1 px-1 py-2">
-                          <div className="border-neutral-1100/31 flex h-8 w-full items-center rounded-sm border px-2">
-                            <SearchIcon
-                              size={16}
-                              className="text-neutral-1100/31"
-                            />
-
-                            <Input
-                              type="text"
-                              placeholder="Search"
-                              value={inputValue}
-                              onChange={(e) => setInputValue(e.target.value)}
-                              className="placeholder:text-neutral-1100/31 h-8 w-full border-none shadow-none focus-visible:ring-0"
-                            />
-                          </div>
-
-                          <Button
-                            variant="primary"
-                            onClick={() => setIsNewCustomerModalOpen(true)}
-                            icon={<CreateNewPlusIcon />}
-                            iconPosition="left"
-                            className="flex px-3"
-                          >
-                            Create New
-                          </Button>
-                        </div>
-                      </div>
-
-                      {customerList.map((c) => (
-                        <SelectItem
-                          key={c.id}
-                          value={c.id}
-                          className="cursor-pointer px-4 duration-500 hover:bg-purple-100"
-                        >
-                          <div className="font-archivo flex gap-3 px-2 py-3">
-                            <Image
-                              width={32}
-                              height={32}
-                              src={c.image}
-                              className="h-12 w-12 rounded-full border border-white object-cover"
-                              alt="avatar"
-                            />
-
-                            <div className="flex flex-col">
-                              <span className="text-neutral-1100 text-sm font-semibold">
-                                {c.name}
-                              </span>
-
-                              <div className="mt-1 flex items-center gap-3">
-                                <div className="flex items-center gap-1 text-sm text-neutral-700">
-                                  <PhoneSmallIcon className="size-4" />
-                                  {c.phone}
-                                </div>
-
-                                <div className="flex items-center gap-1 text-sm text-neutral-700">
-                                  <MailSmallIcon className="size-4" />
-                                  {c.email}
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-                <Button
-                  onClick={() => setIsNewCustomerModalOpen(true)}
-                  className="flex h-8 w-8 items-center justify-center rounded-sm border border-purple-600 duration-200 ease-out hover:bg-purple-100"
-                >
-                  <CustomerPlusIcon className="h-4 w-4 text-purple-700" />
-                </Button>
-              </div>
-            </div>
+            <CustomerSelectField
+              id="customer"
+              label="Customer"
+              required
+              wrapperClassName="flex flex-col gap-2"
+              labelClassName="text-neutral-1100 -mb-1 ml-1 text-sm font-medium"
+              rowClassName="flex items-center gap-1"
+              customerList={customerList}
+              selectedCustomer={selectedCustomer}
+              value={selectedCustomer?.id}
+              onSelectCustomer={setSelectedCustomer}
+              inputValue={inputValue}
+              onInputValueChange={setInputValue}
+              triggerSize="sm"
+              triggerClassName="flex w-full max-w-120 gap-2"
+              headerClassName="-mt-1"
+              searchInputClassName="h-8 w-full"
+              createNewIcon={<CreateNewPlusIcon />}
+              createNewButtonClassName="flex px-3"
+              onCreateNew={() => setIsNewCustomerModalOpen(true)}
+              plusButtonVariant={null}
+              plusButtonUnderline={null}
+              plusButtonClassName="flex h-8 w-8 items-center justify-center rounded-sm border border-purple-600 duration-200 ease-out hover:bg-purple-100"
+            />
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
@@ -463,24 +356,19 @@ const CreateNewQuotationModal = ({ onClose }) => {
 
                     <DialogFooter className="mt-4 flex justify-end gap-3">
                       <Button
-                        variant="ghost"
+                        variant="secondaryCustom"
                         onClick={() => setOpen(false)}
-                        className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+                        className="w-24 px-6 text-sm font-semibold"
                       >
-                        <span className="relative">
-                          Cancel
-                          <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                        </span>
+                        Cancel
                       </Button>
 
                       <Button
+                        variant="primary"
                         onClick={handleSave}
-                        className="bg-purple-700 text-white"
+                        className="px-6 text-sm font-semibold"
                       >
-                        <span className="relative">
-                          Save & Apply
-                          <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                        </span>
+                        Save & Apply
                       </Button>
                     </DialogFooter>
                   </DialogContent>
@@ -501,7 +389,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
                 >
                   <PopoverTrigger
                     id="invoice-date"
-                    variant="calendarTrigger"
+                    variant="primary"
                     className="mt-1.5"
                   >
                     <span
@@ -555,7 +443,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
                 >
                   <PopoverTrigger
                     id="due-date"
-                    variant="calendarTrigger"
+                    variant="primary"
                     className="mt-1.5"
                   >
                     <span
@@ -1070,13 +958,10 @@ const CreateNewQuotationModal = ({ onClose }) => {
       <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-6">
         <Button
           onClick={onClose}
-          variant="ghost"
-          className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+          variant="secondaryCustom"
+          className="w-24 px-6 text-sm font-semibold"
         >
-          <span className="relative">
-            Cancel
-            <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-          </span>
+          Cancel
         </Button>
         <DropdownMenu>
           <Button
@@ -1089,8 +974,9 @@ const CreateNewQuotationModal = ({ onClose }) => {
               </DropdownMenuTrigger>
             }
             onSplitClick={(e) => e.stopPropagation()}
+            className="text-sm font-semibold"
           >
-            Save Invoice
+            Save Quotation
           </Button>
           <DropdownMenuContent
             align="end"
@@ -1098,7 +984,7 @@ const CreateNewQuotationModal = ({ onClose }) => {
             className="w-50 px-2 text-sm font-semibold"
           >
             <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 hover:bg-purple-100">
-              Save as New
+              Save as Draft
             </DropdownMenuItem>
             <DropdownMenuItem className="group flex cursor-pointer items-center gap-2 hover:bg-purple-100">
               <PrintIcon className="text-neutral-500 group-hover:text-purple-700" />

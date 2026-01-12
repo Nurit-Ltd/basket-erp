@@ -48,13 +48,99 @@ const OrdersTableSection = () => {
   const [isTagModalOpen, setIsTagModalOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [sortConfig, setSortConfig] = useState({
+    column: null,
+    direction: null,
+  });
 
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const totalItems = ordersData.length;
+  const sortedOrders = useMemo(() => {
+    if (!sortConfig.column || !sortConfig.direction) return ordersData;
+
+    return [...ordersData].sort((a, b) => {
+      let aVal, bVal;
+
+      switch (sortConfig.column) {
+        case "id":
+          aVal = a.id;
+          bVal = b.id;
+          if (sortConfig.direction === "asc") return aVal.localeCompare(bVal);
+          return bVal.localeCompare(aVal);
+
+        case "customer":
+          aVal = a.customer.toLowerCase();
+          bVal = b.customer.toLowerCase();
+          if (sortConfig.direction === "asc") return aVal.localeCompare(bVal);
+          return bVal.localeCompare(aVal);
+
+        case "channel":
+          aVal = a.platform.toLowerCase();
+          bVal = b.platform.toLowerCase();
+          if (sortConfig.direction === "asc") return aVal.localeCompare(bVal);
+          return bVal.localeCompare(aVal);
+
+        case "date":
+          aVal = new Date(a.date);
+          bVal = new Date(b.date);
+          if (sortConfig.direction === "newest") return bVal - aVal;
+          return aVal - bVal;
+
+        case "status":
+          const statusPriority = {
+            pending: 1,
+            accepted: 2,
+            declined: 3,
+            completed: 4,
+          };
+          const aStatus = Array.isArray(a.statuses) ? a.statuses[0] : "";
+          const bStatus = Array.isArray(b.statuses) ? b.statuses[0] : "";
+
+          if (sortConfig.direction === "priority") {
+            return (
+              (statusPriority[aStatus] || 999) -
+              (statusPriority[bStatus] || 999)
+            );
+          }
+          if (sortConfig.direction === "asc")
+            return aStatus.localeCompare(bStatus);
+          return bStatus.localeCompare(aStatus);
+
+        case "amount":
+          aVal = Number(a.amount);
+          bVal = Number(b.amount);
+          if (sortConfig.direction === "desc") return bVal - aVal;
+          return aVal - bVal;
+
+        case "paid":
+          aVal = Number(a.paid.replace(/[^0-9.-]/g, ""));
+          bVal = Number(b.paid.replace(/[^0-9.-]/g, ""));
+          if (sortConfig.direction === "desc") return bVal - aVal;
+          return aVal - bVal;
+
+        case "due":
+          aVal = Number(a.due.replace(/[^0-9.-]/g, ""));
+          bVal = Number(b.due.replace(/[^0-9.-]/g, ""));
+          if (sortConfig.direction === "desc") return bVal - aVal;
+          return aVal - bVal;
+
+        case "courier":
+          aVal = a.shipping.toLowerCase();
+          bVal = b.shipping.toLowerCase();
+          if (sortConfig.direction === "newest")
+            return bVal.localeCompare(aVal);
+          return aVal.localeCompare(bVal);
+
+        default:
+          return 0;
+      }
+    });
+  }, [sortConfig]);
+
+  const totalItems = sortedOrders.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const paginatedOrders = ordersData.slice(
+  const paginatedOrders = sortedOrders.slice(
     startIndex,
     startIndex + itemsPerPage,
   );
@@ -93,6 +179,62 @@ const OrdersTableSection = () => {
   const handleRowClick = (order) => {
     setSelectedOrder(order);
     setIsOrderDetailsOpen(true);
+  };
+
+  const handleSort = (column, direction) => {
+    setSortConfig({ column, direction });
+    setCurrentPage(1);
+  };
+
+  const handleRemoveSorting = () => {
+    setSortConfig({ column: null, direction: null });
+    setCurrentPage(1);
+  };
+
+  const getSortMenuItems = (column) => {
+    switch (column) {
+      case "id":
+        return [
+          { label: "Newest First", value: "newest" },
+          { label: "Oldest First", value: "oldest" },
+        ];
+      case "customer":
+        return [
+          { label: "A - Z", value: "asc" },
+          { label: "Z - A", value: "desc" },
+        ];
+      case "channel":
+        return [
+          { label: "Newest First", value: "newest" },
+          { label: "Oldest First", value: "oldest" },
+        ];
+      case "date":
+        return [
+          { label: "Newest First", value: "newest" },
+          { label: "Oldest First", value: "oldest" },
+        ];
+      case "status":
+        return [
+          { label: "Priority Based", value: "priority" },
+          { label: "Alphabetical", value: "asc" },
+          { divider: true },
+          { label: "Remove Sorting", value: null, danger: true },
+        ];
+      case "amount":
+      case "paid":
+      case "due":
+        return [
+          { label: "High to Low", value: "desc" },
+          { label: "Low to High", value: "asc" },
+        ];
+      case "courier":
+        return [
+          { label: "Newest First", value: "newest" },
+          { label: "Oldest First", value: "oldest" },
+        ];
+      default:
+        return [];
+    }
   };
 
   useEffect(() => {
@@ -138,15 +280,15 @@ const OrdersTableSection = () => {
                   />
                 </TableHead>
                 {[
-                  { label: "ID #" },
-                  { label: "Customer" },
-                  { label: "Channel" },
-                  { label: "Order Date" },
-                  { label: "Status" },
-                  { label: "Amount", right: true },
-                  { label: "Paid", right: true },
-                  { label: "Due", right: true },
-                  { label: "Courier" },
+                  { label: "ID #", column: "id" },
+                  { label: "Customer", column: "customer" },
+                  { label: "Channel", column: "channel" },
+                  { label: "Order Date", column: "date" },
+                  { label: "Status", column: "status" },
+                  { label: "Amount", column: "amount", right: true },
+                  { label: "Paid", column: "paid", right: true },
+                  { label: "Due", column: "due", right: true },
+                  { label: "Courier", column: "courier" },
                 ].map((col) => (
                   <TableHead
                     key={col.label}
@@ -172,8 +314,30 @@ const OrdersTableSection = () => {
                         </div>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" variant="primary">
-                        <DropdownMenuItem>Newest First</DropdownMenuItem>
-                        <DropdownMenuItem>Oldest First</DropdownMenuItem>
+                        {getSortMenuItems(col.column).map((item, idx) =>
+                          item.divider ? (
+                            <div
+                              key={idx}
+                              className="bg-neutral-1100/6 my-1 h-px"
+                            />
+                          ) : (
+                            <DropdownMenuItem
+                              key={idx}
+                              onClick={() =>
+                                item.value === null
+                                  ? handleRemoveSorting()
+                                  : handleSort(col.column, item.value)
+                              }
+                              className={
+                                item.danger
+                                  ? "text-red-700 hover:bg-red-100"
+                                  : ""
+                              }
+                            >
+                              {item.label}
+                            </DropdownMenuItem>
+                          ),
+                        )}
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableHead>

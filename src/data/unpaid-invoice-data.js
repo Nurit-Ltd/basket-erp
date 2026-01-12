@@ -5,7 +5,7 @@ export const unpaidInvoiceData = [
     number: "INV-66551122447",
     totalAmount: 1000,
     dueAmount: 500,
-    paymentAmount: 500,
+    paymentAmount: 0,
   },
   {
     date: "15 Aug 2025",
@@ -13,6 +13,6 @@ export const unpaidInvoiceData = [
     number: "INV-66551122447",
     totalAmount: 1000,
     dueAmount: 500,
-    paymentAmount: 100,
+    paymentAmount: 0,
   },
 ];

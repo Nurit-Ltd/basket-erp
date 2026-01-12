@@ -60,7 +60,7 @@ export default function ReceiveItemModal({ onClose }) {
               </Label>
 
               <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
-                <PopoverTrigger id="receive-date" variant="calendarTrigger">
+                <PopoverTrigger id="receive-date" variant="primary">
                   <span
                     className={date ? "text-neutral-1100" : "text-neutral-500"}
                   >

@@ -38,7 +38,8 @@ import {
   UserIcon,
 } from "@/components/shared/svgs";
 
-import { customerModalData, othersModalData } from "@/data/credit-modal-data";
+import { customersData } from "@/data/customers.data";
+import { returnsData } from "@/data/returns.data";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -48,6 +49,11 @@ import {
 import ModalBase from "@/components/shared/modalBase";
 import AllocateCreditNoteModal from "./allocate-credit-note-modal";
 import RefundModal from "./refund-modal";
+import InlineEditableField from "@/components/shared/inlineEditableField";
+import BadgeSelect from "@/components/shared/badgeSelect";
+import StatusBadge from "@/components/shared/statusBadge";
+import { customerTypesData } from "@/data/customer-types.data";
+import { salesPersonsList, createdByList } from "@/data/invoices.data";
 
 const statusBadge = (status) => {
   if (status === "Partially Claimed") return "bg-magenta-100 text-magenta-800";
@@ -60,11 +66,49 @@ const statusBadge = (status) => {
 const CreditNotesDetailsModal = ({ credit, onClose }) => {
   const [isInvoiceDetailsOpen, setIsInvoiceDetailsOpen] = useState(false);
   const [isRefundOpen, setIsRefundOpen] = useState(false);
+
+  const initialCustomer =
+    customersData.find((c) => c.Id === credit?.customerId) || {};
+  const [customerDetails, setCustomerDetails] = useState({
+    mobile: initialCustomer.phone || "",
+    email: initialCustomer.email || "",
+    address: initialCustomer.address || "",
+    name: initialCustomer.name || "",
+  });
+  const [customerType, setCustomerType] = useState(
+    initialCustomer.type || "Individual",
+  );
+  const [customerStatus, setCustomerStatus] = useState(
+    Array.isArray(initialCustomer.status)
+      ? initialCustomer.status[0]
+      : initialCustomer.status || "Active",
+  );
+  const [salesPerson, setSalesPerson] = useState(credit?.salesPerson || "N/A");
+  const [createdBy, setCreatedBy] = useState(credit?.createdBy || "N/A");
+  const [note, setNote] = useState(credit?.note || "");
+  const handleCustomerDetailChange = (field, value) => {
+    setCustomerDetails((prev) => ({ ...prev, [field]: value }));
+  };
+  const customerStatusOptions = [
+    { label: "Active", onClick: () => setCustomerStatus("Active") },
+    { label: "Inactive", onClick: () => setCustomerStatus("Inactive") },
+    { label: "Overdue", onClick: () => setCustomerStatus("Overdue") },
+    { label: "Blocked", onClick: () => setCustomerStatus("Blocked") },
+  ];
   if (!credit) return null;
+
+  const returnRecord =
+    returnsData.find((r) => r.id === credit.returnId) || null;
+  const allocatedTotal = Array.isArray(credit.allocations)
+    ? credit.allocations.reduce((sum, a) => sum + Number(a.amount || 0), 0)
+    : 0;
+  const refundsTotal = Array.isArray(credit.refunds)
+    ? credit.refunds.reduce((sum, r) => sum + Number(r.amount || 0), 0)
+    : 0;
 
   return (
     <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white p-0 shadow-none">
-      <div className="flex-1 overflow-y-auto rounded-tl-xl">
+      <div className="min-h-0 flex-1 overflow-y-auto rounded-tl-xl">
         <div>
           {/* Header Section */}
           <div className="bg-neutral-100 px-6 py-6">
@@ -85,7 +129,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     ),
                   )}
                   <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs leading-none text-neutral-700">
-                    <span>{credit.name} -</span>
+                    <span>{credit.customer} -</span>
                     <span className="ml-1">
                       {credit.id.length > 10
                         ? `${credit.id.slice(0, 5)}...${credit.id.slice(-5)}`
@@ -223,7 +267,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     href="#"
                     className="group hover:text-purple-1000 flex items-center gap-2 text-sm font-medium text-purple-700 duration-500"
                   >
-                    RTN445522113366577
+                    {credit.returnId}
                     <ShowLink className="hover:text-purple-1000 h-4 w-4 duration-500" />
                   </Link>
                 </div>
@@ -232,7 +276,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     Return Value
                   </span>
                   <span className="text-neutral-1100 text-sm font-medium">
-                    $ 2,800
+                    ${Number(returnRecord?.value || 0).toLocaleString()}
                   </span>
                 </div>
                 <div className="flex items-start gap-6">
@@ -240,7 +284,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     Return Date
                   </span>
                   <span className="text-neutral-1100 text-sm font-medium">
-                    -
+                    {returnRecord?.date || "-"}
                   </span>
                 </div>
                 <div className="flex items-start justify-between">
@@ -248,7 +292,8 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     Credit Eligible Amount
                   </span>
                   <span className="text-neutral-1100 text-sm font-medium">
-                    $ 1,600
+                    $
+                    {Number(returnRecord?.creditEligible || 0).toLocaleString()}
                   </span>
                 </div>
               </div>
@@ -260,7 +305,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     Allocated to Invoice
                   </h2>
                   <span className="text-neutral-1100 text-base font-medium">
-                    900
+                    {allocatedTotal}
                   </span>
                 </div>
 
@@ -279,40 +324,26 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     </tr>
                   </thead>
                   <tbody className="space-y-3">
-                    <tr className="mb-0">
-                      <td className="pt-3">
-                        <Link
-                          href="#"
-                          className="hover:text-purple-1000 flex items-center gap-2 font-medium text-purple-700 duration-500"
-                        >
-                          INV445522113366577
-                          <ShowLink className="h-4 w-4" />
-                        </Link>
-                      </td>
-                      <td className="text-neutral-1100 pt-3 text-sm font-medium">
-                        25 Dec 2025
-                      </td>
-                      <td className="text-neutral-1100 pt-3 text-right text-sm font-medium">
-                        300
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="pt-3">
-                        <Link
-                          href="#"
-                          className="hover:text-purple-1000 flex items-center gap-2 font-medium text-purple-700 duration-500"
-                        >
-                          INV445522113366775
-                          <ShowLink className="h-4 w-4" />
-                        </Link>
-                      </td>
-                      <td className="text-neutral-1100 pt-3 text-sm font-medium">
-                        25 Dec 2025
-                      </td>
-                      <td className="text-neutral-1100 pt-3 text-right text-sm font-medium">
-                        600
-                      </td>
-                    </tr>
+                    {Array.isArray(credit.allocations) &&
+                      credit.allocations.map((a, idx) => (
+                        <tr key={`${a.invoiceId}-${idx}`} className="mb-0">
+                          <td className="pt-3">
+                            <Link
+                              href="#"
+                              className="hover:text-purple-1000 flex items-center gap-2 font-medium text-purple-700 duration-500"
+                            >
+                              {a.invoiceId}
+                              <ShowLink className="h-4 w-4" />
+                            </Link>
+                          </td>
+                          <td className="text-neutral-1100 pt-3 text-sm font-medium">
+                            {a.date}
+                          </td>
+                          <td className="text-neutral-1100 pt-3 text-right text-sm font-medium">
+                            {a.amount}
+                          </td>
+                        </tr>
+                      ))}
                   </tbody>
                 </table>
               </div>
@@ -324,7 +355,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     Refunds
                   </h2>
                   <span className="text-neutral-1100 text-base font-medium">
-                    300
+                    {refundsTotal}
                   </span>
                 </div>
                 <div className="bg-neutral-1100/6 h-px w-full"></div>
@@ -344,260 +375,259 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td className="text-neutral-1100 pt-3 text-sm font-medium">
-                        Cash
-                      </td>
-                      <td className="text-neutral-1100 pt-3 text-sm font-medium">
-                        25 Dec 2025
-                      </td>
-                      <td className="text-neutral-1100 pt-3 text-right text-sm font-medium">
-                        300
-                      </td>
-                    </tr>
+                    {Array.isArray(credit.refunds) &&
+                      credit.refunds.map((r, idx) => (
+                        <tr key={`${r.account}-${idx}`}>
+                          <td className="text-neutral-1100 pt-3 text-sm font-medium">
+                            {r.account}
+                          </td>
+                          <td className="text-neutral-1100 pt-3 text-sm font-medium">
+                            {r.date}
+                          </td>
+                          <td className="text-neutral-1100 pt-3 text-right text-sm font-medium">
+                            {r.amount}
+                          </td>
+                        </tr>
+                      ))}
                   </tbody>
                 </table>
               </div>
             </TabsContent>
 
             <TabsContent value="customer">
-              {customerModalData.map((credit, index) => (
-                <div
-                  key={index}
-                  className="px-6 py-6 font-medium text-neutral-700"
-                >
-                  <div className="mx-auto max-w-6xl space-y-6">
-                    <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
-                      {/* Mobile */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Mobile
-                          </span>
-                        </div>
-                        <div className="text-neutral-1100 text-sm font-medium">
-                          {credit.mobile}
-                        </div>
+              <div className="px-6 py-6 font-medium text-neutral-700">
+                <div className="mx-auto max-w-6xl space-y-6">
+                  <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <PhoneSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Mobile</span>
                       </div>
-
-                      {/* Email */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <MailSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Email
-                          </span>
-                        </div>
-                        <div className="text-neutral-1100 text-sm font-medium">
-                          {credit.email}
-                        </div>
+                      <InlineEditableField
+                        value={customerDetails.mobile}
+                        onSave={(val) =>
+                          handleCustomerDetailChange("mobile", val)
+                        }
+                        placeholder="N/A"
+                        inputClassName="text-neutral-1100 font-medium"
+                      />
+                    </div>
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <MailSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Email</span>
                       </div>
-
-                      {/* Address */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Address
-                          </span>
-                        </div>
-                        <div className="text-neutral-1100 text-sm font-medium">
-                          {credit.address}
-                        </div>
+                      <InlineEditableField
+                        value={customerDetails.email}
+                        onSave={(val) =>
+                          handleCustomerDetailChange("email", val)
+                        }
+                        placeholder="N/A"
+                        inputClassName="text-neutral-1100 font-medium"
+                      />
+                    </div>
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <HomeSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">
+                          Address
+                        </span>
+                      </div>
+                      <InlineEditableField
+                        value={customerDetails.address}
+                        onSave={(val) =>
+                          handleCustomerDetailChange("address", val)
+                        }
+                        placeholder="N/A"
+                        inputClassName="text-neutral-1100 font-medium"
+                      />
+                    </div>
+                  </div>
+                  <hr className="border-neutral-1100/6" />
+                  <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Name</span>
+                      </div>
+                      <InlineEditableField
+                        value={customerDetails.name}
+                        onSave={(val) =>
+                          handleCustomerDetailChange("name", val)
+                        }
+                        placeholder="N/A"
+                        inputClassName="text-neutral-1100 font-medium"
+                      />
+                    </div>
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <HashSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">
+                          Customer ID
+                        </span>
+                      </div>
+                      <div className="text-neutral-1100 text-sm font-medium">
+                        {credit.customerId}
                       </div>
                     </div>
-
-                    {/* DIVIDER */}
-                    <hr className="border-neutral-1100/6" />
-
-                    {/* CUSTOMER PROFILE */}
-                    <div className="items-start gap-6 space-y-3 *:grid-cols-[128px_1fr]">
-                      {/* Name */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <UserSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">Name</span>
-                        </div>
-                        <div className="text-neutral-1100 text-sm font-medium">
-                          {credit.name}
-                        </div>
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">
+                          Customer Type
+                        </span>
                       </div>
-
-                      {/* Customer ID */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <HashSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Customer ID
-                          </span>
-                        </div>
-                        <div className="text-neutral-1100 text-sm font-medium">
-                          {credit.customerId}
-                        </div>
-                      </div>
-
-                      {/* Customer Type */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <CustomerTypeIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Customer Type
-                          </span>
-                        </div>
-                        <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
-                          {credit.customerType}
-                        </Badge>
-                      </div>
-
-                      {/* Status */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Status
-                          </span>
-                        </div>
-                        <Badge
-                          className={`flex h-6 w-fit items-center gap-2 rounded-sm px-2 text-sm shadow-none ${
-                            credit.status === "Active"
-                              ? "bg-green-100 text-green-800"
-                              : ""
-                          }`}
+                      <div className="flex">
+                        <BadgeSelect
+                          defaultValue={customerType}
+                          options={customerTypesData.map((type) => ({
+                            label: type.label,
+                            onClick: () => setCustomerType(type.label),
+                          }))}
                         >
-                          <span
-                            className={`h-2 w-2 rounded-full ${
-                              credit.status === "Active" ? "bg-green-600" : ""
-                            }`}
+                          <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                            {customerType}
+                          </Badge>
+                        </BadgeSelect>
+                      </div>
+                    </div>
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <InfoSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Status</span>
+                      </div>
+                      <div className="flex">
+                        <BadgeSelect
+                          defaultValue={customerStatus}
+                          options={customerStatusOptions}
+                        >
+                          <StatusBadge
+                            status={customerStatus}
+                            variant="default"
+                            showDot={true}
                           />
-                          {credit.status}
-                        </Badge>
+                        </BadgeSelect>
                       </div>
-
-                      {/* Dates */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Dates
-                          </span>
-                        </div>
-                        <div className="text-neutral-1100 flex flex-wrap gap-6 text-sm font-medium">
-                          <span>
-                            <span className="text-neutral-500">
-                              Created date:
-                            </span>
-                            {credit.createdDate}
-                          </span>
-                          <span>
-                            <span className="text-neutral-500">
-                              Last purchase date:
-                            </span>
-                            {credit.lastDate}
-                          </span>
-                        </div>
+                    </div>
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <CalendarSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Dates</span>
                       </div>
-
-                      {/* Source */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Source
+                      <div className="text-neutral-1100 flex flex-wrap gap-6 text-sm font-medium">
+                        <span>
+                          <span className="text-neutral-500">
+                            Created date:
                           </span>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <span className="text-3xl font-bold text-purple-700">
-                            <WooIcon />
+                          {credit.createdDate}
+                        </span>
+                        <span>
+                          <span className="text-neutral-500">
+                            Last purchase date:
                           </span>
-                          <span className="text-neutral-1100 text-sm font-medium">
-                            {credit.source}
-                          </span>
-                        </div>
+                          {credit.lastDate}
+                        </span>
                       </div>
-
-                      {/* Tags */}
-                      <div className="grid items-start gap-6">
-                        <div className="flex items-center gap-2">
-                          <TagSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
-                          <span className="text-sm text-neutral-700">
-                            Tags{" "}
-                          </span>
-                        </div>
-                        <div className="flex flex-wrap gap-1">
-                          {(credit.tag || []).map((tag) => (
-                            <Badge
-                              key={tag}
-                              className="text-neutral-1100 bg-neutral-1100/3 rounded-sm px-2 py-1 text-sm leading-none font-medium shadow-none"
-                            >
-                              {tag}
-                            </Badge>
-                          ))}
-                        </div>
+                    </div>
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Source</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="text-3xl font-bold text-purple-700">
+                          <WooIcon />
+                        </span>
+                        <span className="text-neutral-1100 text-sm font-medium">
+                          {credit.source}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="grid items-start gap-6">
+                      <div className="flex items-center gap-2">
+                        <TagSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <span className="text-sm text-neutral-700">Tags </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1">
+                        {(credit.tag || []).map((tag) => (
+                          <Badge
+                            key={tag}
+                            className="text-neutral-1100 bg-neutral-1100/3 rounded-sm px-2 py-1 text-sm leading-none font-medium shadow-none"
+                          >
+                            {tag}
+                          </Badge>
+                        ))}
                       </div>
                     </div>
                   </div>
                 </div>
-              ))}
+              </div>
             </TabsContent>
 
             <TabsContent value="others">
-              {othersModalData.map((others, index) => (
-                <div
-                  key={index}
-                  className="border-neutral-1100/6 space-y-3 border-b p-6 pb-5 *:grid *:grid-cols-[128px_1fr] *:gap-x-6"
-                >
-                  <div>
-                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <UserIcon className="text-neutral-500" />
-                      <span>Sales Person</span>
-                    </div>
-                    <div className="flex gap-1">
-                      <div className="text-neutral-1100 bg-neutral-1100/3 cursor-default rounded-sm px-2 py-1 text-sm font-medium">
-                        {others.createdBy}
-                      </div>
-                    </div>
+              <div className="border-neutral-1100/6 space-y-3 border-b p-6 pb-5 *:grid *:grid-cols-[128px_1fr] *:gap-x-6">
+                <div>
+                  <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                    <UserIcon className="text-neutral-500" />
+                    <span>Sales Person</span>
                   </div>
-                  <div>
-                    <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <FileIcon className="text-neutral-500" />
-                      <span>Created By</span>
-                    </div>
-                    <div className="flex gap-1">
-                      <div className="text-neutral-1100 bg-neutral-1100/3 cursor-default rounded-sm px-2 py-1 text-sm font-medium">
-                        {others.createdBy}
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex h-7 items-center gap-1.5 text-sm font-medium text-neutral-700">
-                      <MessageSquareIcon className="text-neutral-500" />
-                      <span>Note</span>
-                    </div>
-                    <div className="mt-1 gap-1">
-                      <div className="text-neutral-1100 w-141.5 cursor-default text-sm font-medium">
-                        {others.note}
-                      </div>
-                    </div>
+                  <div className="flex gap-1">
+                    <BadgeSelect
+                      defaultValue={salesPerson}
+                      options={salesPersonsList.map((person) => ({
+                        label: person.label,
+                        onClick: () => setSalesPerson(person.label),
+                      }))}
+                    >
+                      <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                        {salesPerson}
+                      </Badge>
+                    </BadgeSelect>
                   </div>
                 </div>
-              ))}
+                <div>
+                  <div className="flex items-center gap-1.5 text-sm font-medium text-neutral-700">
+                    <FileIcon className="text-neutral-500" />
+                    <span>Created By</span>
+                  </div>
+                  <div className="flex gap-1">
+                    <BadgeSelect
+                      defaultValue={createdBy}
+                      options={createdByList.map((person) => ({
+                        label: person.label,
+                        onClick: () => setCreatedBy(person.label),
+                      }))}
+                    >
+                      <Badge className="text-neutral-1100 bg-neutral-1100/3 h-6 w-fit rounded-sm px-2 text-sm shadow-none">
+                        {createdBy}
+                      </Badge>
+                    </BadgeSelect>
+                  </div>
+                </div>
+                <div>
+                  <div className="flex h-7 items-center gap-1.5 text-sm font-medium text-neutral-700">
+                    <MessageSquareIcon className="text-neutral-500" />
+                    <span>Note</span>
+                  </div>
+                  <div className="mt-1 gap-1">
+                    <InlineEditableField
+                      value={note}
+                      onSave={(val) => setNote(val)}
+                      placeholder="Type notes for context"
+                      inputClassName="text-neutral-1100 font-medium"
+                    />
+                  </div>
+                </div>
+              </div>
             </TabsContent>
           </Tabs>
 
           {/* Footer Buttons */}
         </div>
       </div>
-      <div className="border-neutral-1100/6 -mt-4 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
-        <Button
-          onClick={onClose}
-          variant="ghost"
-          className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
-        >
-          <span className="relative">
-            Cancel
-            <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-          </span>
+      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
+        <Button onClick={onClose} variant="secondaryCustom" className="px-6">
+          Cancel
         </Button>
       </div>
 

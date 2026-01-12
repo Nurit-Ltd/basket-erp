@@ -1,3 +1,8 @@
+"use client";
+
+import { useState } from "react";
+import { initialPayments } from "@/data/initial-payments-data";
+
 import {
   BankIcon,
   CalendarIcon,
@@ -7,8 +12,32 @@ import {
 import { Button } from "@/components/ui/button";
 
 import Link from "next/link";
+import ReceivePaymentModal from "./receivePaymentModal";
+import ModalBase from "./modalBase";
 
-export default function PaymentList({ payments, onReceivePayment }) {
+export default function PaymentList({ itemBgColor = "bg-neutral-200" }) {
+  const [payments, setPayments] = useState(initialPayments);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const onSavePayment = (paymentData) => {
+    const newPayment = {
+      id: String(payments.length + 1),
+      payment_id: paymentData.paymentId,
+      customer_name: "Ahsan Habib",
+      customer_id: "CST5566221145",
+      invoice_number: "INV55112233...54",
+      amount: parseFloat(paymentData.amount),
+      date: paymentData.date,
+      deposit_to: paymentData.depositTo,
+      reference: paymentData.reference,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+
+    setPayments([newPayment, ...payments]);
+    setIsModalOpen(false);
+  };
+
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-GB", {
@@ -26,22 +55,20 @@ export default function PaymentList({ payments, onReceivePayment }) {
     <div className="">
       <div className="space-y-1">
         {payments.map((payment) => (
-          <div key={payment.id} className="rounded-sm bg-neutral-200 px-4 py-4">
+          <div
+            key={payment.id}
+            className={`rounded-sm ${itemBgColor} px-4 py-4`}
+          >
             <div className="flex items-center justify-between">
               <div className="space-y-4">
                 <div className="space-y-2">
                   <div className="group flex items-center gap-1">
-                    <Link
-                      href="#"
-                      className="group-hover:text-purple-1000 text-sm font-semibold text-purple-700 duration-500"
+                    <Button
+                      variant="primaryLink"
+                      icon={<ShowLink className="size-4" />}
                     >
-                      <span className="relative">
-                        {payment.payment_id}
-                        <span className="group-hover:bg-purple-1000 absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
-                      </span>
-                    </Link>
-
-                    <ShowLink className="group-hover:text-purple-1000 h-4 w-4 cursor-pointer text-purple-700 duration-500" />
+                      {payment.payment_id}
+                    </Button>
                   </div>
 
                   <div className="text-neutral-700">
@@ -73,18 +100,29 @@ export default function PaymentList({ payments, onReceivePayment }) {
           </div>
         ))}
       </div>
+
       <Button
-        onClick={onReceivePayment}
-        className="mt-2 inline-flex items-center gap-1 rounded-sm border border-purple-600 px-3 py-2 font-semibold text-purple-700 transition-colors hover:bg-purple-100"
+        variant="primaryOutline"
+        icon={<CreateNewPlusIcon className="size-4" />}
+        iconPosition="left"
+        onClick={() => setIsModalOpen(true)}
+        className="mt-2"
       >
-        <span>
-          <CreateNewPlusIcon className="h-4 w-4 text-purple-700" />
-        </span>
-        <span className="relative">
-          Receive Payment
-          <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
-        </span>
+        Receive Payment
       </Button>
+
+      <ModalBase
+        from="bottom"
+        alignX="center"
+        alignY="center"
+        isModalOpen={isModalOpen}
+        setIsModalOpen={setIsModalOpen}
+        maxWidth="max-w-xl"
+      >
+        {({ close }) => (
+          <ReceivePaymentModal onClose={close} onSave={onSavePayment} />
+        )}
+      </ModalBase>
     </div>
   );
 }

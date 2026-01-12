@@ -20,23 +20,59 @@ const AllocateCreditNoteModal = ({ onClose }) => {
     new Date(2025, 10, 17),
   );
   const [internalNote, setInternalNote] = useState("");
-  const [creditAmounts, setCreditAmounts] = useState({
-    invoice1: 1000,
-    invoice2: 0,
-  });
+  const [creditNoteAmount] = useState(1000); // Total credit note amount available
 
-  const handleCreditAmountChange = (invoiceId, value) => {
-    setCreditAmounts((prev) => ({
-      ...prev,
-      [invoiceId]: parseFloat(value) || 0,
-    }));
+  const [invoices, setInvoices] = useState([
+    {
+      id: "invoice1",
+      number: "INV-66551122447",
+      date: "01 Sep 2025",
+      totalAmount: 1000,
+      dueAmount: 1000,
+      creditAmount: 0,
+    },
+    {
+      id: "invoice2",
+      number: "INV-66551122447",
+      date: "01 Sep 2025",
+      totalAmount: 1000,
+      dueAmount: 500,
+      creditAmount: 0,
+    },
+  ]);
+
+  const handleCreditAmountChange = (index, value) => {
+    const newInvoices = [...invoices];
+    const enteredAmount = parseFloat(value) || 0;
+
+    // Ensure credit amount doesn't exceed the invoice's due amount
+    newInvoices[index].creditAmount = Math.min(
+      enteredAmount,
+      newInvoices[index].dueAmount,
+    );
+
+    setInvoices(newInvoices);
   };
 
-  const handlePayFull = (invoiceId, amount) => {
-    setCreditAmounts((prev) => ({
-      ...prev,
-      [invoiceId]: amount,
-    }));
+  const handlePayFull = (index) => {
+    const newInvoices = [...invoices];
+
+    // Calculate already distributed amount (excluding current invoice)
+    const alreadyDistributed = newInvoices.reduce(
+      (sum, inv, i) => (i !== index ? sum + inv.creditAmount : sum),
+      0,
+    );
+
+    // Calculate available amount from credit note
+    const availableAmount = creditNoteAmount - alreadyDistributed;
+
+    // Pay the minimum of: available amount or invoice due amount
+    newInvoices[index].creditAmount = Math.min(
+      availableAmount,
+      newInvoices[index].dueAmount,
+    );
+
+    setInvoices(newInvoices);
   };
 
   const handleDistributeAmount = () => {
@@ -44,18 +80,23 @@ const AllocateCreditNoteModal = ({ onClose }) => {
   };
 
   const handleClearAppliedAmount = () => {
-    setCreditAmounts({
-      invoice1: 0,
-      invoice2: 0,
-    });
+    const newInvoices = invoices.map((inv) => ({ ...inv, creditAmount: 0 }));
+    setInvoices(newInvoices);
   };
 
-  const totalCreditsApplied = creditAmounts.invoice1 + creditAmounts.invoice2;
-  const currentInvoiceDue = 1500 - totalCreditsApplied;
-  const creditRemains = 1000 - totalCreditsApplied;
+  const totalCreditsApplied = invoices.reduce(
+    (sum, inv) => sum + inv.creditAmount,
+    0,
+  );
+  const invoiceDueBefore = invoices.reduce(
+    (sum, inv) => sum + inv.dueAmount,
+    0,
+  );
+  const currentInvoiceDue = invoiceDueBefore - totalCreditsApplied;
+  const creditRemains = creditNoteAmount - totalCreditsApplied;
 
   return (
-    <div className="border-neutral-1100/16 relative flex h-screen w-239 flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white p-0 shadow-none">
+    <div className="border-neutral-1100/16 relative flex h-screen flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white p-0 shadow-none">
       <div className="flex-1 overflow-y-auto rounded-tl-xl">
         <div>
           {/* Header */}
@@ -90,18 +131,18 @@ const AllocateCreditNoteModal = ({ onClose }) => {
           {/* Form Fields */}
           <div className="mb-6 space-y-4 px-6">
             {/* Credits Apply Date */}
-            <div>
+            <div className="space-y-1">
               <Label
                 htmlFor="credits-apply-date"
-                className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium"
+                className="text-neutral-1100 w-fit text-sm font-medium"
               >
-                Credits Apply Date <span className="-ml-1 text-red-500">*</span>
+                Credits Apply Date <span className="text-red-500">*</span>
               </Label>
               <Popover>
                 <PopoverTrigger
                   id="credits-apply-date"
-                  variant="calendarTrigger"
-                  className="mt-1.5 w-72"
+                  variant="primary"
+                  className="w-full max-w-72"
                 >
                   <span
                     className={
@@ -114,7 +155,7 @@ const AllocateCreditNoteModal = ({ onClose }) => {
                       ? format(creditsApplyDate, "dd MMM yyyy")
                       : "Pick a date"}
                   </span>
-                  <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
+                  <div className="absolute top-1/2 right-0.75 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                     <CalendarIcon className="text-neutral-1100 h-4 w-4" />
                   </div>
                 </PopoverTrigger>
@@ -135,10 +176,10 @@ const AllocateCreditNoteModal = ({ onClose }) => {
             </div>
 
             {/* Internal Note */}
-            <div>
+            <div className="space-y-1">
               <Label
                 htmlFor="internal-note"
-                className="text-neutral-1100 ml-1 text-sm font-medium"
+                className="text-neutral-1100 w-fit text-sm font-medium"
               >
                 Internal Note <span className="text-red-500">*</span>
               </Label>
@@ -165,25 +206,18 @@ const AllocateCreditNoteModal = ({ onClose }) => {
                 </span>
               </div>
               <div className="flex items-center">
-                <Button
-                  onClick={handleDistributeAmount}
-                  className="hover:text-purple-1000 group px-0 text-sm font-semibold text-purple-700 duration-500"
-                >
-                  <span className="relative">
-                    Distribute Amount
-                    <span className="group-hover:bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
-                  </span>
+                <Button variant="primaryLink" onClick={handleDistributeAmount}>
+                  Distribute Amount
                 </Button>
                 <div className="bg-neutral-1100/6 mx-3 h-4 w-px"></div>
                 <Button
+                  variant="primaryLink"
+                  icon={<X className="size-4" />}
+                  iconPosition="left"
                   onClick={handleClearAppliedAmount}
-                  className="hover:text-red-1000 group flex items-center gap-1 px-0! text-sm font-medium text-red-700 duration-500"
+                  className="text-red-700 hover:text-red-800"
                 >
-                  <X className="h-4 w-4" />
-                  <span className="relative">
-                    Clear Applied Amount
-                    <span className="group-hover:bg-red-1000 absolute bottom-0.5 left-0 h-px w-3 bg-red-700 duration-500"></span>
-                  </span>
+                  Clear Applied Amount
                 </Button>
               </div>
             </div>
@@ -211,85 +245,46 @@ const AllocateCreditNoteModal = ({ onClose }) => {
                   </tr>
                 </thead>
                 <tbody className="">
-                  {/* Invoice 1 */}
-                  <tr>
-                    <td className="min-w-42 px-3">
-                      <div className="text-neutral-1100 text-sm font-medium">
-                        INV-66551122447
-                      </div>
-                      <div className="text-xs text-neutral-700">
-                        Date : 01 Sep 2025
-                      </div>
-                    </td>
-                    <td className="text-neutral-1100 min-w-42 px-3 text-sm font-medium">
-                      INV-66551122447
-                    </td>
-                    <td className="text-neutral-1100 min-w-42 px-3 text-sm font-medium">
-                      1,000
-                    </td>
-                    <td className="text-neutral-1100 min-w-42 px-3 text-sm font-medium">
-                      1,000
-                    </td>
-                    <td className="min-w-42 px-3 py-3">
-                      <Input
-                        type="number"
-                        value={creditAmounts.invoice1}
-                        onChange={(e) =>
-                          handleCreditAmountChange("invoice1", e.target.value)
-                        }
-                        className="text-neutral-1100 border-neutral-1100/31 w-38 rounded-sm focus-visible:ring-0"
-                      />
-                      <Button
-                        onClick={() => handlePayFull("invoice1", 1000)}
-                        className="group hover:text-purple-1000 -ml-3.5 block text-sm font-medium text-purple-700 duration-500"
-                      >
-                        <span className="relative">
-                          Pay Full
-                          <span className="group-hover:bg-purple-1000 absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
-                        </span>
-                      </Button>
-                    </td>
-                  </tr>
-
-                  {/* Invoice 2 */}
-                  <tr className="mt-1">
-                    <td className="min-w-42 px-3">
-                      <div className="text-neutral-1100 text-sm font-medium">
-                        INV-66551122447
-                      </div>
-                      <div className="mt-1 text-xs text-neutral-700">
-                        Date : 01 Sep 2025
-                      </div>
-                    </td>
-                    <td className="text-neutral-1100 min-w-42 px-3 text-sm font-medium">
-                      INV-66551122447
-                    </td>
-                    <td className="text-neutral-1100 min-w-42 px-3 text-sm font-medium">
-                      1,000
-                    </td>
-                    <td className="text-neutral-1100 min-w-42 px-3 text-sm font-medium">
-                      500
-                    </td>
-                    <td className="min-w-42 px-3">
-                      <Input
-                        type="number"
-                        value={creditAmounts.invoice2}
-                        onChange={(e) =>
-                          handleCreditAmountChange("invoice2", e.target.value)
-                        }
-                        className="text-neutral-1100 border-neutral-1100/31 w-38 rounded-sm focus-visible:ring-0"
-                      />
-                      <Button
-                        onClick={() => handlePayFull("invoice2", 500)}
-                        className="group hover:text-purple-1000 -ml-3.5 block text-sm font-medium text-purple-700 duration-500"
-                      >
-                        <span className="relative">
-                          Pay Full
-                          <span className="group-hover:bg-purple-1000 absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
-                        </span>
-                      </Button>
-                    </td>
-                  </tr>
+                  {invoices.map((invoice, index) => (
+                    <tr key={invoice.id}>
+                      <td className="min-w-42 px-3">
+                        <div className="text-neutral-1100 text-sm font-medium">
+                          {invoice.number}
+                        </div>
+                        <div className="text-xs text-neutral-700">
+                          Date : {invoice.date}
+                        </div>
+                      </td>
+                      <td className="text-neutral-1100 min-w-42 px-3 text-sm font-medium">
+                        {invoice.number}
+                      </td>
+                      <td className="text-neutral-1100 min-w-42 px-3 text-sm font-medium">
+                        {invoice.totalAmount.toLocaleString()}
+                      </td>
+                      <td className="text-neutral-1100 min-w-42 px-3 text-sm font-medium">
+                        {invoice.dueAmount.toLocaleString()}
+                      </td>
+                      <td className="min-w-42 px-3 py-3">
+                        <div className="space-y-2">
+                          <Input
+                            variant="primary"
+                            type="number"
+                            value={invoice.creditAmount}
+                            onChange={(e) =>
+                              handleCreditAmountChange(index, e.target.value)
+                            }
+                            className="max-w-47 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                          />
+                          <Button
+                            variant="primaryLink"
+                            onClick={() => handlePayFull(index)}
+                          >
+                            Pay Full
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -301,7 +296,9 @@ const AllocateCreditNoteModal = ({ onClose }) => {
                   <span className="text-neutral-1100 text-sm">
                     Invoice Due Before
                   </span>
-                  <span className="text-neutral-1100 text-sm">1,500.00</span>
+                  <span className="text-neutral-1100 text-sm">
+                    {invoiceDueBefore.toFixed(2)}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-neutral-1100 text-sm">
@@ -335,26 +332,12 @@ const AllocateCreditNoteModal = ({ onClose }) => {
 
       {/* Action Buttons */}
       <div className="border-neutral-1100/6 flex items-center justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
-        <Button
-          onClick={onClose}
-          variant="ghost"
-          className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
-        >
-          <span className="relative">
-            Cancel
-            <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-          </span>
+        <Button onClick={onClose} variant="secondaryCustom" className="px-6">
+          Cancel
         </Button>
 
-        <Button
-          size="lg"
-          className="h-9 rounded-sm bg-purple-800 px-6 text-sm font-semibold text-white hover:bg-purple-400"
-        >
-          <SaveCheckIcon />
-          <span className="relative">
-            Apply Credits
-            <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-          </span>
+        <Button variant="primary" icon={<SaveCheckIcon />} iconPosition="left">
+          Apply Credits
         </Button>
       </div>
 
