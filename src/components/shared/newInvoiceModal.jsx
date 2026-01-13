@@ -389,7 +389,7 @@ const NewInvoiceModal = ({ onClose, type = "invoice" }) => {
                       >
                         {date ? format(date, "dd MMM yyyy") : "Select date"}
                       </span>
-                      <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
+                      <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                         <CalendarIcon className="h-4 w-4" />
                       </div>
                     </PopoverTrigger>
@@ -439,7 +439,7 @@ const NewInvoiceModal = ({ onClose, type = "invoice" }) => {
                           ? format(dueDate, "dd MMM yyyy")
                           : "Select date"}
                       </span>
-                      <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
+                      <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                         <CalendarIcon className="h-4 w-4" />
                       </div>
                     </PopoverTrigger>

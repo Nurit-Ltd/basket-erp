@@ -252,7 +252,7 @@ const DocumentItemsTable = ({
                                               opt.value === selectedValue,
                                           )?.label
                                         : "Type or click to select an item or service"}
-                                      <div className="bg-neutral-1100/6 -mr-2 flex h-6.5 w-6.5 items-center justify-center rounded-xs">
+                                      <div className="bg-neutral-1100/6 absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs">
                                         <SidebarChevronDown className="text-neutral-1100 size-4" />
                                       </div>
                                     </Button>

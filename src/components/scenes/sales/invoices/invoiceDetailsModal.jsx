@@ -692,7 +692,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     <hr className="border-neutral-1100/6" />
 
                     <div className="p-6">
-                      <p className="text-neutral-1100 -mb-1 text-sm font-medium tracking-[0.02em]">
+                      <p className="text-neutral-1100 text-sm font-medium tracking-[0.02em]">
                         Attachments
                       </p>
                       <div className="mt-2 grid grid-cols-3 gap-1">

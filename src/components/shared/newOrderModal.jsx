@@ -339,12 +339,12 @@ const NewOrderModal = ({ onClose }) => {
                 </div>
               </div>
               <div className="flex items-center gap-6">
-                <div className="w-full max-w-62.5">
+                <div className="w-full max-w-62.5 space-y-1">
                   <Label
                     htmlFor="order-date"
-                    className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium"
+                    className="text-neutral-1100 - text-sm font-medium"
                   >
-                    Order Date <span className="-ml-1 text-red-500">*</span>
+                    Order Date <span className="text-red-500">*</span>
                   </Label>
                   <Popover>
                     <PopoverTrigger
@@ -359,7 +359,7 @@ const NewOrderModal = ({ onClose }) => {
                       >
                         {date ? format(date, "dd MMM yyyy") : "Select date"}
                       </span>
-                      <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
+                      <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                         <CalendarIcon className="h-4 w-4" />
                       </div>
                     </PopoverTrigger>

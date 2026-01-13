@@ -173,7 +173,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
                     {order.date}
                   </span>
                 </div>
-                <div className="bg-neutral-1100/3 -mt-1.5 flex w-fit items-center rounded-sm px-2 py-1 text-xs text-neutral-700">
+                <div className="bg-neutral-1100/3 flex w-fit items-center rounded-sm px-2 py-1 text-xs text-neutral-700">
                   <span>{order.customer} -</span>
                   <span className="ml-1">
                     {order.id.length > 10

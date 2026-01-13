@@ -630,7 +630,7 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
           {/* Footer Buttons */}
         </div>
       </div>
-      <div className="border-neutral-1100/6 -mt-4 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-6">
+      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-6">
         <Button onClick={onClose} variant="secondaryCustom" className="px-6">
           Cancel
         </Button>

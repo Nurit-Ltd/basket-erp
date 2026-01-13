@@ -11,7 +11,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -47,57 +46,71 @@ const Sidebar = () => {
   const defaultExpanded = activeModule === "Finance" ? { Sales: true } : {};
 
   return (
-    <div className="font-archivo fixed top-6 left-0 hidden max-h-screen w-73 flex-col text-white xl:flex">
-      <div className="relative -top-2 left-0 ml-2 flex h-9 w-9 items-center justify-center">
-        <Image src="/logo.svg" width={36} height={36} alt="Basket Logo" />
-      </div>
+    <div className="font-archivo hidden h-screen w-73 flex-col pt-2 text-white xl:flex">
+      <div className="flex flex-1">
+        <div className="relative px-2">
+          <Link href="#" className="flex h-9 w-9 items-center justify-center">
+            <Image
+              src="/logo.svg"
+              width={36}
+              height={36}
+              alt="Basket Logo"
+              className="h-auto w-full"
+            />
+          </Link>
 
-      <div className="relative -mt-11.5 flex flex-1">
-        {/* Left Sidebar Icons */}
-        <div className="bg-neutral-1100/6 relative mt-47 ml-2 flex h-fit w-11 flex-col items-center rounded-l-2xl">
-          {modules.map((mod, index) => {
-            const Icon = mod.icon;
-            const active = activeModule === mod.id;
-            return (
-              <div key={`module-${mod.id}`} className="relative w-full">
-                <Button
-                  onClick={() => {
-                    const list = moduleMenus[mod.id] || [];
-                    const first = list.find(
-                      (it) => it.type === "menu" && !it.locked,
-                    );
-                    const href = first ? getMenuHref(mod.id, first.id) : "/";
-                    router.push(href);
-                  }}
-                  className={`flex h-11 w-full cursor-pointer justify-center p-3 transition-all duration-300 ${
-                    active
-                      ? "relative z-10 rounded-l-2xl rounded-tr-none rounded-br-none bg-purple-900 text-white"
-                      : "hover:bg-neutral-1100/6 rounded-lg bg-transparent"
-                  }`}
-                >
-                  <Icon
-                    className={active ? "text-white" : "text-neutral-1100"}
-                    size={20}
-                  />
+          {/* Left Sidebar Icons */}
 
-                  {(active || index === 0) && (
-                    <CurvyTriangleIcon
-                      className={`absolute top-0 right-0 -translate-y-full transition-all duration-300 select-none ${
-                        active ? "text-purple-900" : "text-neutral-200/6"
-                      }`}
-                    />
-                  )}
-                  {(active || index === modules.length - 1) && (
-                    <CurvyTriangleIcon
-                      className={`absolute right-0 bottom-0 translate-y-full -scale-y-[1] transition-all duration-300 select-none ${
-                        active ? "text-purple-900" : "text-neutral-200/6"
-                      }`}
-                    />
-                  )}
-                </Button>
-              </div>
-            );
-          })}
+          <div className="bg-neutral-1100/6 absolute top-48 left-2 flex h-fit w-11 flex-col items-center rounded-l-2xl">
+            {modules.map((mod, index) => {
+              const Icon = mod.icon;
+              const active = activeModule === mod.id;
+              return (
+                <div key={`module-${mod.id}`} className="group relative w-full">
+                  <Button
+                    onClick={() => {
+                      const list = moduleMenus[mod.id] || [];
+                      const first = list.find(
+                        (it) => it.type === "menu" && !it.locked,
+                      );
+                      const href = first ? getMenuHref(mod.id, first.id) : "/";
+                      router.push(href);
+                    }}
+                    className={`relative flex h-11 w-full cursor-pointer justify-center p-3 transition-all duration-300 ${
+                      active
+                        ? "relative z-10 rounded-l-2xl rounded-tr-none rounded-br-none bg-purple-900 text-white"
+                        : "hover:bg-neutral-1100/6 text-neutral-1100 rounded-lg bg-transparent hover:text-purple-700"
+                    }`}
+                  >
+                    <Icon size={20} />
+
+                    {(active || index === 0) && (
+                      <CurvyTriangleIcon
+                        className={`absolute top-0 right-0 -translate-y-full transition-all duration-300 select-none ${
+                          active ? "text-purple-900" : "text-neutral-1100/6"
+                        }`}
+                      />
+                    )}
+                    {(active || index === modules.length - 1) && (
+                      <CurvyTriangleIcon
+                        className={`absolute right-0 bottom-0 translate-y-full -scale-y-[1] transition-all duration-300 select-none ${
+                          active ? "text-purple-900" : "text-neutral-1100/6"
+                        }`}
+                      />
+                    )}
+                    {!active && (
+                      <div className="pointer-events-none absolute left-1/2 z-10 opacity-0 transition-all duration-200 ease-out group-hover:left-full group-hover:opacity-100">
+                        <div className="bg-purple-1000 relative rounded-sm px-3 py-2 text-base leading-tight text-white">
+                          <div className="bg-purple-1000 absolute top-1/2 right-full h-2.5 w-2.5 translate-x-[60%] -translate-y-1/2 rotate-45 rounded-xs" />
+                          {mod.id}
+                        </div>
+                      </div>
+                    )}
+                  </Button>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* Right Menu Section */}
@@ -114,7 +127,7 @@ const Sidebar = () => {
               </div>
 
               {/* Search */}
-              <div className="flex h-8 items-center gap-2 rounded-sm border border-neutral-200/8 px-2">
+              <div className="border-neutral-1100/8 flex h-8 items-center gap-2 rounded-sm border px-2">
                 <SidebarSearch size={16} className="text-white" />
                 <Input
                   type="text"
@@ -128,7 +141,7 @@ const Sidebar = () => {
           {/* Menus */}
           <div>
             <div className="mx-auto mb-5 w-full px-2">
-              <Button className="flex w-full items-center justify-center gap-2 rounded-md bg-purple-800 px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-transparent hover:ring-1 hover:ring-purple-800 focus-visible:ring-2 focus-visible:ring-purple-700">
+              <Button className="flex w-full items-center justify-center gap-2 rounded-md bg-purple-800 px-4 py-2.5 text-sm leading-[1.3em] font-semibold text-white transition-all duration-300 hover:bg-transparent hover:ring-1 hover:ring-purple-800 focus-visible:ring-2 focus-visible:ring-purple-700">
                 <span className="relative">
                   Create New Sale
                   <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
