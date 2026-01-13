@@ -1,25 +1,11 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { CrossIcon, ValidIcon } from "@/components/shared/svg";
-import { Input } from "@/components/ui/input";
-import { X } from "lucide-react";
+import { CrossIcon } from "@/components/shared/svg";
+import TagsInput from "@/components/shared/tagsInput";
 
 const AddTagModal = ({ onClose }) => {
   const [tags, setTags] = useState([]);
   const [tagInput, setTagInput] = useState("");
-
-  const handleTagInput = (e) => {
-    if (e.key === "Enter" || e.key === ",") {
-      e.preventDefault();
-      const trimmedTag = tagInput.trim();
-
-      if (trimmedTag && !tags.includes(trimmedTag)) {
-        setTags([...tags, trimmedTag]);
-        setTagInput("");
-      }
-    }
-  };
   return (
     <div className="border-neutral-1100/6 max-w-120 rounded-lg border-4 bg-white md:w-208">
       {/* Header */}
@@ -38,70 +24,13 @@ const AddTagModal = ({ onClose }) => {
 
       {/* Status Rows */}
       <div className="space-y-0.5 px-8 pb-8">
-        <div className="mt-12.5 space-y-2">
-          <div className="flex max-w-196.5 items-center justify-between">
-            <div className="flex items-center gap-1">
-              <Label className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium">
-                Tags
-              </Label>
-              <span className="group relative inline-flex items-center">
-                {/* Icon */}
-                <span className="text-neutral-1100 cursor-pointer">
-                  <ValidIcon />
-                </span>
-
-                <span className="pointer-events-none absolute bottom-full -left-6 z-50 mb-3 scale-95 opacity-0 transition-all duration-150 group-hover:scale-100 group-hover:opacity-100">
-                  <span className="bg-neutral-1100 before:bg-neutral-1100 relative block w-[420px] rounded-lg px-5 py-4 text-sm leading-relaxed text-white shadow-2xl before:absolute before:-bottom-2 before:left-6 before:h-4 before:w-4 before:rotate-45 before:content-['']">
-                    <p className="mb-2 text-sm font-medium text-white">
-                      Add tags such as VIP, Wholesale, or remembered. Press{" "}
-                      <span className="font-bold italic">Enter</span> or{" "}
-                      <span className="font-bold italic">comma ( , )</span> to
-                      add it as a tag.
-                    </p>
-
-                    {/* Description */}
-                    <p className="text-sm font-normal text-neutral-300">
-                      Tags help you keep customers organized by their type or
-                      category. Later, you can use these tags to filter, search,
-                      or group customers easily.
-                    </p>
-                  </span>
-                </span>
-              </span>
-            </div>
-            <div>
-              <p className="text-xs text-neutral-700">
-                Press Enter or comma ( , ) to add tag
-              </p>
-            </div>
-          </div>
-
-          <Input
-            variant="primary"
-            className="rounded-sm px-3"
-            value={tagInput}
-            onChange={(e) => setTagInput(e.target.value)}
-            onKeyDown={handleTagInput}
-          />
-
-          {tags.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {tags.map((tag, index) => (
-                <div
-                  key={index}
-                  className="bg-secondary border-neutral-1100/31 flex items-center gap-1 rounded-full border bg-white px-3 text-sm"
-                >
-                  {tag}
-                  <Button
-                    onClick={() => setTags(tags.filter((_, i) => i !== index))}
-                  >
-                    <X className="h-3 w-3" />
-                  </Button>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <TagsInput
+          tags={tags}
+          onTagsChange={setTags}
+          tagInput={tagInput}
+          onTagInputChange={setTagInput}
+          className="max-w-196.5"
+        />
       </div>
 
       <div className="border-neutral-1100/6 bg-neutral-1100/6 flex items-center justify-end gap-4 border-t px-8 py-4">

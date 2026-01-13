@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
  * @param {boolean} props.defaultChecked - Initial checked state for uncontrolled mode
  * @param {string} props.label - Optional label text
  * @param {string} props.statusColor - Optional status dot color (e.g., "bg-green-600", "bg-red-600")
+ * @param {string} props.textColor - Optional text color class (e.g., "text-purple-800", "text-neutral-1100")
  * @param {string} props.variant - "default" | "tag" - tag variant has bordered pill style
  * @param {string} props.className - Additional classes for the wrapper
  */
@@ -20,6 +21,7 @@ const CheckboxWithLabel = ({
   defaultChecked = false,
   label,
   statusColor,
+  textColor,
   variant = "default",
   className = "",
 }) => {
@@ -73,9 +75,11 @@ const CheckboxWithLabel = ({
         />
         <Label
           className={`cursor-pointer text-sm font-medium tracking-[0.02em] duration-300 ${
-            checked
-              ? "text-purple-800"
-              : "text-neutral-1100 group-hover:text-purple-800"
+            textColor
+              ? textColor
+              : checked
+                ? "text-purple-800"
+                : "text-neutral-1100 group-hover:text-purple-800"
           }`}
         >
           {label}
@@ -97,7 +101,9 @@ const CheckboxWithLabel = ({
         />
         <div className="absolute top-1/2 left-1/2 z-0 h-0 w-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-100 duration-300 group-hover:h-8 group-hover:w-8 group-hover:opacity-100" />
       </div>
-      <Label className="text-neutral-1100 flex cursor-pointer items-center gap-1 text-sm font-medium tracking-[0.02em]">
+      <Label
+        className={`flex cursor-pointer items-center gap-1 text-sm font-medium tracking-[0.02em] ${textColor || "text-neutral-1100"}`}
+      >
         {statusColor && (
           <span
             className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusColor}`}

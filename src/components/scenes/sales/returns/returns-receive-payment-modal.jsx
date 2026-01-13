@@ -104,7 +104,7 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
         <div>
           {/* Header */}
           <div className="flex items-start justify-between px-6 py-7.5">
-            <h2 className="text-neutral-1100 text-xl font-semibold">
+            <h2 className="text-neutral-1100 text-xl leading-none font-semibold">
               Receive Payment
             </h2>
           </div>
@@ -137,17 +137,18 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
           {/* Form + Actions */}
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-2 gap-4 px-6 pt-6">
-              <div>
-                <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
+              <div className="space-y-1">
+                <Label className="text-neutral-1100 text-sm font-medium">
                   Return ID
                   <span className="text-red-800"> *</span>
                 </Label>
                 <div className="relative">
                   <Input
+                    variant="primary"
                     type="text"
                     value={formData.paymentId}
                     readOnly
-                    className="text-neutral-1100 border-neutral-1100/31 h-8 w-full max-w-150.5 rounded-sm border bg-white px-4 text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
+                    className="w-full px-3"
                   />
                   <Button
                     type="button"
@@ -159,15 +160,17 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
                 </div>
               </div>
 
-              <div>
-                <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
+              <div className="space-y-1">
+                <Label className="text-neutral-1100 text-sm font-medium">
                   Return Request Date
                   <span className="text-red-800"> *</span>
                 </Label>
                 <Popover>
-                  <PopoverTrigger variant="calendarTrigger">
+                  <PopoverTrigger variant="primary">
                     <span className="truncate">
-                      {formData.date ? format(formData.date, "PPP") : "Select date"}
+                      {formData.date
+                        ? format(formData.date, "PPP")
+                        : "Select date"}
                     </span>
                     <span className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                       <CalendarIcon className="text-neutral-1100 h-4 w-4" />
@@ -182,7 +185,9 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
                     <Calendar
                       mode="single"
                       selected={formData.date}
-                      onSelect={(d) => d && setFormData({ ...formData, date: d })}
+                      onSelect={(d) =>
+                        d && setFormData({ ...formData, date: d })
+                      }
                       variant="primary"
                     />
                   </PopoverContent>
@@ -190,17 +195,18 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
               </div>
             </div>
 
-            <div className="px-6">
-              <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
+            <div className="space-y-1 px-6">
+              <Label className="text-neutral-1100 text-sm font-medium">
                 Reason
                 <span className="text-red-800"> *</span>
               </Label>
               <Textarea
+                variant="primary"
                 value={formData.reference}
                 onChange={(e) =>
                   setFormData({ ...formData, reference: e.target.value })
                 }
-                className="border-neutral-1100/31 h-16 w-full rounded-sm border px-4 py-4 text-sm focus:border-indigo-500 focus:outline-none focus-visible:ring-0"
+                className="h-16 w-full"
                 rows={4}
               />
             </div>
@@ -271,9 +277,10 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
                       <td className="px-3 py-3 text-right align-top">
                         <div className="flex justify-end">
                           <Input
+                            variant="primary"
                             type="number"
-                            defaultValue="1000"
-                            className="border-neutral-1100/31 h-8 w-32 rounded-sm text-left text-sm focus-visible:ring-0"
+                            placeholder="1"
+                            className="max-w-32 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                           />
                         </div>
                       </td>
@@ -298,9 +305,10 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
                       <td className="px-3 py-3 text-right align-top">
                         <div className="flex justify-end">
                           <Input
+                            variant="primary"
                             type="number"
-                            defaultValue="1000"
-                            className="border-neutral-1100/31 h-8 w-32 rounded-sm text-left text-sm focus-visible:ring-0"
+                            placeholder="1"
+                            className="max-w-32 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                           />
                         </div>
                       </td>
@@ -355,30 +363,29 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
                             {rows.map((row) => (
                               <div
                                 key={row.id}
-                                className="flex items-center gap-1"
+                                className="flex items-center space-x-1"
                               >
-                                <div className="flex items-center">
-                                  <div className="flex flex-col">
-                                    <Label className="text-neutral-1100 mb-1 ml-1 text-sm font-medium">
-                                      Cost Details
-                                    </Label>
-                                    <Input
-                                      placeholder="e.g. Return charge"
-                                      className="border-neutral-1100/31 text-neutral-1100 h-8 w-96 rounded-r-none border-r-0 placeholder:text-neutral-500 focus-visible:ring-0"
-                                    />
-                                  </div>
-                                  <div className="flex flex-col">
-                                    <Label className="text-neutral-1100 mb-1 ml-1 text-sm font-medium">
-                                      Amount
-                                      <span className="-ml-1 text-red-800">
-                                        *
-                                      </span>
-                                    </Label>
-                                    <Input
-                                      defaultValue={row.amount}
-                                      className="text-neutral-1100 border-neutral-1100/31 h-8 w-48 rounded-l-none focus-visible:ring-0"
-                                    />
-                                  </div>
+                                <div className="mr-0 flex w-full max-w-96 grow flex-col space-y-1">
+                                  <Label className="text-neutral-1100 text-sm font-medium">
+                                    Cost Details
+                                  </Label>
+                                  <Input
+                                    variant="primary"
+                                    placeholder="e.g. Return charge"
+                                    className="relative w-full rounded-r-none px-3 hover:z-10 focus:z-10 focus-visible:z-10"
+                                  />
+                                </div>
+
+                                <div className="flex w-full max-w-48 flex-col space-y-1">
+                                  <Label className="text-neutral-1100 text-sm font-medium">
+                                    Amount
+                                    <span className="- text-red-800">*</span>
+                                  </Label>
+                                  <Input
+                                    variant="primary"
+                                    defaultValue={row.amount}
+                                    className="relative rounded-l-none px-3 hover:z-10 focus:z-10 focus-visible:z-10"
+                                  />
                                 </div>
                                 <div className="mt-6.5 flex justify-center">
                                   <Button
@@ -395,14 +402,13 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
                           </div>
 
                           <Button
+                            variant="primaryLink"
+                            icon={<Plus className="size-4" />}
+                            iconPosition="left"
                             onClick={addRow}
-                            className="flex items-center gap-1 px-0! text-sm font-medium text-purple-700"
+                            className="mt-4"
                           >
-                            <Plus className="h-4 w-4" />
-                            <span className="relative">
-                              Add More
-                              <span className="absolute -bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
-                            </span>
+                            Add More
                           </Button>
                         </div>
                       )}
@@ -426,8 +432,8 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
                       {isEnabled && (
                         <div className="space-y-8 rounded-sm bg-white px-4 py-4">
                           <div className="mb-0 flex items-center gap-6">
-                            <div className="space-y-2">
-                              <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
+                            <div className="space-y-1">
+                              <Label className="text-neutral-1100 text-sm font-medium">
                                 Received From
                               </Label>
                               <Input
@@ -437,17 +443,24 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
                               />
                             </div>
 
-                            <div className="space-y-2">
-                              <Label className="text-neutral-1100 mb-0 text-sm font-medium">
+                            <div className="w-full max-w-48 space-y-1">
+                              <Label className="text-neutral-1100 text-sm font-medium">
                                 Receive Date
                                 <span className="text-red-500">*</span>
                               </Label>
                               <Popover>
-                                <PopoverTrigger variant="calendarTrigger">
-                                  <span className={cn(!date && "text-neutral-500")}>
-                                    {date ? format(date, "dd MMM yyyy") : "Pick a date"}
+                                <PopoverTrigger
+                                  variant="primary"
+                                  className="w-full"
+                                >
+                                  <span
+                                    className={cn(!date && "text-neutral-500")}
+                                  >
+                                    {date
+                                      ? format(date, "dd MMM yyyy")
+                                      : "Pick a date"}
                                   </span>
-                                  <div className="-mr-3 flex h-6 w-6 items-center justify-center rounded-xs bg-neutral-100">
+                                  <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                                     <CalendarIcon className="h-4 w-4" />
                                   </div>
                                 </PopoverTrigger>
@@ -512,27 +525,23 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
             </div>
 
             {/* Actions (moved inside form) */}
-            <div className="border-neutral-1100/6 fixed bottom-0 w-full rounded-bl-xl border-t bg-neutral-100">
+            <div className="border-neutral-1100/6 absolute bottom-0 w-full rounded-bl-xl border-t bg-neutral-100">
               <div className="flex h-20 justify-end gap-2 px-6 py-6">
                 <Button
+                  variant="secondaryCustom"
                   type="button"
                   onClick={onClose}
-                  className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+                  className="px-6"
                 >
-                  <span className="relative">
-                    Cancel
-                    <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                  </span>
+                  Cancel
                 </Button>
                 <Button
+                  variant="primary"
+                  icon={<SaveCheckIcon className="size-4" />}
+                  iconPosition="left"
                   type="submit"
-                  className="flex items-center gap-1 rounded-sm bg-purple-800 px-3 py-2 text-sm font-semibold text-white"
                 >
-                  <SaveCheckIcon className="h-4 w-4" />
-                  <span className="relative">
-                    Save Return
-                    <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                  </span>
+                  Save Return
                 </Button>
               </div>
             </div>
@@ -541,7 +550,7 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
       </div>
       <Button
         onClick={onClose}
-        className="border-neutral-1100/16 text-purple-1000 absolute top-11 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
+        className="border-neutral-1100/16 text-purple-1000 absolute top-20 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
       >
         <ChevronRight className="h-5! w-auto!" />
       </Button>

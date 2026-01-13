@@ -124,7 +124,7 @@ const AddFiltersPage = ({ onClose }) => {
               open={isInvoiceDateOpen}
               onOpenChange={setIsInvoiceDateOpen}
             >
-              <PopoverTrigger variant="calendarTrigger">
+              <PopoverTrigger variant="primary">
                 <span
                   className={
                     filters.invoiceDate?.from
@@ -165,7 +165,7 @@ const AddFiltersPage = ({ onClose }) => {
           </span>
           <div className="mt-1">
             <Popover open={isDueDateOpen} onOpenChange={setIsDueDateOpen}>
-              <PopoverTrigger variant="calendarTrigger">
+              <PopoverTrigger variant="primary">
                 <span
                   className={
                     filters.dueDate?.from

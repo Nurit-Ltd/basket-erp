@@ -61,6 +61,10 @@ const InvoicesTableSection = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isTagModalOpen, setIsTagModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [sortConfig, setSortConfig] = useState({
+    column: null,
+    direction: null,
+  });
   const tableRef = useRef(null);
 
   const toggleInvoiceSelection = (id) => {
@@ -74,9 +78,79 @@ const InvoicesTableSection = () => {
     setIsInvoiceDetailsOpen(true);
   };
 
-  const totalItems = invoices.length;
+  const sortedInvoices = useMemo(() => {
+    if (!sortConfig.column || !sortConfig.direction) return invoices;
+
+    return [...invoices].sort((a, b) => {
+      let aVal, bVal;
+
+      switch (sortConfig.column) {
+        case "id":
+          aVal = a.id;
+          bVal = b.id;
+          if (sortConfig.direction === "asc") return aVal.localeCompare(bVal);
+          return bVal.localeCompare(aVal);
+
+        case "customer":
+          aVal = a.customer.toLowerCase();
+          bVal = b.customer.toLowerCase();
+          if (sortConfig.direction === "asc") return aVal.localeCompare(bVal);
+          return bVal.localeCompare(aVal);
+
+        case "date":
+          aVal = new Date(a.date);
+          bVal = new Date(b.date);
+          if (sortConfig.direction === "newest") return bVal - aVal;
+          return aVal - bVal;
+
+        case "status":
+          const statusPriority = {
+            draft: 1,
+            pending: 2,
+            paid: 3,
+            overdue: 4,
+            cancelled: 5,
+          };
+          const aStatus = Array.isArray(a.statuses) ? a.statuses[0] : "";
+          const bStatus = Array.isArray(b.statuses) ? b.statuses[0] : "";
+
+          if (sortConfig.direction === "priority") {
+            return (
+              (statusPriority[aStatus] || 999) -
+              (statusPriority[bStatus] || 999)
+            );
+          }
+          if (sortConfig.direction === "asc")
+            return aStatus.localeCompare(bStatus);
+          return bStatus.localeCompare(aStatus);
+
+        case "amount":
+          aVal = Number(a.amount ?? 0);
+          bVal = Number(b.amount ?? 0);
+          if (sortConfig.direction === "desc") return bVal - aVal;
+          return aVal - bVal;
+
+        case "paid":
+          aVal = Number(a.paid ?? 0);
+          bVal = Number(b.paid ?? 0);
+          if (sortConfig.direction === "desc") return bVal - aVal;
+          return aVal - bVal;
+
+        case "due":
+          aVal = Number(a.due ?? 0);
+          bVal = Number(b.due ?? 0);
+          if (sortConfig.direction === "desc") return bVal - aVal;
+          return aVal - bVal;
+
+        default:
+          return 0;
+      }
+    });
+  }, [sortConfig]);
+
+  const totalItems = sortedInvoices.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const paginatedInvoices = invoices.slice(
+  const paginatedInvoices = sortedInvoices.slice(
     startIndex,
     startIndex + itemsPerPage,
   );
@@ -89,6 +163,52 @@ const InvoicesTableSection = () => {
   const handleItemsPerPageChange = (value) => {
     setItemsPerPage(value);
     setCurrentPage(1);
+  };
+
+  const handleSort = (column, direction) => {
+    setSortConfig({ column, direction });
+    setCurrentPage(1);
+  };
+
+  const handleRemoveSorting = () => {
+    setSortConfig({ column: null, direction: null });
+    setCurrentPage(1);
+  };
+
+  const getSortMenuItems = (column) => {
+    switch (column) {
+      case "id":
+        return [
+          { label: "Newest First", value: "newest" },
+          { label: "Oldest First", value: "oldest" },
+        ];
+      case "customer":
+        return [
+          { label: "A - Z", value: "asc" },
+          { label: "Z - A", value: "desc" },
+        ];
+      case "date":
+        return [
+          { label: "Newest First", value: "newest" },
+          { label: "Oldest First", value: "oldest" },
+        ];
+      case "status":
+        return [
+          { label: "Priority Based", value: "priority" },
+          { label: "Alphabetical", value: "asc" },
+          { divider: true },
+          { label: "Remove Sorting", value: null, danger: true },
+        ];
+      case "amount":
+      case "paid":
+      case "due":
+        return [
+          { label: "High to Low", value: "desc" },
+          { label: "Low to High", value: "asc" },
+        ];
+      default:
+        return [];
+    }
   };
 
   useEffect(() => {
@@ -151,13 +271,23 @@ const InvoicesTableSection = () => {
                   />
                 </TableHead>
                 {[
-                  { label: "ID #", min: "min-w-32" },
-                  { label: "Customer", min: "min-w-50" },
-                  { label: "Date", min: "min-w-60" },
-                  { label: "Status", min: "min-w-60" },
-                  { label: "Amount", min: "min-w-60", right: true },
-                  { label: "Paid", min: "min-w-60", right: true },
-                  { label: "Due", min: "min-w-60", right: true },
+                  { label: "ID #", column: "id", min: "min-w-32" },
+                  { label: "Customer", column: "customer", min: "min-w-50" },
+                  { label: "Date", column: "date", min: "min-w-60" },
+                  { label: "Status", column: "status", min: "min-w-60" },
+                  {
+                    label: "Amount",
+                    column: "amount",
+                    min: "min-w-60",
+                    right: true,
+                  },
+                  {
+                    label: "Paid",
+                    column: "paid",
+                    min: "min-w-60",
+                    right: true,
+                  },
+                  { label: "Due", column: "due", min: "min-w-60", right: true },
                 ].map((col) => (
                   <TableHead
                     key={col.label}
@@ -183,8 +313,30 @@ const InvoicesTableSection = () => {
                         </div>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" variant="primary">
-                        <DropdownMenuItem>Newest First</DropdownMenuItem>
-                        <DropdownMenuItem>Oldest First</DropdownMenuItem>
+                        {getSortMenuItems(col.column).map((item, idx) =>
+                          item.divider ? (
+                            <div
+                              key={idx}
+                              className="bg-neutral-1100/6 my-1 h-px"
+                            />
+                          ) : (
+                            <DropdownMenuItem
+                              key={idx}
+                              onClick={() =>
+                                item.value === null
+                                  ? handleRemoveSorting()
+                                  : handleSort(col.column, item.value)
+                              }
+                              className={
+                                item.danger
+                                  ? "text-red-700 hover:bg-red-100"
+                                  : ""
+                              }
+                            >
+                              {item.label}
+                            </DropdownMenuItem>
+                          ),
+                        )}
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableHead>

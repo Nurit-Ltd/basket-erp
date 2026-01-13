@@ -98,7 +98,7 @@ const CreditNotesFilter = ({ onClose }) => {
           <span className="text-sm font-medium tracking-[0.02em]">Date</span>
           <div className="mt-1">
             <Popover open={isDateOpen} onOpenChange={setIsDateOpen}>
-              <PopoverTrigger variant="calendarTrigger">
+              <PopoverTrigger variant="primary">
                 <span
                   className={
                     filters.date?.from

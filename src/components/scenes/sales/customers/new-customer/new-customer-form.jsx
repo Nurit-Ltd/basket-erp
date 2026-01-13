@@ -1,9 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import {
+  CrossIcon,
+  CustomizeViewIcon,
+  SaveCheckIcon,
+} from "@/components/shared/svg";
+import TagsInput from "@/components/shared/tagsInput";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  RadioGroup,
+  RadioGroupItemWithLabel,
+} from "@/components/ui/radio-group";
 import {
   Select,
   SelectContent,
@@ -12,26 +21,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { X, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import Image from "next/image";
-import {
-  CrossIcon,
-  CustomizeViewIcon,
-  SaveCheckIcon,
-  SettingsIcon,
-  ValidIcon,
-} from "@/components/shared/svg";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-} from "@/components/ui/breadcrumb";
-import {
-  RadioGroup,
-  RadioGroupItemWithLabel,
-} from "@/components/ui/radio-group";
+import { useState } from "react";
 
-import Link from "next/link";
 import PageHeader from "@/components/shared/pageHeader";
 
 export default function NewCustomerForm() {
@@ -55,7 +48,6 @@ export default function NewCustomerForm() {
   const [tags, setTags] = useState([]);
   const [tagInput, setTagInput] = useState("");
   const [customerType, setCustomerType] = useState("individual");
-  const [open, setOpen] = useState(false);
   const [customerID, setCustomerID] = useState("CUS-202500005");
 
   const addPhoneField = () => {
@@ -63,9 +55,6 @@ export default function NewCustomerForm() {
       ...phoneFields,
       { id: Date.now().toString(), country: "BD", number: "" },
     ]);
-  };
-  const handleSave = () => {
-    setOpen(false);
   };
 
   const removePhoneField = (id) => {
@@ -80,18 +69,6 @@ export default function NewCustomerForm() {
     setEmailFields(emailFields.filter((field) => field.id !== id));
   };
 
-  const handleTagInput = (e) => {
-    if (e.key === "Enter" || e.key === ",") {
-      e.preventDefault();
-      const trimmedTag = tagInput.trim();
-
-      if (trimmedTag && !tags.includes(trimmedTag)) {
-        setTags([...tags, trimmedTag]);
-        setTagInput("");
-      }
-    }
-  };
-
   return (
     <div className="font-archivo pt-6">
       <div className="mb-6 px-6">
@@ -101,8 +78,8 @@ export default function NewCustomerForm() {
         {/* Customer Name and ID Row */}
         <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
           {/* Customer Name */}
-          <div className="space-y-2">
-            <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
+          <div className="space-y-1">
+            <Label className="text-neutral-1100 text-sm font-medium">
               Customer Name
             </Label>
             <Input
@@ -114,8 +91,8 @@ export default function NewCustomerForm() {
           </div>
 
           {/* Customer ID */}
-          <div className="space-y-2">
-            <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
+          <div className="space-y-1">
+            <Label className="text-neutral-1100 text-sm font-medium">
               Customer ID <span className="text-red-500">*</span>
             </Label>
 
@@ -157,7 +134,7 @@ export default function NewCustomerForm() {
         </div>
       </div>
       <div className="bg-neutral-100 px-6 py-6">
-        <div className="space-y-12.5">
+        <div className="space-y-12">
           <div className="flex flex-col items-start gap-5 xl:flex-row xl:gap-6">
             <div className="w-full max-w-96 space-y-1">
               <Label className="text-neutral-1100 text-sm font-medium">
@@ -166,8 +143,7 @@ export default function NewCustomerForm() {
 
               {phoneFields.map((field) => (
                 <div key={field.id} className="flex items-center gap-1">
-                  <div className="flex h-8 w-full items-center rounded-sm bg-white">
-                    {/* Country Select */}
+                  <div className="flex w-full items-center">
                     <Select
                       value={field.country}
                       onValueChange={(value) =>
@@ -180,15 +156,14 @@ export default function NewCustomerForm() {
                     >
                       <SelectTrigger
                         variant="primary"
-                        size="sm"
-                        className="border-neutral-1100/31 h-8 w-24 rounded-r-none border-r-transparent px-1 shadow-none hover:z-10 data-[state='open']:z-10"
+                        className="w-24 rounded-r-none px-1 shadow-none hover:z-10 data-[state='open']:z-10"
                       >
                         <SelectValue asChild>
                           <div className="flex items-center text-sm">
                             <Image
                               src={COUNTRIES[field.country].flag}
-                              width={22}
-                              height={18}
+                              width={24}
+                              height={24}
                               alt={COUNTRIES[field.country].label}
                             />
                             <span className="text-neutral-1100">
@@ -206,8 +181,8 @@ export default function NewCustomerForm() {
                           <div className="flex items-center gap-2">
                             <Image
                               src={COUNTRIES.BD.flag}
-                              width={22}
-                              height={18}
+                              width={24}
+                              height={24}
                               alt="BD"
                             />
                             <span>BD</span>
@@ -218,8 +193,8 @@ export default function NewCustomerForm() {
                           <div className="flex items-center gap-2">
                             <Image
                               src={COUNTRIES.IND.flag}
-                              width={22}
-                              height={18}
+                              width={24}
+                              height={24}
                               alt="IND"
                             />
                             <span>IND</span>
@@ -232,7 +207,7 @@ export default function NewCustomerForm() {
                       variant="primary"
                       type="tel"
                       placeholder="+880 1XXXX XXXXX"
-                      className="text-neutral-1100 border-neutral-1100/31 h-8 w-full flex-1 rounded-sm rounded-l-none border-l-transparent px-3 text-sm shadow-none placeholder:text-neutral-500 hover:z-10 focus:z-10 focus-visible:z-10"
+                      className="relative flex-1 rounded-l-none px-3 placeholder:text-neutral-500 hover:z-10"
                       value={field.number}
                       onChange={(e) =>
                         setPhoneFields(
@@ -249,7 +224,7 @@ export default function NewCustomerForm() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 rounded-full text-red-500 duration-500 hover:bg-red-100"
+                    className="h-8 w-8 rounded-full text-red-500 duration-200 ease-out hover:bg-red-100"
                     onClick={() => removePhoneField(field.id)}
                   >
                     <CrossIcon className="h-5 w-5" />
@@ -258,18 +233,17 @@ export default function NewCustomerForm() {
               ))}
 
               <Button
-                className="h-auto p-0 text-purple-700"
+                variant="primaryLink"
+                icon={<Plus className="size-4" />}
+                iconPosition="left"
                 onClick={addPhoneField}
+                className="mt-1"
               >
-                <Plus className="h-4 w-4" />
-                <span className="relative">
-                  More Number
-                  <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
-                </span>
+                More Number
               </Button>
             </div>
-            <div className="w-full max-w-96">
-              <Label className="text-neutral-1100 mb-0 text-sm font-medium">
+            <div className="w-full max-w-96 space-y-1">
+              <Label className="text-neutral-1100 text-sm font-medium">
                 Email
               </Label>
 
@@ -279,7 +253,7 @@ export default function NewCustomerForm() {
                     variant="primary"
                     type="email"
                     placeholder="e.g., john@example.com"
-                    className="border-neutral-1100/31 text-neutral-1100 h-8 w-full rounded-sm bg-white px-3 placeholder:text-neutral-500"
+                    className="px-3"
                     value={field.value}
                     onChange={(e) =>
                       setEmailFields(
@@ -295,7 +269,7 @@ export default function NewCustomerForm() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 rounded-full text-red-500 duration-500 hover:bg-red-100"
+                    className="h-8 w-8 rounded-full text-red-500 duration-200 ease-out hover:bg-red-100"
                     onClick={() => removeEmailField(field.id)}
                   >
                     <CrossIcon className="h-4 w-4" />
@@ -304,14 +278,13 @@ export default function NewCustomerForm() {
               ))}
 
               <Button
-                className="h-auto p-0 text-purple-700"
+                variant="primaryLink"
+                icon={<Plus className="size-4" />}
+                iconPosition="left"
                 onClick={addEmailField}
+                className="mt-1"
               >
-                <Plus className="h-4 w-4" />
-                <span className="relative">
-                  More Email
-                  <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
-                </span>
+                More Email
               </Button>
             </div>
           </div>
@@ -324,182 +297,118 @@ export default function NewCustomerForm() {
               </p>
             </div>
 
-            <div className="space-y-4">
-              <div>
-                <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
-                  Country
-                </Label>
-                <Select defaultValue="bangladesh">
-                  <SelectTrigger
-                    variant="primary"
-                    size="sm"
-                    className="border-neutral-1100/31 text-neutral-1100 w-full max-w-96 rounded-sm bg-white"
-                  >
-                    <SelectValue placeholder="Select country" />
-                  </SelectTrigger>
-                  <SelectContent
-                    variant="primary"
-                    className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
-                  >
-                    <SelectItem
-                      className="hover:bg-purple-100"
-                      value="bangladesh"
-                    >
-                      Bangladesh
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div>
-                <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
-                  District
-                </Label>
-                <Select>
-                  <SelectTrigger
-                    variant="primary"
-                    size="sm"
-                    className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white placeholder:text-neutral-500"
-                  >
-                    <SelectValue placeholder="e.g., Dhaka, Chattogram" />
-                  </SelectTrigger>
-                  <SelectContent
-                    variant="primary"
-                    className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
-                  >
-                    <SelectItem className="hover:bg-purple-100" value="dhaka">
-                      Dhaka
-                    </SelectItem>
-                    <SelectItem
-                      className="hover:bg-purple-100"
-                      value="chattogram"
-                    >
-                      Chattogram
-                    </SelectItem>
-                    <SelectItem
-                      className="hover:bg-purple-100"
-                      value="rajshahi"
-                    >
-                      Rajshahi
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div>
-                <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
-                  City / Town
-                </Label>
-                <Select>
-                  <SelectTrigger
-                    variant="primary"
-                    size="sm"
-                    className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white placeholder:text-neutral-500"
-                  >
-                    <SelectValue placeholder="e.g., Dhaka" />
-                  </SelectTrigger>
-                  <SelectContent
-                    variant="primary"
-                    className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
-                  >
-                    <SelectItem className="hover:bg-purple-100" value="dhaka">
-                      Dhaka
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div>
-                <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
-                  Post Code
-                </Label>
-                <Input
+            <div className="space-y-1">
+              <Label className="text-neutral-1100 text-sm font-medium">
+                Country
+              </Label>
+              <Select defaultValue="bangladesh">
+                <SelectTrigger
                   variant="primary"
-                  className="border-neutral-1100/31 text-neutral-1100 h-8 w-28 rounded-sm bg-white px-3 placeholder:text-neutral-500"
-                  placeholder="e.g., 1209"
-                />
-              </div>
-
-              <div>
-                <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
-                  Street / Area
-                </Label>
-                <Textarea
+                  size="sm"
+                  className="border-neutral-1100/31 text-neutral-1100 w-full max-w-96 rounded-sm bg-white"
+                >
+                  <SelectValue placeholder="Select country" />
+                </SelectTrigger>
+                <SelectContent
                   variant="primary"
-                  rows={3}
-                  className="border-neutral-1100/31 text-neutral-1100 max-w-196.5 rounded-sm bg-white placeholder:text-neutral-500"
-                  placeholder="House 12, Road 5, Dhanmondi"
-                />
-              </div>
+                  className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
+                >
+                  <SelectItem
+                    className="hover:bg-purple-100"
+                    value="bangladesh"
+                  >
+                    Bangladesh
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1">
+              <Label className="text-neutral-1100 text-sm font-medium">
+                District
+              </Label>
+              <Select>
+                <SelectTrigger
+                  variant="primary"
+                  size="sm"
+                  className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white placeholder:text-neutral-500"
+                >
+                  <SelectValue placeholder="e.g., Dhaka, Chattogram" />
+                </SelectTrigger>
+                <SelectContent
+                  variant="primary"
+                  className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
+                >
+                  <SelectItem className="hover:bg-purple-100" value="dhaka">
+                    Dhaka
+                  </SelectItem>
+                  <SelectItem
+                    className="hover:bg-purple-100"
+                    value="chattogram"
+                  >
+                    Chattogram
+                  </SelectItem>
+                  <SelectItem className="hover:bg-purple-100" value="rajshahi">
+                    Rajshahi
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1">
+              <Label className="text-neutral-1100 text-sm font-medium">
+                City / Town
+              </Label>
+              <Select>
+                <SelectTrigger
+                  variant="primary"
+                  size="sm"
+                  className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white placeholder:text-neutral-500"
+                >
+                  <SelectValue placeholder="e.g., Dhaka" />
+                </SelectTrigger>
+                <SelectContent
+                  variant="primary"
+                  className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
+                >
+                  <SelectItem className="hover:bg-purple-100" value="dhaka">
+                    Dhaka
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1">
+              <Label className="text-neutral-1100 text-sm font-medium">
+                Post Code
+              </Label>
+              <Input
+                variant="primary"
+                className="border-neutral-1100/31 text-neutral-1100 h-8 w-28 rounded-sm bg-white px-3 placeholder:text-neutral-500"
+                placeholder="e.g., 1209"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <Label className="text-neutral-1100 text-sm font-medium">
+                Street / Area
+              </Label>
+              <Textarea
+                variant="primary"
+                rows={3}
+                className="border-neutral-1100/31 text-neutral-1100 max-w-196.5 rounded-sm bg-white placeholder:text-neutral-500"
+                placeholder="House 12, Road 5, Dhanmondi"
+              />
             </div>
           </div>
 
-          <div className="mt-12.5 space-y-2">
-            <div className="flex max-w-196.5 items-center justify-between">
-              <div className="flex items-center gap-1">
-                <Label className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium">
-                  Tags
-                </Label>
-                <span className="group relative inline-flex items-center">
-                  {/* Icon */}
-                  <span className="text-neutral-1100 cursor-pointer">
-                    <ValidIcon />
-                  </span>
-
-                  <span className="pointer-events-none absolute bottom-full -left-6 z-50 mb-3 scale-95 opacity-0 transition-all duration-150 group-hover:scale-100 group-hover:opacity-100">
-                    <span className="bg-neutral-1100 before:bg-neutral-1100 relative block w-[420px] rounded-lg px-5 py-4 text-sm leading-relaxed text-white shadow-2xl before:absolute before:-bottom-2 before:left-6 before:h-4 before:w-4 before:rotate-45 before:content-['']">
-                      <p className="mb-2 text-sm font-medium text-white">
-                        Add tags such as VIP, Wholesale, or remembered. Press
-                        <span className="font-bold italic">Enter</span> or
-                        <span className="font-bold italic">comma ( , )</span> to
-                        add it as a tag.
-                      </p>
-
-                      {/* Description */}
-                      <p className="text-sm font-normal text-neutral-300">
-                        Tags help you keep customers organized by their type or
-                        category. Later, you can use these tags to filter,
-                        search, or group customers easily.
-                      </p>
-                    </span>
-                  </span>
-                </span>
-              </div>
-              <div>
-                <p className="text-xs text-neutral-700">
-                  Press Enter or comma ( , ) to add tag
-                </p>
-              </div>
-            </div>
-
-            <Input
-              variant="primary"
-              className="border-neutral-1100/31 text-neutral-1100 -mt-2 h-8 max-w-196.5 rounded-sm bg-white"
-              value={tagInput}
-              onChange={(e) => setTagInput(e.target.value)}
-              onKeyDown={handleTagInput}
-            />
-
-            {tags.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {tags.map((tag, index) => (
-                  <div
-                    key={index}
-                    className="bg-secondary border-neutral-1100/31 flex items-center gap-1 rounded-full border bg-white px-3 text-sm"
-                  >
-                    {tag}
-                    <Button
-                      onClick={() =>
-                        setTags(tags.filter((_, i) => i !== index))
-                      }
-                    >
-                      <X className="h-3 w-3" />
-                    </Button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <TagsInput
+            tags={tags}
+            onTagsChange={setTags}
+            tagInput={tagInput}
+            onTagInputChange={setTagInput}
+            className="w-full max-w-196.5"
+          />
         </div>
       </div>
       <div className="border-neutral-1100/6 pop-shadow-sm sticky bottom-0 h-20 min-w-full border-t bg-white pt-1.5 shadow-lg">
@@ -507,49 +416,37 @@ export default function NewCustomerForm() {
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 text-sm">
               <span className="text-neutral-700">Need more fields?</span>
-              <Link
-                href="#"
-                className="group leading-none font-semibold text-purple-700 duration-200 ease-out hover:text-purple-900"
-              >
-                <span className="relative">
-                  Customize Form
-                  <span className="absolute bottom-0 left-0 h-px w-3 bg-purple-700 duration-200 ease-out group-hover:bg-purple-900"></span>
-                </span>
-              </Link>
+              <Button variant="primaryLink">Customize Form</Button>
             </div>
             <div className="bg-neutral-1100/6 h-4 w-px"></div>
 
-            <Button className="group -ml-3 flex items-center gap-2 text-sm leading-none text-purple-700 duration-200 ease-out hover:text-purple-900">
-              <CustomizeViewIcon className="h-4 w-4 duration-200 ease-out" />
-              <span>
-                <span className="relative">
-                  Settings
-                  <span className="absolute bottom-0 left-0 h-px w-3 bg-purple-700 duration-200 ease-out group-hover:bg-purple-900"></span>
-                </span>
-              </span>
+            <Button
+              variant="primaryLink"
+              icon={
+                <CustomizeViewIcon className="size-4 duration-200 ease-out" />
+              }
+              iconPosition="left"
+            >
+              Settings
             </Button>
           </div>
 
           <div className="flex items-center gap-3">
             <Button
-              variant="ghost"
-              className="bg-neutral-1100/3 text-neutral-1100 w-24 py-3 text-sm font-semibold"
+              variant="secondaryCustom"
+              className="px-6 text-sm font-semibold"
             >
-              <span className="relative">
-                Cancel
-                <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-              </span>
+              Cancel
             </Button>
 
-            <div className="flex items-center gap-0.5">
-              <Button className="rounded-sm bg-purple-800 px-6 py-2 font-semibold text-white hover:bg-purple-500">
-                <SaveCheckIcon />
-                <span className="relative">
-                  Save Customer
-                  <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                </span>
-              </Button>
-            </div>
+            <Button
+              variant="primary"
+              icon={<SaveCheckIcon />}
+              iconPosition="left"
+              className="px-3 text-sm font-semibold"
+            >
+              Save Customer
+            </Button>
           </div>
         </div>
       </div>

@@ -157,7 +157,7 @@ const CustomersFilter = ({
           </span>
           <div className="mt-1">
             <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
-              <PopoverTrigger variant="calendarTrigger">
+              <PopoverTrigger variant="primary">
                 <span
                   className={
                     localFilters.dateRange?.from

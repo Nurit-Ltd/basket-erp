@@ -99,7 +99,7 @@ const ReturnsFilter = ({ onClose }) => {
               open={isRequestedDateOpen}
               onOpenChange={setIsRequestedDateOpen}
             >
-              <PopoverTrigger variant="calendarTrigger">
+              <PopoverTrigger variant="primary">
                 <span
                   className={
                     filters.requestedDate?.from
@@ -143,7 +143,7 @@ const ReturnsFilter = ({ onClose }) => {
               open={isReceivedDateOpen}
               onOpenChange={setIsReceivedDateOpen}
             >
-              <PopoverTrigger variant="calendarTrigger">
+              <PopoverTrigger variant="primary">
                 <span
                   className={
                     filters.receivedDate?.from

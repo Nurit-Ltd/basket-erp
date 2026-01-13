@@ -1,6 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import {
+  CrossIcon,
+  CustomizeViewIcon,
+  SaveCheckIcon,
+} from "@/components/shared/svg";
+import TagsInput from "@/components/shared/tagsInput";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,21 +17,18 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { X, Plus, Info, ChevronRight } from "lucide-react";
+import { ChevronRight, Plus } from "lucide-react";
 import Image from "next/image";
-import {
-  CrossIcon,
-  CustomizeViewIcon,
-  SaveCheckIcon,
-  ValidIcon,
-} from "@/components/shared/svg";
+import { useState } from "react";
 
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import {
+  RadioGroup,
+  RadioGroupItemWithLabel,
+} from "@/components/ui/radio-group";
 
 const NewCustomerModal = ({ onClose }) => {
   const [phoneFields, setPhoneFields] = useState([
     { id: "1", country: "BD", number: "" },
-    { id: "2", country: "BD", number: "" },
   ]);
 
   const COUNTRIES = {
@@ -45,17 +47,14 @@ const NewCustomerModal = ({ onClose }) => {
   const [tags, setTags] = useState([]);
   const [tagInput, setTagInput] = useState("");
   const [customerType, setCustomerType] = useState("individual");
-  const [open, setOpen] = useState(false);
   const [customerID, setCustomerID] = useState("CUS-202500005");
+  const [openSelect, setOpenSelect] = useState(null);
 
   const addPhoneField = () => {
     setPhoneFields([
       ...phoneFields,
       { id: Date.now().toString(), country: "BD", number: "" },
     ]);
-  };
-  const handleSave = () => {
-    setOpen(false);
   };
 
   const removePhoneField = (id) => {
@@ -69,18 +68,6 @@ const NewCustomerModal = ({ onClose }) => {
   const removeEmailField = (id) => {
     setEmailFields(emailFields.filter((field) => field.id !== id));
   };
-
-  const handleTagInput = (e) => {
-    if (e.key === "Enter" || e.key === ",") {
-      e.preventDefault();
-      const trimmedTag = tagInput.trim();
-
-      if (trimmedTag && !tags.includes(trimmedTag)) {
-        setTags([...tags, trimmedTag]);
-        setTagInput("");
-      }
-    }
-  };
   return (
     <div className="border-neutral-1100/16 relative flex h-screen flex-col rounded-l-xl border-4 border-r-0 bg-white">
       <div className="font-archivo flex-1 overflow-y-auto">
@@ -90,28 +77,30 @@ const NewCustomerModal = ({ onClose }) => {
           </h1>
           <div className="bg-neutral-100 px-4 py-6">
             <div className="mb-6 grid grid-cols-1 gap-6">
-              <div className="space-y-2">
-                <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
+              <div className="space-y-1">
+                <Label className="text-neutral-1100 text-sm font-medium">
                   Customer Name
                 </Label>
                 <Input
+                  variant="primary"
                   type="text"
                   placeholder="e.g., John Doe or ABC Traders"
-                  className="border-neutral-1100/31 text-neutral-1100 h-8 w-full rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
+                  className="px-3"
                 />
               </div>
 
-              <div className="space-y-2">
-                <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
+              <div className="space-y-1">
+                <Label className="text-neutral-1100 text-sm font-medium">
                   Customer ID <span className="text-red-500">*</span>
                 </Label>
 
                 <div className="relative w-50">
                   <Input
+                    variant="primary"
                     type="text"
                     value={customerID}
                     onChange={(e) => setCustomerID(e.target.value)}
-                    className="text-neutral-1100 border-neutral-1100/31 h-8 w-50 rounded-sm bg-white pr-10 text-sm focus-visible:ring-0"
+                    className="pr-10 pl-3"
                   />
 
                   <Button
@@ -134,26 +123,20 @@ const NewCustomerModal = ({ onClose }) => {
               <RadioGroup
                 value={customerType}
                 onValueChange={setCustomerType}
-                className="flex gap-6"
+                className="flex items-center gap-4"
               >
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="individual" id="individual" />
-                  <Label
-                    htmlFor="individual"
-                    className="text-neutral-1100 cursor-pointer text-sm font-medium"
-                  >
-                    Individual
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="business" id="business" />
-                  <Label
-                    htmlFor="business"
-                    className="text-neutral-1100 cursor-pointer text-sm font-medium"
-                  >
-                    Business
-                  </Label>
-                </div>
+                <RadioGroupItemWithLabel
+                  variant="primary"
+                  value="individual"
+                  label="Individual"
+                  id="individual"
+                />
+                <RadioGroupItemWithLabel
+                  variant="primary"
+                  value="business"
+                  label="Business"
+                  id="business"
+                />
               </RadioGroup>
             </div>
           </div>
@@ -168,9 +151,13 @@ const NewCustomerModal = ({ onClose }) => {
 
                 {phoneFields.map((field) => (
                   <div key={field.id} className="flex items-center gap-1">
-                    <div className="border-neutral-1100/31 flex h-8 w-full items-center rounded-md border bg-white px-2">
+                    <div className="flex w-full items-center">
                       <Select
                         value={field.country}
+                        open={openSelect === `phone-${field.id}`}
+                        onOpenChange={(open) =>
+                          setOpenSelect(open ? `phone-${field.id}` : null)
+                        }
                         onValueChange={(value) =>
                           setPhoneFields(
                             phoneFields.map((f) =>
@@ -179,7 +166,10 @@ const NewCustomerModal = ({ onClose }) => {
                           )
                         }
                       >
-                        <SelectTrigger className="h-8 w-23 border-none px-1 shadow-none focus:ring-0">
+                        <SelectTrigger
+                          variant="primary"
+                          className="w-24 rounded-r-none px-1 shadow-none hover:z-10 data-[state='open']:z-10"
+                        >
                           <SelectValue asChild>
                             <div className="flex items-center text-sm">
                               <Image
@@ -195,7 +185,10 @@ const NewCustomerModal = ({ onClose }) => {
                           </SelectValue>
                         </SelectTrigger>
 
-                        <SelectContent className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white">
+                        <SelectContent
+                          variant="primary"
+                          className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
+                        >
                           <SelectItem
                             value="BD"
                             className="hover:bg-purple-100"
@@ -228,12 +221,11 @@ const NewCustomerModal = ({ onClose }) => {
                         </SelectContent>
                       </Select>
 
-                      <div className="bg-neutral-1100/31 mx-2 h-8 w-px" />
-
                       <Input
+                        variant="primary"
                         type="tel"
                         placeholder="+880 1XXXX XXXXX"
-                        className="text-neutral-1100 h-8 flex-1 border-none text-sm shadow-none placeholder:text-neutral-500 focus-visible:ring-0"
+                        className="relative flex-1 rounded-l-none px-3 placeholder:text-neutral-500 hover:z-10"
                         value={field.number}
                         onChange={(e) =>
                           setPhoneFields(
@@ -250,7 +242,7 @@ const NewCustomerModal = ({ onClose }) => {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-8 w-8 rounded-full text-red-500 duration-500 hover:bg-red-100"
+                      className="h-8 w-8 rounded-full text-red-500 duration-200 ease-out hover:bg-red-100"
                       onClick={() => removePhoneField(field.id)}
                     >
                       <CrossIcon className="h-5 w-5" />
@@ -259,27 +251,27 @@ const NewCustomerModal = ({ onClose }) => {
                 ))}
 
                 <Button
-                  className="h-auto p-0 text-purple-700"
+                  variant="primaryLink"
+                  icon={<Plus className="size-4" />}
+                  iconPosition="left"
                   onClick={addPhoneField}
+                  className="mt-1"
                 >
-                  <Plus className="h-4 w-4" />
-                  <span className="relative">
-                    More Number
-                    <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
-                  </span>
+                  More Number
                 </Button>
               </div>
-              <div className="mt-0 w-full space-y-1 xl:mt-1">
-                <Label className="text-neutral-1100 mb-0 text-sm font-medium">
+              <div className="w-full space-y-1">
+                <Label className="text-neutral-1100 text-sm font-medium">
                   Email
                 </Label>
 
                 {emailFields.map((field) => (
                   <div key={field.id} className="flex items-center gap-1">
                     <Input
+                      variant="primary"
                       type="email"
                       placeholder="e.g., john@example.com"
-                      className="border-neutral-1100/31 text-neutral-1100 h-8 w-full rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
+                      className="text-neutral-1100 px-3 placeholder:text-neutral-500"
                       value={field.value}
                       onChange={(e) =>
                         setEmailFields(
@@ -295,7 +287,7 @@ const NewCustomerModal = ({ onClose }) => {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-8 w-8 rounded-full text-red-500 duration-500 hover:bg-red-100"
+                      className="h-8 w-8 rounded-full text-red-500 duration-200 ease-out hover:bg-red-100"
                       onClick={() => removeEmailField(field.id)}
                     >
                       <CrossIcon className="h-4 w-4" />
@@ -304,14 +296,13 @@ const NewCustomerModal = ({ onClose }) => {
                 ))}
 
                 <Button
-                  className="h-auto p-0 text-purple-700"
+                  variant="primaryLink"
+                  icon={<Plus className="size-4" />}
+                  iconPosition="left"
                   onClick={addEmailField}
+                  className="mt-1"
                 >
-                  <Plus className="h-4 w-4" />
-                  <span className="relative">
-                    More Email
-                    <span className="absolute bottom-0.5 left-0 h-px w-3 bg-purple-700"></span>
-                  </span>
+                  More Email
                 </Button>
               </div>
             </div>
@@ -325,182 +316,117 @@ const NewCustomerModal = ({ onClose }) => {
                   Complete mailing or billing address of the customer.
                 </p>
               </div>
+              <div className="space-y-1">
+                <Label className="text-neutral-1100 text-sm font-medium">
+                  Country
+                </Label>
+                <Select
+                  defaultValue="bangladesh"
+                  open={openSelect === "country"}
+                  onOpenChange={(open) =>
+                    setOpenSelect(open ? "country" : null)
+                  }
+                >
+                  <SelectTrigger variant="primary" className="w-full max-w-95">
+                    <SelectValue placeholder="Select country" />
+                  </SelectTrigger>
+                  <SelectContent variant="primary">
+                    <SelectItem value="bangladesh">Bangladesh</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-              <div className="space-y-4">
-                <div>
-                  <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
-                    Country
-                  </Label>
-                  <Select defaultValue="bangladesh">
-                    <SelectTrigger className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white">
-                      <SelectValue placeholder="Select country" />
-                    </SelectTrigger>
-                    <SelectContent className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white">
-                      <SelectItem
-                        className="hover:bg-purple-100"
-                        value="bangladesh"
-                      >
-                        Bangladesh
-                      </SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div className="space-y-1">
+                <Label className="text-neutral-1100 text-sm font-medium">
+                  District
+                </Label>
+                <Select
+                  open={openSelect === "district"}
+                  onOpenChange={(open) =>
+                    setOpenSelect(open ? "district" : null)
+                  }
+                >
+                  <SelectTrigger variant="primary" className="w-full max-w-95">
+                    <SelectValue placeholder="e.g., Dhaka, Chattogram" />
+                  </SelectTrigger>
+                  <SelectContent
+                    variant="primary"
+                    className="pop-shadow-sm border-4"
+                  >
+                    <SelectItem value="dhaka">Dhaka</SelectItem>
+                    <SelectItem value="chattogram">Chattogram</SelectItem>
+                    <SelectItem value="rajshahi">Rajshahi</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-                <div>
-                  <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
-                    District
-                  </Label>
-                  <Select>
-                    <SelectTrigger className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white placeholder:text-neutral-500">
-                      <SelectValue placeholder="e.g., Dhaka, Chattogram" />
-                    </SelectTrigger>
-                    <SelectContent className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white">
-                      <SelectItem className="hover:bg-purple-100" value="dhaka">
-                        Dhaka
-                      </SelectItem>
-                      <SelectItem
-                        className="hover:bg-purple-100"
-                        value="chattogram"
-                      >
-                        Chattogram
-                      </SelectItem>
-                      <SelectItem
-                        className="hover:bg-purple-100"
-                        value="rajshahi"
-                      >
-                        Rajshahi
-                      </SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div className="space-y-1">
+                <Label className="text-neutral-1100 text-sm font-medium">
+                  City / Town
+                </Label>
+                <Select
+                  open={openSelect === "city"}
+                  onOpenChange={(open) => setOpenSelect(open ? "city" : null)}
+                >
+                  <SelectTrigger variant="primary" className="w-full max-w-95">
+                    <SelectValue placeholder="e.g., Dhaka" />
+                  </SelectTrigger>
+                  <SelectContent variant="primary">
+                    <SelectItem value="dhaka">Dhaka</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-                <div>
-                  <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
-                    City / Town
-                  </Label>
-                  <Select>
-                    <SelectTrigger className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white placeholder:text-neutral-500">
-                      <SelectValue placeholder="e.g., Dhaka" />
-                    </SelectTrigger>
-                    <SelectContent className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white">
-                      <SelectItem className="hover:bg-purple-100" value="dhaka">
-                        Dhaka
-                      </SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div className="space-y-1">
+                <Label className="text-neutral-1100 text-sm font-medium">
+                  Post Code
+                </Label>
+                <Input
+                  variant="primary"
+                  type="number"
+                  placeholder="e.g., 1209"
+                  className="w-full max-w-28 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                />
+              </div>
 
-                <div>
-                  <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
-                    Post Code
-                  </Label>
-                  <Input
-                    className="border-neutral-1100/31 text-neutral-1100 h-8 w-28 rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
-                    placeholder="e.g., 1209"
-                  />
-                </div>
-
-                <div>
-                  <Label className="text-neutral-1100 mb-0 ml-1 text-sm font-medium">
-                    Street / Area
-                  </Label>
-                  <Textarea
-                    rows={4}
-                    className="border-neutral-1100/31 text-neutral-1100 h-16 max-w-196.5 rounded-sm bg-white placeholder:text-neutral-500 focus-visible:ring-0"
-                    placeholder="House 12, Road 5, Dhanmondi"
-                  />
-                </div>
+              <div className="space-y-1">
+                <Label className="text-neutral-1100 text-sm font-medium">
+                  Street / Area
+                </Label>
+                <Textarea
+                  variant="primary"
+                  rows={4}
+                  className="h-16 w-full"
+                  placeholder="House 12, Road 5, Dhanmondi"
+                />
               </div>
             </div>
 
-            <div className="mt-12.5 space-y-2">
-              <div className="flex max-w-196.5 items-center justify-between">
-                <div className="flex items-center gap-1">
-                  <Label className="text-neutral-1100 -mb-1 ml-1 text-sm font-medium">
-                    Tags
-                  </Label>
-                  <span className="group relative inline-flex items-center">
-                    {/* Icon */}
-                    <span className="text-neutral-1100 cursor-pointer">
-                      <ValidIcon />
-                    </span>
-
-                    <span className="pointer-events-none absolute bottom-full -left-6 z-50 mb-3 scale-95 opacity-0 transition-all duration-150 group-hover:scale-100 group-hover:opacity-100">
-                      <span className="bg-neutral-1100 before:bg-neutral-1100 relative block w-[420px] rounded-lg px-5 py-4 text-sm leading-relaxed text-white shadow-2xl before:absolute before:-bottom-2 before:left-6 before:h-4 before:w-4 before:rotate-45 before:content-['']">
-                        <p className="mb-2 text-sm font-medium text-white">
-                          Add tags such as VIP, Wholesale, or remembered. Press
-                          <span className="font-bold italic">Enter</span> or
-                          <span className="font-bold italic">comma ( , )</span>
-                          to add it as a tag.
-                        </p>
-
-                        <p className="text-sm font-normal text-neutral-300">
-                          Tags help you keep customers organized by their type
-                          or category. Later, you can use these tags to filter,
-                          search, or group customers easily.
-                        </p>
-                      </span>
-                    </span>
-                  </span>
-                </div>
-                <div>
-                  <p className="text-xs text-neutral-700">
-                    Press Enter or comma ( , ) to add tag
-                  </p>
-                </div>
-              </div>
-
-              <Input
-                className="border-neutral-1100/31 text-neutral-1100 -mt-2 h-8 max-w-196.5 rounded-sm bg-white focus-visible:ring-0"
-                value={tagInput}
-                onChange={(e) => setTagInput(e.target.value)}
-                onKeyDown={handleTagInput}
-              />
-
-              {tags.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  {tags.map((tag, index) => (
-                    <div
-                      key={index}
-                      className="bg-secondary flex items-center gap-1 rounded-md px-3 py-1 text-sm"
-                    >
-                      {tag}
-                      <button
-                        onClick={() =>
-                          setTags(tags.filter((_, i) => i !== index))
-                        }
-                      >
-                        <X className="h-3 w-3" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+            <TagsInput
+              tags={tags}
+              onTagsChange={setTags}
+              tagInput={tagInput}
+              onTagInputChange={setTagInput}
+              className="max-w-196.5"
+            />
           </div>
         </div>
-        <div className="fixed bottom-0 h-20 min-w-full rounded-bl-xl border-t border-gray-200 bg-white pt-1.5 shadow-lg">
-          <div className="flex items-center justify-end px-6 py-4">
-            <div className="flex items-center gap-3">
-              <Button
-                variant="ghost"
-                className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 px-4 py-3 text-sm font-semibold"
-              >
-                <span className="relative">
-                  Cancel
-                  <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                </span>
-              </Button>
+      </div>
+      <div className="border-neutral-1100/6 rounded-bl-xl border-t bg-neutral-100">
+        <div className="flex items-center justify-end p-6">
+          <div className="flex items-center gap-3">
+            <Button variant="secondaryCustom" className="px-6">
+              Cancel
+            </Button>
 
-              <div className="flex items-center gap-0.5">
-                <Button className="rounded-sm bg-purple-800 px-6 py-2 font-semibold text-white hover:bg-purple-500">
-                  <SaveCheckIcon />
-                  <span className="relative">
-                    Save & Select
-                    <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                  </span>
-                </Button>
-              </div>
+            <div className="flex items-center gap-0.5">
+              <Button
+                variant="primary"
+                icon={<SaveCheckIcon />}
+                iconPosition="left"
+              >
+                Save & Select
+              </Button>
             </div>
           </div>
         </div>

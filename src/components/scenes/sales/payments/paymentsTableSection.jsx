@@ -46,21 +46,88 @@ const PaymentsTableSection = () => {
   const [isTagModalOpen, setIsTagModalOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [sortConfig, setSortConfig] = useState({
+    column: null,
+    direction: null,
+  });
 
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
-
-  const totalItems = paymentsData.length;
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const paginatedData = paymentsData.slice(
-    startIndex,
-    startIndex + itemsPerPage,
-  );
 
   // Helper to get invoice details by invoiceId
   const getInvoiceDetails = (invoiceId) => {
     return invoicesData.find((inv) => inv.id === invoiceId) || {};
   };
+
+  const sortedPayments = useMemo(() => {
+    if (!sortConfig.column || !sortConfig.direction) return paymentsData;
+
+    return [...paymentsData].sort((a, b) => {
+      let aVal, bVal;
+
+      switch (sortConfig.column) {
+        case "id":
+          aVal = a.paymentId;
+          bVal = b.paymentId;
+          if (sortConfig.direction === "newest")
+            return bVal.localeCompare(aVal);
+          return aVal.localeCompare(bVal);
+
+        case "from":
+          const aInvoice = getInvoiceDetails(a.invoiceId);
+          const bInvoice = getInvoiceDetails(b.invoiceId);
+          aVal = (aInvoice.customer || "Unknown").toLowerCase();
+          bVal = (bInvoice.customer || "Unknown").toLowerCase();
+          if (sortConfig.direction === "asc") return aVal.localeCompare(bVal);
+          return bVal.localeCompare(aVal);
+
+        case "date":
+          aVal = new Date(a.date);
+          bVal = new Date(b.date);
+          if (sortConfig.direction === "newest") return bVal - aVal;
+          return aVal - bVal;
+
+        case "amount":
+          aVal = Number(a.amount);
+          bVal = Number(b.amount);
+          if (sortConfig.direction === "desc") return bVal - aVal;
+          return aVal - bVal;
+
+        case "depositTo":
+          aVal = `${a.paymentMethod} (${a.accountNumber})`.toLowerCase();
+          bVal = `${b.paymentMethod} (${b.accountNumber})`.toLowerCase();
+          if (sortConfig.direction === "newest")
+            return bVal.localeCompare(aVal);
+          return aVal.localeCompare(bVal);
+
+        case "reference":
+          aVal = a.reference.toLowerCase();
+          bVal = b.reference.toLowerCase();
+          if (sortConfig.direction === "newest")
+            return bVal.localeCompare(aVal);
+          return aVal.localeCompare(bVal);
+
+        case "source":
+          const aInv = getInvoiceDetails(a.invoiceId);
+          const bInv = getInvoiceDetails(b.invoiceId);
+          aVal = (aInv.platform || "System").toLowerCase();
+          bVal = (bInv.platform || "System").toLowerCase();
+          if (sortConfig.direction === "newest")
+            return bVal.localeCompare(aVal);
+          return aVal.localeCompare(bVal);
+
+        default:
+          return 0;
+      }
+    });
+  }, [sortConfig]);
+
+  const totalItems = sortedPayments.length;
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const paginatedData = sortedPayments.slice(
+    startIndex,
+    startIndex + itemsPerPage,
+  );
 
   const allSelected = useMemo(
     () =>
@@ -115,6 +182,37 @@ const PaymentsTableSection = () => {
     setCurrentPage(1);
   };
 
+  const handleSort = (column, direction) => {
+    setSortConfig({ column, direction });
+    setCurrentPage(1);
+  };
+
+  const getSortMenuItems = (column) => {
+    switch (column) {
+      case "id":
+      case "date":
+      case "depositTo":
+      case "reference":
+      case "source":
+        return [
+          { label: "Newest First", value: "newest" },
+          { label: "Oldest First", value: "oldest" },
+        ];
+      case "from":
+        return [
+          { label: "A - Z", value: "asc" },
+          { label: "Z - A", value: "desc" },
+        ];
+      case "amount":
+        return [
+          { label: "High to Low", value: "desc" },
+          { label: "Low to High", value: "asc" },
+        ];
+      default:
+        return [];
+    }
+  };
+
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key === "Escape" && selected.length > 0) {
@@ -158,13 +256,13 @@ const PaymentsTableSection = () => {
                   />
                 </TableHead>
                 {[
-                  { label: "ID #" },
-                  { label: "From" },
-                  { label: "Date" },
-                  { label: "Amount", right: true },
-                  { label: "Deposit To" },
-                  { label: "Reference" },
-                  { label: "Source" },
+                  { label: "ID #", column: "id" },
+                  { label: "From", column: "from" },
+                  { label: "Date", column: "date" },
+                  { label: "Amount", column: "amount", right: true },
+                  { label: "Deposit To", column: "depositTo" },
+                  { label: "Reference", column: "reference" },
+                  { label: "Source", column: "source" },
                 ].map((col) => (
                   <TableHead
                     key={col.label}
@@ -190,8 +288,14 @@ const PaymentsTableSection = () => {
                         </div>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" variant="primary">
-                        <DropdownMenuItem>Newest First</DropdownMenuItem>
-                        <DropdownMenuItem>Oldest First</DropdownMenuItem>
+                        {getSortMenuItems(col.column).map((item, idx) => (
+                          <DropdownMenuItem
+                            key={idx}
+                            onClick={() => handleSort(col.column, item.value)}
+                          >
+                            {item.label}
+                          </DropdownMenuItem>
+                        ))}
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableHead>

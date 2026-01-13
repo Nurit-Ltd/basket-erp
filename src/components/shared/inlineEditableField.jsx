@@ -206,7 +206,7 @@ const InlineEditableField = ({
 
       {!isEditing ? (
         <Button
-          className={`h-6 w-6 shrink-0 rounded-full bg-purple-700 px-0 !py-0 text-white transition-all duration-200 ${
+          className={`h-6 w-6 shrink-0 rounded-full bg-purple-700 px-0 py-0! text-white transition-all duration-200 ${
             showEditButton
               ? "translate-x-0 opacity-100"
               : "pointer-events-none translate-x-2 opacity-0"
@@ -215,24 +215,24 @@ const InlineEditableField = ({
           onClick={handleStartEditing}
           tabIndex={showEditButton ? 0 : -1}
         >
-          <PencilIcon className="!h-auto !w-3.5" />
+          <PencilIcon className="h-auto! w-3.5!" />
         </Button>
       ) : (
         <div className="flex shrink-0 items-center gap-2">
           <Button
-            className="h-6 w-6 rounded-full bg-green-600 px-0 !py-0 text-white hover:bg-green-700"
+            className="h-6 w-6 rounded-full bg-green-600 px-0 py-0! text-white hover:bg-green-700"
             aria-label="Save"
             onClick={handleSaveEditing}
           >
-            <CheckTickIcon className="!h-auto !w-3.5" />
+            <CheckTickIcon className="h-auto! w-3.5!" />
           </Button>
 
           <Button
-            className="h-6 w-6 rounded-full bg-red-700 px-0 !py-0 text-white hover:bg-red-800"
+            className="h-6 w-6 rounded-full bg-red-700 px-0 py-0! text-white hover:bg-red-800"
             aria-label="Cancel"
             onClick={handleCancelEditing}
           >
-            <X className="!h-auto !w-3.5" />
+            <X className="h-auto! w-3.5!" />
           </Button>
         </div>
       )}

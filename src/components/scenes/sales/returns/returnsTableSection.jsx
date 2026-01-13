@@ -15,7 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { returnsTableData } from "@/data/returns-table-data";
+import { returnsData } from "@/data/returns.data";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -35,6 +35,7 @@ import RetunsFilter from "./returns-filter";
 import ModalBase from "@/components/shared/modalBase";
 import ReturnsDetailsModal from "./returns-details-modal";
 import ChangeStatusModal from "@/components/shared/changeStatusModal";
+import ReturnsReceivePaymentModal from "./returns-receive-payment-modal";
 
 const ReturnsTableSection = () => {
   const [selected, setSelected] = useState([]);
@@ -45,6 +46,11 @@ const ReturnsTableSection = () => {
   const [isTagModalOpen, setIsTagModalOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [sortConfig, setSortConfig] = useState({
+    column: null,
+    direction: null,
+  });
 
   const handleRowClick = (returnItem) => {
     setSelectedReturn(returnItem);
@@ -54,9 +60,87 @@ const ReturnsTableSection = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const totalItems = returnsTableData.length;
+  const sortedReturns = useMemo(() => {
+    if (!sortConfig.column || !sortConfig.direction) return returnsData;
+
+    return [...returnsData].sort((a, b) => {
+      let aVal, bVal;
+
+      switch (sortConfig.column) {
+        case "id":
+          aVal = a.id;
+          bVal = b.id;
+          if (sortConfig.direction === "newest")
+            return bVal.localeCompare(aVal);
+          return aVal.localeCompare(bVal);
+
+        case "from":
+          aVal = a.customer.toLowerCase();
+          bVal = b.customer.toLowerCase();
+          if (sortConfig.direction === "asc") return aVal.localeCompare(bVal);
+          return bVal.localeCompare(aVal);
+
+        case "date":
+          aVal = new Date(a.date);
+          bVal = new Date(b.date);
+          if (sortConfig.direction === "newest") return bVal - aVal;
+          return aVal - bVal;
+
+        case "invoice":
+          aVal = a.invoice;
+          bVal = b.invoice;
+          if (sortConfig.direction === "newest")
+            return bVal.localeCompare(aVal);
+          return aVal.localeCompare(bVal);
+
+        case "quantity":
+          aVal = Number(a.quantity);
+          bVal = Number(b.quantity);
+          if (sortConfig.direction === "desc") return bVal - aVal;
+          return aVal - bVal;
+
+        case "value":
+          aVal = Number(a.value);
+          bVal = Number(b.value);
+          if (sortConfig.direction === "desc") return bVal - aVal;
+          return aVal - bVal;
+
+        case "creditNote":
+          aVal = a.creditEligible.replace(/[^0-9.-]/g, "");
+          bVal = b.creditEligible.replace(/[^0-9.-]/g, "");
+          if (sortConfig.direction === "desc")
+            return Number(bVal) - Number(aVal);
+          return Number(aVal) - Number(bVal);
+
+        case "status":
+          const statusPriority = {
+            pending: 1,
+            approved: 2,
+            rejected: 3,
+            completed: 4,
+          };
+          const aStatus = Array.isArray(a.statuses) ? a.statuses[0] : "";
+          const bStatus = Array.isArray(b.statuses) ? b.statuses[0] : "";
+
+          if (sortConfig.direction === "priority") {
+            return (
+              (statusPriority[aStatus] || 999) -
+              (statusPriority[bStatus] || 999)
+            );
+          }
+          if (sortConfig.direction === "asc")
+            return aStatus.localeCompare(bStatus);
+          return bStatus.localeCompare(aStatus);
+
+        default:
+          return 0;
+      }
+    });
+  }, [sortConfig]);
+
+  const totalItems = sortedReturns.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const paginatedData = returnsTableData.slice(
+  const paginatedData = sortedReturns.slice(
     startIndex,
     startIndex + itemsPerPage,
   );
@@ -90,6 +174,49 @@ const ReturnsTableSection = () => {
   const handleItemsPerPageChange = (value) => {
     setItemsPerPage(value);
     setCurrentPage(1);
+  };
+
+  const handleSort = (column, direction) => {
+    setSortConfig({ column, direction });
+    setCurrentPage(1);
+  };
+
+  const handleRemoveSorting = () => {
+    setSortConfig({ column: null, direction: null });
+    setCurrentPage(1);
+  };
+
+  const getSortMenuItems = (column) => {
+    switch (column) {
+      case "id":
+      case "date":
+      case "invoice":
+        return [
+          { label: "Newest First", value: "newest" },
+          { label: "Oldest First", value: "oldest" },
+        ];
+      case "from":
+        return [
+          { label: "A - Z", value: "asc" },
+          { label: "Z - A", value: "desc" },
+        ];
+      case "quantity":
+      case "value":
+      case "creditNote":
+        return [
+          { label: "High to Low", value: "desc" },
+          { label: "Low to High", value: "asc" },
+        ];
+      case "status":
+        return [
+          { label: "Priority Based", value: "priority" },
+          { label: "Alphabetical", value: "asc" },
+          { divider: true },
+          { label: "Remove Sorting", value: null, danger: true },
+        ];
+      default:
+        return [];
+    }
   };
 
   useEffect(() => {
@@ -135,14 +262,18 @@ const ReturnsTableSection = () => {
                   />
                 </TableHead>
                 {[
-                  { label: "ID #" },
-                  { label: "From" },
-                  { label: "Request Date" },
-                  { label: "Invoice" },
-                  { label: "Quantity", right: true },
-                  { label: "Value", right: true },
-                  { label: "Credit Note Amount", right: true },
-                  { label: "Status" },
+                  { label: "ID #", column: "id" },
+                  { label: "From", column: "from" },
+                  { label: "Request Date", column: "date" },
+                  { label: "Invoice", column: "invoice" },
+                  { label: "Quantity", column: "quantity", right: true },
+                  { label: "Value", column: "value", right: true },
+                  {
+                    label: "Credit Note Amount",
+                    column: "creditNote",
+                    right: true,
+                  },
+                  { label: "Status", column: "status" },
                 ].map((col) => (
                   <TableHead
                     key={col.label}
@@ -168,8 +299,30 @@ const ReturnsTableSection = () => {
                         </div>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" variant="primary">
-                        <DropdownMenuItem>Newest First</DropdownMenuItem>
-                        <DropdownMenuItem>Oldest First</DropdownMenuItem>
+                        {getSortMenuItems(col.column).map((item, idx) =>
+                          item.divider ? (
+                            <div
+                              key={idx}
+                              className="bg-neutral-1100/6 my-1 h-px"
+                            />
+                          ) : (
+                            <DropdownMenuItem
+                              key={idx}
+                              onClick={() =>
+                                item.value === null
+                                  ? handleRemoveSorting()
+                                  : handleSort(col.column, item.value)
+                              }
+                              className={
+                                item.danger
+                                  ? "text-red-700 hover:bg-red-100"
+                                  : ""
+                              }
+                            >
+                              {item.label}
+                            </DropdownMenuItem>
+                          ),
+                        )}
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableHead>
@@ -211,7 +364,7 @@ const ReturnsTableSection = () => {
                     >
                       <div className="flex flex-col gap-1">
                         <span className="text-sm leading-none font-semibold text-purple-700">
-                          {returns.name}
+                          {returns.customer}
                         </span>
                         <span className="text-[10px] leading-none font-medium text-neutral-700 uppercase">
                           {returns.customerId}
@@ -223,7 +376,7 @@ const ReturnsTableSection = () => {
                       className={isSelected ? "bg-purple-100" : ""}
                     >
                       <span className="text-neutral-1100 text-sm leading-none">
-                        {returns.requestDate}
+                        {returns.date}
                       </span>
                     </TableCell>
                     <TableCell
@@ -250,7 +403,7 @@ const ReturnsTableSection = () => {
                       variant="primary"
                       className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
                     >
-                      {returns.creditNoteAmount}
+                      {returns.creditEligible}
                     </TableCell>
                     <TableCell
                       variant="primary"
@@ -286,7 +439,14 @@ const ReturnsTableSection = () => {
                           align="end"
                           className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm leading-none font-semibold"
                         >
-                          <DropdownMenuItem className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100">
+                          <DropdownMenuItem
+                            className="group/dropdownMenu flex cursor-pointer gap-2 duration-200 ease-out hover:bg-purple-100"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedReturn(returns);
+                              setIsEditModalOpen(true);
+                            }}
+                          >
                             <DropdownEditIcon className="text-neutral-500 duration-200 ease-out group-hover/dropdownMenu:text-purple-700" />{" "}
                             Edit
                           </DropdownMenuItem>
@@ -356,6 +516,17 @@ const ReturnsTableSection = () => {
           maxWidth="max-w-120"
         >
           {({ close }) => <AddTagModal onClose={close} />}
+        </ModalBase>
+
+        <ModalBase
+          isModalOpen={isEditModalOpen}
+          setIsModalOpen={setIsEditModalOpen}
+          alignX="right"
+          alignY="top"
+          from="right"
+          maxWidth="max-w-7xl"
+        >
+          {({ close }) => <ReturnsReceivePaymentModal onClose={close} />}
         </ModalBase>
       </div>
       <TablePagination

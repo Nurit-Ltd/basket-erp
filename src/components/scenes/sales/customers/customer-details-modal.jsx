@@ -54,8 +54,8 @@ import BadgeSelect from "@/components/shared/badgeSelect";
 import StatusBadge from "@/components/shared/statusBadge";
 import { customerTypesData } from "@/data/customer-types.data";
 import CreateNewQuotationModal from "./modals/create-new-quotation-modal";
-import CreateNewOrderModal from "./modals/create-new-order-modal";
-import CreateNewInvoiceModal from "./modals/create-new-invoice-modal";
+import NewInvoiceModal from "@/components/shared/newInvoiceModal";
+import NewOrderModal from "@/components/shared/newOrderModal";
 import ReceivePaymentModal from "./modals/receive-payment-modal";
 
 const CustomerDetailsModal = ({ customer, onClose }) => {
@@ -110,7 +110,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
   return (
     <div>
       <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-t-4 border-b-4 border-l-4 bg-white p-0 shadow-none">
-        <div className="flex-1 overflow-y-auto rounded-tl-xl">
+        <div className="min-h-0 flex-1 overflow-y-auto rounded-tl-xl">
           <div>
             {/* Header Section */}
             <div className="bg-neutral-100 px-6 py-6">
@@ -576,11 +576,12 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                   <Label className="text-neutral-1100 mb-1 ml-1 block text-sm font-medium">
                     Notes
                   </Label>
-                  <InlineEditableField
+                  <Textarea
+                    variant="primary"
                     value={notes}
-                    onSave={(val) => setNotes(val)}
+                    onChange={(e) => setNotes(e.target.value)}
                     placeholder="Type details or reminders that help your team know this customer better"
-                    inputClassName="text-neutral-1100 font-medium"
+                    className="font-medium"
                   />
                 </div>
               </TabsContent>
@@ -773,7 +774,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
             {/* Footer Buttons */}
           </div>
         </div>
-        <div className="border-neutral-1100/6 -mt-4 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
+        <div className="border-neutral-1100/6 flex shrink-0 justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-4">
           <Button variant="secondaryCustom" onClick={onClose} className="px-6">
             Cancel
           </Button>
@@ -805,7 +806,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
         from="right"
         maxWidth="max-w-7xl"
       >
-        {({ close }) => <CreateNewQuotationModal onClose={close} />}
+        {({ close }) => <NewInvoiceModal type="quotation" onClose={close} />}
       </ModalBase>
 
       {/* Order Modal */}
@@ -817,7 +818,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
         from="right"
         maxWidth="max-w-7xl"
       >
-        {({ close }) => <CreateNewOrderModal onClose={close} />}
+        {({ close }) => <NewOrderModal onClose={close} />}
       </ModalBase>
 
       {/* Invoice Modal */}
@@ -829,7 +830,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
         from="right"
         maxWidth="max-w-7xl"
       >
-        {({ close }) => <CreateNewInvoiceModal onClose={close} />}
+        {({ close }) => <NewInvoiceModal onClose={close} />}
       </ModalBase>
 
       {/* Payment Modal */}

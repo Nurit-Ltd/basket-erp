@@ -51,16 +51,16 @@ export default function ReceiveItemModal({ onClose }) {
               />
             </div>
 
-            <div className="">
+            <div className="space-y-1">
               <Label
                 htmlFor="receive-date"
-                className="text-neutral-1100 ml-1 text-sm font-medium"
+                className="text-neutral-1100 text-sm font-medium"
               >
-                Receive Date <span className="-ml-1 text-red-500">*</span>
+                Receive Date <span className="text-red-500">*</span>
               </Label>
 
               <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
-                <PopoverTrigger id="receive-date" variant="calendarTrigger">
+                <PopoverTrigger id="receive-date" variant="primary">
                   <span
                     className={date ? "text-neutral-1100" : "text-neutral-500"}
                   >

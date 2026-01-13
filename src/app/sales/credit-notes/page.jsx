@@ -16,7 +16,7 @@ const CreditNotesPage = () => {
   const [activeView, setActiveView] = useState("all");
 
   return (
-    <div>
+    <div className="relative flex h-full flex-col">
       <div className="font-archivo bg-linear-to-b from-neutral-100 to-white px-6 pt-6">
         <PageHeader title="Credit Notes" showCurrent={false} />
 

@@ -85,10 +85,10 @@ const Attachment = ({
           </div>
 
           <div className="flex items-center gap-1 text-sm">
-            <Button className="font-semibold text-purple-700">
+            <span className="font-semibold text-purple-700">
               Click to Upload
-            </Button>
-            <span className="text-neutral-1100 -ml-3">or Drag & Drop</span>
+            </span>
+            <span className="text-neutral-1100">or Drag & Drop</span>
           </div>
         </div>
       </div>

@@ -76,14 +76,14 @@ export default function RefundModal({ onClose }) {
 
         {/* Form Layout */}
         <div className="space-y-4 py-6">
-          <div className="grid grid-cols-2 gap-6">
-            {/* Payment ID */}
-            <div className="px-6">
-              <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
-                Refund ID
-                <span className="ml-1 text-red-700">*</span>
+          <div className="grid grid-cols-2 gap-6 px-6">
+            {/* Refund ID */}
+            <div className="w-full space-y-1">
+              <Label className="text-neutral-1100 text-sm font-medium">
+                <span>Refund ID</span>
+                <span className="text-red-700">*</span>
               </Label>
-              <div className="relative w-61">
+              <div className="relative w-full">
                 <Input
                   variant="primary"
                   value={paymentId}
@@ -101,18 +101,19 @@ export default function RefundModal({ onClose }) {
             </div>
 
             {/* Date */}
-            <div className="">
+            <div className="space-y-1">
               <Label
                 htmlFor="invoice-date"
-                className="text-neutral-1100 ml-1 text-sm font-medium"
+                className="text-neutral-1100 text-sm font-medium"
               >
-                Receive Date <span className="-ml-1 text-red-500">*</span>
+                <span>Receive Date</span>
+                <span className="text-red-500">*</span>
               </Label>
 
               <Popover>
                 <PopoverTrigger
                   id="invoice-date"
-                  variant="calendarTrigger"
+                  variant="primary"
                   className="w-61"
                 >
                   <span
@@ -143,23 +144,23 @@ export default function RefundModal({ onClose }) {
           </div>
 
           {/* Amount */}
-          <div className="px-6">
-            <Label className="text-neutral-1100 ml-1 block text-sm font-medium">
+          <div className="space-y-1 px-6">
+            <Label className="text-neutral-1100 text-sm font-medium">
               Refund Amount
             </Label>
             <Input
               variant="primary"
               type="number"
               placeholder="0"
-              className="border-neutral-1100/31 text-neutral-1100 h-8 rounded-sm px-3 text-sm"
+              className="w-full px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />
           </div>
 
           {/* Deposit To */}
-          <div className="px-6">
+          <div className="space-y-1 px-6">
             <Label
               htmlFor="paying-from"
-              className="text-neutral-1100 block text-sm font-medium"
+              className="text-neutral-1100 text-sm font-medium"
             >
               Paying From
             </Label>
@@ -179,10 +180,10 @@ export default function RefundModal({ onClose }) {
           </div>
 
           {/* Reference */}
-          <div className="mb-0 px-6">
+          <div className="space-y-1 px-6">
             <Label
               htmlFor="refund-note"
-              className="text-neutral-1100 ml-1 block text-sm font-medium"
+              className="text-neutral-1100 text-sm font-medium"
             >
               Refund Note
             </Label>
@@ -227,24 +228,16 @@ export default function RefundModal({ onClose }) {
       {/* Footer - Fixed */}
       <div className="border-neutral-1100/6 border-t bg-neutral-100">
         <div className="flex h-20 justify-end gap-2 px-6 pt-5">
-          <Button
-            onClick={onClose}
-            className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 px-4 text-sm font-semibold"
-          >
-            <span className="relative">
-              Cancel
-              <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-            </span>
+          <Button variant="secondaryCustom" onClick={onClose} className="px-6">
+            Cancel
           </Button>
           <Button
+            variant="primary"
+            icon={<SaveCheckIcon className="size-4" />}
+            iconPosition="left"
             onClick={onClose}
-            className="flex items-center gap-1 rounded-sm bg-purple-800 px-2 text-sm font-semibold text-white hover:bg-purple-400"
           >
-            <SaveCheckIcon className="h-4 w-4" />
-            <span className="relative">
-              Save Refund
-              <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-            </span>
+            Save Refund
           </Button>
         </div>
       </div>

@@ -72,7 +72,7 @@ const PaymentsFilter = ({ onClose }) => {
               open={isPaymentDateOpen}
               onOpenChange={setIsPaymentDateOpen}
             >
-              <PopoverTrigger variant="calendarTrigger">
+              <PopoverTrigger variant="primary">
                 <span
                   className={
                     filters.paymentDate?.from

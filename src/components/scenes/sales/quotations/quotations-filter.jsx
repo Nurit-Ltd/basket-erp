@@ -99,7 +99,7 @@ const QuotaionsFilter = ({ onClose }) => {
               open={isQuotationDateOpen}
               onOpenChange={setIsQuotationDateOpen}
             >
-              <PopoverTrigger variant="calendarTrigger">
+              <PopoverTrigger variant="primary">
                 <span
                   className={
                     filters.quotationDate?.from
@@ -143,7 +143,7 @@ const QuotaionsFilter = ({ onClose }) => {
               open={isValidityDateOpen}
               onOpenChange={setIsValidityDateOpen}
             >
-              <PopoverTrigger variant="calendarTrigger">
+              <PopoverTrigger variant="primary">
                 <span
                   className={
                     filters.validityDate?.from

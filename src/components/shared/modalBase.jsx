@@ -244,7 +244,7 @@ const ModalBase = ({
       <div className="relative h-full w-full">
         <div
           onClick={(e) => e.stopPropagation()}
-          className={`absolute ${handleTransition(effectiveFrom, effectiveAlignX, effectiveAlignY, isModalOpen)} ${maxWidth ? `${maxWidth} w-full` : ""} transition-all duration-200 ease-out`}
+          className={`absolute ${handleTransition(effectiveFrom, effectiveAlignX, effectiveAlignY, isModalOpen)} ${maxWidth ? `${maxWidth} w-full` : ""} max-h-full transition-all duration-200 ease-out`}
         >
           <div
             className={`${isModalOpen ? getEnterAnimation(effectiveFrom, effectiveAlignY) : ""}`}
