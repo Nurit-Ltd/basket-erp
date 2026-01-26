@@ -20,7 +20,8 @@ const tableHeaderVariants = cva("", {
   variants: {
     variant: {
       default: "[&_tr]:border-b",
-      primary: "border-neutral-1100/6 border-b",
+      primary:
+        "sticky top-[158px] z-30 border-b border-neutral-1100/6 bg-neutral-100",
     },
   },
   defaultVariants: {
@@ -47,7 +48,7 @@ const tableHeadVariants = cva("text-left align-middle font-medium", {
       default:
         "h-10 px-2 text-muted-foreground [&:has([role=checkbox])]:pr-0 *:[[role=checkbox]]:translate-y-[2px]",
       primary:
-        "h-fit border-b border-[rgba(9,30,66,0.06)] px-2 py-1 text-xs font-semibold text-neutral-700",
+        "sticky top-[158px] z-30 h-fit border-b border-[rgba(9,30,66,0.06)] bg-neutral-100 px-2 py-1 text-xs font-semibold text-neutral-700",
     },
   },
   defaultVariants: {
@@ -70,7 +71,12 @@ const tableCellVariants = cva("align-middle", {
 });
 
 const Table = React.forwardRef(({ className, variant, ...props }, ref) => (
-  <div className="scrollbar-hide relative w-full overflow-auto">
+  <div
+    className={cn(
+      "scrollbar-hide relative w-full",
+      variant === "primary" ? "overflow-visible" : "overflow-auto",
+    )}
+  >
     <table
       ref={ref}
       className={cn(tableVariants({ variant }), className)}

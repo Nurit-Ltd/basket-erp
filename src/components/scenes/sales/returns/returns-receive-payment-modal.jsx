@@ -1,13 +1,12 @@
 import {
   CalendarIcon,
   CustomizeViewIcon,
-  InfoCircleIcon,
-  InfoSmallIcon,
   SaveCheckIcon,
   ValidIcon,
 } from "@/components/shared/svg";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -15,13 +14,12 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Textarea } from "@/components/ui/textarea";
-import { ChevronRight, Info, Plus, X } from "lucide-react";
-import React, { useState } from "react";
-import { format } from "date-fns";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import { ChevronRight, Plus, X } from "lucide-react";
+import React, { useState } from "react";
 
 const ReturnsReceivePaymentModal = ({ onClose }) => {
   const [formData, setFormData] = useState(() => ({
@@ -76,8 +74,9 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
       [invoiceId]: parseFloat(value) || 0,
     }));
   };
-  const [isEnabled, setIsEnabled] = React.useState(false);
-  const [isEnabledd, setIsEnabledd] = React.useState(true);
+  const [isReturnCostEnabled, setIsReturnCostEnabled] = React.useState(false);
+  const [isItemReceivedEnabled, setIsItemReceivedEnabled] =
+    React.useState(false);
   const [rows, setRows] = React.useState([{ id: 1, details: "", amount: "" }]);
 
   const addRow = () => {
@@ -96,461 +95,461 @@ const ReturnsReceivePaymentModal = ({ onClose }) => {
     );
   };
   return (
-    <div className="scrollbar-hide h-screen overflow-y-auto rounded-l-xl">
-      <div
-        className="border-neutral-1100/6 w-318.5 overflow-y-auto rounded-lg border-4 bg-white"
-        onClick={(e) => e.stopPropagation()}
+    <div className="border-neutral-1100/16 relative flex h-screen w-319 flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white">
+      {/* Header */}
+      <div className="border-neutral-1100/6 border-b px-6 py-7.5">
+        <h1 className="text-neutral-1100 text-xl leading-none font-semibold">
+          Receive Payment
+        </h1>
+      </div>
+
+      <form
+        id="return-form"
+        onSubmit={handleSubmit}
+        className="font-archivo flex-1 overflow-y-auto"
       >
-        <div>
-          {/* Header */}
-          <div className="flex items-start justify-between px-6 py-7.5">
-            <h2 className="text-neutral-1100 text-xl leading-none font-semibold">
-              Receive Payment
-            </h2>
-          </div>
-
-          {/* Customer Info */}
-          <div className="bg-neutral-100 px-6 py-6">
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <div className="mb-1 text-xs font-medium text-neutral-700">
-                  Customer :
-                </div>
-                <div className="text-neutral-1100 text-sm font-medium">
-                  Ahsan Habib
-                </div>
-                <div className="text-sm font-medium text-neutral-700">
-                  CST5566221145
-                </div>
+        {/* Customer Info */}
+        <div className="bg-neutral-100 px-6 py-6">
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <div className="mb-1 text-xs font-medium text-neutral-700">
+                Customer :
               </div>
-              <div>
-                <div className="mb-1 text-xs font-medium text-neutral-700">
-                  Invoice :
-                </div>
-                <div className="text-neutral-1100 text-sm font-medium">
-                  INV55112233...54
-                </div>
+              <div className="text-neutral-1100 text-sm font-medium">
+                Ahsan Habib
+              </div>
+              <div className="text-sm font-medium text-neutral-700">
+                CST5566221145
+              </div>
+            </div>
+            <div>
+              <div className="mb-1 text-xs font-medium text-neutral-700">
+                Invoice :
+              </div>
+              <div className="text-neutral-1100 text-sm font-medium">
+                INV55112233...54
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Form + Actions */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-2 gap-4 px-6 pt-6">
-              <div className="space-y-1">
-                <Label className="text-neutral-1100 text-sm font-medium">
-                  Return ID
-                  <span className="text-red-800"> *</span>
-                </Label>
-                <div className="relative">
-                  <Input
-                    variant="primary"
-                    type="text"
-                    value={formData.paymentId}
-                    readOnly
-                    className="w-full px-3"
-                  />
-                  <Button
-                    type="button"
-                    onClick={generateNewPaymentId}
-                    className="absolute top-1/2 right-1 h-6.5 w-6.5 -translate-y-1/2 rounded-xs bg-neutral-100"
-                  >
-                    <CustomizeViewIcon className="text-neutral-1100 h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <Label className="text-neutral-1100 text-sm font-medium">
-                  Return Request Date
-                  <span className="text-red-800"> *</span>
-                </Label>
-                <Popover>
-                  <PopoverTrigger variant="primary">
-                    <span className="truncate">
-                      {formData.date
-                        ? format(formData.date, "PPP")
-                        : "Select date"}
-                    </span>
-                    <span className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
-                      <CalendarIcon className="text-neutral-1100 h-4 w-4" />
-                    </span>
-                  </PopoverTrigger>
-
-                  <PopoverContent
-                    className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
-                    align="start"
-                    side="auto"
-                  >
-                    <Calendar
-                      mode="single"
-                      selected={formData.date}
-                      onSelect={(d) =>
-                        d && setFormData({ ...formData, date: d })
-                      }
-                      variant="primary"
-                    />
-                  </PopoverContent>
-                </Popover>
-              </div>
-            </div>
-
-            <div className="space-y-1 px-6">
+        <div className="space-y-6">
+          <div className="grid grid-cols-2 gap-4 px-6 pt-6">
+            <div className="space-y-1">
               <Label className="text-neutral-1100 text-sm font-medium">
-                Reason
+                Return ID
                 <span className="text-red-800"> *</span>
               </Label>
-              <Textarea
-                variant="primary"
-                value={formData.reference}
-                onChange={(e) =>
-                  setFormData({ ...formData, reference: e.target.value })
-                }
-                className="h-16 w-full"
-                rows={4}
-              />
+              <div className="relative">
+                <Input
+                  variant="primary"
+                  type="text"
+                  value={formData.paymentId}
+                  readOnly
+                  className="w-full px-3"
+                />
+                <Button
+                  type="button"
+                  onClick={generateNewPaymentId}
+                  className="absolute top-1/2 right-1 h-6.5 w-6.5 -translate-y-1/2 rounded-xs bg-neutral-100"
+                >
+                  <CustomizeViewIcon className="text-neutral-1100 h-4 w-4" />
+                </Button>
+              </div>
             </div>
 
-            <div className="bg-neutral-1100/6 my-6 h-px w-full"></div>
-
-            <div className="mb-6 px-6">
-              <div className="mb-4 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <h2 className="text-neutral-1100 text-lg font-semibold">
-                    Items
-                  </h2>
-                  <span className="text-xs text-neutral-700">
-                    List contains only sold items
+            <div className="space-y-1">
+              <Label className="text-neutral-1100 text-sm font-medium">
+                Return Request Date
+                <span className="text-red-800"> *</span>
+              </Label>
+              <Popover>
+                <PopoverTrigger variant="primary">
+                  <span className="truncate">
+                    {formData.date
+                      ? format(formData.date, "PPP")
+                      : "Select date"}
                   </span>
-                </div>
-                <div className="flex items-center">
-                  <Button
-                    onClick={handleClearAppliedAmount}
-                    className="hover:text-purple-1000 group flex items-center gap-1 text-sm font-medium text-purple-700 duration-500"
-                  >
-                    <X className="h-4 w-4" />
-                    <span className="relative">
-                      Clear Applied Amount
-                      <span className="group-hover:bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
-                    </span>
-                  </Button>
-                </div>
-              </div>
+                  <span className="absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
+                    <CalendarIcon className="text-neutral-1100 h-4 w-4" />
+                  </span>
+                </PopoverTrigger>
 
-              {/* Invoice Table */}
-              <div className="w-full overflow-hidden rounded-sm">
-                <table className="w-full">
-                  <thead>
-                    <tr className="bg-neutral-1100/3">
-                      <th className="text-neutral-1100 px-3 py-3 text-left text-sm font-medium">
-                        Item Details
-                      </th>
-                      <th className="text-neutral-1100 px-3 py-3 text-right text-sm font-medium">
-                        Sold Quantity
-                      </th>
-                      <th className="text-neutral-1100 px-3 py-3 text-right text-sm font-medium">
-                        Sold Rate
-                      </th>
-                      <th className="text-neutral-1100 px-3 py-3 text-right text-sm font-medium">
-                        Quantity Returning
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr className="group">
-                      <td className="px-3 py-3">
-                        <div className="flex flex-col gap-1">
-                          <span className="text-neutral-1100 text-sm leading-tight font-medium">
-                            Premium Fine cotton panjabi, Color: Black, Size: M
-                          </span>
-                          <span className="text-xs font-normal text-neutral-700">
-                            SKU : 2155422365597
-                          </span>
-                        </div>
-                      </td>
-                      <td className="text-neutral-1100 px-3 py-3 text-right align-top text-sm font-medium">
-                        1
-                      </td>
-                      <td className="text-neutral-1100 px-3 py-3 text-right align-top text-sm font-medium">
-                        500
-                      </td>
-                      <td className="px-3 py-3 text-right align-top">
-                        <div className="flex justify-end">
-                          <Input
-                            variant="primary"
-                            type="number"
-                            placeholder="1"
-                            className="max-w-32 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                          />
-                        </div>
-                      </td>
-                    </tr>
-                    <tr className="group">
-                      <td className="px-3 py-3">
-                        <div className="flex flex-col gap-1">
-                          <span className="text-neutral-1100 text-sm leading-tight font-medium">
-                            Premium Fine cotton panjabi, Color: Black, Size: M
-                          </span>
-                          <span className="text-xs font-normal text-neutral-700">
-                            SKU : 2155422365597
-                          </span>
-                        </div>
-                      </td>
-                      <td className="text-neutral-1100 px-3 py-3 text-right align-top text-sm font-medium">
-                        1
-                      </td>
-                      <td className="text-neutral-1100 px-3 py-3 text-right align-top text-sm font-medium">
-                        500
-                      </td>
-                      <td className="px-3 py-3 text-right align-top">
-                        <div className="flex justify-end">
-                          <Input
-                            variant="primary"
-                            type="number"
-                            placeholder="1"
-                            className="max-w-32 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                          />
-                        </div>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+                <PopoverContent
+                  className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
+                  align="start"
+                  side="auto"
+                >
+                  <Calendar
+                    mode="single"
+                    selected={formData.date}
+                    onSelect={(d) => d && setFormData({ ...formData, date: d })}
+                    variant="primary"
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+          </div>
 
-              {/* Summary Box */}
-              <div className="ml-auto w-155 pt-6">
-                <div className="space-y-3 rounded-sm bg-purple-100 px-4 py-6">
-                  <div className="flex items-center justify-between">
-                    <span className="text-neutral-1100 text-sm">
-                      Total Item
-                    </span>
-                    <span className="text-neutral-1100 text-sm">2</span>
-                  </div>
-                  <div className="my-4 h-px w-full bg-purple-200"></div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-neutral-1100 text-sm">
-                      Customer Paid
-                    </span>
-                    <span className="text-neutral-1100 text-sm">100.00</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-neutral-1100 text-sm">
-                      Credit Note Amount
-                    </span>
-                    <span className="text-neutral-1100 text-sm">100.00</span>
-                  </div>
+          <div className="space-y-1 px-6">
+            <Label className="text-neutral-1100 text-sm font-medium">
+              Reason
+              <span className="text-red-800"> *</span>
+            </Label>
+            <Textarea
+              variant="primary"
+              value={formData.reference}
+              onChange={(e) =>
+                setFormData({ ...formData, reference: e.target.value })
+              }
+              className="h-16 w-full"
+              rows={4}
+            />
+          </div>
+
+          <div className="bg-neutral-1100/6 my-6 h-px w-full"></div>
+
+          <div className="mb-6 px-6">
+            <div className="mb-4 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <h2 className="text-neutral-1100 text-lg font-semibold">
+                  Items
+                </h2>
+                <span className="text-xs text-neutral-700">
+                  List contains only sold items
+                </span>
+              </div>
+              <div className="flex items-center">
+                <Button
+                  onClick={handleClearAppliedAmount}
+                  className="hover:text-purple-1000 group flex items-center gap-1 text-sm font-medium text-purple-700 duration-500"
+                >
+                  <X className="h-4 w-4" />
+                  <span className="relative">
+                    Clear Applied Amount
+                    <span className="group-hover:bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3 bg-purple-700 duration-500"></span>
+                  </span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Invoice Table */}
+            <div className="w-full overflow-hidden rounded-sm">
+              <table className="w-full">
+                <thead>
+                  <tr className="bg-neutral-1100/3">
+                    <th className="text-neutral-1100 px-3 py-3 text-left text-sm font-medium">
+                      Item Details
+                    </th>
+                    <th className="text-neutral-1100 px-3 py-3 text-right text-sm font-medium">
+                      Sold Quantity
+                    </th>
+                    <th className="text-neutral-1100 px-3 py-3 text-right text-sm font-medium">
+                      Sold Rate
+                    </th>
+                    <th className="text-neutral-1100 px-3 py-3 text-right text-sm font-medium">
+                      Quantity Returning
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="group">
+                    <td className="px-3 py-3">
+                      <div className="flex flex-col gap-1">
+                        <span className="text-neutral-1100 text-sm leading-tight font-medium">
+                          Premium Fine cotton panjabi, Color: Black, Size: M
+                        </span>
+                        <span className="text-xs text-neutral-700">
+                          SKU : 2155422365597
+                        </span>
+                      </div>
+                    </td>
+                    <td className="text-neutral-1100 px-3 py-3 text-right align-top text-sm font-medium">
+                      1
+                    </td>
+                    <td className="text-neutral-1100 px-3 py-3 text-right align-top text-sm font-medium">
+                      500
+                    </td>
+                    <td className="px-3 py-3 text-right align-top">
+                      <div className="flex justify-end">
+                        <Input
+                          variant="primary"
+                          type="number"
+                          placeholder="1"
+                          className="max-w-32 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr className="group">
+                    <td className="px-3 py-3">
+                      <div className="flex flex-col gap-1">
+                        <span className="text-neutral-1100 text-sm leading-tight font-medium">
+                          Premium Fine cotton panjabi, Color: Black, Size: M
+                        </span>
+                        <span className="text-xs text-neutral-700">
+                          SKU : 2155422365597
+                        </span>
+                      </div>
+                    </td>
+                    <td className="text-neutral-1100 px-3 py-3 text-right align-top text-sm font-medium">
+                      1
+                    </td>
+                    <td className="text-neutral-1100 px-3 py-3 text-right align-top text-sm font-medium">
+                      500
+                    </td>
+                    <td className="px-3 py-3 text-right align-top">
+                      <div className="flex justify-end">
+                        <Input
+                          variant="primary"
+                          type="number"
+                          placeholder="1"
+                          className="max-w-32 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Summary Box */}
+            <div className="ml-auto w-155 pt-6">
+              <div className="space-y-3 rounded-sm bg-purple-100 px-4 py-6">
+                <div className="flex items-center justify-between">
+                  <span className="text-neutral-1100 text-sm">Total Item</span>
+                  <span className="text-neutral-1100 text-sm">2</span>
+                </div>
+                <div className="my-4 h-px w-full bg-purple-200"></div>
+                <div className="flex items-center justify-between">
+                  <span className="text-neutral-1100 text-sm">
+                    Customer Paid
+                  </span>
+                  <span className="text-neutral-1100 text-sm">100.00</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-neutral-1100 text-sm">
+                    Credit Note Amount
+                  </span>
+                  <span className="text-neutral-1100 text-sm">100.00</span>
                 </div>
               </div>
-              <div className="bg-neutral-1100/6 my-6 h-px w-full"></div>
-              <div className="space-y-2 pb-20">
-                <div className="w-full space-y-3">
-                  {/* Header Toggle */}
-                  <div className="flex flex-col gap-3 rounded-sm bg-neutral-100 px-1 py-1">
-                    <div className="flex items-center gap-3 px-4 pt-3.5 pb-1">
-                      <Switch
-                        variant="primary"
-                        checked={isEnabledd}
-                        onCheckedChange={setIsEnabledd}
-                      />
-                      <span className="text-neutral-1100 text-sm font-medium">
-                        Return Cost
-                      </span>
-                    </div>
-                    <div className="">
-                      {isEnabledd && (
-                        <div className="space-y-4 rounded-sm bg-white p-4">
-                          <div className="mb-0 space-y-3">
-                            {rows.map((row) => (
-                              <div
-                                key={row.id}
-                                className="flex items-center space-x-1"
-                              >
-                                <div className="mr-0 flex w-full max-w-96 grow flex-col space-y-1">
+            </div>
+            <div className="bg-neutral-1100/6 my-6 h-px w-full"></div>
+            <div className="space-y-2 pb-6">
+              <div className="w-full space-y-3">
+                {/* Header Toggle */}
+                <div className="flex flex-col gap-3 rounded-sm bg-neutral-100 px-1 py-1">
+                  <div className="flex items-center gap-3 px-4 pt-3.5 pb-1">
+                    <Switch
+                      variant="primary"
+                      checked={isReturnCostEnabled}
+                      onCheckedChange={setIsReturnCostEnabled}
+                    />
+                    <span className="text-neutral-1100 text-sm font-medium">
+                      Return Cost
+                    </span>
+                  </div>
+                  <div className="">
+                    {isReturnCostEnabled && (
+                      <div className="space-y-4 rounded-sm bg-white p-4">
+                        <div className="mb-0 space-y-3">
+                          {rows.map((row, index) => (
+                            <div
+                              key={row.id}
+                              className="flex items-center space-x-1"
+                            >
+                              <div className="mr-0 flex w-full max-w-96 grow flex-col space-y-1">
+                                {index === 0 && (
                                   <Label className="text-neutral-1100 text-sm font-medium">
                                     Cost Details
                                   </Label>
-                                  <Input
-                                    variant="primary"
-                                    placeholder="e.g. Return charge"
-                                    className="relative w-full rounded-r-none px-3 hover:z-10 focus:z-10 focus-visible:z-10"
-                                  />
-                                </div>
+                                )}
+                                <Input
+                                  variant="primary"
+                                  placeholder="e.g. Return charge"
+                                  className="relative w-full rounded-r-none px-3 hover:z-10 focus:z-10 focus-visible:z-10"
+                                />
+                              </div>
 
-                                <div className="flex w-full max-w-48 flex-col space-y-1">
+                              <div className="flex w-full max-w-48 flex-col space-y-1">
+                                {index === 0 && (
                                   <Label className="text-neutral-1100 text-sm font-medium">
                                     Amount
                                     <span className="- text-red-800">*</span>
                                   </Label>
-                                  <Input
-                                    variant="primary"
-                                    defaultValue={row.amount}
-                                    className="relative rounded-l-none px-3 hover:z-10 focus:z-10 focus-visible:z-10"
-                                  />
-                                </div>
-                                <div className="mt-6.5 flex justify-center">
-                                  <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    onClick={() => removeRow(row.id)}
-                                    className="h-8 w-8 rounded-sm text-red-600 duration-500 hover:bg-red-100"
-                                  >
-                                    <X className="h-5 w-5" />
-                                  </Button>
-                                </div>
+                                )}
+                                <Input
+                                  variant="primary"
+                                  type="number"
+                                  defaultValue={row.amount}
+                                  className="relative rounded-l-none px-3 [-moz-appearance:textfield] hover:z-10 focus:z-10 focus-visible:z-10 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                />
                               </div>
-                            ))}
-                          </div>
-
-                          <Button
-                            variant="primaryLink"
-                            icon={<Plus className="size-4" />}
-                            iconPosition="left"
-                            onClick={addRow}
-                            className="mt-4"
-                          >
-                            Add More
-                          </Button>
+                              <div
+                                className={cn("flex justify-center", {
+                                  "mt-6.5": index === 0,
+                                })}
+                              >
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => removeRow(row.id)}
+                                  className="h-8 w-8 rounded-sm text-red-600 duration-500 hover:bg-red-100"
+                                >
+                                  <X className="h-5 w-5" />
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
                         </div>
-                      )}
-                    </div>
+
+                        <Button
+                          variant="primaryLink"
+                          icon={<Plus className="size-4" />}
+                          iconPosition="left"
+                          onClick={addRow}
+                          className="mt-4"
+                        >
+                          Add More
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 </div>
-                <div className="w-full space-y-3">
-                  {/* Header Toggle */}
-                  <div className="flex flex-col gap-3 rounded-sm bg-neutral-100 px-1 py-1">
-                    <div className="flex items-center gap-3 px-4 pt-3.5 pb-1">
-                      <Switch
-                        variant="primary"
-                        checked={isEnabled}
-                        onCheckedChange={setIsEnabled}
-                      />
-                      <span className="text-neutral-1100 text-sm font-medium">
-                        Item Received
-                      </span>
-                    </div>
-                    <div className="">
-                      {isEnabled && (
-                        <div className="space-y-8 rounded-sm bg-white px-4 py-4">
-                          <div className="mb-0 flex items-center gap-6">
-                            <div className="space-y-1">
-                              <Label className="text-neutral-1100 text-sm font-medium">
-                                Received From
-                              </Label>
-                              <Input
-                                readOnly
-                                defaultValue="Pathao"
-                                className="border-neutral-1100/3 text-neutral-1100 bg-neutral-1100/3 h-8 w-96 cursor-default rounded-sm focus-visible:ring-0"
-                              />
-                            </div>
-
-                            <div className="w-full max-w-48 space-y-1">
-                              <Label className="text-neutral-1100 text-sm font-medium">
-                                Receive Date
-                                <span className="text-red-500">*</span>
-                              </Label>
-                              <Popover>
-                                <PopoverTrigger
-                                  variant="primary"
-                                  className="w-full"
-                                >
-                                  <span
-                                    className={cn(!date && "text-neutral-500")}
-                                  >
-                                    {date
-                                      ? format(date, "dd MMM yyyy")
-                                      : "Pick a date"}
-                                  </span>
-                                  <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
-                                    <CalendarIcon className="h-4 w-4" />
-                                  </div>
-                                </PopoverTrigger>
-                                <PopoverContent
-                                  className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
-                                  align="start"
-                                  side="auto"
-                                >
-                                  <Calendar
-                                    mode="single"
-                                    selected={date}
-                                    onSelect={setDate}
-                                    initialFocus
-                                    variant="primary"
-                                  />
-                                </PopoverContent>
-                              </Popover>
-                            </div>
-                          </div>
-                          <div className="bg-neutral-1100/6 my-4 h-px w-full"></div>
-                          <div className="flex items-center gap-2">
-                            <Checkbox
-                              id="damaged"
-                              checked={isChecked}
-                              onCheckedChange={(checked) =>
-                                setIsChecked(checked)
-                              }
-                              className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded border before:absolute before:top-1/2 before:left-1/2 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10 data-[state=checked]:border-purple-600 data-[state=checked]:bg-purple-600 data-[state=checked]:text-white [&>span]:relative [&>span]:z-10"
+              </div>
+              <div className="w-full space-y-3">
+                {/* Header Toggle */}
+                <div className="flex flex-col gap-3 rounded-sm bg-neutral-100 px-1 py-1">
+                  <div className="flex items-center gap-3 px-4 pt-3.5 pb-1">
+                    <Switch
+                      variant="primary"
+                      checked={isItemReceivedEnabled}
+                      onCheckedChange={setIsItemReceivedEnabled}
+                    />
+                    <span className="text-neutral-1100 text-sm font-medium">
+                      Item Received
+                    </span>
+                  </div>
+                  <div className="">
+                    {isItemReceivedEnabled && (
+                      <div className="space-y-8 rounded-sm bg-white px-4 py-4">
+                        <div className="mb-0 flex items-center gap-6">
+                          <div className="space-y-1">
+                            <Label className="text-neutral-1100 text-sm font-medium">
+                              Received From
+                            </Label>
+                            <Input
+                              readOnly
+                              defaultValue="Pathao"
+                              className="border-neutral-1100/3 text-neutral-1100 bg-neutral-1100/3 h-8 w-96 cursor-default rounded-sm focus-visible:ring-0"
                             />
-                            <Label
-                              htmlFor="damaged"
-                              className="flex items-center gap-1.5 text-sm leading-none font-medium text-neutral-700 peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                            >
-                              Item is Damaged
-                              <span className="group relative inline-flex items-center">
-                                <span className="text-neutral-1100 cursor-pointer">
-                                  <ValidIcon />
+                          </div>
+
+                          <div className="w-full max-w-48 space-y-1">
+                            <Label className="text-neutral-1100 text-sm font-medium">
+                              Receive Date
+                              <span className="text-red-500">*</span>
+                            </Label>
+                            <Popover>
+                              <PopoverTrigger
+                                variant="primary"
+                                className="w-full"
+                              >
+                                <span
+                                  className={cn(!date && "text-neutral-500")}
+                                >
+                                  {date
+                                    ? format(date, "dd MMM yyyy")
+                                    : "Pick a date"}
                                 </span>
+                                <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
+                                  <CalendarIcon className="h-4 w-4" />
+                                </div>
+                              </PopoverTrigger>
+                              <PopoverContent
+                                className="pop-shadow-sm border-neutral-1100/6 w-auto rounded-lg border-4 bg-white p-0"
+                                align="start"
+                                side="auto"
+                              >
+                                <Calendar
+                                  mode="single"
+                                  selected={date}
+                                  onSelect={setDate}
+                                  initialFocus
+                                  variant="primary"
+                                />
+                              </PopoverContent>
+                            </Popover>
+                          </div>
+                        </div>
+                        <div className="bg-neutral-1100/6 my-4 h-px w-full"></div>
+                        <div className="flex items-center gap-2">
+                          <Checkbox
+                            id="damaged"
+                            checked={isChecked}
+                            onCheckedChange={(checked) => setIsChecked(checked)}
+                            className="border-neutral-1100/31 relative h-4 w-4 cursor-pointer rounded border before:absolute before:top-1/2 before:left-1/2 before:h-8 before:w-8 before:-translate-x-1/2 before:-translate-y-1/2 before:scale-0 before:rounded-full before:bg-purple-600 before:opacity-0 before:transition-all before:content-[''] hover:before:scale-100 hover:before:opacity-10 data-[state=checked]:border-purple-600 data-[state=checked]:bg-purple-600 data-[state=checked]:text-white [&>span]:relative [&>span]:z-10"
+                          />
+                          <Label
+                            htmlFor="damaged"
+                            className="flex items-center gap-1.5 text-sm leading-none font-medium text-neutral-700 peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                          >
+                            Item is Damaged
+                            <span className="group relative inline-flex items-center">
+                              <span className="text-neutral-1100 cursor-pointer">
+                                <ValidIcon />
+                              </span>
 
-                                <span className="pointer-events-none absolute bottom-full -left-6 z-50 mb-3 scale-95 opacity-0 transition-all duration-150 group-hover:scale-100 group-hover:opacity-100">
-                                  <span className="bg-neutral-1100 before:bg-neutral-1100 relative block w-[420px] rounded-lg px-3 py-3 text-sm leading-relaxed text-white shadow-2xl before:absolute before:-bottom-2 before:left-6 before:h-4 before:w-4 before:rotate-45 before:content-['']">
-                                    <p className="mb-2 text-sm font-medium text-white">
-                                      Mark as Damaged
-                                    </p>
+                              <span className="pointer-events-none absolute bottom-full -left-6 z-50 mb-3 scale-95 opacity-0 transition-all duration-150 group-hover:scale-100 group-hover:opacity-100">
+                                <span className="bg-neutral-1100 before:bg-neutral-1100 relative block w-[420px] rounded-lg px-3 py-3 text-sm leading-relaxed text-white shadow-2xl before:absolute before:-bottom-2 before:left-6 before:h-4 before:w-4 before:rotate-45 before:content-['']">
+                                  <p className="mb-2 text-sm font-medium text-white">
+                                    Mark as Damaged
+                                  </p>
 
-                                    <p className="text-sm font-normal text-neutral-300">
-                                      Make sure to check if the product can’t be
-                                      sold again. The system won’t add it back
-                                      to your inventory.
-                                    </p>
-                                  </span>
+                                  <p className="text-sm text-neutral-300">
+                                    Make sure to check if the product can’t be
+                                    sold again. The system won’t add it back to
+                                    your inventory.
+                                  </p>
                                 </span>
                               </span>
-                            </Label>
-                          </div>
+                            </span>
+                          </Label>
                         </div>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
             </div>
-
-            {/* Actions (moved inside form) */}
-            <div className="border-neutral-1100/6 absolute bottom-0 w-full rounded-bl-xl border-t bg-neutral-100">
-              <div className="flex h-20 justify-end gap-2 px-6 py-6">
-                <Button
-                  variant="secondaryCustom"
-                  type="button"
-                  onClick={onClose}
-                  className="px-6"
-                >
-                  Cancel
-                </Button>
-                <Button
-                  variant="primary"
-                  icon={<SaveCheckIcon className="size-4" />}
-                  iconPosition="left"
-                  type="submit"
-                >
-                  Save Return
-                </Button>
-              </div>
-            </div>
-          </form>
+          </div>
         </div>
+      </form>
+
+      {/* Footer */}
+      <div className="border-neutral-1100/6 flex justify-end gap-3 rounded-bl-xl border-t bg-neutral-100 px-6 py-6">
+        <Button
+          variant="secondaryCustom"
+          type="button"
+          onClick={onClose}
+          className="px-6"
+        >
+          Cancel
+        </Button>
+        <Button
+          variant="primary"
+          icon={<SaveCheckIcon className="size-4" />}
+          iconPosition="left"
+          type="submit"
+          form="return-form"
+        >
+          Save Return
+        </Button>
       </div>
       <Button
         onClick={onClose}
-        className="border-neutral-1100/16 text-purple-1000 absolute top-20 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
+        className="border-neutral-1100/16 text-purple-1000 absolute top-19 left-0 z-50 h-9 w-9 -translate-x-full rounded-l-full border-4 border-r-0 bg-white px-0 py-0!"
       >
         <ChevronRight className="h-5! w-auto!" />
       </Button>

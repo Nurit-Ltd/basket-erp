@@ -4,7 +4,9 @@ import {
   CrossIcon,
   CustomizeViewIcon,
   SaveCheckIcon,
+  SidebarChevronDown,
 } from "@/components/shared/svg";
+import { cn } from "@/lib/utils";
 import TagsInput from "@/components/shared/tagsInput";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,34 +16,209 @@ import {
   RadioGroupItemWithLabel,
 } from "@/components/ui/radio-group";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
 import { Textarea } from "@/components/ui/textarea";
-import { Plus } from "lucide-react";
-import Image from "next/image";
-import { useState } from "react";
+import * as Flags from "country-flag-icons/react/3x2";
+import { City, Country, State } from "country-state-city";
+import { Plus, Check } from "lucide-react";
+import { useMemo, useState } from "react";
 
 import PageHeader from "@/components/shared/pageHeader";
+import { BD_DIVISIONS } from "@/lib/bd-divisions";
+
+const SearchableSelect = ({
+  value,
+  onChange,
+  options,
+  placeholder,
+  searchPlaceholder = "Search...",
+  renderOption,
+  renderTrigger,
+  disabled,
+  width = "w-full",
+  className,
+  matchTriggerWidth = true,
+}) => {
+  const [open, setOpen] = useState(false);
+
+  const selectedOption = options.find(
+    (opt) => opt.value.toLowerCase() === (value || "").toLowerCase(),
+  );
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="ghost"
+          role="combobox"
+          aria-expanded={open}
+          disabled={disabled}
+          className={cn(
+            "border-neutral-1100/31 text-neutral-1100 [&_div]:text-neutral-1100 data-[state='open']:shadow-input-stroke relative h-8! items-center justify-between rounded-sm border bg-white px-3 py-2 text-sm whitespace-nowrap transition-all duration-200 ease-out hover:border-transparent hover:ring-2 hover:ring-purple-600 focus:ring-1 focus:ring-purple-900 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-[state='open']:border-transparent data-[state='open']:ring-1 data-[state='open']:ring-purple-600 [&_div]:last:rounded-xs [&_div]:last:bg-neutral-100 [&_span>div]:bg-transparent!",
+            width,
+            !value && "text-neutral-500",
+            className,
+          )}
+        >
+          {renderTrigger ? (
+            renderTrigger(selectedOption)
+          ) : (
+            <span className="truncate">
+              {selectedOption ? selectedOption.label : placeholder}
+            </span>
+          )}
+          <div className="bg-neutral-1100/6 absolute top-1/2 right-0.75 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs">
+            <SidebarChevronDown className="text-neutral-1100 size-4" />
+          </div>
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        className={cn(
+          "border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white p-0",
+          !matchTriggerWidth && "w-auto",
+        )}
+        align="start"
+        style={
+          matchTriggerWidth
+            ? { width: "var(--radix-popover-trigger-width)" }
+            : { minWidth: "var(--radix-popover-trigger-width)" }
+        }
+      >
+        <Command>
+          <CommandInput placeholder={searchPlaceholder} />
+          <CommandList>
+            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandGroup>
+              {options.map((option) => (
+                <CommandItem
+                  key={option.value}
+                  value={option.value}
+                  onSelect={(currentValue) => {
+                    onChange(option.value);
+                    setOpen(false);
+                  }}
+                  className="cursor-pointer hover:bg-purple-100"
+                  keywords={option.keywords}
+                >
+                  <Check
+                    className={cn(
+                      "mr-2 h-4 w-4",
+                      (value || "").toLowerCase() === option.value.toLowerCase()
+                        ? "opacity-100"
+                        : "opacity-0",
+                    )}
+                  />
+                  {renderOption ? renderOption(option) : option.label}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+};
 
 export default function NewCustomerForm() {
   const [phoneFields, setPhoneFields] = useState([
     { id: "1", country: "BD", number: "" },
   ]);
 
-  const COUNTRIES = {
-    BD: {
-      label: "BD",
-      flag: "/customer/new-customer/Flag.svg",
-    },
-    IND: {
-      label: "IND",
-      flag: "/customer/new-customer/Ind.svg",
-    },
-  };
+  const allCountries = useMemo(() => Country.getAllCountries(), []);
+
+  const phoneCountryOptions = useMemo(
+    () =>
+      allCountries.map((c) => ({
+        value: c.isoCode,
+        label: `${c.name} (+${c.phonecode})`,
+        keywords: [c.name, c.isoCode, c.phonecode],
+        isoCode: c.isoCode,
+        phonecode: c.phonecode,
+        name: c.name,
+      })),
+    [allCountries],
+  );
+
+  // Address State
+  const [addressCountry, setAddressCountry] = useState("BD");
+  const addressCountryOptions = useMemo(
+    () =>
+      allCountries.map((c) => ({
+        value: c.isoCode,
+        label: c.name,
+        keywords: [c.name, c.isoCode],
+        isoCode: c.isoCode,
+        name: c.name,
+      })),
+    [allCountries],
+  );
+
+  const [addressState, setAddressState] = useState("");
+  const [addressCity, setAddressCity] = useState("");
+
+  const addressStates = useMemo(() => {
+    if (!addressCountry) return [];
+    const states = State.getStatesOfCountry(addressCountry);
+
+    if (addressCountry === "BD") {
+      const divisionNames = Object.keys(BD_DIVISIONS);
+      const divisions = states.filter((s) => divisionNames.includes(s.name));
+
+      return divisions;
+    }
+    return states;
+  }, [addressCountry]);
+
+  const addressStateOptions = useMemo(
+    () =>
+      addressStates.map((s) => ({
+        value: s.isoCode,
+        label: s.name,
+        keywords: [s.name, s.isoCode],
+        ...s,
+      })),
+    [addressStates],
+  );
+
+  const addressCities = useMemo(() => {
+    if (!addressCountry || !addressState) return [];
+
+    if (addressCountry === "BD") {
+      const selectedDivision = addressStates.find(
+        (s) => s.isoCode === addressState,
+      );
+      if (selectedDivision) {
+        const districtNames = BD_DIVISIONS[selectedDivision.name] || [];
+        const allBdStates = State.getStatesOfCountry("BD");
+        return allBdStates.filter((s) => districtNames.includes(s.name));
+      }
+      return [];
+    }
+
+    return City.getCitiesOfState(addressCountry, addressState);
+  }, [addressCountry, addressState, addressStates]);
+
+  const addressCityOptions = useMemo(
+    () =>
+      addressCities.map((c) => ({
+        value: c.name,
+        label: c.name,
+        keywords: [c.name],
+        ...c,
+      })),
+    [addressCities],
+  );
 
   const [emailFields, setEmailFields] = useState([{ id: "1", value: "" }]);
 
@@ -71,7 +248,7 @@ export default function NewCustomerForm() {
 
   return (
     <div className="font-archivo pt-6">
-      <div className="mb-6 px-6">
+      <div className="mb-11 px-6">
         <PageHeader title="Create New Customer" />
       </div>
       <div className="space-y-6 bg-linear-to-b from-neutral-100 to-white px-6 pb-6">
@@ -133,7 +310,7 @@ export default function NewCustomerForm() {
           </RadioGroup>
         </div>
       </div>
-      <div className="bg-neutral-100 px-6 py-6">
+      <div className="bg-neutral-100 px-6 pt-6 pb-20">
         <div className="space-y-12">
           <div className="flex flex-col items-start gap-5 xl:flex-row xl:gap-6">
             <div className="w-full max-w-96 space-y-1">
@@ -144,70 +321,62 @@ export default function NewCustomerForm() {
               {phoneFields.map((field) => (
                 <div key={field.id} className="flex items-center gap-1">
                   <div className="flex w-full items-center">
-                    <Select
+                    <SearchableSelect
                       value={field.country}
-                      onValueChange={(value) =>
+                      onChange={(value) =>
                         setPhoneFields(
                           phoneFields.map((f) =>
                             f.id === field.id ? { ...f, country: value } : f,
                           ),
                         )
                       }
-                    >
-                      <SelectTrigger
-                        variant="primary"
-                        className="w-24 rounded-r-none px-1 shadow-none hover:z-10 data-[state='open']:z-10"
-                      >
-                        <SelectValue asChild>
-                          <div className="flex items-center text-sm">
-                            <Image
-                              src={COUNTRIES[field.country].flag}
-                              width={24}
-                              height={24}
-                              alt={COUNTRIES[field.country].label}
-                            />
-                            <span className="text-neutral-1100">
-                              {COUNTRIES[field.country].label}
+                      options={phoneCountryOptions}
+                      width="w-28"
+                      matchTriggerWidth={false}
+                      className="rounded-r-none px-1 shadow-none hover:z-10 data-[state='open']:z-10"
+                      renderTrigger={(option) => (
+                        <div className="flex items-center gap-2 bg-transparent text-sm">
+                          {option &&
+                            Flags[option.isoCode] &&
+                            (() => {
+                              const Flag = Flags[option.isoCode];
+                              return (
+                                <Flag
+                                  title={option.isoCode}
+                                  className="h-4 w-6 min-w-6 rounded-sm"
+                                />
+                              );
+                            })()}
+                          <span className="text-neutral-1100 truncate">
+                            {option ? `+${option.phonecode}` : field.country}
+                          </span>
+                        </div>
+                      )}
+                      renderOption={(option) => {
+                        const Flag = Flags[option.isoCode];
+                        return (
+                          <div className="flex items-center gap-2">
+                            {Flag ? (
+                              <Flag
+                                title={option.isoCode}
+                                className="h-4 w-6 min-w-6 rounded-sm"
+                              />
+                            ) : (
+                              <span className="h-4 w-6 min-w-6 rounded-sm" />
+                            )}
+                            <span className="whitespace-nowrap">
+                              {option.name} (+{option.phonecode})
                             </span>
                           </div>
-                        </SelectValue>
-                      </SelectTrigger>
-
-                      <SelectContent
-                        variant="primary"
-                        className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
-                      >
-                        <SelectItem value="BD" className="hover:bg-purple-100">
-                          <div className="flex items-center gap-2">
-                            <Image
-                              src={COUNTRIES.BD.flag}
-                              width={24}
-                              height={24}
-                              alt="BD"
-                            />
-                            <span>BD</span>
-                          </div>
-                        </SelectItem>
-
-                        <SelectItem value="IND" className="hover:bg-purple-100">
-                          <div className="flex items-center gap-2">
-                            <Image
-                              src={COUNTRIES.IND.flag}
-                              width={24}
-                              height={24}
-                              alt="IND"
-                            />
-                            <span>IND</span>
-                          </div>
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
+                        );
+                      }}
+                    />
 
                     <Input
                       variant="primary"
-                      type="tel"
-                      placeholder="+880 1XXXX XXXXX"
-                      className="relative flex-1 rounded-l-none px-3 placeholder:text-neutral-500 hover:z-10"
+                      type="number"
+                      placeholder="Phone number"
+                      className="relative flex-1 rounded-l-none px-3 [-moz-appearance:textfield] placeholder:text-neutral-500 hover:z-10 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                       value={field.number}
                       onChange={(e) =>
                         setPhoneFields(
@@ -221,14 +390,16 @@ export default function NewCustomerForm() {
                     />
                   </div>
 
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 rounded-full text-red-500 duration-200 ease-out hover:bg-red-100"
-                    onClick={() => removePhoneField(field.id)}
-                  >
-                    <CrossIcon className="h-5 w-5" />
-                  </Button>
+                  {phoneFields.length > 1 && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 rounded-full text-red-500 duration-200 ease-out hover:bg-red-100"
+                      onClick={() => removePhoneField(field.id)}
+                    >
+                      <CrossIcon className="h-5 w-5" />
+                    </Button>
+                  )}
                 </div>
               ))}
 
@@ -266,14 +437,16 @@ export default function NewCustomerForm() {
                     }
                   />
 
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 rounded-full text-red-500 duration-200 ease-out hover:bg-red-100"
-                    onClick={() => removeEmailField(field.id)}
-                  >
-                    <CrossIcon className="h-4 w-4" />
-                  </Button>
+                  {emailFields.length > 1 && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 rounded-full text-red-500 duration-200 ease-out hover:bg-red-100"
+                      onClick={() => removeEmailField(field.id)}
+                    >
+                      <CrossIcon className="h-4 w-4" />
+                    </Button>
+                  )}
                 </div>
               ))}
 
@@ -301,81 +474,59 @@ export default function NewCustomerForm() {
               <Label className="text-neutral-1100 text-sm font-medium">
                 Country
               </Label>
-              <Select defaultValue="bangladesh">
-                <SelectTrigger
-                  variant="primary"
-                  size="sm"
-                  className="border-neutral-1100/31 text-neutral-1100 w-full max-w-96 rounded-sm bg-white"
-                >
-                  <SelectValue placeholder="Select country" />
-                </SelectTrigger>
-                <SelectContent
-                  variant="primary"
-                  className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
-                >
-                  <SelectItem
-                    className="hover:bg-purple-100"
-                    value="bangladesh"
-                  >
-                    Bangladesh
-                  </SelectItem>
-                </SelectContent>
-              </Select>
+              <SearchableSelect
+                value={addressCountry}
+                onChange={(value) => {
+                  setAddressCountry(value);
+                  setAddressState("");
+                  setAddressCity("");
+                }}
+                options={addressCountryOptions}
+                width="w-full max-w-96"
+                placeholder="Select country"
+                renderOption={(option) => {
+                  return (
+                    <div className="flex items-center gap-2">
+                      <span>{option.name}</span>
+                    </div>
+                  );
+                }}
+              />
             </div>
 
             <div className="space-y-1">
               <Label className="text-neutral-1100 text-sm font-medium">
-                District
+                {addressCountry === "BD" ? "Division" : "State / Division"}
               </Label>
-              <Select>
-                <SelectTrigger
-                  variant="primary"
-                  size="sm"
-                  className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white placeholder:text-neutral-500"
-                >
-                  <SelectValue placeholder="e.g., Dhaka, Chattogram" />
-                </SelectTrigger>
-                <SelectContent
-                  variant="primary"
-                  className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
-                >
-                  <SelectItem className="hover:bg-purple-100" value="dhaka">
-                    Dhaka
-                  </SelectItem>
-                  <SelectItem
-                    className="hover:bg-purple-100"
-                    value="chattogram"
-                  >
-                    Chattogram
-                  </SelectItem>
-                  <SelectItem className="hover:bg-purple-100" value="rajshahi">
-                    Rajshahi
-                  </SelectItem>
-                </SelectContent>
-              </Select>
+              <SearchableSelect
+                value={addressState}
+                onChange={(value) => {
+                  setAddressState(value);
+                  setAddressCity("");
+                }}
+                options={addressStateOptions}
+                width="w-95"
+                disabled={!addressCountry || addressStates.length === 0}
+                placeholder={
+                  addressCountry === "BD" ? "Select division" : "Select state"
+                }
+              />
             </div>
 
             <div className="space-y-1">
               <Label className="text-neutral-1100 text-sm font-medium">
-                City / Town
+                {addressCountry === "BD" ? "District" : "City / District"}
               </Label>
-              <Select>
-                <SelectTrigger
-                  variant="primary"
-                  size="sm"
-                  className="border-neutral-1100/31 text-neutral-1100 w-95 rounded-sm bg-white placeholder:text-neutral-500"
-                >
-                  <SelectValue placeholder="e.g., Dhaka" />
-                </SelectTrigger>
-                <SelectContent
-                  variant="primary"
-                  className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
-                >
-                  <SelectItem className="hover:bg-purple-100" value="dhaka">
-                    Dhaka
-                  </SelectItem>
-                </SelectContent>
-              </Select>
+              <SearchableSelect
+                value={addressCity}
+                onChange={setAddressCity}
+                options={addressCityOptions}
+                width="w-95"
+                disabled={!addressState || addressCities.length === 0}
+                placeholder={
+                  addressCountry === "BD" ? "Select district" : "Select city"
+                }
+              />
             </div>
 
             <div className="space-y-1">
@@ -384,8 +535,10 @@ export default function NewCustomerForm() {
               </Label>
               <Input
                 variant="primary"
-                className="border-neutral-1100/31 text-neutral-1100 h-8 w-28 rounded-sm bg-white px-3 placeholder:text-neutral-500"
+                type="number"
+                className="w-28 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                 placeholder="e.g., 1209"
+                required
               />
             </div>
 

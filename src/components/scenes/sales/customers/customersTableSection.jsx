@@ -262,7 +262,7 @@ const CustomersTableSection = () => {
 
   return (
     <>
-      <div className="flex grow flex-col px-6 pb-4">
+      <div className="flex grow flex-col px-6 pb-16">
         {/* Action bar */}
         <TableActionBar
           searchQuery={searchQuery}
@@ -290,7 +290,7 @@ const CustomersTableSection = () => {
 
         {/* Customers Table */}
 
-        <div ref={tableRef} className="mt-4 overflow-hidden">
+        <div ref={tableRef} className="mt-2">
           <Table variant="primary">
             <TableHeader variant="primary">
               <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">

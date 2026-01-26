@@ -174,7 +174,7 @@ export default function NewOrdersForm() {
       <div className="mb-11 px-6">
         <PageHeader title="Create New Order" />
       </div>
-      <div className="flex w-full flex-col items-start 2xl:flex-row 2xl:pr-6">
+      <div className="flex w-full flex-col items-start pb-20 2xl:flex-row 2xl:pr-6">
         <div className="flex w-full flex-1 grow flex-col">
           <div className="space-y-4 bg-linear-to-b from-neutral-100 to-white px-6 pb-6">
             <div className="flex items-center gap-6">

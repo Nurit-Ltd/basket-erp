@@ -21,24 +21,30 @@ import { Label } from "@/components/ui/label";
 import { CalendarIcon, X } from "lucide-react";
 import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 
-const AddFiltersPage = ({ onClose }) => {
-  const [filters, setFilters] = React.useState({
-    status: {
-      draft: false,
-      due: false,
-      overdue: false,
-      paid: false,
-      partiallyPaid: false,
+const InvoiceFilters = ({
+  onClose,
+  filters: initialFilters,
+  onFiltersChange,
+}) => {
+  const [filters, setFilters] = React.useState(
+    initialFilters || {
+      status: {
+        draft: false,
+        due: false,
+        overdue: false,
+        paid: false,
+        partiallyPaid: false,
+      },
+      invoiceDate: { from: null, to: null },
+      dueDate: { from: null, to: null },
+      salesPerson: "",
+      source: {
+        system: false,
+        facebook: false,
+        woocommerce: false,
+      },
     },
-    invoiceDate: { from: null, to: null },
-    dueDate: { from: null, to: null },
-    salesPerson: "",
-    source: {
-      system: false,
-      facebook: false,
-      woocommerce: false,
-    },
-  });
+  );
   const [isInvoiceDateOpen, setIsInvoiceDateOpen] = React.useState(false);
   const [isDueDateOpen, setIsDueDateOpen] = React.useState(false);
 
@@ -56,8 +62,32 @@ const AddFiltersPage = ({ onClose }) => {
     }));
   };
 
-  const handleCancel = () => onClose?.();
-  const handleApplyFilter = () => onClose?.();
+  const handleCancel = () => {
+    setFilters(
+      initialFilters || {
+        status: {
+          draft: false,
+          due: false,
+          overdue: false,
+          paid: false,
+          partiallyPaid: false,
+        },
+        invoiceDate: { from: null, to: null },
+        dueDate: { from: null, to: null },
+        salesPerson: "",
+        source: {
+          system: false,
+          facebook: false,
+          woocommerce: false,
+        },
+      },
+    );
+    onClose?.();
+  };
+  const handleApplyFilter = () => {
+    onFiltersChange?.(filters);
+    onClose?.();
+  };
 
   const formatDateRange = (dateRange) => {
     if (dateRange?.from && dateRange?.to) {
@@ -66,7 +96,7 @@ const AddFiltersPage = ({ onClose }) => {
     if (dateRange?.from) {
       return format(dateRange.from, "dd MMM, yyyy");
     }
-    return "DD MMM, YYYY - DD MMM, YYYY";
+    return `DD MMM, YYYY \u00A0 \u00A0 - \u00A0 \u00A0 DD MMM, YYYY`;
   };
 
   return (
@@ -134,6 +164,21 @@ const AddFiltersPage = ({ onClose }) => {
                 >
                   {formatDateRange(filters.invoiceDate)}
                 </span>
+                {filters.invoiceDate?.from && (
+                  <span
+                    className="absolute top-1/2 right-8 flex size-6! h-fit w-fit -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm text-red-500 hover:bg-red-100 hover:text-red-700"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setFilters((prev) => ({
+                        ...prev,
+                        invoiceDate: undefined,
+                      }));
+                    }}
+                  >
+                    <X className="size-5" />
+                  </span>
+                )}
                 <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
                   <CalendarIcon className="text-neutral-1100 h-4 w-4" />
                 </div>
@@ -175,6 +220,18 @@ const AddFiltersPage = ({ onClose }) => {
                 >
                   {formatDateRange(filters.dueDate)}
                 </span>
+                {filters.dueDate?.from && (
+                  <span
+                    className="absolute top-1/2 right-8 flex size-6! h-fit w-fit -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm text-red-500 hover:bg-red-100 hover:text-red-700"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setFilters((prev) => ({ ...prev, dueDate: undefined }));
+                    }}
+                  >
+                    <X className="size-5" />
+                  </span>
+                )}
                 <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
                   <CalendarIcon className="text-neutral-1100 h-4 w-4" />
                 </div>
@@ -266,4 +323,4 @@ const AddFiltersPage = ({ onClose }) => {
   );
 };
 
-export default AddFiltersPage;
+export default InvoiceFilters;

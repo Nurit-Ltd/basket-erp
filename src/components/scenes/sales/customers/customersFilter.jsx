@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/select";
 import { format } from "date-fns";
 import { CalendarIcon, X } from "lucide-react";
-import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
+import { useMemo, useState } from "react";
 
 const CustomersFilter = ({
   onClose,
@@ -69,14 +69,14 @@ const CustomersFilter = ({
     if (localFilters.dateRange?.from) {
       return format(localFilters.dateRange.from, "dd MMM, yyyy");
     }
-    return "DD MMM, YYYY - DD MMM, YYYY";
+    return `DD MMM, YYYY \u00A0 \u00A0 - \u00A0 \u00A0 DD MMM, YYYY`;
   };
 
   return (
-    <div className="w-108 bg-neutral-100">
+    <div className="flex w-108 flex-col bg-neutral-100">
       {/* Header */}
 
-      <div className="sticky top-0 left-0 z-20 flex items-center justify-between bg-neutral-100 py-1 pr-1 pl-4">
+      <div className="sticky top-0 left-0 z-20 flex shrink-0 items-center justify-between bg-neutral-100 py-1 pr-1 pl-4">
         <span className="text-neutral-1100 text-sm font-bold tracking-[0.02em]">
           Filter
         </span>
@@ -167,6 +167,19 @@ const CustomersFilter = ({
                 >
                   {formatDateRange()}
                 </span>
+
+                {localFilters.dateRange?.from && (
+                  <span
+                    className="absolute top-1/2 right-8 flex size-6! h-fit w-fit -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm text-red-500 hover:bg-red-100 hover:text-red-700"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      updateLocalFilter("dateRange", null);
+                    }}
+                  >
+                    <X className="size-5" />
+                  </span>
+                )}
                 <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
                   <CalendarIcon className="text-neutral-1100 h-4 w-4" />
                 </div>
@@ -240,7 +253,7 @@ const CustomersFilter = ({
 
       {/* Footer */}
 
-      <div className="lef-0 sticky bottom-0 z-10 space-y-4 bg-white px-3 py-4">
+      <div className="sticky bottom-0 left-0 shrink-0 space-y-4 bg-white px-3 py-4">
         <hr className="border-neutral-1100/6" />
         <div className="flex items-center justify-end gap-2">
           <Button

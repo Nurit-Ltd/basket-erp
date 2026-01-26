@@ -47,6 +47,12 @@ const QuotationsTableSection = () => {
   const [isTagModalOpen, setIsTagModalOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [filters, setFilters] = useState({
+    status: {},
+    quotationDate: { from: null, to: null },
+    validityDate: { from: null, to: null },
+    salesPerson: "",
+  });
   const [sortConfig, setSortConfig] = useState({
     key: null,
     order: "desc",
@@ -61,10 +67,79 @@ const QuotationsTableSection = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const totalItems = quotationsData.length;
+  // Apply filters
+  const filteredQuotations = useMemo(() => {
+    let result = quotationsData;
+
+    // Search filter
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(
+        (q) =>
+          q.id?.toLowerCase().includes(query) ||
+          q.customer?.toLowerCase().includes(query) ||
+          q.invoice?.toLowerCase().includes(query),
+      );
+    }
+
+    // Status filter
+    const selectedStatuses = Object.keys(filters.status).filter(
+      (key) => filters.status[key],
+    );
+    if (selectedStatuses.length > 0) {
+      result = result.filter((q) =>
+        q.statuses?.some((s) => selectedStatuses.includes(s.toLowerCase())),
+      );
+    }
+
+    // Quotation Date filter
+    if (filters.quotationDate?.from) {
+      const fromDate = new Date(filters.quotationDate.from);
+      fromDate.setHours(0, 0, 0, 0);
+      result = result.filter((q) => {
+        const qDate = new Date(q.date);
+        return qDate >= fromDate;
+      });
+    }
+    if (filters.quotationDate?.to) {
+      const toDate = new Date(filters.quotationDate.to);
+      toDate.setHours(23, 59, 59, 999);
+      result = result.filter((q) => {
+        const qDate = new Date(q.date);
+        return qDate <= toDate;
+      });
+    }
+
+    // Validity Date filter
+    if (filters.validityDate?.from) {
+      const fromDate = new Date(filters.validityDate.from);
+      fromDate.setHours(0, 0, 0, 0);
+      result = result.filter((q) => {
+        const vDate = new Date(q.validUntil);
+        return vDate >= fromDate;
+      });
+    }
+    if (filters.validityDate?.to) {
+      const toDate = new Date(filters.validityDate.to);
+      toDate.setHours(23, 59, 59, 999);
+      result = result.filter((q) => {
+        const vDate = new Date(q.validUntil);
+        return vDate <= toDate;
+      });
+    }
+
+    // Sales Person filter
+    if (filters.salesPerson) {
+      result = result.filter((q) => q.salesPerson === filters.salesPerson);
+    }
+
+    return result;
+  }, [searchQuery, filters]);
+
+  const totalItems = filteredQuotations.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
   const sortedQuotations = useMemo(() => {
-    const arr = [...quotationsData];
+    const arr = [...filteredQuotations];
     if (!sortConfig.key) return arr;
     const numberFromString = (str) => {
       if (!str) return -Infinity;
@@ -139,7 +214,7 @@ const QuotationsTableSection = () => {
       return sortConfig.order === "asc" ? cmp : -cmp;
     });
     return arr;
-  }, [sortConfig]);
+  }, [filteredQuotations, sortConfig]);
   const paginatedQuotations = sortedQuotations.slice(
     startIndex,
     startIndex + itemsPerPage,
@@ -188,7 +263,7 @@ const QuotationsTableSection = () => {
 
   return (
     <>
-      <div className="flex grow flex-col px-6 pb-4">
+      <div className="flex grow flex-col px-6 pb-16">
         <TableActionBar
           searchQuery={searchQuery}
           onSearchChange={(value) => {
@@ -198,7 +273,11 @@ const QuotationsTableSection = () => {
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={
-            <QuotaionsFilter onClose={() => setIsFilterOpen(false)} />
+            <QuotaionsFilter
+              onClose={() => setIsFilterOpen(false)}
+              filters={filters}
+              onFiltersChange={setFilters}
+            />
           }
           addNewHref="/sales/quotations/new-quotations"
           addNewLabel="Add New"
@@ -208,7 +287,7 @@ const QuotationsTableSection = () => {
           onTagClick={() => setIsTagModalOpen(true)}
         />
 
-        <div ref={tableRef} className="mt-4 overflow-hidden">
+        <div ref={tableRef} className="mt-4">
           <Table variant="primary">
             <TableHeader variant="primary">
               <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">

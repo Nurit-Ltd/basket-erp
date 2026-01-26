@@ -46,6 +46,11 @@ const PaymentsTableSection = () => {
   const [isTagModalOpen, setIsTagModalOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [filters, setFilters] = useState({
+    paymentDate: { from: null, to: null },
+    depositTo: "",
+    source: { system: false, facebook: false, woocommerce: false },
+  });
   const [sortConfig, setSortConfig] = useState({
     column: null,
     direction: null,
@@ -59,10 +64,68 @@ const PaymentsTableSection = () => {
     return invoicesData.find((inv) => inv.id === invoiceId) || {};
   };
 
-  const sortedPayments = useMemo(() => {
-    if (!sortConfig.column || !sortConfig.direction) return paymentsData;
+  // Apply filters
+  const filteredPayments = useMemo(() => {
+    let result = paymentsData;
 
-    return [...paymentsData].sort((a, b) => {
+    // Search filter
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter((p) => {
+        const invoice = getInvoiceDetails(p.invoiceId);
+        return (
+          p.paymentId?.toLowerCase().includes(query) ||
+          invoice.customer?.toLowerCase().includes(query) ||
+          p.reference?.toLowerCase().includes(query)
+        );
+      });
+    }
+
+    // Payment Date filter
+    if (filters.paymentDate?.from) {
+      const fromDate = new Date(filters.paymentDate.from);
+      fromDate.setHours(0, 0, 0, 0);
+      result = result.filter((p) => {
+        const pDate = new Date(p.date);
+        return pDate >= fromDate;
+      });
+    }
+    if (filters.paymentDate?.to) {
+      const toDate = new Date(filters.paymentDate.to);
+      toDate.setHours(23, 59, 59, 999);
+      result = result.filter((p) => {
+        const pDate = new Date(p.date);
+        return pDate <= toDate;
+      });
+    }
+
+    // Deposit To filter
+    if (filters.depositTo) {
+      result = result.filter((p) =>
+        `${p.paymentMethod} (${p.accountNumber})`.includes(filters.depositTo),
+      );
+    }
+
+    // Source filter
+    const selectedSources = Object.keys(filters.source).filter(
+      (key) => filters.source[key],
+    );
+    if (selectedSources.length > 0) {
+      result = result.filter((p) => {
+        const invoice = getInvoiceDetails(p.invoiceId);
+        return selectedSources.some((src) =>
+          invoice.platform?.toLowerCase().includes(src.toLowerCase()),
+        );
+      });
+    }
+
+    return result;
+  }, [searchQuery, filters]);
+
+  const sortedPayments = useMemo(() => {
+    if (!sortConfig.column || !sortConfig.direction) return filteredPayments;
+
+    return [...filteredPayments].sort((a, b) => {
       let aVal, bVal;
 
       switch (sortConfig.column) {
@@ -120,7 +183,7 @@ const PaymentsTableSection = () => {
           return 0;
       }
     });
-  }, [sortConfig]);
+  }, [sortConfig, filteredPayments]);
 
   const totalItems = sortedPayments.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -225,7 +288,7 @@ const PaymentsTableSection = () => {
 
   return (
     <>
-      <div className="flex grow flex-col px-6 pb-4">
+      <div className="flex grow flex-col px-6 pb-16">
         <TableActionBar
           searchQuery={searchQuery}
           onSearchChange={(value) => {
@@ -235,7 +298,11 @@ const PaymentsTableSection = () => {
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={
-            <PaymentsFilter onClose={() => setIsFilterOpen(false)} />
+            <PaymentsFilter
+              onClose={() => setIsFilterOpen(false)}
+              filters={filters}
+              onFiltersChange={setFilters}
+            />
           }
           addNewHref="/sales/payments/new-payments"
           addNewLabel="Receive Payment"
@@ -245,7 +312,7 @@ const PaymentsTableSection = () => {
           onTagClick={() => setIsTagModalOpen(true)}
         />
 
-        <div ref={tableRef} className="mt-4 overflow-hidden">
+        <div ref={tableRef} className="mt-4">
           <Table variant="primary">
             <TableHeader variant="primary">
               <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">

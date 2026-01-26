@@ -12,13 +12,12 @@ import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Check, ChevronDown, Plus, X } from "lucide-react";
+import { ChevronDown, Plus, X } from "lucide-react";
 import { useRef, useState } from "react";
 
 import {
@@ -79,7 +78,7 @@ export default function NewInvoiceForm() {
   const [selectedCustomer, setSelectedCustomer] = useState("");
   const [inputValue, setInputValue] = useState("");
   const [date, setDate] = useState(new Date());
-  const [dueDate, setDueDate] = useState(new Date());
+  const [dueDate, setDueDate] = useState(null);
 
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState("auto");
@@ -169,7 +168,7 @@ export default function NewInvoiceForm() {
       <div className="mb-11 px-6">
         <PageHeader title="Create New Invoice" />
       </div>
-      <div className="flex w-full flex-col items-start 2xl:flex-row 2xl:pr-6">
+      <div className="flex w-full flex-col items-start pb-20 2xl:flex-row 2xl:pr-6">
         <div className="flex w-full flex-1 grow flex-col">
           <div className="space-y-4 bg-linear-to-b from-neutral-100 to-white px-6 pb-6">
             <div className="flex items-center gap-6">
@@ -391,6 +390,20 @@ export default function NewInvoiceForm() {
                     >
                       {dueDate ? format(dueDate, "dd MMM yyyy") : "Select date"}
                     </span>
+
+                    {dueDate && (
+                      <span
+                        className="absolute top-1/2 right-8 flex size-6! h-fit w-fit -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm text-red-500 hover:bg-red-100 hover:text-red-700"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setDueDate(null);
+                        }}
+                      >
+                        <X className="size-5" />
+                      </span>
+                    )}
+
                     <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                       <CalendarIcon className="h-4 w-4" />
                     </div>
@@ -403,7 +416,7 @@ export default function NewInvoiceForm() {
                   >
                     <Calendar
                       mode="single"
-                      selected={dueDate}
+                      selected={dueDate || undefined}
                       onSelect={setDueDate}
                       initialFocus
                       variant="primary"

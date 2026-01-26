@@ -9,6 +9,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
 import { AdjustmentInfoIcon } from "@/components/shared/svg";
 
 const DocumentSummaryCard = ({
@@ -111,6 +116,7 @@ const DocumentSummaryCard = ({
                   if (open) onDropdownOpen?.("summaryDiscountType");
                   else onDropdownClose?.("summaryDiscountType");
                 }}
+                required
               >
                 <SelectTrigger className="text-neutral-1100 absolute top-1/2 right-0.75 flex h-6.5! w-full max-w-12.5 -translate-y-1/2 items-center justify-between gap-1 rounded-sm border-none bg-neutral-200 px-2 text-sm duration-200 ease-out hover:bg-neutral-300 [&_div]:h-3 [&_div]:last:w-3 [&_div]:last:bg-transparent">
                   <div className="flex items-center gap-1">
@@ -124,7 +130,7 @@ const DocumentSummaryCard = ({
                   className="border-none bg-white"
                 >
                   <SelectItem value="%">%</SelectItem>
-                  <SelectItem value="fixed">$</SelectItem>
+                  <SelectItem value="fixed">Fixed</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -172,6 +178,7 @@ const DocumentSummaryCard = ({
                   if (open) onDropdownOpen?.("shippingChargesType");
                   else onDropdownClose?.("shippingChargesType");
                 }}
+                required
               >
                 <SelectTrigger className="text-neutral-1100 absolute top-1/2 right-0.75 flex h-6.5! w-full max-w-12.5 -translate-y-1/2 items-center justify-between gap-1 rounded-sm border-none bg-neutral-200 px-2 text-sm duration-200 ease-out hover:bg-neutral-300 [&_div]:h-3 [&_div]:last:w-3 [&_div]:last:bg-transparent">
                   <div className="flex items-center gap-1">
@@ -185,7 +192,7 @@ const DocumentSummaryCard = ({
                   className="border-none bg-white"
                 >
                   <SelectItem value="%">%</SelectItem>
-                  <SelectItem value="fixed">$</SelectItem>
+                  <SelectItem value="fixed">Fixed</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -205,9 +212,19 @@ const DocumentSummaryCard = ({
                 placeholder="Adjustment"
                 className="border-neutral-1100/31 text-neutral-1100 placeholder:text-neutral-1100 h-8 rounded-sm px-3 text-sm"
               />
-              <Button className="bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-sm">
-                <AdjustmentInfoIcon className="h-4 w-4" />
-              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button className="bg-neutral-1100/3 text-neutral-1100 h-8 w-8 rounded-sm">
+                    <AdjustmentInfoIcon className="h-4 w-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="bg-neutral-1100 max-w-64 text-white">
+                  <p>
+                    Add any other +ve or -ve charges that need to be applied to
+                    adjust the total amount of the transaction Eg. +10 or -10.
+                  </p>
+                </TooltipContent>
+              </Tooltip>
             </div>
             <div className="flex items-center gap-2">
               <Input

@@ -36,11 +36,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { RadioGroup } from "@/components/ui/radio-group";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-} from "@/components/ui/breadcrumb";
+import PageHeader from "@/components/shared/pageHeader";
 
 import { Card } from "@/components/ui/card";
 import { InitialItems } from "@/data/invoice-form-data";
@@ -160,35 +156,13 @@ export default function NewPaymentsForm() {
   };
 
   return (
-    <div className="font-archivo w-full bg-neutral-50 pt-6">
-      <div className="mb-6 px-6">
-        <Breadcrumb className="mb-1 flex gap-2">
-          <BreadcrumbItem>
-            <BreadcrumbLink
-              className="text-xs font-semibold text-neutral-500"
-              href="/"
-            >
-              Home
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <span className="text-xs font-semibold text-neutral-500">/</span>
-          <BreadcrumbItem>
-            <BreadcrumbLink
-              className="text-xs font-semibold text-neutral-500"
-              href="/sales/payments"
-            >
-              Payments
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-        </Breadcrumb>
-
-        <h1 className="text-neutral-1100 text-2xl font-semibold">
-          Receive Payment
-        </h1>
+    <div className="font-archivo w-full pt-6">
+      <div className="mb-11 px-6">
+        <PageHeader title="Receive Payment" />
       </div>
-      <div className="flex flex-col items-start 2xl:flex-row 2xl:pr-6">
+      <div className="flex flex-col items-start pb-20 2xl:flex-row 2xl:pr-6">
         <div className="space-y-6">
-          <div className="flex items-center gap-6 px-6">
+          <div className="mb-0 flex items-center gap-6 bg-linear-to-b from-neutral-100 to-white px-6 pb-6">
             <div className="w-full max-w-129 space-y-1">
               <Label className="text-neutral-1100 text-sm font-medium">
                 Customer
@@ -208,7 +182,7 @@ export default function NewPaymentsForm() {
               </Select>
             </div>
           </div>
-          <div className="font-archivo h-full w-full space-y-4 bg-neutral-100 px-6 py-6">
+          <div className="font-archivo h-full w-full space-y-4 px-6 pt-6">
             <div className="space-y-4 pb-2">
               <div className="flex items-center gap-6">
                 <div className="w-full max-w-95 space-y-1">
@@ -598,7 +572,7 @@ export default function NewPaymentsForm() {
               </div>
             </div>
             <div className="bg-neutral-1100/6 mb-6 h-px w-full"></div>
-            <div className="grid gap-6 pb-5.5 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2">
               <div className="space-y-1">
                 <Label
                   htmlFor="reference"

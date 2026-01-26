@@ -31,7 +31,7 @@ import TableActionBar from "@/components/shared/tableActionBar";
 import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 import AddTagModal from "@/components/shared/add-tag-modal";
 
-import RetunsFilter from "./returns-filter";
+import ReturnsFilter from "./returns-filter";
 import ModalBase from "@/components/shared/modalBase";
 import ReturnsDetailsModal from "./returns-details-modal";
 import ChangeStatusModal from "@/components/shared/changeStatusModal";
@@ -47,6 +47,12 @@ const ReturnsTableSection = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [filters, setFilters] = useState({
+    status: {},
+    requestedDate: { from: null, to: null },
+    receivedDate: { from: null, to: null },
+    salesPerson: "",
+  });
   const [sortConfig, setSortConfig] = useState({
     column: null,
     direction: null,
@@ -60,10 +66,79 @@ const ReturnsTableSection = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const sortedReturns = useMemo(() => {
-    if (!sortConfig.column || !sortConfig.direction) return returnsData;
+  // Apply filters
+  const filteredReturns = useMemo(() => {
+    let result = returnsData;
 
-    return [...returnsData].sort((a, b) => {
+    // Search filter
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(
+        (r) =>
+          r.id?.toLowerCase().includes(query) ||
+          r.customer?.toLowerCase().includes(query) ||
+          r.invoice?.toLowerCase().includes(query),
+      );
+    }
+
+    // Status filter
+    const selectedStatuses = Object.keys(filters.status).filter(
+      (key) => filters.status[key],
+    );
+    if (selectedStatuses.length > 0) {
+      result = result.filter((r) =>
+        r.statuses?.some((s) => selectedStatuses.includes(s.toLowerCase())),
+      );
+    }
+
+    // Requested Date filter
+    if (filters.requestedDate?.from) {
+      const fromDate = new Date(filters.requestedDate.from);
+      fromDate.setHours(0, 0, 0, 0);
+      result = result.filter((r) => {
+        const rDate = new Date(r.date);
+        return rDate >= fromDate;
+      });
+    }
+    if (filters.requestedDate?.to) {
+      const toDate = new Date(filters.requestedDate.to);
+      toDate.setHours(23, 59, 59, 999);
+      result = result.filter((r) => {
+        const rDate = new Date(r.date);
+        return rDate <= toDate;
+      });
+    }
+
+    // Received Date filter
+    if (filters.receivedDate?.from) {
+      const fromDate = new Date(filters.receivedDate.from);
+      fromDate.setHours(0, 0, 0, 0);
+      result = result.filter((r) => {
+        const receivedDate = new Date(r.receivedDate);
+        return receivedDate >= fromDate;
+      });
+    }
+    if (filters.receivedDate?.to) {
+      const toDate = new Date(filters.receivedDate.to);
+      toDate.setHours(23, 59, 59, 999);
+      result = result.filter((r) => {
+        const receivedDate = new Date(r.receivedDate);
+        return receivedDate <= toDate;
+      });
+    }
+
+    // Sales Person filter
+    if (filters.salesPerson) {
+      result = result.filter((r) => r.salesPerson === filters.salesPerson);
+    }
+
+    return result;
+  }, [searchQuery, filters]);
+
+  const sortedReturns = useMemo(() => {
+    if (!sortConfig.column || !sortConfig.direction) return filteredReturns;
+
+    return [...filteredReturns].sort((a, b) => {
       let aVal, bVal;
 
       switch (sortConfig.column) {
@@ -136,7 +211,7 @@ const ReturnsTableSection = () => {
           return 0;
       }
     });
-  }, [sortConfig]);
+  }, [sortConfig, filteredReturns]);
 
   const totalItems = sortedReturns.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -231,7 +306,7 @@ const ReturnsTableSection = () => {
 
   return (
     <>
-      <div className="flex grow flex-col px-6 pb-4">
+      <div className="flex grow flex-col px-6 pb-16">
         <TableActionBar
           searchQuery={searchQuery}
           onSearchChange={(value) => {
@@ -241,7 +316,11 @@ const ReturnsTableSection = () => {
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={
-            <RetunsFilter onClose={() => setIsFilterOpen(false)} />
+            <ReturnsFilter
+              onClose={() => setIsFilterOpen(false)}
+              filters={filters}
+              onFiltersChange={setFilters}
+            />
           }
           showAddNew={false}
           selectedCount={selected.length}
@@ -251,7 +330,7 @@ const ReturnsTableSection = () => {
           showDelete={false}
         />
 
-        <div ref={tableRef} className="mt-4 overflow-hidden">
+        <div ref={tableRef} className="mt-4">
           <Table variant="primary">
             <TableHeader variant="primary">
               <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">

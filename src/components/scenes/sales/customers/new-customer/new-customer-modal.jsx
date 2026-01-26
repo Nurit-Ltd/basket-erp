@@ -70,11 +70,11 @@ const NewCustomerModal = ({ onClose }) => {
   };
   return (
     <div className="border-neutral-1100/16 relative flex h-screen flex-col rounded-l-xl border-4 border-r-0 bg-white">
+      <h1 className="text-neutral-1100 border-neutral-1100/6 border-b px-4 py-7.5 text-xl leading-none font-semibold">
+        Create New Customer
+      </h1>
       <div className="font-archivo flex-1 overflow-y-auto">
-        <div className="space-y-6 py-6">
-          <h1 className="text-neutral-1100 px-4 py-1.5 text-xl leading-none font-semibold">
-            Create New Customer
-          </h1>
+        <div className="space-y-6">
           <div className="bg-neutral-100 px-4 py-6">
             <div className="mb-6 grid grid-cols-1 gap-6">
               <div className="space-y-1">
@@ -223,9 +223,9 @@ const NewCustomerModal = ({ onClose }) => {
 
                       <Input
                         variant="primary"
-                        type="tel"
+                        type="number"
                         placeholder="+880 1XXXX XXXXX"
-                        className="relative flex-1 rounded-l-none px-3 placeholder:text-neutral-500 hover:z-10"
+                        className="relative flex-1 rounded-l-none px-3 [-moz-appearance:textfield] placeholder:text-neutral-500 hover:z-10 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                         value={field.number}
                         onChange={(e) =>
                           setPhoneFields(
@@ -239,14 +239,16 @@ const NewCustomerModal = ({ onClose }) => {
                       />
                     </div>
 
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 rounded-full text-red-500 duration-200 ease-out hover:bg-red-100"
-                      onClick={() => removePhoneField(field.id)}
-                    >
-                      <CrossIcon className="h-5 w-5" />
-                    </Button>
+                    {phoneFields.length > 1 && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 rounded-full text-red-500 duration-200 ease-out hover:bg-red-100"
+                        onClick={() => removePhoneField(field.id)}
+                      >
+                        <CrossIcon className="h-5 w-5" />
+                      </Button>
+                    )}
                   </div>
                 ))}
 
@@ -284,14 +286,16 @@ const NewCustomerModal = ({ onClose }) => {
                       }
                     />
 
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 rounded-full text-red-500 duration-200 ease-out hover:bg-red-100"
-                      onClick={() => removeEmailField(field.id)}
-                    >
-                      <CrossIcon className="h-4 w-4" />
-                    </Button>
+                    {emailFields.length > 1 && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 rounded-full text-red-500 duration-200 ease-out hover:bg-red-100"
+                        onClick={() => removeEmailField(field.id)}
+                      >
+                        <CrossIcon className="h-4 w-4" />
+                      </Button>
+                    )}
                   </div>
                 ))}
 

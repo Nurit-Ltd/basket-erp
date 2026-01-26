@@ -50,6 +50,12 @@ const CreditNotesTableSection = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [isAllocateModalOpen, setIsAllocateModalOpen] = useState(false);
   const [isRefundModalOpen, setIsRefundModalOpen] = useState(false);
+  const [filters, setFilters] = useState({
+    status: {},
+    date: { from: null, to: null },
+    salesPerson: "",
+    createdBy: "",
+  });
   const [sortConfig, setSortConfig] = useState({
     column: null,
     direction: null,
@@ -63,10 +69,66 @@ const CreditNotesTableSection = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const sortedCreditNotes = useMemo(() => {
-    if (!sortConfig.column || !sortConfig.direction) return creditNotesData;
+  // Apply filters
+  const filteredCreditNotes = useMemo(() => {
+    let result = creditNotesData;
 
-    return [...creditNotesData].sort((a, b) => {
+    // Search filter
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(
+        (c) =>
+          c.id?.toLowerCase().includes(query) ||
+          c.returnId?.toLowerCase().includes(query) ||
+          c.customer?.toLowerCase().includes(query),
+      );
+    }
+
+    // Status filter
+    const selectedStatuses = Object.keys(filters.status).filter(
+      (key) => filters.status[key],
+    );
+    if (selectedStatuses.length > 0) {
+      result = result.filter((c) =>
+        c.statuses?.some((s) => selectedStatuses.includes(s.toLowerCase())),
+      );
+    }
+
+    // Date filter
+    if (filters.date?.from) {
+      const fromDate = new Date(filters.date.from);
+      fromDate.setHours(0, 0, 0, 0);
+      result = result.filter((c) => {
+        const cDate = new Date(c.createdDate);
+        return cDate >= fromDate;
+      });
+    }
+    if (filters.date?.to) {
+      const toDate = new Date(filters.date.to);
+      toDate.setHours(23, 59, 59, 999);
+      result = result.filter((c) => {
+        const cDate = new Date(c.createdDate);
+        return cDate <= toDate;
+      });
+    }
+
+    // Sales Person filter
+    if (filters.salesPerson) {
+      result = result.filter((c) => c.salesPerson === filters.salesPerson);
+    }
+
+    // Created By filter
+    if (filters.createdBy) {
+      result = result.filter((c) => c.createdBy === filters.createdBy);
+    }
+
+    return result;
+  }, [searchQuery, filters]);
+
+  const sortedCreditNotes = useMemo(() => {
+    if (!sortConfig.column || !sortConfig.direction) return filteredCreditNotes;
+
+    return [...filteredCreditNotes].sort((a, b) => {
       let aVal, bVal;
 
       switch (sortConfig.column) {
@@ -117,7 +179,7 @@ const CreditNotesTableSection = () => {
           return 0;
       }
     });
-  }, [sortConfig]);
+  }, [sortConfig, filteredCreditNotes]);
 
   const totalItems = sortedCreditNotes.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -212,7 +274,7 @@ const CreditNotesTableSection = () => {
 
   return (
     <>
-      <div className="flex grow flex-col px-6 pb-4">
+      <div className="flex grow flex-col px-6 pb-16">
         <TableActionBar
           searchQuery={searchQuery}
           onSearchChange={(value) => {
@@ -222,7 +284,11 @@ const CreditNotesTableSection = () => {
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={
-            <CreditNotesFilter onClose={() => setIsFilterOpen(false)} />
+            <CreditNotesFilter
+              onClose={() => setIsFilterOpen(false)}
+              filters={filters}
+              onFiltersChange={setFilters}
+            />
           }
           showAddNew={false}
           selectedCount={selected.length}
@@ -231,7 +297,7 @@ const CreditNotesTableSection = () => {
           onTagClick={() => setIsTagModalOpen(true)}
         />
 
-        <div ref={tableRef} className="mt-4 overflow-hidden">
+        <div ref={tableRef} className="mt-4">
           <Table variant="primary">
             <TableHeader variant="primary">
               <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
@@ -441,7 +507,7 @@ const CreditNotesTableSection = () => {
                         <DropdownMenuContent
                           variant="primary"
                           align="end"
-                          className="pop-shadow-sm border-neutral-1100/6 w-50 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm leading-none font-semibold"
+                          className="pop-shadow-sm border-neutral-1100/6 w-52 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm leading-none font-semibold"
                         >
                           <DropdownMenuItem
                             className="group/dropdownMenu"

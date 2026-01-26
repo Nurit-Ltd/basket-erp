@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -7,6 +9,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
 import {
   Download,
   Funnel,
@@ -18,7 +25,6 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import Link from "next/link";
 
 const TableActionBar = ({
   // Search props
@@ -44,119 +50,247 @@ const TableActionBar = ({
   customActions,
 }) => {
   const hasSelection = selectedCount > 0;
+  const [isSticky, setIsSticky] = useState(false);
+  const [fillerStyle, setFillerStyle] = useState({
+    height: 0,
+    top: 110,
+    left: 0,
+    width: "100%",
+  });
+  const sentinelRef = useRef(null);
+
+  useEffect(() => {
+    const getScrollParent = (node) => {
+      if (!node) return null;
+      if (node === document.body || node === document.documentElement) {
+        return window;
+      }
+      const overflowY = window.getComputedStyle(node).overflowY;
+      if (overflowY === "scroll" || overflowY === "auto") {
+        return node;
+      }
+      return getScrollParent(node.parentNode);
+    };
+
+    const scrollParent = getScrollParent(sentinelRef.current) || window;
+
+    const handleScroll = () => {
+      if (sentinelRef.current) {
+        const sentinelRect = sentinelRef.current.getBoundingClientRect();
+        let containerTop = 0;
+
+        if (scrollParent !== window && scrollParent instanceof Element) {
+          containerTop = scrollParent.getBoundingClientRect().top;
+        }
+
+        // Calculate top relative to the scrolling container
+        const relativeTop = sentinelRect.top - containerTop;
+        const threshold = 110;
+
+        // Calculate dynamic height based on scroll past threshold
+        const calculatedHeight = Math.max(
+          0,
+          Math.min(110, threshold - relativeTop),
+        );
+
+        requestAnimationFrame(() => {
+          setFillerStyle({
+            height: calculatedHeight,
+            top: containerTop + 110,
+            left: sentinelRect.left,
+            width: sentinelRect.width,
+          });
+          setIsSticky(relativeTop < threshold);
+        });
+      }
+    };
+
+    scrollParent.addEventListener("scroll", handleScroll);
+    // Initial check
+    handleScroll();
+
+    return () => scrollParent.removeEventListener("scroll", handleScroll);
+  }, [hasSelection]);
+
+  const stickyClass = isSticky ? "sticky top-[110px] z-40 " : "";
+
+  const fillerDiv = (
+    <div className="sticky top-0 z-20 h-0 w-full overflow-visible">
+      <div
+        className="fixed bg-neutral-100 transition-none"
+        style={{
+          height: `${fillerStyle.height}px`,
+          top: `${fillerStyle.top}px`,
+          left: `${fillerStyle.left}px`,
+          width: `${fillerStyle.width}px`,
+          transform: "translateY(-100%)",
+        }}
+      />
+    </div>
+  );
 
   if (!hasSelection) {
     return (
-      <div className="flex w-full items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
-          <form className="relative" onSubmit={(e) => e.preventDefault()}>
-            <Input
-              variant="primary"
-              placeholder={searchPlaceholder}
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="pr-9 pl-3"
-            />
-            <Button className="absolute top-1 right-1 bottom-1 h-6 w-6 rounded-xs bg-neutral-100 px-0 py-0">
-              <Search size={16} />
-            </Button>
-          </form>
-          <span className="bg-neutral-1100/6 h-6 w-px" />
+      <>
+        <div ref={sentinelRef} className="h-px w-full bg-transparent" />
 
-          <DropdownMenu open={isFilterOpen} onOpenChange={onFilterOpenChange}>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="secondaryCustom"
-                icon={<Funnel size={16} />}
-                iconPosition="left"
-              >
-                {" "}
-                Filter
+        {fillerDiv}
+
+        <div
+          className={cn(
+            "z-10 flex w-full items-center justify-between gap-2 bg-neutral-100 py-2",
+            stickyClass,
+          )}
+        >
+          <div className="flex items-center gap-3">
+            <form className="relative" onSubmit={(e) => e.preventDefault()}>
+              <Input
+                variant="primary"
+                placeholder={searchPlaceholder}
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                className="pr-9 pl-3"
+              />
+              <Button className="absolute top-1 right-1 bottom-1 h-6 w-6 rounded-xs bg-neutral-100 px-0 py-0">
+                <Search size={16} />
               </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="start"
-              className="border-neutral-1100/6 pop-shadow-sm scrollbar-hide h-auto w-auto rounded-lg border-4 bg-transparent p-0 outline-none"
-            >
-              {filterContent}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
+            </form>
+            <span className="bg-neutral-1100/6 h-6 w-px" />
 
-        {showAddNew && addNewHref && (
-          <Button
-            variant="primary"
-            icon={<Plus size={16} />}
-            iconPosition="left"
-            onClick={() => (window.location.href = addNewHref)}
-            className="px-3 tracking-[0.02em]"
-          >
-            {addNewLabel}
-          </Button>
-        )}
-      </div>
+            <DropdownMenu open={isFilterOpen} onOpenChange={onFilterOpenChange}>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="secondaryCustom"
+                  icon={<Funnel size={16} />}
+                  iconPosition="left"
+                >
+                  {" "}
+                  Filter
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                className="border-neutral-1100/6 pop-shadow-sm scrollbar-hide h-auto w-auto rounded-lg border-4 bg-transparent p-0 outline-none"
+              >
+                {filterContent}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          {showAddNew && addNewHref && (
+            <Button
+              variant="primary"
+              icon={<Plus size={16} />}
+              iconPosition="left"
+              onClick={() => (window.location.href = addNewHref)}
+              className="px-3 tracking-[0.02em]"
+            >
+              {addNewLabel}
+            </Button>
+          )}
+        </div>
+      </>
     );
   }
 
   return (
-    <div className="flex w-full items-center justify-between gap-2">
-      <div className="flex items-center gap-4">
-        <div className="flex gap-2">
-          <Button
-            variant="secondaryOutline"
-            onClick={onChangeStatus}
-            className="px-3"
-          >
-            Change Status
-          </Button>
-          <div className="border-neutral-1100/14 *:hover:bg-neutral-1100/6 *:border-neutral-1100/14 flex h-8 overflow-hidden rounded-sm border *:*:h-auto *:h-full *:*:w-4 *:w-8 *:rounded-none *:text-purple-950 **:duration-300 *:not-last:border-r *:hover:text-purple-700">
-            <Button onClick={onTagClick}>
-              <TagIcon />
+    <>
+      <div ref={sentinelRef} className="h-px w-full bg-transparent" />
+
+      {fillerDiv}
+
+      <div
+        className={cn(
+          "z-10 flex w-full items-center justify-between gap-2 bg-neutral-100 py-2",
+          stickyClass,
+        )}
+      >
+        <div className="flex items-center gap-4">
+          <div className="flex gap-2">
+            <Button
+              variant="secondaryOutline"
+              onClick={onChangeStatus}
+              className="px-3"
+            >
+              Change Status
             </Button>
-            <Button>
-              <Download />
-            </Button>
-            <Button>
-              <MessageCircle />
-            </Button>
-            <Button>
-              <Mail />
-            </Button>
+            <div className="border-neutral-1100/14 *:hover:bg-neutral-1100/6 *:border-neutral-1100/14 flex h-8 overflow-hidden rounded-sm border *:*:h-auto *:h-full *:*:w-4 *:w-8 *:rounded-none *:text-purple-950 **:duration-300 *:not-last:border-r *:hover:text-purple-700">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button onClick={onTagClick}>
+                    <TagIcon />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="bg-neutral-1100 text-white">
+                  <p>Add tag</p>
+                </TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button>
+                    <Download />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="bg-neutral-1100 text-white">
+                  <p>Download</p>
+                </TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button>
+                    <MessageCircle />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="bg-neutral-1100 text-white">
+                  <p>Message</p>
+                </TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button>
+                    <Mail />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent className="bg-neutral-1100 text-white">
+                  <p>Email</p>
+                </TooltipContent>
+              </Tooltip>
+            </div>
+          </div>
+          <span className="bg-neutral-1100/6 h-6 w-px" />
+          {showDelete && (
+            <>
+              <Button
+                onClick={onDeleteClick}
+                className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent"
+              >
+                <Trash2 />{" "}
+                <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
+                  Delete
+                </span>
+              </Button>
+              <span className="bg-neutral-1100/6 h-6 w-px" />
+            </>
+          )}
+          {customActions}
+          <div className="font-archivo text-neutral-1100 flex items-center gap-1 tracking-[0.02em]">
+            <div className="flex h-6 items-center justify-center rounded-full bg-purple-200 px-1.5 text-xs">
+              {selectedCount}
+            </div>{" "}
+            <span className="text-sm leading-none">Selected</span>
           </div>
         </div>
-        <span className="bg-neutral-1100/6 h-6 w-px" />
-        {showDelete && (
-          <>
-            <Button
-              onClick={onDeleteClick}
-              className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent"
-            >
-              <Trash2 />{" "}
-              <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
-                Delete
-              </span>
-            </Button>
-            <span className="bg-neutral-1100/6 h-6 w-px" />
-          </>
-        )}
-        {customActions}
-        <div className="font-archivo text-neutral-1100 flex items-center gap-1 tracking-[0.02em]">
-          <div className="flex h-6 items-center justify-center rounded-full bg-purple-200 px-1.5 text-xs">
-            {selectedCount}
-          </div>{" "}
-          <span className="text-sm leading-none">Selected</span>
-        </div>
+        <Button
+          className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent"
+          onClick={onClearSelection}
+        >
+          <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
+            Esc
+          </span>
+          <X />
+        </Button>
       </div>
-      <Button
-        className="h-8 rounded-none bg-transparent px-0! pl-0 text-red-700 hover:bg-transparent"
-        onClick={onClearSelection}
-      >
-        <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-3 after:bg-red-700 after:content-['']">
-          Esc
-        </span>
-        <X />
-      </Button>
-    </div>
+    </>
   );
 };
 

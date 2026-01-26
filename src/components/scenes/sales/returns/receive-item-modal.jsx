@@ -117,7 +117,7 @@ export default function ReceiveItemModal({ onClose }) {
                   </p>
 
                   {/* Description */}
-                  <p className="text-sm font-normal text-neutral-300">
+                  <p className="text-sm text-neutral-300">
                     Make sure to check if the product can’t be sold again. The
                     system won’t add it back to your inventory.
                   </p>

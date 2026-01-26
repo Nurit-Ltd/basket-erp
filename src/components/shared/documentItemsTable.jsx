@@ -244,14 +244,22 @@ const DocumentItemsTable = ({
                                       variant="outline"
                                       role="combobox"
                                       aria-expanded={isOpen}
-                                      className={`relative z-0 mb-0 h-8 w-full justify-between rounded-tr-none rounded-br-none rounded-bl-none border-neutral-300 bg-white text-sm text-neutral-500 hover:z-10 focus:z-10 focus-visible:z-10 ${isOpen ? "z-10" : ""}`}
+                                      className={`text-neutral-1100 relative z-0 mb-0 h-8 w-full justify-between rounded-tr-none rounded-br-none rounded-bl-none border-neutral-300 bg-white text-sm placeholder:text-neutral-500 hover:z-10 focus:z-10 focus-visible:z-10 ${isOpen ? "z-10" : ""}`}
                                     >
-                                      {selectedValue
-                                        ? itemOptions.find(
-                                            (opt) =>
-                                              opt.value === selectedValue,
-                                          )?.label
-                                        : "Type or click to select an item or service"}
+                                      <span
+                                        className={
+                                          selectedValue
+                                            ? "text-neutral-1100"
+                                            : "text-neutral-500"
+                                        }
+                                      >
+                                        {selectedValue
+                                          ? itemOptions.find(
+                                              (opt) =>
+                                                opt.value === selectedValue,
+                                            )?.label
+                                          : "Type or click to select an item or service"}
+                                      </span>
                                       <div className="bg-neutral-1100/6 absolute top-1/2 right-1 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs">
                                         <SidebarChevronDown className="text-neutral-1100 size-4" />
                                       </div>
@@ -358,6 +366,7 @@ const DocumentItemsTable = ({
                                   if (open) onDropdownOpen?.(taxDropdownId);
                                   else onDropdownClose?.(taxDropdownId);
                                 }}
+                                required
                               >
                                 <SelectTrigger className="text-neutral-1100 h-24! w-full flex-col items-end justify-normal gap-5 rounded-none border-l-0 border-neutral-300 bg-white pr-4 placeholder:text-neutral-500 focus-visible:ring-0">
                                   <SelectValue
@@ -440,10 +449,11 @@ const DocumentItemsTable = ({
                                       onDropdownOpen?.(discountDropdownId);
                                     else onDropdownClose?.(discountDropdownId);
                                   }}
+                                  required
                                 >
                                   <SelectTrigger className="bg mt-3 mr-2 flex h-6.5! w-full max-w-12.5 items-center justify-between gap-1 rounded-sm border-none bg-neutral-200 px-2 text-xs text-neutral-900 shadow-none duration-200 ease-out hover:bg-neutral-300 focus:ring-0 [&_div]:last:h-4 [&_div]:last:w-4 [&_div]:last:bg-transparent">
                                     <SelectValue>
-                                      {item.discount || "%"}
+                                      {item.discount === "$" ? "Fixed" : "%"}
                                     </SelectValue>
                                   </SelectTrigger>
                                   <SelectContent
@@ -452,7 +462,7 @@ const DocumentItemsTable = ({
                                     className="border-neutral-1100/3 pop-shadow-sm w-20 border-4 bg-white shadow-lg"
                                   >
                                     <SelectItem value="%">%</SelectItem>
-                                    <SelectItem value="$">$</SelectItem>
+                                    <SelectItem value="$">Fixed</SelectItem>
                                   </SelectContent>
                                 </Select>
                               </div>

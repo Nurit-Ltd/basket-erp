@@ -51,7 +51,7 @@ const buttonVariants = cva(
         primaryTab:
           "font-archivo h-8 gap-1 rounded-none rounded-t-sm border-b-2 border-transparent bg-transparent px-4 py-2 text-sm leading-[1.1em] font-semibold text-neutral-700 duration-300 hover:border-neutral-1100/14 hover:text-neutral-1100 data-[state=active]:border-purple-700 data-[state=active]:text-neutral-1100",
         calendarTrigger:
-          "border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-full items-center justify-between gap-2 rounded-sm bg-white text-left text-sm font-normal duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600",
+          "border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-full items-center justify-between gap-2 rounded-sm bg-white text-left text-sm   duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600",
       },
       size: {
         default: "h-8 px-4 py-2 has-[>svg]:px-3",

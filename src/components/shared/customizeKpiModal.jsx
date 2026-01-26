@@ -24,6 +24,7 @@ import { SearchIcon } from "./svg";
 import { SixDotsIcon } from "./svgs";
 import { Switch } from "../ui/switch";
 import { kpiData as initialKpiData } from "@/data/kpi-data";
+import CustomScrollbar from "./customScrollbar";
 
 const SortableKpiItem = ({
   kpi,
@@ -213,7 +214,7 @@ const CustomizeKpiModal = ({ onClose, onSave }) => {
 
       {/* Search */}
       <form
-        className="relative bg-white px-0.5"
+        className="relative bg-white px-1"
         onSubmit={(e) => e.preventDefault()}
       >
         <Input
@@ -225,7 +226,7 @@ const CustomizeKpiModal = ({ onClose, onSave }) => {
         />
         <Button
           type="button"
-          className="text-neutral-1100 absolute top-0.5 right-px bottom-0.5 left-auto aspect-square h-auto cursor-pointer rounded-xs bg-neutral-100 px-0! py-0!"
+          className="text-neutral-1100 absolute top-0.5 right-1 bottom-0.5 left-auto aspect-square h-auto cursor-pointer rounded-xs bg-neutral-100 px-0! py-0!"
         >
           <SearchIcon />
         </Button>
@@ -238,35 +239,37 @@ const CustomizeKpiModal = ({ onClose, onSave }) => {
           <div className="bg-neutral-1100/3 text-neutral-1100 shrink-0 px-7 py-3 text-sm leading-none font-medium tracking-[0.02em]">
             <span>Selected ({filteredSelectedKpis.length})</span>
           </div>
-          <div className="scrollbar-brand-purple mx-2 my-2 min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2">
-            <DndContext
-              sensors={sensors}
-              collisionDetection={closestCenter}
-              onDragEnd={(e) => handleDragEnd(e, true)}
-            >
-              <SortableContext
-                items={filteredSelectedKpis.map((k) => k.id)}
-                strategy={verticalListSortingStrategy}
+          <div className="mx-2 my-2 min-h-0 flex-1">
+            <CustomScrollbar className="space-y-0.5 px-2">
+              <DndContext
+                sensors={sensors}
+                collisionDetection={closestCenter}
+                onDragEnd={(e) => handleDragEnd(e, true)}
               >
-                {filteredSelectedKpis.map((kpi, index) => (
-                  <SortableKpiItem
-                    key={kpi.id}
-                    kpi={kpi}
-                    index={index}
-                    totalItems={filteredSelectedKpis.length}
-                    onToggle={handleToggle}
-                    onMoveUp={handleMoveUp}
-                    onMoveDown={handleMoveDown}
-                    isSelected={true}
-                  />
-                ))}
-              </SortableContext>
-            </DndContext>
-            {filteredSelectedKpis.length === 0 && (
-              <p className="py-4 text-center text-sm text-neutral-500">
-                No selected KPIs found
-              </p>
-            )}
+                <SortableContext
+                  items={filteredSelectedKpis.map((k) => k.id)}
+                  strategy={verticalListSortingStrategy}
+                >
+                  {filteredSelectedKpis.map((kpi, index) => (
+                    <SortableKpiItem
+                      key={kpi.id}
+                      kpi={kpi}
+                      index={index}
+                      totalItems={filteredSelectedKpis.length}
+                      onToggle={handleToggle}
+                      onMoveUp={handleMoveUp}
+                      onMoveDown={handleMoveDown}
+                      isSelected={true}
+                    />
+                  ))}
+                </SortableContext>
+              </DndContext>
+              {filteredSelectedKpis.length === 0 && (
+                <p className="py-4 text-center text-sm text-neutral-500">
+                  No selected KPIs found
+                </p>
+              )}
+            </CustomScrollbar>
           </div>
         </div>
 
@@ -275,35 +278,37 @@ const CustomizeKpiModal = ({ onClose, onSave }) => {
           <div className="bg-neutral-1100/3 text-neutral-1100 shrink-0 px-7 py-3 text-sm leading-none font-medium tracking-[0.02em]">
             <span>Available KPI ({filteredAvailableKpis.length})</span>
           </div>
-          <div className="scrollbar-brand-purple mx-2 my-2 min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2">
-            <DndContext
-              sensors={sensors}
-              collisionDetection={closestCenter}
-              onDragEnd={(e) => handleDragEnd(e, false)}
-            >
-              <SortableContext
-                items={filteredAvailableKpis.map((k) => k.id)}
-                strategy={verticalListSortingStrategy}
+          <div className="mx-2 my-2 min-h-0 flex-1">
+            <CustomScrollbar className="space-y-0.5 px-2">
+              <DndContext
+                sensors={sensors}
+                collisionDetection={closestCenter}
+                onDragEnd={(e) => handleDragEnd(e, false)}
               >
-                {filteredAvailableKpis.map((kpi, index) => (
-                  <SortableKpiItem
-                    key={kpi.id}
-                    kpi={kpi}
-                    index={index}
-                    totalItems={filteredAvailableKpis.length}
-                    onToggle={handleToggle}
-                    onMoveUp={handleMoveUp}
-                    onMoveDown={handleMoveDown}
-                    isSelected={false}
-                  />
-                ))}
-              </SortableContext>
-            </DndContext>
-            {filteredAvailableKpis.length === 0 && (
-              <p className="py-4 text-center text-sm text-neutral-500">
-                No available KPIs found
-              </p>
-            )}
+                <SortableContext
+                  items={filteredAvailableKpis.map((k) => k.id)}
+                  strategy={verticalListSortingStrategy}
+                >
+                  {filteredAvailableKpis.map((kpi, index) => (
+                    <SortableKpiItem
+                      key={kpi.id}
+                      kpi={kpi}
+                      index={index}
+                      totalItems={filteredAvailableKpis.length}
+                      onToggle={handleToggle}
+                      onMoveUp={handleMoveUp}
+                      onMoveDown={handleMoveDown}
+                      isSelected={false}
+                    />
+                  ))}
+                </SortableContext>
+              </DndContext>
+              {filteredAvailableKpis.length === 0 && (
+                <p className="py-4 text-center text-sm text-neutral-500">
+                  No available KPIs found
+                </p>
+              )}
+            </CustomScrollbar>
           </div>
         </div>
       </div>
