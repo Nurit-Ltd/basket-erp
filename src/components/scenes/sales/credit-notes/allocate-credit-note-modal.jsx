@@ -97,13 +97,13 @@ const AllocateCreditNoteModal = ({ onClose }) => {
 
   return (
     <div className="border-neutral-1100/16 relative flex h-screen flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white p-0 shadow-none">
-      <div className="flex-1 overflow-y-auto rounded-tl-xl">
-        <div>
-          {/* Header */}
-          <h1 className="text-neutral-1100 px-6 py-7.5 text-xl font-semibold">
-            Allocate Credit Note to Invoice
-          </h1>
+      {/* Header */}
+      <h1 className="text-neutral-1100 border-neutral-1100/6 border-b px-6 py-7.5 text-xl font-semibold">
+        Allocate Credit Note to Invoice
+      </h1>
 
+      <div className="flex-1 overflow-y-auto">
+        <div>
           {/* Customer and Credit Note Info */}
           <div className="mb-6 grid grid-cols-2 gap-8 rounded-lg bg-gray-50 px-6 py-6">
             <div>

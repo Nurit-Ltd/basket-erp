@@ -46,8 +46,8 @@ const Sidebar = () => {
   const defaultExpanded = activeModule === "Finance" ? { Sales: true } : {};
 
   return (
-    <div className="font-archivo hidden h-screen w-73 flex-col pt-2 text-white xl:flex">
-      <div className="flex flex-1">
+    <div className="font-archivo hidden h-screen w-fit flex-col py-2 text-white xl:flex">
+      <div className="flex min-h-0 flex-1">
         <div className="relative px-2">
           <Link href="#" className="flex h-9 w-9 items-center justify-center">
             <Image
@@ -76,9 +76,9 @@ const Sidebar = () => {
                       const href = first ? getMenuHref(mod.id, first.id) : "/";
                       router.push(href);
                     }}
-                    className={`relative flex h-11 w-full cursor-pointer justify-center p-3 transition-all duration-300 ${
+                    className={`relative flex h-11 w-full cursor-pointer justify-center p-3 transition-all duration-200 ease-out ${
                       active
-                        ? "relative z-10 rounded-l-2xl rounded-tr-none rounded-br-none bg-purple-900 text-white"
+                        ? "relative z-10 rounded-l-lg rounded-tr-none rounded-br-none bg-purple-900 text-white"
                         : "hover:bg-neutral-1100/6 text-neutral-1100 rounded-lg bg-transparent hover:text-purple-700"
                     }`}
                   >
@@ -86,14 +86,14 @@ const Sidebar = () => {
 
                     {(active || index === 0) && (
                       <CurvyTriangleIcon
-                        className={`absolute top-0 right-0 -translate-y-full transition-all duration-300 select-none ${
+                        className={`absolute top-0 right-0 -translate-y-full transition-all duration-200 ease-out select-none ${
                           active ? "text-purple-900" : "text-neutral-1100/6"
                         }`}
                       />
                     )}
                     {(active || index === modules.length - 1) && (
                       <CurvyTriangleIcon
-                        className={`absolute right-0 bottom-0 translate-y-full -scale-y-[1] transition-all duration-300 select-none ${
+                        className={`absolute right-0 bottom-0 size-3 translate-y-full -scale-y-[1] transition-all duration-200 ease-out select-none ${
                           active ? "text-purple-900" : "text-neutral-1100/6"
                         }`}
                       />
@@ -101,7 +101,7 @@ const Sidebar = () => {
                     {!active && (
                       <div className="pointer-events-none absolute left-1/2 z-10 opacity-0 transition-all duration-200 ease-out group-hover:left-full group-hover:opacity-100">
                         <div className="bg-purple-1000 relative rounded-sm px-3 py-2 text-base leading-tight text-white">
-                          <div className="bg-purple-1000 absolute top-1/2 right-full h-2.5 w-2.5 translate-x-[60%] -translate-y-1/2 rotate-45 rounded-xs" />
+                          <div className="bg-purple-1000 sm absolute top-1/2 right-full h-2.5 w-2.5 translate-x-[60%] -translate-y-1/2 rotate-45" />
                           {mod.id}
                         </div>
                       </div>
@@ -114,7 +114,7 @@ const Sidebar = () => {
         </div>
 
         {/* Right Menu Section */}
-        <div className="flex h-[1064px] w-60 flex-col gap-16 rounded-2xl bg-purple-900">
+        <div className="flex min-h-0 w-56 flex-col gap-16 rounded-lg bg-purple-900">
           {activeModule && (
             <div className="flex flex-col gap-3 p-2 px-3 py-3">
               <div>
@@ -132,30 +132,27 @@ const Sidebar = () => {
                 <Input
                   type="text"
                   placeholder="Search in sales"
-                  className="flex-1 border-none bg-transparent text-sm text-white shadow-none placeholder:text-neutral-300/16 focus:border-none focus-visible:ring-0"
+                  className="border-neutral-1100/6 flex-1 border bg-transparent text-sm text-white shadow-none placeholder:text-neutral-300/16 focus:border-none focus-visible:ring-0"
                 />
               </div>
             </div>
           )}
 
           {/* Menus */}
-          <div>
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
             <div className="mx-auto mb-5 w-full px-2">
-              <Button className="flex w-full items-center justify-center gap-2 rounded-md bg-purple-800 px-4 py-2.5 text-sm leading-[1.3em] font-semibold text-white transition-all duration-300 hover:bg-transparent hover:ring-1 hover:ring-purple-800 focus-visible:ring-2 focus-visible:ring-purple-700">
-                <span className="relative">
-                  Create New Sale
-                  <span className="absolute bottom-0.5 left-0 h-px w-3 bg-white"></span>
-                </span>
-
-                <DefineConditionPlusIcon className="h-4 w-4 transition-transform" />
+              <Button
+                variant="primary"
+                icon={<DefineConditionPlusIcon className="size-4" />}
+                iconPosition="right"
+                className="w-full border border-purple-800"
+              >
+                Create New Sale
               </Button>
             </div>
 
             {activeModule && (
-              <div
-                className="font-archivo scrollbar-hide flex flex-col gap-2 overflow-y-auto pl-2 font-medium"
-                style={{ height: "calc(1064px - 200px)" }}
-              >
+              <div className="font-archivo scrollbar-hide flex max-h-full min-h-0 flex-1 flex-col gap-2 overflow-y-auto pl-2 font-medium">
                 {moduleMenus[activeModule]?.map((item, index) => {
                   if (item.type === "divider")
                     return (
@@ -211,7 +208,7 @@ const Sidebar = () => {
                                     } ${
                                       isActive
                                         ? "bg-transparent"
-                                        : "transition-all duration-300 hover:bg-white/5 hover:pl-6"
+                                        : "transition-all duration-200 ease-out hover:bg-white/5 hover:pl-6"
                                     } `}
                                   >
                                     <span
@@ -254,7 +251,7 @@ const Sidebar = () => {
                           className={`flex h-8 w-full items-center gap-2 rounded-lg pr-0 pl-2 ${item.locked ? "cursor-not-allowed" : ""} ${
                             isActive
                               ? "bg-transparent"
-                              : "transition-all duration-300 hover:bg-neutral-100/4 hover:pl-4"
+                              : "transition-all duration-200 ease-out hover:bg-neutral-100/4 hover:pl-4"
                           } `}
                         >
                           <span

@@ -129,7 +129,7 @@ function Calendar({
           table: "w-full border-collapse",
           weekdays: cn("flex", defaultClassNames.weekdays),
           weekday: cn(
-            "text-muted-foreground flex-1 rounded-md text-[0.8rem] font-normal select-none",
+            "text-muted-foreground flex-1 rounded-md text-[0.8rem] select-none",
             defaultClassNames.weekday,
           ),
           week: cn("mt-2 flex w-full", defaultClassNames.week),
@@ -248,7 +248,7 @@ function CalendarDayButton({ className, day, modifiers, ...props }) {
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        "group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 dark:hover:text-accent-foreground flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70",
+        "group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 dark:hover:text-accent-foreground flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70",
         variantStyles.dayButton.rangeStart,
         variantStyles.dayButton.rangeEnd,
         variantStyles.dayButton.rangeMiddle,

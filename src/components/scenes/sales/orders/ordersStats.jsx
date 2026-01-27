@@ -18,7 +18,7 @@ const OrdersStats = () => {
             key={item.title}
             className="relative flex flex-col gap-2 rounded-md border border-neutral-200/6 bg-white px-5 py-4.75 duration-300"
           >
-            <span className="font-archivo text-xs leading-none font-normal text-neutral-700">
+            <span className="font-archivo text-xs leading-none text-neutral-700">
               {item.title}
             </span>
             <div className="flex items-center gap-3">

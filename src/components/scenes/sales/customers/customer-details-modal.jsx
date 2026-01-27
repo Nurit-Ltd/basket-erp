@@ -24,10 +24,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ChevronRight, MoreVertical } from "lucide-react";
+import { Check, ChevronRight, MoreVertical } from "lucide-react";
 
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
@@ -66,6 +67,67 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
 
   // Control which dropdown is open (only one at a time)
   const [openDropdown, setOpenDropdown] = useState(null);
+
+  const cardMetrics = [
+    {
+      id: "purchase",
+      label: "Total Purchase",
+      value: customer.totalPurchaseAmount,
+    },
+    {
+      id: "receivables",
+      label: "Total Receivables",
+      value: customer.totalReceivablesAmount,
+    },
+    {
+      id: "paid",
+      label: "Total Paid",
+      value: customer.totalPaidAmount,
+    },
+    {
+      id: "creditNote",
+      label: "Credit Note",
+      value: customer.creditNoteAmount,
+    },
+    {
+      id: "totalOrders",
+      label: "Total Orders",
+      value: customer.totalOrders || "0",
+    },
+    {
+      id: "totalReturns",
+      label: "Total Returns",
+      value: customer.totalReturns || "0",
+    },
+    {
+      id: "walletBalance",
+      label: "Wallet Balance",
+      value: customer.walletBalance || "$0.00",
+    },
+  ];
+
+  const [selectedMetrics, setSelectedMetrics] = useState([
+    "purchase",
+    "receivables",
+    "paid",
+    "creditNote",
+  ]);
+
+  const toggleMetric = (metricId) => {
+    setSelectedMetrics((prev) => {
+      if (prev.includes(metricId)) {
+        if (prev.length === 1) return prev;
+        return prev.filter((id) => id !== metricId);
+      } else {
+        if (prev.length >= 4) return prev;
+        const newSelection = [...prev, metricId];
+        // Maintain order based on cardMetrics definition
+        return cardMetrics
+          .filter((m) => newSelection.includes(m.id))
+          .map((m) => m.id);
+      }
+    });
+  };
 
   // Editable customer details state
   const [customerDetails, setCustomerDetails] = useState({
@@ -110,107 +172,105 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
   return (
     <div>
       <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-t-4 border-b-4 border-l-4 bg-white p-0 shadow-none">
-        <div className="min-h-0 flex-1 overflow-y-auto rounded-tl-xl">
-          <div>
-            {/* Header Section */}
-            <div className="bg-neutral-100 px-6 py-6">
-              <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                <div className="space-y-2">
-                  <h1 className="text-neutral-1100 text-xl leading-none font-semibold tracking-tight">
-                    {customer.name}
-                  </h1>
-                  <div className="flex items-center text-xs leading-none text-neutral-700">
-                    <span># {customer.Id}</span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Button variant="secondaryCustom" className="px-8.5">
-                    Edit
-                  </Button>
-                  <DropdownMenu
-                    open={openDropdown === "actions"}
-                    onOpenChange={(open) =>
-                      setOpenDropdown(open ? "actions" : null)
-                    }
-                  >
-                    <DropdownMenuTrigger asChild>
-                      <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm px-1.5 py-1.5 duration-200 ease-out">
-                        <DefineConditionPlusIcon className="text-neutral-1100 h-5 w-5" />
-                      </Button>
-                    </DropdownMenuTrigger>
-
-                    <DropdownMenuContent
-                      align="end"
-                      variant="primary"
-                      className="w-50"
-                    >
-                      <DropdownMenuItem
-                        onClick={() => setIsQuotationModalOpen(true)}
-                        className="px-3 py-2"
-                      >
-                        Add Quotation
-                      </DropdownMenuItem>
-
-                      <DropdownMenuItem
-                        onClick={() => setIsOrderModalOpen(true)}
-                        className="px-3 py-2"
-                      >
-                        Add Order
-                      </DropdownMenuItem>
-
-                      <DropdownMenuItem
-                        onClick={() => setIsInvoiceModalOpen(true)}
-                        className="px-3 py-2"
-                      >
-                        Create New Sale
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => setIsPaymentModalOpen(true)}
-                        className="px-3 py-2"
-                      >
-                        Receive Payment
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                  <DropdownMenu
-                    open={openDropdown === "more"}
-                    onOpenChange={(open) =>
-                      setOpenDropdown(open ? "more" : null)
-                    }
-                  >
-                    <DropdownMenuTrigger asChild>
-                      <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm px-1.5 py-1.5 duration-200 ease-out focus-visible:ring-0">
-                        <MoreVertical className="text-neutral-1100 h-5 w-5" />
-                      </Button>
-                    </DropdownMenuTrigger>
-
-                    <DropdownMenuContent
-                      align="end"
-                      variant="primary"
-                      className="w-57.5"
-                    >
-                      <DropdownMenuItem className="group px-3 py-2">
-                        <MailIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
-                        Send SMS
-                      </DropdownMenuItem>
-                      <DropdownMenuItem className="group px-3 py-2">
-                        <MailIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
-                        Send Email
-                      </DropdownMenuItem>
-                      <DropdownMenuItem className="group px-3 py-2 text-red-600 hover:bg-red-100!">
-                        <DisableIcon className="h-4 w-4 text-red-400 group-hover:text-red-700" />
-                        Deactivate Customer
-                      </DropdownMenuItem>
-                      <DropdownMenuItem className="group px-3 py-2 text-red-600 hover:bg-red-100!">
-                        <TrashFillIcon className="h-4 w-4 text-red-400 group-hover:text-red-700" />
-                        Delete
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
+        {/* Header Section */}
+        <div className="border-b-neutral-1100/6 rounded-tl-xl border-b bg-neutral-100 px-6 py-6">
+          <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div className="space-y-2">
+              <h1 className="text-neutral-1100 text-xl leading-none font-semibold tracking-tight">
+                {customer.name}
+              </h1>
+              <div className="flex items-center text-xs leading-none text-neutral-700">
+                <span># {customer.Id}</span>
               </div>
             </div>
+            <div className="flex items-center gap-1">
+              <Button variant="secondaryCustom" className="px-8.5">
+                Edit
+              </Button>
+              <DropdownMenu
+                open={openDropdown === "actions"}
+                onOpenChange={(open) =>
+                  setOpenDropdown(open ? "actions" : null)
+                }
+              >
+                <DropdownMenuTrigger asChild>
+                  <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm px-1.5 py-1.5 duration-200 ease-out">
+                    <DefineConditionPlusIcon className="text-neutral-1100 h-5 w-5" />
+                  </Button>
+                </DropdownMenuTrigger>
 
+                <DropdownMenuContent
+                  align="end"
+                  variant="primary"
+                  className="w-50"
+                >
+                  <DropdownMenuItem
+                    onClick={() => setIsQuotationModalOpen(true)}
+                    className="px-3 py-2"
+                  >
+                    Add Quotation
+                  </DropdownMenuItem>
+
+                  <DropdownMenuItem
+                    onClick={() => setIsOrderModalOpen(true)}
+                    className="px-3 py-2"
+                  >
+                    Add Order
+                  </DropdownMenuItem>
+
+                  <DropdownMenuItem
+                    onClick={() => setIsInvoiceModalOpen(true)}
+                    className="px-3 py-2"
+                  >
+                    Create New Sale
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => setIsPaymentModalOpen(true)}
+                    className="px-3 py-2"
+                  >
+                    Receive Payment
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <DropdownMenu
+                open={openDropdown === "more"}
+                onOpenChange={(open) => setOpenDropdown(open ? "more" : null)}
+              >
+                <DropdownMenuTrigger asChild>
+                  <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm px-1.5 py-1.5 duration-200 ease-out focus-visible:ring-0">
+                    <MoreVertical className="text-neutral-1100 h-5 w-5" />
+                  </Button>
+                </DropdownMenuTrigger>
+
+                <DropdownMenuContent
+                  align="end"
+                  variant="primary"
+                  className="w-57.5"
+                >
+                  <DropdownMenuItem className="group px-3 py-2">
+                    <MailIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
+                    Send SMS
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="group px-3 py-2">
+                    <MailIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
+                    Send Email
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="group px-3 py-2 text-red-600 hover:bg-red-100!">
+                    <DisableIcon className="h-4 w-4 text-red-400 group-hover:text-red-700" />
+                    Deactivate Customer
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="group px-3 py-2 text-red-600 hover:bg-red-100!">
+                    <TrashFillIcon className="h-4 w-4 text-red-400 group-hover:text-red-700" />
+                    Delete
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          </div>
+        </div>
+
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <div>
             {/* Tabs */}
             <Tabs defaultValue="overview" className="h-full gap-0">
               {/* Tab Buttons */}
@@ -235,117 +295,74 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
               {/* Tab Content */}
               <TabsContent value="overview" className="px-2">
                 {/* Info Cards */}
-                <div className="grid grid-cols-4 gap-1 py-2">
-                  <Card className="relative shrink-0 justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
-                    <p className="text-xs text-neutral-700">Total Purchase</p>
-                    <p className="text-neutral-1100 mt-2 text-2xl font-light">
-                      {customer.totalPurchaseAmount}
-                    </p>
-                    <div className="absolute top-0.5 right-3 h-8 w-8 rounded-sm bg-transparent">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button className="group hover:bg-neutral-1100/6 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
-                            <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-purple-700" />
-                          </Button>
-                        </DropdownMenuTrigger>
+                <div
+                  className={cn("grid gap-1 py-2", {
+                    "grid-cols-1": selectedMetrics.length === 1,
+                    "grid-cols-2": selectedMetrics.length === 2,
+                    "grid-cols-3": selectedMetrics.length === 3,
+                    "grid-cols-4": selectedMetrics.length === 4,
+                  })}
+                >
+                  {cardMetrics
+                    .filter((m) => selectedMetrics.includes(m.id))
+                    .map((metric) => (
+                      <Card
+                        key={metric.id}
+                        className="relative shrink-0 justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none"
+                      >
+                        <p className="text-xs text-neutral-700">
+                          {metric.label}
+                        </p>
+                        <p className="text-neutral-1100 mt-2 text-2xl font-light">
+                          {metric.value}
+                        </p>
+                        <div className="absolute top-0.5 right-3 h-8 w-8 rounded-sm bg-transparent">
+                          <DropdownMenu
+                            open={openDropdown === `card-${metric.id}`}
+                            onOpenChange={(open) =>
+                              setOpenDropdown(open ? `card-${metric.id}` : null)
+                            }
+                          >
+                            <DropdownMenuTrigger asChild>
+                              <Button className="group hover:bg-neutral-1100/6 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
+                                <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-purple-700" />
+                              </Button>
+                            </DropdownMenuTrigger>
 
-                        <DropdownMenuContent
-                          align="end"
-                          className="font-archivo pop-shadow-sm border-neutral-1100/6 w-36 border-4 bg-white"
-                        >
-                          <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
-                            View Details
-                          </DropdownMenuItem>
-                          <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
-                            Refresh
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-                  </Card>
-                  <Card className="relative shrink-0 justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
-                    <p className="text-xs text-neutral-700">
-                      Total Receivables
-                    </p>
-                    <p className="text-neutral-1100 mt-2 text-2xl font-light">
-                      {customer.totalReceivablesAmount}
-                    </p>
-                    <div className="absolute top-0.5 right-3 h-8 w-8 rounded-sm bg-transparent">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button className="group hover:bg-neutral-1100/6 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
-                            <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-purple-700" />
-                          </Button>
-                        </DropdownMenuTrigger>
-
-                        <DropdownMenuContent
-                          align="end"
-                          className="font-archivo pop-shadow-sm border-neutral-1100/6 w-36 border-4 bg-white"
-                        >
-                          <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
-                            View Details
-                          </DropdownMenuItem>
-                          <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
-                            Refresh
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-                  </Card>
-                  <Card className="text-neutral-1100 relative w-full justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
-                    <p className="text-xs">Total Paid </p>
-                    <p className="mt-2 text-2xl font-light">
-                      {customer.totalPaidAmount}
-                    </p>
-                    <div className="absolute top-0.5 right-3 h-8 w-8 rounded-sm bg-transparent">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button className="group hover:bg-neutral-1100/6 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
-                            <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-purple-700" />
-                          </Button>
-                        </DropdownMenuTrigger>
-
-                        <DropdownMenuContent
-                          align="end"
-                          className="font-archivo pop-shadow-sm border-neutral-1100/6 w-36 border-4 bg-white"
-                        >
-                          <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
-                            View Details
-                          </DropdownMenuItem>
-                          <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
-                            Refresh
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-                  </Card>
-                  <Card className="text-neutral-1100 relative w-full justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
-                    <p className="text-xs">Credit Note</p>
-                    <p className="mt-2 text-2xl font-light">
-                      {customer.creditNoteAmount}
-                    </p>
-                    <div className="absolute top-0.5 right-3 h-8 w-8 rounded-sm bg-transparent">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button className="group hover:bg-neutral-1100/6 mt-0.5 mr-0.5 rounded focus-visible:ring-0">
-                            <EllipsisVertical className="text-neutral-1100 h-4 w-4 group-hover:text-purple-700" />
-                          </Button>
-                        </DropdownMenuTrigger>
-
-                        <DropdownMenuContent
-                          align="end"
-                          className="font-archivo pop-shadow-sm border-neutral-1100/6 w-36 border-4 bg-white"
-                        >
-                          <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
-                            View Details
-                          </DropdownMenuItem>
-                          <DropdownMenuItem className="text-neutral-1100 hover:bg-neutral-1100/6 cursor-pointer px-3 py-2 text-xs">
-                            Refresh
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-                  </Card>
+                            <DropdownMenuContent
+                              variant="primary"
+                              align="end"
+                              className="font-archivo pop-shadow-sm border-neutral-1100/6 w-48 border-4 bg-white"
+                            >
+                              {cardMetrics.map((m) => (
+                                <DropdownMenuItem
+                                  key={m.id}
+                                  onSelect={(e) => {
+                                    e.preventDefault();
+                                    toggleMetric(m.id);
+                                  }}
+                                  disabled={
+                                    !selectedMetrics.includes(m.id) &&
+                                    selectedMetrics.length >= 4
+                                  }
+                                  className={cn(
+                                    "text-neutral-1100 flex cursor-pointer items-center justify-between px-2 py-1.5 text-xs",
+                                    selectedMetrics.includes(m.id)
+                                      ? "bg-purple-100"
+                                      : "hover:bg-neutral-1100/6",
+                                  )}
+                                >
+                                  {m.label}
+                                  {selectedMetrics.includes(m.id) && (
+                                    <Check className="h-4 w-4" />
+                                  )}
+                                </DropdownMenuItem>
+                              ))}
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
+                      </Card>
+                    ))}
                 </div>
                 <div className="border-neutral-1100/6 border-b">
                   <div className="px-6 py-6 font-medium text-neutral-700">
@@ -677,7 +694,16 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                                     index === arr.length - 1 && "rounded-br-lg",
                                   )}
                                 >
-                                  <DropdownMenu>
+                                  <DropdownMenu
+                                    open={
+                                      openDropdown === `accounts-${col.label}`
+                                    }
+                                    onOpenChange={(open) =>
+                                      setOpenDropdown(
+                                        open ? `accounts-${col.label}` : null,
+                                      )
+                                    }
+                                  >
                                     <DropdownMenuTrigger asChild>
                                       <div
                                         className={cn(
@@ -756,7 +782,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
 
                               {/* Status */}
                               <TableCell variant="primary" className="py-3">
-                                <Badge className="rounded-sm border-0 bg-green-100 text-sm font-normal text-green-800 shadow-none">
+                                <Badge className="rounded-sm border-0 bg-green-100 text-sm text-green-800 shadow-none">
                                   <span className="mr-1 h-1.5 w-1.5 rounded-full bg-green-600" />
                                   {transaction.status}
                                 </Badge>

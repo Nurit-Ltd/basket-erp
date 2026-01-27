@@ -14,7 +14,7 @@ const popoverTriggerVariants = cva("", {
   variants: {
     variant: {
       primary:
-        "border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-full items-center justify-between gap-2 rounded-sm bg-white text-left text-sm font-normal duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600 data-[state=open]:shadow-input-stroke data-[state=open]:border-transparent data-[state=open]:ring-1 data-[state=open]:ring-purple-600 border border-neutral-1100/31 px-3 focus:ring-1 focus:ring-offset-2 focus-visible:ring-1 focus-visible:ring-offset-2 focus:ring-purple-900 focus-visible:ring-purple-900 focus:outline-none focus-visible:outline-none",
+        "border-neutral-1100/31 text-neutral-1100 relative flex h-8 w-full items-center justify-between gap-2 rounded-sm bg-white text-left text-sm   duration-300 hover:border-transparent hover:ring-2 hover:ring-purple-600 data-[state=open]:shadow-input-stroke data-[state=open]:border-transparent data-[state=open]:ring-1 data-[state=open]:ring-purple-600 border border-neutral-1100/31 px-3 focus:ring-1 focus:ring-offset-2 focus-visible:ring-1 focus-visible:ring-offset-2 focus:ring-purple-900 focus-visible:ring-purple-900 focus:outline-none focus-visible:outline-none",
       default: "",
     },
   },

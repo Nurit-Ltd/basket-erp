@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,20 +15,27 @@ export default function TagsInput({
   label = "Tags",
   placeholder = "",
   showTooltip = true,
-  tooltipTitle = "Add tags such as VIP, Wholesale, or remembered. Press Enter or comma ( , ) to add it as a tag.",
+  tooltipTitle = "Add tags such as VIP, Wholesale, or remembered. Press Enter ( ⏎ ) or comma ( , ) to add it as a tag.",
   tooltipDescription = "Tags help you keep customers organized by their type or category. Later, you can use these tags to filter, search, or group customers easily.",
   showHelper = true,
-  helperText = "Press Enter or comma ( , ) to add tag",
+  helperText = "Press Enter ( ⏎ ) or comma ( , ) to add tag",
   className = "",
 }) {
+  const [error, setError] = useState("");
+
   const handleTagInput = (e) => {
     if (e.key === "Enter" || e.key === ",") {
       e.preventDefault();
       const trimmedTag = tagInput.trim();
 
-      if (trimmedTag && !tags.includes(trimmedTag)) {
+      if (trimmedTag) {
+        if (tags.includes(trimmedTag)) {
+          setError("Tag already exists");
+          return;
+        }
         onTagsChange([...tags, trimmedTag]);
         onTagInputChange("");
+        setError("");
       }
     }
   };
@@ -56,7 +63,7 @@ export default function TagsInput({
                     {tooltipTitle}
                   </p>
 
-                  <p className="text-sm font-normal text-neutral-300">
+                  <p className="text-sm text-neutral-300">
                     {tooltipDescription}
                   </p>
                 </span>
@@ -64,28 +71,36 @@ export default function TagsInput({
             </span>
           )}
         </div>
-        {showHelper && (
+        {showHelper && !error && (
           <div>
             <p className="text-xs text-neutral-700">{helperText}</p>
+          </div>
+        )}
+        {error && (
+          <div>
+            <p className="text-xs text-red-500">{error}</p>
           </div>
         )}
       </div>
 
       <Input
         variant="primary"
-        className="px-3"
+        className={`px-3 ${error ? "border-red-500 shadow-red-200 focus:ring-red-500 focus-visible:ring-red-500" : ""}`}
         placeholder={placeholder}
         value={tagInput}
-        onChange={(e) => onTagInputChange(e.target.value)}
+        onChange={(e) => {
+          onTagInputChange(e.target.value);
+          if (error) setError("");
+        }}
         onKeyDown={handleTagInput}
       />
 
       {tags.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2 flex flex-wrap gap-0.5">
           {tags.map((tag, index) => (
             <div
               key={index}
-              className="bg-secondary border-neutral-1100/31 flex h-8 items-center gap-2 rounded-full border bg-white pr-0.5 pl-3 text-sm"
+              className="bg-secondary border-neutral-1100/31 flex h-8 items-center gap-2 rounded-sm border bg-white pr-0.5 pl-3 text-sm"
             >
               <span>{tag}</span>
               <Button

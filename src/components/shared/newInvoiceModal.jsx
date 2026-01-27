@@ -46,7 +46,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 import { CustomerList } from "@/data/invoice-form-data";
 import { format } from "date-fns";
-import { ChevronDown, ChevronRight, Plus } from "lucide-react";
+import { ChevronDown, ChevronRight, Plus, X } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 
 const NewInvoiceModal = ({ onClose, type = "invoice" }) => {
@@ -64,7 +64,7 @@ const NewInvoiceModal = ({ onClose, type = "invoice" }) => {
 
   const [inputValue, setInputValue] = useState("");
   const [date, setDate] = useState(new Date());
-  const [dueDate, setDueDate] = useState(new Date());
+  const [dueDate, setDueDate] = useState(null);
   const [summaryDiscount, setSummaryDiscount] = useState("");
   const [summaryDiscountType, setSummaryDiscountType] = useState("%");
   const [shippingCharges, setShippingCharges] = useState("");
@@ -166,12 +166,12 @@ const NewInvoiceModal = ({ onClose, type = "invoice" }) => {
   return (
     <>
       <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white">
-        <div className="flex-1 overflow-y-auto rounded-tl-xl">
-          <div className="px-6 py-7.5">
-            <h1 className="text-neutral-1100 text-xl leading-none font-semibold">
-              {isQuotation ? "Create New Quotation" : "Create New Invoice"}
-            </h1>
-          </div>
+        <div className="border-neutral-1100/6 border-b px-6 py-7.5">
+          <h1 className="text-neutral-1100 text-xl leading-none font-semibold">
+            {isQuotation ? "Create New Quotation" : "Create New Invoice"}
+          </h1>
+        </div>
+        <div className="flex-1 overflow-y-auto">
           <div className="space-y-4">
             <div className="space-y-4 bg-neutral-100 px-6 py-6">
               <div className="flex w-full items-center">
@@ -389,6 +389,7 @@ const NewInvoiceModal = ({ onClose, type = "invoice" }) => {
                       >
                         {date ? format(date, "dd MMM yyyy") : "Select date"}
                       </span>
+
                       <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                         <CalendarIcon className="h-4 w-4" />
                       </div>
@@ -401,7 +402,7 @@ const NewInvoiceModal = ({ onClose, type = "invoice" }) => {
                     >
                       <Calendar
                         mode="single"
-                        selected={date}
+                        selected={date || undefined}
                         onSelect={setDate}
                         initialFocus
                         variant="primary"
@@ -439,6 +440,20 @@ const NewInvoiceModal = ({ onClose, type = "invoice" }) => {
                           ? format(dueDate, "dd MMM yyyy")
                           : "Select date"}
                       </span>
+
+                      {dueDate && (
+                        <span
+                          className="absolute top-1/2 right-8 flex size-6! h-fit w-fit -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm text-red-500 hover:bg-red-100 hover:text-red-700"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setDueDate(null);
+                          }}
+                        >
+                          <X className="size-5" />
+                        </span>
+                      )}
+
                       <div className="absolute top-1/2 right-1 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-xs bg-neutral-100">
                         <CalendarIcon className="h-4 w-4" />
                       </div>
@@ -451,7 +466,7 @@ const NewInvoiceModal = ({ onClose, type = "invoice" }) => {
                     >
                       <Calendar
                         mode="single"
-                        selected={dueDate}
+                        selected={dueDate || undefined}
                         onSelect={setDueDate}
                         initialFocus
                         variant="primary"

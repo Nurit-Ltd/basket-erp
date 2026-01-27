@@ -147,7 +147,7 @@
 }
 
 body {
-  @apply font-archivo font-normal;
+  @apply font-archivo font-light tracking-[0.02em];
 }
 
 /* Scrollbar Stylings */
@@ -169,13 +169,13 @@ body {
 
 .scrollbar-brand-purple {
   &::-webkit-scrollbar {
-    @apply w-0.5 rounded-full;
+    @apply w-0.5 rounded-full duration-200 ease-out;
   }
   &::-webkit-scrollbar-track {
-    @apply bg-neutral-1100/6 w-0.5 rounded-full;
+    @apply bg-neutral-1100/6 w-0.5 rounded-full duration-200 ease-out;
   }
   &::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-purple-600;
+    @apply rounded-full bg-purple-600 duration-200 ease-out;
   }
 }
 

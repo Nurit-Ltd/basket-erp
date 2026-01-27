@@ -104,7 +104,7 @@ const TablePagination = ({
   return (
     <div className="border-neutral-1100/6 sticky right-0 bottom-0 left-0 z-40 flex items-center justify-between gap-2 border-t bg-neutral-100 px-6 py-2 shadow-[0px_-24px_16px_0px_rgba(9,30,66,0.03),0px_-12px_8px_0px_rgba(9,30,66,0.03),0px_-6px_4px_0px_rgba(9,30,66,0.03)]">
       <div className="flex items-center gap-2">
-        <span className="text-xs font-normal text-neutral-700">Show</span>
+        <span className="text-xs text-neutral-700">Show</span>
         <div className="border-neutral-1100/31 flex h-8 w-20 items-center rounded border bg-white px-1">
           <Input
             ref={inputRef}
@@ -113,7 +113,7 @@ const TablePagination = ({
             onChange={handleInputChange}
             onKeyDown={handleInputKeyDown}
             onBlur={handleInputBlur}
-            className="text-neutral-1100 h-auto w-full border-0 p-0 text-center text-sm font-normal focus-visible:ring-0 focus-visible:ring-offset-0"
+            className="text-neutral-1100 h-auto w-full border-0 p-0 text-center text-sm focus-visible:ring-0 focus-visible:ring-offset-0"
           />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -145,11 +145,11 @@ const TablePagination = ({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <span className="text-xs font-normal text-neutral-700">per page</span>
+        <span className="text-xs text-neutral-700">per page</span>
       </div>
 
       <div className="flex-1 text-center">
-        <span className="text-xs font-normal text-neutral-700">
+        <span className="text-xs text-neutral-700">
           Showing
           <span className="text-neutral-1100 px-1 font-bold">
             {displayedStart}

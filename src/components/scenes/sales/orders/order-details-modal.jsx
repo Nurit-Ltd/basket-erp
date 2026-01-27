@@ -141,140 +141,138 @@ const OrderDetailsModal = ({ order, onClose }) => {
 
   return (
     <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white p-0 shadow-none">
-      <div className="min-h-0 flex-1 overflow-y-auto rounded-tl-xl">
-        <div>
-          {/* Header Section */}
-          <div className="bg-neutral-100 px-6 py-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div className="space-y-2">
-                <h1 className="text-neutral-1100 text-xl leading-none font-semibold tracking-tight">
-                  {order.id}
-                </h1>
-                <div className="flex items-center gap-0.5 text-sm">
-                  {(Array.isArray(order.statuses) ? order.statuses : []).map(
-                    (s) => (
-                      <Badge
-                        key={s}
-                        className={`rounded-sm px-2 py-1 text-xs font-normal shadow-none ${statusBadge(s)}`}
-                      >
-                        {s}
-                      </Badge>
-                    ),
-                  )}
-
-                  <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs leading-none text-neutral-700">
-                    <span>{order.platform}</span>
-                  </div>
-                  <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs text-purple-700">
-                    <span>{order.shipping}</span>
-                  </div>
-
-                  <span className="bg-neutral-1100/3 rounded-sm px-2 py-1 text-xs text-neutral-700">
-                    {order.date}
-                  </span>
-                </div>
-                <div className="bg-neutral-1100/3 flex w-fit items-center rounded-sm px-2 py-1 text-xs text-neutral-700">
-                  <span>{order.customer} -</span>
-                  <span className="ml-1">
-                    {order.id.length > 10
-                      ? `${order.id.slice(0, 5)}...${order.id.slice(-5)}`
-                      : order.id}
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-center gap-1">
-                <DropdownMenu
-                  open={openDropdown === "status"}
-                  onOpenChange={(open) =>
-                    setOpenDropdown(open ? "status" : null)
-                  }
-                >
-                  <DropdownMenuTrigger asChild>
-                    <Button className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 gap-2 border-none px-3 py-2 font-semibold duration-200 ease-out focus-visible:ring-0">
-                      <span className="relative">
-                        Change Status
-                        <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                      </span>
-                    </Button>
-                  </DropdownMenuTrigger>
-
-                  <DropdownMenuContent
-                    align="start"
-                    className="border-neutral-1100/3 text-neutral-1100 w-50 rounded-sm border-4 bg-white font-semibold"
+      {/* Header Section */}
+      <div className="border-neutral-1100/5 rounded-tl-xl border-b bg-neutral-100 px-6 py-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="space-y-2">
+            <h1 className="text-neutral-1100 text-xl leading-none font-semibold tracking-tight">
+              {order.id}
+            </h1>
+            <div className="flex items-center gap-0.5 text-sm">
+              {(Array.isArray(order.statuses) ? order.statuses : []).map(
+                (s) => (
+                  <Badge
+                    key={s}
+                    className={`rounded-sm px-2 py-1 text-xs shadow-none ${statusBadge(s)}`}
                   >
-                    <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
-                      Draft
-                    </DropdownMenuItem>
+                    {s}
+                  </Badge>
+                ),
+              )}
 
-                    <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
-                      Pending
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
-                      Shipping
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
-                      Delivered
-                    </DropdownMenuItem>
-
-                    <DropdownMenuItem className="border-neutral-1100/3 cursor-pointer border-t pt-2 text-red-700 hover:bg-red-100">
-                      Cancelled
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="text-red-700 hover:bg-red-100">
-                      Returned
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-                <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm p-1.5 duration-200 ease-out">
-                  <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
-                </Button>
-                <DropdownMenu
-                  open={openDropdown === "more"}
-                  onOpenChange={(open) => setOpenDropdown(open ? "more" : null)}
-                >
-                  <DropdownMenuTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="bg-neutral-1100/3 hover:bg-neutral-1100/14 p-1.5 duration-200 ease-out"
-                    >
-                      <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
-                    </Button>
-                  </DropdownMenuTrigger>
-
-                  <DropdownMenuContent
-                    align="end"
-                    className="pop-shadow-sm border-neutral-1100/6 w-57.5 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold [&>*:not(hr)]:cursor-pointer"
-                  >
-                    <DropdownMenuItem className="group text-neutral-1100 duration-300 hover:bg-purple-100">
-                      <PrintIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
-                      Print Slip
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="group text-neutral-1100 duration-300 hover:bg-purple-100">
-                      <DownloadIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
-                      Download Slip
-                    </DropdownMenuItem>
-
-                    <hr className="border-neutral-1100/6 my-2" />
-                    <DropdownMenuItem className="group text-neutral-1100 duration-300 hover:bg-purple-100">
-                      <MessageSquareIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
-                      Send SMS
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="group text-neutral-1100 duration-300 hover:bg-purple-100">
-                      <MailIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
-                      Send Email
-                    </DropdownMenuItem>
-
-                    <hr className="border-neutral-1100/6 my-2" />
-                    <DropdownMenuItem className="group text-red-700 duration-300 hover:bg-red-100">
-                      <TrashFillIcon className="text-red-400 duration-300 group-hover:text-red-700" />
-                      Delete
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+              <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs leading-none text-neutral-700">
+                <span>{order.platform}</span>
               </div>
+              <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs text-purple-700">
+                <span>{order.shipping}</span>
+              </div>
+
+              <span className="bg-neutral-1100/3 rounded-sm px-2 py-1 text-xs text-neutral-700">
+                {order.date}
+              </span>
+            </div>
+            <div className="bg-neutral-1100/3 flex w-fit items-center rounded-sm px-2 py-1 text-xs text-neutral-700">
+              <span>{order.customer} -</span>
+              <span className="ml-1">
+                {order.id.length > 10
+                  ? `${order.id.slice(0, 5)}...${order.id.slice(-5)}`
+                  : order.id}
+              </span>
             </div>
           </div>
+          <div className="flex items-center gap-1">
+            <DropdownMenu
+              open={openDropdown === "status"}
+              onOpenChange={(open) => setOpenDropdown(open ? "status" : null)}
+            >
+              <DropdownMenuTrigger asChild>
+                <Button className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 gap-2 border-none px-3 py-2 font-semibold duration-200 ease-out focus-visible:ring-0">
+                  <span className="relative">
+                    Change Status
+                    <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+                  </span>
+                </Button>
+              </DropdownMenuTrigger>
 
+              <DropdownMenuContent
+                align="start"
+                className="border-neutral-1100/3 text-neutral-1100 w-50 rounded-sm border-4 bg-white font-semibold"
+              >
+                <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
+                  Draft
+                </DropdownMenuItem>
+
+                <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
+                  Pending
+                </DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
+                  Shipping
+                </DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer hover:bg-purple-100">
+                  Delivered
+                </DropdownMenuItem>
+
+                <DropdownMenuItem className="border-neutral-1100/3 cursor-pointer border-t pt-2 text-red-700 hover:bg-red-100">
+                  Cancelled
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-red-700 hover:bg-red-100">
+                  Returned
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm p-1.5 duration-200 ease-out">
+              <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
+            </Button>
+            <DropdownMenu
+              open={openDropdown === "more"}
+              onOpenChange={(open) => setOpenDropdown(open ? "more" : null)}
+            >
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="bg-neutral-1100/3 hover:bg-neutral-1100/14 p-1.5 duration-200 ease-out"
+                >
+                  <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
+                </Button>
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent
+                align="end"
+                className="pop-shadow-sm border-neutral-1100/6 w-57.5 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold [&>*:not(hr)]:cursor-pointer"
+              >
+                <DropdownMenuItem className="group text-neutral-1100 duration-300 hover:bg-purple-100">
+                  <PrintIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
+                  Print Slip
+                </DropdownMenuItem>
+                <DropdownMenuItem className="group text-neutral-1100 duration-300 hover:bg-purple-100">
+                  <DownloadIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
+                  Download Slip
+                </DropdownMenuItem>
+
+                <hr className="border-neutral-1100/6 my-2" />
+                <DropdownMenuItem className="group text-neutral-1100 duration-300 hover:bg-purple-100">
+                  <MessageSquareIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
+                  Send SMS
+                </DropdownMenuItem>
+                <DropdownMenuItem className="group text-neutral-1100 duration-300 hover:bg-purple-100">
+                  <MailIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />
+                  Send Email
+                </DropdownMenuItem>
+
+                <hr className="border-neutral-1100/6 my-2" />
+                <DropdownMenuItem className="group text-red-700 duration-300 hover:bg-red-100">
+                  <TrashFillIcon className="text-red-400 duration-300 group-hover:text-red-700" />
+                  Delete
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+      </div>
+
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div>
           {/* Info Cards */}
           <div className="mt-2 grid grid-cols-4 gap-1 px-2">
             <Card className="shrink-0 justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
@@ -395,7 +393,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
                 </div>
               </div>
               <div className="ml-auto py-3">
-                <div className="flex justify-end px-5">
+                <div className="flex justify-end px-9">
                   <div className="w-full max-w-101 space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="text-neutral-1100 text-sm font-bold">
@@ -709,7 +707,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
                 <div className="mb-4 flex items-center justify-between">
                   <h1 className="text-neutral-1100 flex items-center gap-0.5 text-xs font-bold">
                     Parcel Updates
-                    <span className="font-normal text-neutral-700">
+                    <span className="text-neutral-700">
                       (Synced from Pathao)
                     </span>
                   </h1>

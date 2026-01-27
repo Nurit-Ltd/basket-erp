@@ -158,7 +158,7 @@ const StatusBadge = ({
 
   return (
     <Badge
-      className={`flex w-fit items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm shadow-none ${badgeStyleFn(status)} ${className}`}
+      className={`flex w-fit items-center gap-1 rounded-sm border-0 px-2 py-1 text-sm leading-none shadow-none ${badgeStyleFn(status)} ${className}`}
     >
       {showDot && (
         <span className={`h-1.5 w-1.5 rounded-sm ${dotStyleFn(status)}`} />

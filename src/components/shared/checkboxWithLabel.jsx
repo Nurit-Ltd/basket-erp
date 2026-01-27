@@ -74,7 +74,7 @@ const CheckboxWithLabel = ({
           className="bounded-xs border-neutral-1100/31 cursor-pointer bg-white"
         />
         <Label
-          className={`cursor-pointer text-sm font-medium tracking-[0.02em] duration-300 ${
+          className={`cursor-pointer text-sm leading-none font-medium tracking-[0.02em] duration-300 ${
             textColor
               ? textColor
               : checked
@@ -102,7 +102,7 @@ const CheckboxWithLabel = ({
         <div className="absolute top-1/2 left-1/2 z-0 h-0 w-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-100 duration-300 group-hover:h-8 group-hover:w-8 group-hover:opacity-100" />
       </div>
       <Label
-        className={`flex cursor-pointer items-center gap-1 text-sm font-medium tracking-[0.02em] ${textColor || "text-neutral-1100"}`}
+        className={`flex cursor-pointer items-center gap-1 text-sm leading-none font-medium tracking-[0.02em] ${textColor || "text-neutral-1100"}`}
       >
         {statusColor && (
           <span

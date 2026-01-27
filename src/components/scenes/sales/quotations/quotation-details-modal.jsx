@@ -125,143 +125,139 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
 
   return (
     <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white p-0 shadow-none">
-      <div className="min-h-0 flex-1 overflow-y-auto rounded-tl-xl">
-        <div>
-          {/* Header Section */}
-          <div className="bg-neutral-100 px-6 py-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-              <div className="space-y-2">
-                <h1 className="text-neutral-1100 text-xl leading-none font-semibold tracking-tight">
-                  {quotation.id}
-                </h1>
-                <div className="flex items-center gap-1 text-sm">
-                  {(Array.isArray(quotation.statuses)
-                    ? quotation.statuses
-                    : []
-                  ).map((s) => (
-                    <Badge
-                      key={s}
-                      className={`rounded-sm px-2 py-1 shadow-none ${statusBadge(s)}`}
-                    >
-                      {s}
-                    </Badge>
-                  ))}
-                  <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs leading-none text-neutral-700">
-                    <span>{quotation.customer} -</span>
-                    <span className="ml-1">
-                      {quotation.id.length > 10
-                        ? `${quotation.id.slice(0, 5)}...${quotation.id.slice(-5)}`
-                        : quotation.id}
-                    </span>
-                  </div>
-                  <span className="bg-neutral-1100/3 rounded-sm px-2 py-1 text-xs text-neutral-700">
-                    {quotation.date}
-                  </span>
-                </div>
+      {/* Header Section */}
+      <div className="border-neutral-1100/5 rounded-tl-xl border-b bg-neutral-100 px-6 py-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+          <div className="space-y-2">
+            <h1 className="text-neutral-1100 text-xl leading-none font-semibold tracking-tight">
+              {quotation.id}
+            </h1>
+            <div className="flex items-center gap-1 text-sm">
+              {(Array.isArray(quotation.statuses)
+                ? quotation.statuses
+                : []
+              ).map((s) => (
+                <Badge
+                  key={s}
+                  className={`rounded-sm px-2 py-1 shadow-none ${statusBadge(s)}`}
+                >
+                  {s}
+                </Badge>
+              ))}
+              <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs leading-none text-neutral-700">
+                <span>{quotation.customer} -</span>
+                <span className="ml-1">
+                  {quotation.id.length > 10
+                    ? `${quotation.id.slice(0, 5)}...${quotation.id.slice(-5)}`
+                    : quotation.id}
+                </span>
               </div>
-              <div className="flex items-center gap-1">
-                <DropdownMenu
-                  open={openDropdown === "status"}
-                  onOpenChange={(open) =>
-                    setOpenDropdown(open ? "status" : null)
-                  }
-                >
-                  <DropdownMenuTrigger asChild>
-                    <Button className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 gap-2 border-none px-3 py-2 font-semibold duration-200 ease-out focus-visible:ring-0">
-                      <span className="relative">
-                        Change Status
-                        <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3" />
-                      </span>
-                    </Button>
-                  </DropdownMenuTrigger>
-
-                  <DropdownMenuContent
-                    align="end"
-                    className="border-neutral-1100/6 text-neutral-1100 pop-shadow-sm w-50 border-4 bg-neutral-100 font-semibold"
-                  >
-                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
-                      Accepteds
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 text-sm hover:bg-purple-100">
-                      Convert to Invoice
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="mt-1 cursor-pointer text-sm text-red-800 hover:bg-red-100">
-                      Declined
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-                <DropdownMenu
-                  open={openDropdown === "actions"}
-                  onOpenChange={(open) =>
-                    setOpenDropdown(open ? "actions" : null)
-                  }
-                >
-                  <DropdownMenuTrigger asChild>
-                    <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm p-1.5 duration-200 ease-out focus-visible:ring-0">
-                      <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
-                    </Button>
-                  </DropdownMenuTrigger>
-
-                  <DropdownMenuContent
-                    align="end"
-                    className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 w-50 border-4 bg-neutral-100 font-semibold"
-                  >
-                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
-                      Add Quotation
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
-                      Add Order
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
-                      Create New Sale
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
-                      Add Payment
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-                <DropdownMenu
-                  open={openDropdown === "more"}
-                  onOpenChange={(open) => setOpenDropdown(open ? "more" : null)}
-                >
-                  <DropdownMenuTrigger asChild>
-                    <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 p-1.5 duration-200 ease-out focus-visible:ring-0">
-                      <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
-                    </Button>
-                  </DropdownMenuTrigger>
-
-                  <DropdownMenuContent
-                    align="end"
-                    className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 w-57.5 border-4 bg-neutral-100 font-semibold"
-                  >
-                    <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
-                      <PrintIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
-                      Print Quotation
-                    </DropdownMenuItem>
-
-                    <DropdownMenuItem className="border-neutral-1100/3 group cursor-pointer border-b pb-2 text-sm hover:bg-purple-100">
-                      <DownloadIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
-                      Download PDF
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
-                      <MessageSquareIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
-                      Send SMS
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
-                      <MailSmallIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
-                      Send Email
-                    </DropdownMenuItem>
-
-                    <DropdownMenuItem className="border-neutral-1100/3 group cursor-pointer border-t pt-2 text-sm text-red-600 hover:bg-red-500/10">
-                      <TrashFillIcon className="group-hover:text-red-700" />
-                      Delete
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
+              <span className="bg-neutral-1100/3 rounded-sm px-2 py-1 text-xs text-neutral-700">
+                {quotation.date}
+              </span>
             </div>
           </div>
+          <div className="flex items-center gap-1">
+            <DropdownMenu
+              open={openDropdown === "status"}
+              onOpenChange={(open) => setOpenDropdown(open ? "status" : null)}
+            >
+              <DropdownMenuTrigger asChild>
+                <Button className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 gap-2 border-none px-3 py-2 font-semibold duration-200 ease-out focus-visible:ring-0">
+                  <span className="relative">
+                    Change Status
+                    <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3" />
+                  </span>
+                </Button>
+              </DropdownMenuTrigger>
 
+              <DropdownMenuContent
+                align="end"
+                className="border-neutral-1100/6 text-neutral-1100 pop-shadow-sm w-50 border-4 bg-neutral-100 font-semibold"
+              >
+                <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                  Accepteds
+                </DropdownMenuItem>
+                <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 text-sm hover:bg-purple-100">
+                  Convert to Invoice
+                </DropdownMenuItem>
+                <DropdownMenuItem className="mt-1 cursor-pointer text-sm text-red-800 hover:bg-red-100">
+                  Declined
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <DropdownMenu
+              open={openDropdown === "actions"}
+              onOpenChange={(open) => setOpenDropdown(open ? "actions" : null)}
+            >
+              <DropdownMenuTrigger asChild>
+                <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm p-1.5 duration-200 ease-out focus-visible:ring-0">
+                  <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
+                </Button>
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent
+                align="end"
+                className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 w-50 border-4 bg-neutral-100 font-semibold"
+              >
+                <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                  Add Quotation
+                </DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                  Add Order
+                </DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                  Create New Sale
+                </DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
+                  Add Payment
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <DropdownMenu
+              open={openDropdown === "more"}
+              onOpenChange={(open) => setOpenDropdown(open ? "more" : null)}
+            >
+              <DropdownMenuTrigger asChild>
+                <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 p-1.5 duration-200 ease-out focus-visible:ring-0">
+                  <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
+                </Button>
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent
+                align="end"
+                className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 w-57.5 border-4 bg-neutral-100 font-semibold"
+              >
+                <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
+                  <PrintIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
+                  Print Quotation
+                </DropdownMenuItem>
+
+                <DropdownMenuItem className="border-neutral-1100/3 group cursor-pointer border-b pb-2 text-sm hover:bg-purple-100">
+                  <DownloadIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
+                  Download PDF
+                </DropdownMenuItem>
+                <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
+                  <MessageSquareIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
+                  Send SMS
+                </DropdownMenuItem>
+                <DropdownMenuItem className="group cursor-pointer text-sm hover:bg-purple-100">
+                  <MailSmallIcon className="h-4 w-4 text-neutral-500 group-hover:text-purple-700" />
+                  Send Email
+                </DropdownMenuItem>
+
+                <DropdownMenuItem className="border-neutral-1100/3 group cursor-pointer border-t pt-2 text-sm text-red-600 hover:bg-red-500/10">
+                  <TrashFillIcon className="group-hover:text-red-700" />
+                  Delete
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+      </div>
+
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div>
           {/* Info Cards */}
           <div className="mt-2 grid grid-cols-3 gap-2 px-2">
             <Card className="justify-center gap-0 rounded-lg border-none bg-neutral-100 px-6 py-4 shadow-none">
@@ -380,7 +376,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                   </div>
 
                   <div className="ml-auto py-3">
-                    <div className="flex justify-end px-5">
+                    <div className="flex justify-end px-9">
                       <div className="w-full max-w-101 space-y-2">
                         <div className="flex justify-between text-sm">
                           <span className="text-neutral-1100 text-sm font-bold">

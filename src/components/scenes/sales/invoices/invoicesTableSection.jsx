@@ -44,7 +44,7 @@ const invoices = invoicesData.map((inv) => {
   };
 });
 
-import AddFiltersPage from "@/components/scenes/sales/invoices/add-filter-modal";
+import InvoiceFilters from "@/components/scenes/sales/invoices/invoiceFilters";
 import ModalBase from "@/components/shared/modalBase";
 import InvoiceDetailsModal from "./invoiceDetailsModal";
 import ChangeStatusModal from "@/components/shared/changeStatusModal";
@@ -61,6 +61,23 @@ const InvoicesTableSection = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isTagModalOpen, setIsTagModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [filters, setFilters] = useState({
+    status: {
+      draft: false,
+      due: false,
+      overdue: false,
+      paid: false,
+      partiallyPaid: false,
+    },
+    invoiceDate: { from: null, to: null },
+    dueDate: { from: null, to: null },
+    salesPerson: "",
+    source: {
+      system: false,
+      facebook: false,
+      woocommerce: false,
+    },
+  });
   const [sortConfig, setSortConfig] = useState({
     column: null,
     direction: null,
@@ -78,10 +95,91 @@ const InvoicesTableSection = () => {
     setIsInvoiceDetailsOpen(true);
   };
 
-  const sortedInvoices = useMemo(() => {
-    if (!sortConfig.column || !sortConfig.direction) return invoices;
+  // Apply filters
+  const filteredInvoices = useMemo(() => {
+    let result = invoices;
 
-    return [...invoices].sort((a, b) => {
+    // Search filter
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(
+        (inv) =>
+          inv.id?.toLowerCase().includes(query) ||
+          inv.customer?.toLowerCase().includes(query) ||
+          inv.platform?.toLowerCase().includes(query),
+      );
+    }
+
+    // Status filter
+    const selectedStatuses = Object.keys(filters.status).filter(
+      (key) => filters.status[key],
+    );
+    if (selectedStatuses.length > 0) {
+      result = result.filter((inv) =>
+        inv.statuses?.some((s) => selectedStatuses.includes(s.toLowerCase())),
+      );
+    }
+
+    // Invoice Date filter
+    if (filters.invoiceDate?.from) {
+      const fromDate = new Date(filters.invoiceDate.from);
+      fromDate.setHours(0, 0, 0, 0);
+      result = result.filter((inv) => {
+        const invDate = new Date(inv.date);
+        return invDate >= fromDate;
+      });
+    }
+    if (filters.invoiceDate?.to) {
+      const toDate = new Date(filters.invoiceDate.to);
+      toDate.setHours(23, 59, 59, 999);
+      result = result.filter((inv) => {
+        const invDate = new Date(inv.date);
+        return invDate <= toDate;
+      });
+    }
+
+    // Due Date filter
+    if (filters.dueDate?.from) {
+      const fromDate = new Date(filters.dueDate.from);
+      fromDate.setHours(0, 0, 0, 0);
+      result = result.filter((inv) => {
+        const dueDate = new Date(inv.dueDate);
+        return dueDate >= fromDate;
+      });
+    }
+    if (filters.dueDate?.to) {
+      const toDate = new Date(filters.dueDate.to);
+      toDate.setHours(23, 59, 59, 999);
+      result = result.filter((inv) => {
+        const dueDate = new Date(inv.dueDate);
+        return dueDate <= toDate;
+      });
+    }
+
+    // Sales Person filter
+    if (filters.salesPerson) {
+      result = result.filter((inv) => inv.salesPerson === filters.salesPerson);
+    }
+
+    // Source filter
+    const selectedSources = Object.keys(filters.source).filter(
+      (key) => filters.source[key],
+    );
+    if (selectedSources.length > 0) {
+      result = result.filter((inv) =>
+        selectedSources.some((src) =>
+          inv.platform?.toLowerCase().includes(src.toLowerCase()),
+        ),
+      );
+    }
+
+    return result;
+  }, [searchQuery, filters]);
+
+  const sortedInvoices = useMemo(() => {
+    if (!sortConfig.column || !sortConfig.direction) return filteredInvoices;
+
+    return [...filteredInvoices].sort((a, b) => {
       let aVal, bVal;
 
       switch (sortConfig.column) {
@@ -146,7 +244,7 @@ const InvoicesTableSection = () => {
           return 0;
       }
     });
-  }, [sortConfig]);
+  }, [sortConfig, filteredInvoices]);
 
   const totalItems = sortedInvoices.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -240,7 +338,7 @@ const InvoicesTableSection = () => {
 
   return (
     <>
-      <div className="flex grow flex-col px-6 pb-4">
+      <div className="flex grow flex-col px-6 pb-16">
         <TableActionBar
           searchQuery={searchQuery}
           onSearchChange={(value) => {
@@ -250,7 +348,11 @@ const InvoicesTableSection = () => {
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={
-            <AddFiltersPage onClose={() => setIsFilterOpen(false)} />
+            <InvoiceFilters
+              onClose={() => setIsFilterOpen(false)}
+              filters={filters}
+              onFiltersChange={setFilters}
+            />
           }
           addNewHref="/sales/invoices/new-invoice"
           addNewLabel="Create New Sale"
@@ -260,7 +362,7 @@ const InvoicesTableSection = () => {
           onTagClick={() => setIsTagModalOpen(true)}
         />
 
-        <div ref={tableRef} className="mt-4 overflow-hidden">
+        <div ref={tableRef} className="mt-4">
           <Table variant="primary">
             <TableHeader variant="primary">
               <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">

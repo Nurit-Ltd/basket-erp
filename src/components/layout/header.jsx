@@ -72,10 +72,10 @@ const Header = () => {
                 <AvatarFallback>A</AvatarFallback>
               </Avatar>
 
-              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-full bg-purple-900/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-full bg-purple-900/60 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100">
                 <ChevronDown
                   size={14}
-                  className="-translate-y-2 transform text-white opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100"
+                  className="-translate-y-2 transform text-white opacity-0 transition-all duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100"
                 />
               </div>
             </div>

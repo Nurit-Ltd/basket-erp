@@ -141,12 +141,12 @@ const ReceivePaymentModal = ({ onClose }) => {
   };
   return (
     <div className="border-neutral-1100/16 relative flex h-screen w-319 flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white">
-      <div className="flex-1 overflow-y-auto rounded-tl-xl">
-        <div className="px-6 py-7.5">
-          <h1 className="text-neutral-1100 text-xl leading-none font-semibold">
-            Receive Payments
-          </h1>
-        </div>
+      <div className="border-neutral-1100/6 border-b px-6 py-7.5">
+        <h1 className="text-neutral-1100 text-xl leading-none font-semibold">
+          Receive Payments
+        </h1>
+      </div>
+      <div className="flex-1 overflow-y-auto">
         <div className="space-y-6">
           <div className="font-archivo h-full w-full space-y-4">
             <div className="space-y-4 bg-neutral-100 px-6 py-6">

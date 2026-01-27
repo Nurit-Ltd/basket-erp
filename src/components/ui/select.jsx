@@ -2,17 +2,38 @@
 
 import * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { SidebarChevronDown } from "../shared/svg";
 
 const SelectContext = React.createContext(null);
 
-function Select({ onOpenChange, ...props }) {
+function Select({
+  onOpenChange,
+  value,
+  defaultValue,
+  onValueChange,
+  required,
+  ...props
+}) {
   const triggerRef = React.useRef(null);
   const lastInteractionRef = React.useRef("keyboard");
   const [open, setOpen] = React.useState(false);
+
+  const [internalValue, setInternalValue] = React.useState(defaultValue);
+  const isControlled = value !== undefined;
+  const currentValue = isControlled ? value : internalValue;
+
+  const handleValueChange = React.useCallback(
+    (val) => {
+      if (!isControlled) {
+        setInternalValue(val);
+      }
+      onValueChange?.(val);
+    },
+    [isControlled, onValueChange],
+  );
 
   const setTriggerNode = React.useCallback((node) => {
     triggerRef.current = node;
@@ -71,8 +92,19 @@ function Select({ onOpenChange, ...props }) {
       markPointer,
       markKeyboard,
       isPointerInteraction,
+      value: currentValue,
+      onValueChange: handleValueChange,
+      required,
     }),
-    [setTriggerNode, markPointer, markKeyboard, isPointerInteraction],
+    [
+      setTriggerNode,
+      markPointer,
+      markKeyboard,
+      isPointerInteraction,
+      currentValue,
+      handleValueChange,
+      required,
+    ],
   );
 
   return (
@@ -80,6 +112,9 @@ function Select({ onOpenChange, ...props }) {
       <SelectPrimitive.Root
         data-slot="select"
         onOpenChange={handleOpenChange}
+        value={currentValue}
+        onValueChange={handleValueChange}
+        required={required}
         {...props}
       />
     </SelectContext.Provider>
@@ -131,6 +166,14 @@ const SelectTrigger = React.forwardRef(function SelectTrigger(
     onKeyDownCapture?.(event);
   };
 
+  const showClear = !selectContext?.required && !!selectContext?.value;
+
+  const handleClear = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    selectContext?.onValueChange?.("");
+  };
+
   return (
     <SelectPrimitive.Trigger
       ref={setRefs}
@@ -141,14 +184,24 @@ const SelectTrigger = React.forwardRef(function SelectTrigger(
       onKeyDownCapture={handleKeyDownCapture}
       className={cn(
         "border-input [&_svg:not([class*='text-'])]:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 dark:hover:bg-input/50 flex w-fit items-center justify-between gap-2 rounded-md border bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none placeholder:text-sm focus-visible:ring-1 focus-visible:ring-purple-900 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-neutral-500 data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative",
         // Primary variant styles
         variant === "primary" &&
-          "border-neutral-1100/31 text-neutral-1100 [&_div]:text-neutral-1100 data-[state='open']:shadow-input-stroke relative h-8! w-full rounded-sm bg-white font-normal transition-all duration-200 ease-out hover:border-transparent hover:ring-2 hover:ring-purple-600 data-[state='open']:border-transparent data-[state='open']:ring-1 data-[state='open']:ring-purple-600 [&_div]:last:rounded-xs [&_div]:last:bg-neutral-100",
+          "border-neutral-1100/31 text-neutral-1100 [&_div]:text-neutral-1100 data-[state='open']:shadow-input-stroke relative h-8! w-full rounded-sm bg-white transition-all duration-200 ease-out hover:border-transparent hover:ring-2 hover:ring-purple-600 data-[state='open']:border-transparent data-[state='open']:ring-1 data-[state='open']:ring-purple-600 [&_div]:last:rounded-xs [&_div]:last:bg-neutral-100 [&_span>div]:bg-transparent!",
         className,
       )}
       {...props}
     >
       {children}
+      {showClear && (
+        <span
+          className="absolute top-1/2 right-8 z-10 flex size-6! h-fit w-fit -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm text-red-500 hover:bg-red-100 hover:text-red-700"
+          onClick={handleClear}
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <X className="size-5" />
+        </span>
+      )}
       <SelectPrimitive.Icon asChild>
         <div
           className={cn(

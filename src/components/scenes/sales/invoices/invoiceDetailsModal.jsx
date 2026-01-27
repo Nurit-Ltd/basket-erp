@@ -105,99 +105,98 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
 
   return (
     <div className="border-neutral-1100/16 relative flex h-screen w-full flex-col justify-between rounded-l-xl border-4 border-r-0 bg-white p-0 shadow-none">
-      <div className="min-h-0 flex-1 overflow-y-auto rounded-tl-xl">
-        <div>
-          {/* Header Section */}
-          <div className="bg-neutral-100 px-6 py-6">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div className="space-y-2">
-                <h1 className="text-neutral-1100 text-xl leading-none font-semibold tracking-tight">
-                  {invoice.id}
-                </h1>
-                <div className="flex items-center gap-1 text-sm">
-                  {(Array.isArray(invoice.statuses)
-                    ? invoice.statuses
-                    : []
-                  ).map((s) => (
-                    <StatusBadge
-                      key={s}
-                      status={s}
-                      variant="invoice"
-                      showDot={false}
-                    />
-                  ))}
-                  <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs leading-none text-neutral-700">
-                    <span>{invoice.customer} -</span>
-                    <span className="ml-1">
-                      {invoice.id.length > 10
-                        ? `${invoice.id.slice(0, 5)}...${invoice.id.slice(-5)}`
-                        : invoice.id}
-                    </span>
-                  </div>
-                  <span className="bg-neutral-1100/3 rounded-sm px-2 py-1 text-xs text-neutral-700">
-                    {invoice.date}
-                  </span>
-                </div>
+      {/* Header Section */}
+      <div className="border-neutral-1100/5 rounded-tl-xl border-b bg-neutral-100 px-6 py-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="space-y-2">
+            <h1 className="text-neutral-1100 text-xl leading-none font-semibold tracking-tight">
+              {invoice.id}
+            </h1>
+            <div className="flex items-center gap-1 text-sm">
+              {(Array.isArray(invoice.statuses) ? invoice.statuses : []).map(
+                (s) => (
+                  <StatusBadge
+                    key={s}
+                    status={s}
+                    variant="invoice"
+                    showDot={false}
+                  />
+                ),
+              )}
+              <div className="bg-neutral-1100/3 flex items-center rounded-sm px-2 py-1 text-xs leading-none text-neutral-700">
+                <span>{invoice.customer} -</span>
+                <span className="ml-1">
+                  {invoice.id.length > 10
+                    ? `${invoice.id.slice(0, 5)}...${invoice.id.slice(-5)}`
+                    : invoice.id}
+                </span>
               </div>
-              <div className="flex items-center gap-1">
-                <Button
-                  variant="outline"
-                  className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 gap-2 border-none px-3 py-2 font-semibold duration-200 ease-out focus-visible:ring-0"
-                >
-                  <span className="relative">
-                    Change Status
-                    <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
-                  </span>
-                </Button>
-                <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm p-1.5 duration-200 ease-out">
-                  <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
-                </Button>
-
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="bg-neutral-1100/3 hover:bg-neutral-1100/14 p-1.5 duration-200 ease-out"
-                    >
-                      <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
-                    </Button>
-                  </DropdownMenuTrigger>
-
-                  <DropdownMenuContent
-                    align="end"
-                    className="pop-shadow-sm border-neutral-1100/6 w-57.5 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold [&>*:not(hr)]:cursor-pointer"
-                  >
-                    <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
-                      <PrintIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />{" "}
-                      Print Invoice
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
-                      <Download className="text-neutral-500 duration-300 group-hover:text-purple-700" />{" "}
-                      Download PDF
-                    </DropdownMenuItem>
-
-                    <hr className="border-neutral-1100/6 my-2" />
-                    <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
-                      <MessageSquareIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />{" "}
-                      Send SMS
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
-                      <MailIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />{" "}
-                      Send Email
-                    </DropdownMenuItem>
-
-                    <hr className="border-neutral-1100/6 my-2" />
-                    <DropdownMenuItem className="group text-red-700 duration-300 hover:bg-red-100">
-                      <TrashFillIcon className="text-red-400 duration-300 group-hover:text-red-700" />{" "}
-                      Delete
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
+              <span className="bg-neutral-1100/3 rounded-sm px-2 py-1 text-xs text-neutral-700">
+                {invoice.date}
+              </span>
             </div>
           </div>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="outline"
+              className="bg-neutral-1100/3 text-neutral-1100 hover:bg-neutral-1100/14 gap-2 border-none px-3 py-2 font-semibold duration-200 ease-out focus-visible:ring-0"
+            >
+              <span className="relative">
+                Change Status
+                <span className="bg-neutral-1100 absolute bottom-0.5 left-0 h-px w-3"></span>
+              </span>
+            </Button>
+            <Button className="bg-neutral-1100/3 hover:bg-neutral-1100/14 rounded-sm p-1.5 duration-200 ease-out">
+              <ChangeStatusIcon className="text-neutral-1100 h-3.5 w-3.5" />
+            </Button>
 
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="bg-neutral-1100/3 hover:bg-neutral-1100/14 p-1.5 duration-200 ease-out"
+                >
+                  <MoreVertical className="text-neutral-1100 h-3.5 w-3.5" />
+                </Button>
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent
+                align="end"
+                className="pop-shadow-sm border-neutral-1100/6 w-57.5 space-y-0.5 rounded-lg border-4 bg-white p-1 text-sm font-semibold [&>*:not(hr)]:cursor-pointer"
+              >
+                <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
+                  <PrintIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />{" "}
+                  Print Invoice
+                </DropdownMenuItem>
+                <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
+                  <Download className="text-neutral-500 duration-300 group-hover:text-purple-700" />{" "}
+                  Download PDF
+                </DropdownMenuItem>
+
+                <hr className="border-neutral-1100/6 my-2" />
+                <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
+                  <MessageSquareIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />{" "}
+                  Send SMS
+                </DropdownMenuItem>
+                <DropdownMenuItem className="group duration-300 hover:bg-purple-100">
+                  <MailIcon className="text-neutral-500 duration-300 group-hover:text-purple-700" />{" "}
+                  Send Email
+                </DropdownMenuItem>
+
+                <hr className="border-neutral-1100/6 my-2" />
+                <DropdownMenuItem className="group text-red-700 duration-300 hover:bg-red-100">
+                  <TrashFillIcon className="text-red-400 duration-300 group-hover:text-red-700" />{" "}
+                  Delete
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+      </div>
+
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div>
           {/* Info Cards */}
           <div className="mt-2 flex items-center gap-1 px-2">
             <Card className="shrink-0 justify-center gap-0 rounded-lg border-none bg-neutral-100 px-4 py-4 shadow-none">
@@ -314,7 +313,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                 </div>
               </div>
               <div className="ml-auto pb-3">
-                <div className="flex justify-end px-5">
+                <div className="flex justify-end px-9">
                   <div className="w-full max-w-101 space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="text-neutral-1100 text-sm font-bold">

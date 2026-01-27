@@ -48,6 +48,15 @@ const OrdersTableSection = () => {
   const [isTagModalOpen, setIsTagModalOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [filters, setFilters] = useState({
+    status: {},
+    channel: {},
+    orderDate: { from: null, to: null },
+    courier: "",
+    cod: false,
+    salesPerson: "",
+    itemsIncluding: "",
+  });
   const [sortConfig, setSortConfig] = useState({
     column: null,
     direction: null,
@@ -56,10 +65,90 @@ const OrdersTableSection = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const sortedOrders = useMemo(() => {
-    if (!sortConfig.column || !sortConfig.direction) return ordersData;
+  // Apply filters
+  const filteredOrders = useMemo(() => {
+    let result = ordersData;
 
-    return [...ordersData].sort((a, b) => {
+    // Search filter
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(
+        (o) =>
+          o.id?.toLowerCase().includes(query) ||
+          o.customer?.toLowerCase().includes(query) ||
+          o.phone?.toLowerCase().includes(query),
+      );
+    }
+
+    // Status filter
+    const selectedStatuses = Object.keys(filters.status).filter(
+      (key) => filters.status[key],
+    );
+    if (selectedStatuses.length > 0) {
+      result = result.filter((o) =>
+        o.statuses?.some((s) => selectedStatuses.includes(s.toLowerCase())),
+      );
+    }
+
+    // Channel filter
+    const selectedChannels = Object.keys(filters.channel).filter(
+      (key) => filters.channel[key],
+    );
+    if (selectedChannels.length > 0) {
+      result = result.filter((o) =>
+        selectedChannels.some((ch) =>
+          o.platform?.toLowerCase().includes(ch.toLowerCase()),
+        ),
+      );
+    }
+
+    // Order Date filter
+    if (filters.orderDate?.from) {
+      const fromDate = new Date(filters.orderDate.from);
+      fromDate.setHours(0, 0, 0, 0);
+      result = result.filter((o) => {
+        const oDate = new Date(o.date);
+        return oDate >= fromDate;
+      });
+    }
+    if (filters.orderDate?.to) {
+      const toDate = new Date(filters.orderDate.to);
+      toDate.setHours(23, 59, 59, 999);
+      result = result.filter((o) => {
+        const oDate = new Date(o.date);
+        return oDate <= toDate;
+      });
+    }
+
+    // Courier filter
+    if (filters.courier) {
+      result = result.filter((o) => o.shipping === filters.courier);
+    }
+
+    // COD filter
+    if (filters.cod) {
+      result = result.filter((o) =>
+        o.paymentMethod?.toLowerCase().includes("cod"),
+      );
+    }
+
+    // Sales Person filter
+    if (filters.salesPerson) {
+      result = result.filter((o) => o.salesPerson === filters.salesPerson);
+    }
+
+    // Items Including filter
+    if (filters.itemsIncluding) {
+      result = result.filter((o) => o.items?.includes(filters.itemsIncluding));
+    }
+
+    return result;
+  }, [searchQuery, filters]);
+
+  const sortedOrders = useMemo(() => {
+    if (!sortConfig.column || !sortConfig.direction) return filteredOrders;
+
+    return [...filteredOrders].sort((a, b) => {
       let aVal, bVal;
 
       switch (sortConfig.column) {
@@ -136,7 +225,7 @@ const OrdersTableSection = () => {
           return 0;
       }
     });
-  }, [sortConfig]);
+  }, [filteredOrders, sortConfig]);
 
   const totalItems = sortedOrders.length;
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -249,7 +338,7 @@ const OrdersTableSection = () => {
 
   return (
     <>
-      <div className="flex grow flex-col px-6 pb-4">
+      <div className="flex grow flex-col px-6 pb-16">
         <TableActionBar
           searchQuery={searchQuery}
           onSearchChange={(value) => {
@@ -259,7 +348,11 @@ const OrdersTableSection = () => {
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={
-            <OrdersFilter onClose={() => setIsFilterOpen(false)} />
+            <OrdersFilter
+              onClose={() => setIsFilterOpen(false)}
+              filters={filters}
+              onFiltersChange={setFilters}
+            />
           }
           addNewHref="/sales/orders/new-orders"
           addNewLabel="Add New"
@@ -269,7 +362,7 @@ const OrdersTableSection = () => {
           onTagClick={() => setIsTagModalOpen(true)}
         />
 
-        <div ref={tableRef} className="mt-4 overflow-hidden">
+        <div ref={tableRef} className="mt-4">
           <Table variant="primary">
             <TableHeader variant="primary">
               <TableRow className="border-b border-[rgba(9,30,66,0.06)] bg-transparent">
@@ -441,7 +534,7 @@ const OrdersTableSection = () => {
                         <span className="text-sm font-semibold text-purple-700">
                           {order.shipping}
                         </span>
-                        <span className="bg-neutral-1100/3 flex items-center gap-1 rounded-sm px-1 py-1 text-[10px] font-normal text-neutral-700">
+                        <span className="bg-neutral-1100/3 flex items-center gap-1 rounded-sm px-1 py-1 text-[10px] text-neutral-700">
                           <CodIcon className="h-3 w-3 text-neutral-700" />
                           {order.paymentMethod}
                         </span>
