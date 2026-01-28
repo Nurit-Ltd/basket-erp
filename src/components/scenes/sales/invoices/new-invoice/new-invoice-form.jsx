@@ -62,7 +62,6 @@ export default function NewInvoiceForm() {
       optionalText: "",
       quantity: "",
       unitPrice: "",
-      taxRate: "0",
       amount: "",
       discount: "%",
       total: 0,
@@ -117,7 +116,6 @@ export default function NewInvoiceForm() {
         optionalText: "",
         quantity: "",
         unitPrice: "",
-        taxRate: "0",
         amount: "",
         discount: "%",
         total: 0,
@@ -171,6 +169,24 @@ export default function NewInvoiceForm() {
       <div className="flex w-full flex-col items-start pb-20 2xl:flex-row 2xl:pr-6">
         <div className="flex w-full flex-1 grow flex-col">
           <div className="space-y-4 bg-linear-to-b from-neutral-100 to-white px-6 pb-6">
+            <div className="flex w-full items-center gap-1">
+              <CustomerSelectField
+                id="customer"
+                label="Customer"
+                required
+                customerList={customerList}
+                selectedCustomer={selectedCustomer}
+                value={selectedCustomer?.id}
+                isOpen={isCustomerSelectOpen}
+                onOpenChange={setIsCustomerSelectOpen}
+                onSelectCustomer={setSelectedCustomer}
+                inputValue={inputValue}
+                onInputValueChange={setInputValue}
+                onCreateNew={addCustomer}
+                onPlusButtonClick={addCustomer}
+              />
+            </div>
+
             <div className="flex items-center gap-6">
               <div className="w-full space-y-1 md:max-w-95">
                 <Label className="text-neutral-1100 text-sm font-medium">
@@ -425,24 +441,6 @@ export default function NewInvoiceForm() {
                 </Popover>
               </div>
             </div>
-
-            <div className="flex w-full items-center gap-1">
-              <CustomerSelectField
-                id="customer"
-                label="Customer"
-                required
-                customerList={customerList}
-                selectedCustomer={selectedCustomer}
-                value={selectedCustomer?.id}
-                isOpen={isCustomerSelectOpen}
-                onOpenChange={setIsCustomerSelectOpen}
-                onSelectCustomer={setSelectedCustomer}
-                inputValue={inputValue}
-                onInputValueChange={setInputValue}
-                onCreateNew={addCustomer}
-                onPlusButtonClick={addCustomer}
-              />
-            </div>
           </div>
 
           <div className="font-archivo h-full w-full space-y-4 px-6 pt-6 pb-2">
@@ -536,7 +534,7 @@ export default function NewInvoiceForm() {
 
             <div className="bg-neutral-1100/6 my-6 h-px w-full"></div>
 
-            <PaymentList itemBgColor="bg-white" />
+            <PaymentList />
           </div>
         </div>
 

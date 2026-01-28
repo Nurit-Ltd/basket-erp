@@ -452,6 +452,7 @@ export default function NewPaymentsForm() {
                   icon={<X className="size-4" />}
                   iconPosition="left"
                   onClick={handleClearAppliedAmount}
+                  disabled={!invoices.some((inv) => inv.paymentAmount > 0)}
                   className="text-red-700 hover:text-red-800"
                 >
                   Clear Applied Amount
@@ -506,13 +507,18 @@ export default function NewPaymentsForm() {
                                 variant="primary"
                                 type="number"
                                 value={invoice.paymentAmount}
+                                readOnly={amountReceived === 0}
                                 onChange={(e) =>
                                   handlePaymentAmountChange(
                                     index,
                                     e.target.value,
                                   )
                                 }
-                                className="w-full max-w-47 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                className={`w-full max-w-47 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${
+                                  amountReceived === 0
+                                    ? "cursor-not-allowed bg-neutral-100 text-neutral-500"
+                                    : ""
+                                }`}
                               />
                               <Button
                                 variant="primaryLink"

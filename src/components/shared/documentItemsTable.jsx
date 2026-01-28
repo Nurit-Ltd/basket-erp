@@ -44,9 +44,13 @@ import {
 } from "@/components/ui/command";
 import { cn } from "@/lib/utils";
 import { SixDotsIcon } from "@/components/shared/svgs";
+import { taxRates } from "@/data/taxRates.data";
 
 const DEFAULT_GRID_TEMPLATE_COLUMNS =
   "24px minmax(200px, 1fr) minmax(80px, 114px) minmax(80px, 114px) minmax(80px, 114px) minmax(80px, 114px) minmax(80px, 114px) 32px";
+
+const DEFAULT_TAX_RATE =
+  taxRates.find((r) => r.name === "Year 2026")?.rate || 0;
 
 const toNumber = (value) => {
   const n = Number(value);
@@ -62,10 +66,14 @@ const calculateRowTotal = (item) => {
   const quantity = toNumber(item?.quantity);
   const unitPrice = toNumber(item?.unitPrice);
   const discountValue = toNumber(item?.amount);
-  const taxRate = toNumber(item?.taxRate);
+  const taxRate =
+    item?.taxRate !== undefined ? toNumber(item.taxRate) : DEFAULT_TAX_RATE;
 
   let total = quantity * unitPrice;
-  total += (total * taxRate) / 100;
+
+  const taxType = item?.taxType || "%";
+  if (taxType === "%") total += (total * taxRate) / 100;
+  if (taxType === "$") total += taxRate;
 
   const discountType = item?.discount || "%";
   if (discountType === "%") total -= (total * discountValue) / 100;
@@ -144,6 +152,11 @@ const DocumentItemsTable = ({
     });
   };
 
+  const showRemoveButton = items.length > 1;
+  const effectiveGridTemplateColumns = showRemoveButton
+    ? gridTemplateColumns
+    : gridTemplateColumns.replace(/\s\S+$/, ""); // Removes the last size definition (e.g. "32px")
+
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
@@ -165,7 +178,7 @@ const DocumentItemsTable = ({
           <div className="w-full">
             <div
               className="bg-neutral-1100/3 grid rounded-tl-lg rounded-tr-lg"
-              style={{ gridTemplateColumns }}
+              style={{ gridTemplateColumns: effectiveGridTemplateColumns }}
             >
               <div className="py-3"></div>
               <div className="text-neutral-1100 px-4 py-3.5 text-sm font-medium">
@@ -186,7 +199,7 @@ const DocumentItemsTable = ({
               <div className="text-neutral-1100 px-4 py-3.5 text-right text-sm font-medium">
                 Total
               </div>
-              <div className="px-4 py-3"></div>
+              {showRemoveButton && <div className="px-4 py-3"></div>}
             </div>
 
             <DndContext
@@ -211,7 +224,7 @@ const DocumentItemsTable = ({
                       <SortableItemRow
                         key={item.id}
                         itemId={item.id}
-                        gridTemplateColumns={gridTemplateColumns}
+                        gridTemplateColumns={effectiveGridTemplateColumns}
                       >
                         {({ setNodeRef, style, attributes, listeners }) => (
                           <div ref={setNodeRef} className="grid" style={style}>
@@ -356,34 +369,73 @@ const DocumentItemsTable = ({
                             </div>
 
                             <div className="py-0.5">
-                              <Select
-                                value={item.taxRate || "0"}
-                                onValueChange={(value) =>
-                                  updateItem(index, { taxRate: value })
-                                }
-                                open={activeDropdown === taxDropdownId}
-                                onOpenChange={(open) => {
-                                  if (open) onDropdownOpen?.(taxDropdownId);
-                                  else onDropdownClose?.(taxDropdownId);
-                                }}
-                                required
-                              >
-                                <SelectTrigger className="text-neutral-1100 h-24! w-full flex-col items-end justify-normal gap-5 rounded-none border-l-0 border-neutral-300 bg-white pr-4 placeholder:text-neutral-500 focus-visible:ring-0">
-                                  <SelectValue
-                                    placeholder="Select a tax"
-                                    className="text-sm font-medium text-neutral-500"
-                                  />
-                                </SelectTrigger>
-                                <SelectContent
-                                  variant="primary"
-                                  className="border-neutral-1100/6 bg-white"
+                              <div className="relative flex h-24 w-full flex-col items-end overflow-visible border border-l-0 border-neutral-300 bg-white">
+                                <Input
+                                  type="number"
+                                  readOnly
+                                  value={
+                                    item.taxRate !== undefined
+                                      ? item.taxRate
+                                      : DEFAULT_TAX_RATE
+                                  }
+                                  className="text-neutral-1100 w-full [appearance:textfield] border-none bg-transparent py-1 pr-2 text-right text-sm font-medium shadow-none outline-none focus-visible:ring-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                />
+
+                                <Select
+                                  value={String(
+                                    item.taxRate !== undefined
+                                      ? item.taxRate
+                                      : DEFAULT_TAX_RATE,
+                                  )}
+                                  onValueChange={(value) =>
+                                    updateItem(index, {
+                                      taxRate: value,
+                                      taxType: "%",
+                                    })
+                                  }
+                                  open={activeDropdown === taxDropdownId}
+                                  onOpenChange={(open) => {
+                                    if (open) onDropdownOpen?.(taxDropdownId);
+                                    else onDropdownClose?.(taxDropdownId);
+                                  }}
+                                  required
                                 >
-                                  <SelectItem value="0">0%</SelectItem>
-                                  <SelectItem value="5">5%</SelectItem>
-                                  <SelectItem value="10">10%</SelectItem>
-                                  <SelectItem value="15">15%</SelectItem>
-                                </SelectContent>
-                              </Select>
+                                  <SelectTrigger className="bg mx-auto mt-3 flex h-6.5! w-full max-w-4/5 items-center justify-between gap-1 rounded-sm border-none bg-neutral-200 px-2 text-xs text-neutral-900 shadow-none duration-200 ease-out hover:bg-neutral-300 focus:ring-0 [&_div]:last:h-4 [&_div]:last:w-4 [&_div]:last:bg-transparent">
+                                    <SelectValue
+                                      placeholder="Select Tax"
+                                      className="truncate"
+                                    >
+                                      {(() => {
+                                        const currentRate =
+                                          item.taxRate !== undefined
+                                            ? item.taxRate
+                                            : DEFAULT_TAX_RATE;
+                                        return (
+                                          taxRates.find(
+                                            (r) =>
+                                              String(r.rate) ===
+                                              String(currentRate),
+                                          )?.name || currentRate + "%"
+                                        );
+                                      })()}
+                                    </SelectValue>
+                                  </SelectTrigger>
+                                  <SelectContent
+                                    variant="primary"
+                                    align="end"
+                                    className="border-neutral-1100/3 pop-shadow-sm min-w-32 border-4 bg-white shadow-lg"
+                                  >
+                                    {taxRates.map((rate) => (
+                                      <SelectItem
+                                        key={rate.id}
+                                        value={String(rate.rate)}
+                                      >
+                                        {rate.name}
+                                      </SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              </div>
                             </div>
 
                             <div className="py-0.5">
@@ -451,7 +503,7 @@ const DocumentItemsTable = ({
                                   }}
                                   required
                                 >
-                                  <SelectTrigger className="bg mt-3 mr-2 flex h-6.5! w-full max-w-12.5 items-center justify-between gap-1 rounded-sm border-none bg-neutral-200 px-2 text-xs text-neutral-900 shadow-none duration-200 ease-out hover:bg-neutral-300 focus:ring-0 [&_div]:last:h-4 [&_div]:last:w-4 [&_div]:last:bg-transparent">
+                                  <SelectTrigger className="bg mt-3 mr-2 flex h-6.5! w-fit max-w-4/5 items-center justify-between gap-1 rounded-sm border-none bg-neutral-200 px-2 text-xs text-neutral-900 shadow-none duration-200 ease-out hover:bg-neutral-300 focus:ring-0 [&_div]:last:h-4 [&_div]:last:w-4 [&_div]:last:bg-transparent">
                                     <SelectValue>
                                       {item.discount === "$" ? "Fixed" : "%"}
                                     </SelectValue>
@@ -476,14 +528,16 @@ const DocumentItemsTable = ({
                               />
                             </div>
 
-                            <div className="py-0.5">
-                              <Button
-                                onClick={() => removeRow(item.id)}
-                                className="mt-1.5 size-8 rounded-full bg-transparent text-red-500 duration-200 ease-out hover:bg-red-100 hover:text-red-700"
-                              >
-                                <X className="h-4 w-4" />
-                              </Button>
-                            </div>
+                            {showRemoveButton && (
+                              <div className="py-0.5">
+                                <Button
+                                  onClick={() => removeRow(item.id)}
+                                  className="mt-1.5 size-8 rounded-full bg-transparent text-red-500 duration-200 ease-out hover:bg-red-100 hover:text-red-700"
+                                >
+                                  <X className="h-4 w-4" />
+                                </Button>
+                              </div>
+                            )}
                           </div>
                         )}
                       </SortableItemRow>

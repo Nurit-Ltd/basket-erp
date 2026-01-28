@@ -4,15 +4,10 @@ import { useState } from "react";
 import Image from "next/image";
 import { Plus } from "lucide-react";
 import { Button } from "../ui/button";
-import { Input } from "../ui/input";
 import { Label } from "../ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-} from "../ui/select";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { Command, CommandList, CommandGroup, CommandItem } from "../ui/command";
+import { Command as CommandPrimitive } from "cmdk";
 import {
   CustomerPlusIcon,
   MailSmallIcon,
@@ -57,6 +52,15 @@ const CustomerSelectField = ({
   onPlusButtonClick,
 }) => {
   const [internalOpen, setInternalOpen] = useState(false);
+  const [internalInputValue, setInternalInputValue] = useState("");
+
+  const isControlled = inputValue !== undefined;
+  const effectiveInputValue = isControlled ? inputValue : internalInputValue;
+
+  const handleInputValueChange = (val) => {
+    if (!isControlled) setInternalInputValue(val);
+    onInputValueChange?.(val);
+  };
 
   const displayName =
     typeof selectedCustomer === "string"
@@ -89,6 +93,15 @@ const CustomerSelectField = ({
     plusClick?.(e);
   };
 
+  const filteredCustomerList = customerList.filter((c) => {
+    const search = (inputValue ?? "").toLowerCase();
+    return (
+      c.name?.toLowerCase()?.includes(search) ||
+      c.email?.toLowerCase()?.includes(search) ||
+      c.phone?.toLowerCase()?.includes(search)
+    );
+  });
+
   return (
     <div className={wrapperClassName}>
       <Label
@@ -99,59 +112,58 @@ const CustomerSelectField = ({
       </Label>
 
       <div className={cn("mt-1 flex items-center gap-1", rowClassName)}>
-        <Select
-          value={value ?? ""}
+        <Popover
           open={effectiveOpen}
           onOpenChange={handleOpenChange}
-          modal={false}
-          onValueChange={(nextValue) => {
-            const selected = customerList.find((c) => c.id === nextValue);
-            onSelectCustomer?.(selected ?? "");
-          }}
+          modal={true}
         >
-          <SelectTrigger
-            variant={triggerVariant}
-            size={triggerSize}
-            id={id}
-            className={cn(
-              "border-neutral-1100/31 flex h-8! w-120 items-center gap-2 bg-white",
-              triggerClassName,
-            )}
-          >
-            {selectedCustomer ? (
-              <div className="flex items-center gap-2">
-                {typeof selectedCustomer !== "string" &&
-                selectedCustomer?.image ? (
-                  <Image
-                    width={28}
-                    height={28}
-                    src={selectedCustomer.image}
-                    className="h-7 w-7 rounded-full object-cover"
-                    alt="avatar"
-                  />
-                ) : (
-                  <div className="text-neutral-1100 flex items-center justify-center text-xs font-semibold">
-                    {displayInitial ?? "?"}
-                  </div>
-                )}
+          <PopoverTrigger asChild>
+            <Button
+              variant={triggerVariant}
+              size={triggerSize}
+              id={id}
+              role="combobox"
+              aria-expanded={effectiveOpen}
+              className={cn(
+                "border-neutral-1100/31 flex h-8! w-120 items-center justify-between gap-2 bg-white px-3 py-2 font-normal hover:bg-white",
+                triggerClassName,
+              )}
+            >
+              {selectedCustomer ? (
+                <div className="flex items-center gap-2">
+                  {typeof selectedCustomer !== "string" &&
+                  selectedCustomer?.image ? (
+                    <Image
+                      width={28}
+                      height={28}
+                      src={selectedCustomer.image}
+                      className="size-6 rounded-full object-cover"
+                      alt="avatar"
+                    />
+                  ) : (
+                    <div className="text-neutral-1100 flex items-center justify-center text-xs font-semibold">
+                      {displayInitial ?? "?"}
+                    </div>
+                  )}
 
-                <span className="text-neutral-1100 text-sm font-medium">
-                  {displayName}
-                </span>
-              </div>
-            ) : (
-              <span className="text-sm text-neutral-500">{placeholder}</span>
-            )}
-          </SelectTrigger>
+                  <span className="text-neutral-1100 text-sm font-medium">
+                    {displayName}
+                  </span>
+                </div>
+              ) : (
+                <span className="text-sm text-neutral-500">{placeholder}</span>
+              )}
+            </Button>
+          </PopoverTrigger>
 
-          <SelectContent
+          <PopoverContent
             align="start"
             className={cn(
-              "border-neutral-1100/6 w-138 rounded-lg border-4 bg-white",
+              "border-neutral-1100/6 w-138 overflow-hidden rounded-lg border-4 bg-white p-0",
               contentClassName,
             )}
           >
-            <SelectGroup>
+            <Command shouldFilter={false}>
               <div
                 className={cn(
                   "bg-neutral-1100/6 border-neutral-1100/6 border-b",
@@ -162,13 +174,12 @@ const CustomerSelectField = ({
                   <div className="border-neutral-1100/31 flex h-8 w-full items-center rounded-sm border px-2">
                     <SearchIcon size={16} className="text-neutral-1100/31" />
 
-                    <Input
-                      type="text"
+                    <CommandPrimitive.Input
                       placeholder="Search"
-                      value={inputValue}
-                      onChange={(e) => onInputValueChange?.(e.target.value)}
+                      value={effectiveInputValue}
+                      onValueChange={handleInputValueChange}
                       className={cn(
-                        "placeholder:text-neutral-1100/31 flex h-8 w-full border-none shadow-none focus-visible:ring-0",
+                        "placeholder:text-neutral-1100/31 flex h-8 w-full border-none bg-transparent shadow-none outline-none focus-visible:ring-0",
                         searchInputClassName,
                       )}
                     />
@@ -189,44 +200,63 @@ const CustomerSelectField = ({
                 </div>
               </div>
 
-              {customerList.map((c) => (
-                <SelectItem
-                  key={c.id}
-                  value={c.id}
-                  className="cursor-pointer px-4 duration-500 hover:bg-purple-100"
-                >
-                  <div className="font-archivo flex gap-3 px-2 py-3">
-                    <Image
-                      width={32}
-                      height={32}
-                      src={c.image}
-                      className="h-12 w-12 rounded-full border border-white object-cover"
-                      alt="avatar"
-                    />
+              <CommandList className="max-h-60 overflow-y-auto">
+                <CommandGroup>
+                  {filteredCustomerList.map((c) => (
+                    <CommandItem
+                      key={c.id}
+                      value={c.id}
+                      onSelect={() => {
+                        onSelectCustomer?.(c);
+                        closeDropdown();
+                      }}
+                      className={cn(
+                        "cursor-pointer p-3 duration-500 aria-selected:bg-purple-50",
+                        c.id === value ? "bg-purple-100" : "",
+                      )}
+                    >
+                      <div className="font-archivo flex items-center gap-3">
+                        <Image
+                          width={32}
+                          height={32}
+                          src={c.image}
+                          unoptimized={true}
+                          className="size-8 rounded-full border border-white object-cover"
+                          alt="avatar"
+                        />
 
-                    <div className="flex flex-col">
-                      <span className="text-neutral-1100 text-sm font-semibold">
-                        {c.name}
-                      </span>
+                        <div className="flex flex-col">
+                          <span
+                            className={cn(
+                              "text-sm leading-none font-semibold tracking-[0.02em]",
+                              c.id === value
+                                ? "text-purple-700"
+                                : "text-neutral-1100",
+                            )}
+                          >
+                            {c.name}
+                          </span>
 
-                      <div className="mt-1 flex items-center gap-3">
-                        <div className="flex items-center gap-1 text-sm text-neutral-700">
-                          <PhoneSmallIcon className="size-4" />
-                          {c.phone}
-                        </div>
+                          <div className="mt-1 flex items-center gap-3">
+                            <div className="flex items-center gap-1 text-xs font-medium tracking-[0.02em] text-neutral-700">
+                              <PhoneSmallIcon className="size-3" />
+                              {c.phone}
+                            </div>
 
-                        <div className="flex items-center gap-1 text-sm text-neutral-700">
-                          <MailSmallIcon className="size-4" />
-                          {c.email}
+                            <div className="flex items-center gap-1 text-xs font-medium tracking-[0.02em] text-neutral-700">
+                              <MailSmallIcon className="size-3" />
+                              {c.email}
+                            </div>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
+                    </CommandItem>
+                  ))}
+                </CommandGroup>
+              </CommandList>
+            </Command>
+          </PopoverContent>
+        </Popover>
 
         {showPlusButton ? (
           <Button
