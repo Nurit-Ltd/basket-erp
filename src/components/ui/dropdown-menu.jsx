@@ -31,15 +31,16 @@ function DropdownMenuTrigger({ ...props }) {
   );
 }
 
-function DropdownMenuContent({
+const DropdownMenuContent = React.forwardRef(({
   className,
   sideOffset = 4,
   variant = "default",
   ...props
-}) {
+}, ref) => {
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
+        ref={ref}
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         className={cn(
@@ -53,7 +54,8 @@ function DropdownMenuContent({
       />
     </DropdownMenuPrimitive.Portal>
   );
-}
+})
+DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName
 
 function DropdownMenuGroup({ ...props }) {
   return (

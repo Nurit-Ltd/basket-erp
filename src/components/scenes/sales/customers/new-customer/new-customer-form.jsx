@@ -32,10 +32,16 @@ import { Textarea } from "@/components/ui/textarea";
 import * as Flags from "country-flag-icons/react/3x2";
 import { City, Country, State } from "country-state-city";
 import { Plus, Check } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 
 import PageHeader from "@/components/shared/pageHeader";
 import { BD_DIVISIONS } from "@/lib/bd-divisions";
+import {
+  AsYouType,
+  getExampleNumber,
+  getCountryCallingCode,
+} from "libphonenumber-js";
+import examples from "libphonenumber-js/mobile/examples";
 
 const SearchableSelect = ({
   value,
@@ -51,10 +57,29 @@ const SearchableSelect = ({
   matchTriggerWidth = true,
 }) => {
   const [open, setOpen] = useState(false);
+  const listRef = useRef(null);
 
   const selectedOption = options.find(
     (opt) => opt.value.toLowerCase() === (value || "").toLowerCase(),
   );
+
+  useEffect(() => {
+    if (open && value && listRef.current) {
+      // Use requestAnimationFrame for better timing with DOM updates
+      requestAnimationFrame(() => {
+        const selectedItem = listRef.current.querySelector(
+          `[data-value="${value.toLowerCase().replace(/"/g, '\\"')}"]`,
+        );
+        if (selectedItem && listRef.current) {
+          // Calculate the position of the selected item relative to the scrollable container
+          const itemTop = selectedItem.offsetTop;
+
+          // Scroll to position the selected item at the top with some padding
+          listRef.current.scrollTop = itemTop - 8;
+        }
+      });
+    }
+  }, [open, value]);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -95,9 +120,9 @@ const SearchableSelect = ({
             : { minWidth: "var(--radix-popover-trigger-width)" }
         }
       >
-        <Command>
+        <Command defaultValue={value}>
           <CommandInput placeholder={searchPlaceholder} />
-          <CommandList>
+          <CommandList ref={listRef}>
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup>
               {options.map((option) => (
@@ -130,6 +155,33 @@ const SearchableSelect = ({
   );
 };
 
+const getCleanPhoneCode = (country) => {
+  let code;
+  try {
+    code = getCountryCallingCode(country.isoCode);
+  } catch {
+    code = country.phonecode.replace(/^\+/, "");
+  }
+  return code.split("-")[0].trim();
+};
+
+const getPhonePlaceholder = (countryCode) => {
+  try {
+    const ex = getExampleNumber(countryCode, examples);
+    if (ex) {
+      const intl = ex.formatInternational();
+      const prefix = "+" + ex.countryCallingCode;
+      if (intl.startsWith(prefix)) {
+        return intl.substring(prefix.length).trim();
+      }
+      return intl;
+    }
+    return "123 456 789";
+  } catch {
+    return "123 456 789";
+  }
+};
+
 export default function NewCustomerForm() {
   const [phoneFields, setPhoneFields] = useState([
     { id: "1", country: "BD", number: "" },
@@ -139,14 +191,17 @@ export default function NewCustomerForm() {
 
   const phoneCountryOptions = useMemo(
     () =>
-      allCountries.map((c) => ({
-        value: c.isoCode,
-        label: `${c.name} (+${c.phonecode})`,
-        keywords: [c.name, c.isoCode, c.phonecode],
-        isoCode: c.isoCode,
-        phonecode: c.phonecode,
-        name: c.name,
-      })),
+      allCountries.map((c) => {
+        const cleanPhoneCode = getCleanPhoneCode(c);
+        return {
+          value: c.isoCode,
+          label: `${c.name} (+${cleanPhoneCode})`,
+          keywords: [c.name, c.isoCode, cleanPhoneCode],
+          isoCode: c.isoCode,
+          phonecode: cleanPhoneCode,
+          name: c.name,
+        };
+      }),
     [allCountries],
   );
 
@@ -173,7 +228,10 @@ export default function NewCustomerForm() {
 
     if (addressCountry === "BD") {
       const divisionNames = Object.keys(BD_DIVISIONS);
-      const divisions = states.filter((s) => divisionNames.includes(s.name));
+      const divisions = states.filter((s) => {
+        const nameToCheck = s.name.replace(" Division", "");
+        return divisionNames.includes(nameToCheck);
+      });
 
       return divisions;
     }
@@ -184,11 +242,12 @@ export default function NewCustomerForm() {
     () =>
       addressStates.map((s) => ({
         value: s.isoCode,
-        label: s.name,
+        label:
+          addressCountry === "BD" ? s.name.replace(" Division", "") : s.name,
         keywords: [s.name, s.isoCode],
         ...s,
       })),
-    [addressStates],
+    [addressStates, addressCountry],
   );
 
   const addressCities = useMemo(() => {
@@ -199,9 +258,13 @@ export default function NewCustomerForm() {
         (s) => s.isoCode === addressState,
       );
       if (selectedDivision) {
-        const districtNames = BD_DIVISIONS[selectedDivision.name] || [];
+        const divisionName = selectedDivision.name.replace(" Division", "");
+        const districtNames = BD_DIVISIONS[divisionName] || [];
         const allBdStates = State.getStatesOfCountry("BD");
-        return allBdStates.filter((s) => districtNames.includes(s.name));
+        return allBdStates.filter((s) => {
+          const districtName = s.name.replace(" District", "");
+          return districtNames.includes(districtName);
+        });
       }
       return [];
     }
@@ -211,13 +274,17 @@ export default function NewCustomerForm() {
 
   const addressCityOptions = useMemo(
     () =>
-      addressCities.map((c) => ({
-        value: c.name,
-        label: c.name,
-        keywords: [c.name],
-        ...c,
-      })),
-    [addressCities],
+      addressCities.map((c) => {
+        const label =
+          addressCountry === "BD" ? c.name.replace(" District", "") : c.name;
+        return {
+          value: label,
+          label: label,
+          keywords: [c.name],
+          ...c,
+        };
+      }),
+    [addressCities, addressCountry],
   );
 
   const [emailFields, setEmailFields] = useState([{ id: "1", value: "" }]);
@@ -374,19 +441,36 @@ export default function NewCustomerForm() {
 
                     <Input
                       variant="primary"
-                      type="number"
-                      placeholder="Phone number"
+                      type="tel"
+                      placeholder={getPhonePlaceholder(field.country)}
                       className="relative flex-1 rounded-l-none px-3 [-moz-appearance:textfield] placeholder:text-neutral-500 hover:z-10 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                       value={field.number}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        const rawVal = e.target.value;
+                        let newVal = rawVal;
+
+                        if (field.country === "BD") {
+                          if (rawVal.startsWith("0")) {
+                            newVal = rawVal.substring(1);
+                          }
+                          const asYouType = new AsYouType("BD");
+                          const formatted = asYouType.input("0" + newVal);
+                          if (formatted.startsWith("0")) {
+                            newVal = formatted.substring(1).trim();
+                          } else {
+                            newVal = formatted;
+                          }
+                        } else {
+                          const asYouType = new AsYouType(field.country);
+                          newVal = asYouType.input(rawVal);
+                        }
+
                         setPhoneFields(
                           phoneFields.map((f) =>
-                            f.id === field.id
-                              ? { ...f, number: e.target.value }
-                              : f,
+                            f.id === field.id ? { ...f, number: newVal } : f,
                           ),
-                        )
-                      }
+                        );
+                      }}
                     />
                   </div>
 
@@ -531,7 +615,7 @@ export default function NewCustomerForm() {
 
             <div className="space-y-1">
               <Label className="text-neutral-1100 text-sm font-medium">
-                Post Code
+                {addressCountry === "BD" ? "Post Code" : "Zip Code"}
               </Label>
               <Input
                 variant="primary"
@@ -542,17 +626,44 @@ export default function NewCustomerForm() {
               />
             </div>
 
-            <div className="space-y-1">
-              <Label className="text-neutral-1100 text-sm font-medium">
-                Street / Area
-              </Label>
-              <Textarea
-                variant="primary"
-                rows={3}
-                className="border-neutral-1100/31 text-neutral-1100 max-w-196.5 rounded-sm bg-white placeholder:text-neutral-500"
-                placeholder="House 12, Road 5, Dhanmondi"
-              />
-            </div>
+            {addressCountry === "BD" ? (
+              <div className="space-y-1">
+                <Label className="text-neutral-1100 text-sm font-medium">
+                  Street / Area
+                </Label>
+                <Textarea
+                  variant="primary"
+                  rows={3}
+                  className="border-neutral-1100/31 text-neutral-1100 max-w-196.5 rounded-sm bg-white placeholder:text-neutral-500"
+                  placeholder="e.g., House 12, Road 5, Dhanmondi"
+                />
+              </div>
+            ) : (
+              <>
+                <div className="space-y-1">
+                  <Label className="text-neutral-1100 text-sm font-medium">
+                    Address line 1
+                  </Label>
+                  <Textarea
+                    variant="primary"
+                    rows={3}
+                    className="border-neutral-1100/31 text-neutral-1100 max-w-196.5 rounded-sm bg-white placeholder:text-neutral-500"
+                    placeholder="Street address, P.O. box, company name, c/o"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-neutral-1100 text-sm font-medium">
+                    Address line 2
+                  </Label>
+                  <Textarea
+                    variant="primary"
+                    rows={3}
+                    className="border-neutral-1100/31 text-neutral-1100 max-w-196.5 rounded-sm bg-white placeholder:text-neutral-500"
+                    placeholder="Apartment, suite, unit, building, floor, etc."
+                  />
+                </div>
+              </>
+            )}
           </div>
 
           <TagsInput

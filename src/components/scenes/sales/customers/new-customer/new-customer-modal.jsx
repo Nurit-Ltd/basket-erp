@@ -4,43 +4,288 @@ import {
   CrossIcon,
   CustomizeViewIcon,
   SaveCheckIcon,
+  SidebarChevronDown,
 } from "@/components/shared/svg";
 import TagsInput from "@/components/shared/tagsInput";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { ChevronRight, Plus } from "lucide-react";
-import Image from "next/image";
-import { useState } from "react";
+import { ChevronRight, Plus, Check } from "lucide-react";
+import React, { useState, useMemo, useEffect } from "react";
+import { cn } from "@/lib/utils";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import * as Flags from "country-flag-icons/react/3x2";
+import { City, Country, State } from "country-state-city";
+import { BD_DIVISIONS } from "@/lib/bd-divisions";
+import {
+  AsYouType,
+  getExampleNumber,
+  getCountryCallingCode,
+} from "libphonenumber-js";
+import examples from "libphonenumber-js/mobile/examples";
 
 import {
   RadioGroup,
   RadioGroupItemWithLabel,
 } from "@/components/ui/radio-group";
 
+const SearchableSelect = ({
+  value,
+  onChange,
+  options,
+  placeholder,
+  searchPlaceholder = "Search...",
+  renderOption,
+  renderTrigger,
+  disabled,
+  width = "w-full",
+  className,
+  matchTriggerWidth = true,
+}) => {
+  const [open, setOpen] = useState(false);
+  const listRef = React.useRef(null);
+
+  const selectedOption = options.find(
+    (opt) => opt.value.toLowerCase() === (value || "").toLowerCase(),
+  );
+
+  useEffect(() => {
+    if (open && value && listRef.current) {
+      setTimeout(() => {
+        const selectedItem = listRef.current.querySelector(
+          `[data-value="${value.toLowerCase().replace(/"/g, '\\"')}"]`,
+        );
+        if (selectedItem) {
+          const list = listRef.current;
+          const itemTop = selectedItem.offsetTop;
+          const itemHeight = selectedItem.offsetHeight;
+          const listHeight = list.clientHeight;
+
+          // Scroll to position the selected item at the top with some padding
+          list.scrollTop = itemTop - 8;
+        }
+      }, 50);
+    }
+  }, [open, value]);
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="ghost"
+          role="combobox"
+          aria-expanded={open}
+          disabled={disabled}
+          className={cn(
+            "border-neutral-1100/31 text-neutral-1100 [&_div]:text-neutral-1100 data-[state='open']:shadow-input-stroke relative h-8! items-center justify-between rounded-sm border bg-white px-3 py-2 text-sm whitespace-nowrap transition-all duration-200 ease-out hover:border-transparent hover:ring-2 hover:ring-purple-600 focus:ring-1 focus:ring-purple-900 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-[state='open']:border-transparent data-[state='open']:ring-1 data-[state='open']:ring-purple-600 [&_div]:last:rounded-xs [&_div]:last:bg-neutral-100 [&_span>div]:bg-transparent!",
+            width,
+            !value && "text-neutral-500",
+            className,
+          )}
+        >
+          {renderTrigger ? (
+            renderTrigger(selectedOption)
+          ) : (
+            <span className="truncate">
+              {selectedOption ? selectedOption.label : placeholder}
+            </span>
+          )}
+          <div className="bg-neutral-1100/6 absolute top-1/2 right-0.75 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs">
+            <SidebarChevronDown className="text-neutral-1100 size-4" />
+          </div>
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        className={cn(
+          "border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white p-0",
+          !matchTriggerWidth && "w-auto",
+        )}
+        align="start"
+        style={
+          matchTriggerWidth
+            ? { width: "var(--radix-popover-trigger-width)" }
+            : { minWidth: "var(--radix-popover-trigger-width)" }
+        }
+      >
+        <Command defaultValue={value}>
+          <CommandInput placeholder={searchPlaceholder} />
+          <CommandList>
+            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandGroup>
+              {options.map((option) => (
+                <CommandItem
+                  key={option.value}
+                  value={option.value}
+                  onSelect={(currentValue) => {
+                    onChange(option.value);
+                    setOpen(false);
+                  }}
+                  className="cursor-pointer hover:bg-purple-100"
+                  keywords={option.keywords}
+                >
+                  <Check
+                    className={cn(
+                      "mr-2 h-4 w-4",
+                      (value || "").toLowerCase() === option.value.toLowerCase()
+                        ? "opacity-100"
+                        : "opacity-0",
+                    )}
+                  />
+                  {renderOption ? renderOption(option) : option.label}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+};
+
+const getCleanPhoneCode = (country) => {
+  let code;
+  try {
+    code = getCountryCallingCode(country.isoCode);
+  } catch {
+    code = country.phonecode.replace(/^\+/, "");
+  }
+  return code.split("-")[0].trim();
+};
+
+const getPhonePlaceholder = (countryCode) => {
+  try {
+    const ex = getExampleNumber(countryCode, examples);
+    if (ex) {
+      const intl = ex.formatInternational();
+      const prefix = "+" + ex.countryCallingCode;
+      if (intl.startsWith(prefix)) {
+        return intl.substring(prefix.length).trim();
+      }
+      return intl;
+    }
+    return "123 456 789";
+  } catch {
+    return "123 456 789";
+  }
+};
+
 const NewCustomerModal = ({ onClose }) => {
   const [phoneFields, setPhoneFields] = useState([
     { id: "1", country: "BD", number: "" },
   ]);
 
-  const COUNTRIES = {
-    BD: {
-      label: "BD",
-      flag: "/customer/new-customer/Flag.svg",
-    },
-    IND: {
-      label: "IND",
-      flag: "/customer/new-customer/Ind.svg",
-    },
-  };
+  const allCountries = useMemo(() => Country.getAllCountries(), []);
+
+  const phoneCountryOptions = useMemo(
+    () =>
+      allCountries.map((c) => {
+        const cleanPhoneCode = getCleanPhoneCode(c);
+        return {
+          value: c.isoCode,
+          label: `${c.name} (+${cleanPhoneCode})`,
+          keywords: [c.name, c.isoCode, cleanPhoneCode],
+          isoCode: c.isoCode,
+          phonecode: cleanPhoneCode,
+          name: c.name,
+        };
+      }),
+    [allCountries],
+  );
+
+  // Address State
+  const [addressCountry, setAddressCountry] = useState("BD");
+  const addressCountryOptions = useMemo(
+    () =>
+      allCountries.map((c) => ({
+        value: c.isoCode,
+        label: c.name,
+        keywords: [c.name, c.isoCode],
+        isoCode: c.isoCode,
+        name: c.name,
+      })),
+    [allCountries],
+  );
+
+  const [addressState, setAddressState] = useState("");
+  const [addressCity, setAddressCity] = useState("");
+
+  const addressStates = useMemo(() => {
+    if (!addressCountry) return [];
+    const states = State.getStatesOfCountry(addressCountry);
+
+    if (addressCountry === "BD") {
+      const divisionNames = Object.keys(BD_DIVISIONS);
+      const divisions = states.filter((s) => {
+        const nameToCheck = s.name.replace(" Division", "");
+        return divisionNames.includes(nameToCheck);
+      });
+
+      return divisions;
+    }
+    return states;
+  }, [addressCountry]);
+
+  const addressStateOptions = useMemo(
+    () =>
+      addressStates.map((s) => ({
+        value: s.isoCode,
+        label:
+          addressCountry === "BD" ? s.name.replace(" Division", "") : s.name,
+        keywords: [s.name, s.isoCode],
+        ...s,
+      })),
+    [addressStates, addressCountry],
+  );
+
+  const addressCities = useMemo(() => {
+    if (!addressCountry || !addressState) return [];
+
+    if (addressCountry === "BD") {
+      const selectedDivision = addressStates.find(
+        (s) => s.isoCode === addressState,
+      );
+      if (selectedDivision) {
+        const divisionName = selectedDivision.name.replace(" Division", "");
+        const districtNames = BD_DIVISIONS[divisionName] || [];
+        const allBdStates = State.getStatesOfCountry("BD");
+        return allBdStates.filter((s) => {
+          const districtName = s.name.replace(" District", "");
+          return districtNames.includes(districtName);
+        });
+      }
+      return [];
+    }
+
+    return City.getCitiesOfState(addressCountry, addressState);
+  }, [addressCountry, addressState, addressStates]);
+
+  const addressCityOptions = useMemo(
+    () =>
+      addressCities.map((c) => {
+        const label =
+          addressCountry === "BD" ? c.name.replace(" District", "") : c.name;
+        return {
+          value: label,
+          label: label,
+          keywords: [c.name],
+          ...c,
+        };
+      }),
+    [addressCities, addressCountry],
+  );
 
   const [emailFields, setEmailFields] = useState([{ id: "1", value: "" }]);
 
@@ -48,7 +293,6 @@ const NewCustomerModal = ({ onClose }) => {
   const [tagInput, setTagInput] = useState("");
   const [customerType, setCustomerType] = useState("individual");
   const [customerID, setCustomerID] = useState("CUS-202500005");
-  const [openSelect, setOpenSelect] = useState(null);
 
   const addPhoneField = () => {
     setPhoneFields([
@@ -68,6 +312,7 @@ const NewCustomerModal = ({ onClose }) => {
   const removeEmailField = (id) => {
     setEmailFields(emailFields.filter((field) => field.id !== id));
   };
+
   return (
     <div className="border-neutral-1100/16 relative flex h-screen flex-col rounded-l-xl border-4 border-r-0 bg-white">
       <h1 className="text-neutral-1100 border-neutral-1100/6 border-b px-4 py-7.5 text-xl leading-none font-semibold">
@@ -152,90 +397,89 @@ const NewCustomerModal = ({ onClose }) => {
                 {phoneFields.map((field) => (
                   <div key={field.id} className="flex items-center gap-1">
                     <div className="flex w-full items-center">
-                      <Select
+                      <SearchableSelect
                         value={field.country}
-                        open={openSelect === `phone-${field.id}`}
-                        onOpenChange={(open) =>
-                          setOpenSelect(open ? `phone-${field.id}` : null)
-                        }
-                        onValueChange={(value) =>
+                        onChange={(value) =>
                           setPhoneFields(
                             phoneFields.map((f) =>
                               f.id === field.id ? { ...f, country: value } : f,
                             ),
                           )
                         }
-                      >
-                        <SelectTrigger
-                          variant="primary"
-                          className="w-24 rounded-r-none px-1 shadow-none hover:z-10 data-[state='open']:z-10"
-                        >
-                          <SelectValue asChild>
-                            <div className="flex items-center text-sm">
-                              <Image
-                                src={COUNTRIES[field.country].flag}
-                                width={24}
-                                height={24}
-                                alt={COUNTRIES[field.country].label}
-                              />
-                              <span className="text-neutral-1100">
-                                {COUNTRIES[field.country].label}
+                        options={phoneCountryOptions}
+                        width="w-30"
+                        matchTriggerWidth={false}
+                        className="rounded-r-none px-1 shadow-none hover:z-10 data-[state='open']:z-10"
+                        renderTrigger={(option) => (
+                          <div className="flex items-center gap-2 bg-transparent text-sm">
+                            {option &&
+                              Flags[option.isoCode] &&
+                              (() => {
+                                const Flag = Flags[option.isoCode];
+                                return (
+                                  <Flag
+                                    title={option.isoCode}
+                                    className="h-4 w-6 min-w-6 rounded-sm"
+                                  />
+                                );
+                              })()}
+                            <span className="text-neutral-1100 truncate">
+                              {option ? `+${option.phonecode}` : field.country}
+                            </span>
+                          </div>
+                        )}
+                        renderOption={(option) => {
+                          const Flag = Flags[option.isoCode];
+                          return (
+                            <div className="flex items-center gap-2">
+                              {Flag ? (
+                                <Flag
+                                  title={option.isoCode}
+                                  className="h-4 w-6 min-w-6 rounded-sm"
+                                />
+                              ) : (
+                                <span className="h-4 w-6 min-w-6 rounded-sm" />
+                              )}
+                              <span className="whitespace-nowrap">
+                                {option.name} (+{option.phonecode})
                               </span>
                             </div>
-                          </SelectValue>
-                        </SelectTrigger>
-
-                        <SelectContent
-                          variant="primary"
-                          className="border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white"
-                        >
-                          <SelectItem
-                            value="BD"
-                            className="hover:bg-purple-100"
-                          >
-                            <div className="flex items-center gap-2">
-                              <Image
-                                src={COUNTRIES.BD.flag}
-                                width={24}
-                                height={24}
-                                alt="BD"
-                              />
-                              <span>BD</span>
-                            </div>
-                          </SelectItem>
-
-                          <SelectItem
-                            value="IND"
-                            className="hover:bg-purple-100"
-                          >
-                            <div className="flex items-center gap-2">
-                              <Image
-                                src={COUNTRIES.IND.flag}
-                                width={24}
-                                height={24}
-                                alt="IND"
-                              />
-                              <span>IND</span>
-                            </div>
-                          </SelectItem>
-                        </SelectContent>
-                      </Select>
+                          );
+                        }}
+                      />
 
                       <Input
                         variant="primary"
-                        type="number"
-                        placeholder="+880 1XXXX XXXXX"
+                        type="tel"
+                        placeholder={getPhonePlaceholder(field.country)}
                         className="relative flex-1 rounded-l-none px-3 [-moz-appearance:textfield] placeholder:text-neutral-500 hover:z-10 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                         value={field.number}
-                        onChange={(e) =>
+                        onChange={(e) => {
+                          const rawVal = e.target.value;
+                          let newVal = rawVal;
+
+                          if (field.country === "BD") {
+                            if (rawVal.startsWith("0")) {
+                              newVal = rawVal.substring(1);
+                            }
+                            const asYouType = new AsYouType("BD");
+                            const formatted = asYouType.input("0" + newVal);
+                            if (formatted.startsWith("0")) {
+                              newVal = formatted.substring(1).trim();
+                            } else {
+                              newVal = formatted;
+                            }
+                          } else {
+                            const asYouType = new AsYouType(field.country);
+                            newVal = asYouType.input(rawVal);
+                          }
+
                           setPhoneFields(
                             phoneFields.map((f) =>
-                              f.id === field.id
-                                ? { ...f, number: e.target.value }
-                                : f,
+                              f.id === field.id ? { ...f, number: newVal } : f,
                             ),
-                          )
-                        }
+                          );
+                        }}
                       />
                     </div>
 
@@ -324,86 +568,112 @@ const NewCustomerModal = ({ onClose }) => {
                 <Label className="text-neutral-1100 text-sm font-medium">
                   Country
                 </Label>
-                <Select
-                  defaultValue="bangladesh"
-                  open={openSelect === "country"}
-                  onOpenChange={(open) =>
-                    setOpenSelect(open ? "country" : null)
-                  }
-                >
-                  <SelectTrigger variant="primary" className="w-full max-w-95">
-                    <SelectValue placeholder="Select country" />
-                  </SelectTrigger>
-                  <SelectContent variant="primary">
-                    <SelectItem value="bangladesh">Bangladesh</SelectItem>
-                  </SelectContent>
-                </Select>
+                <SearchableSelect
+                  value={addressCountry}
+                  onChange={(value) => {
+                    setAddressCountry(value);
+                    setAddressState("");
+                    setAddressCity("");
+                  }}
+                  options={addressCountryOptions}
+                  width="w-full max-w-95"
+                  placeholder="Select country"
+                  renderOption={(option) => {
+                    return (
+                      <div className="flex items-center gap-2">
+                        <span>{option.name}</span>
+                      </div>
+                    );
+                  }}
+                />
               </div>
 
               <div className="space-y-1">
                 <Label className="text-neutral-1100 text-sm font-medium">
-                  District
+                  {addressCountry === "BD" ? "Division" : "State / Division"}
                 </Label>
-                <Select
-                  open={openSelect === "district"}
-                  onOpenChange={(open) =>
-                    setOpenSelect(open ? "district" : null)
+                <SearchableSelect
+                  value={addressState}
+                  onChange={(value) => {
+                    setAddressState(value);
+                    setAddressCity("");
+                  }}
+                  options={addressStateOptions}
+                  width="w-full max-w-95"
+                  disabled={!addressCountry || addressStates.length === 0}
+                  placeholder={
+                    addressCountry === "BD" ? "Select division" : "Select state"
                   }
-                >
-                  <SelectTrigger variant="primary" className="w-full max-w-95">
-                    <SelectValue placeholder="e.g., Dhaka, Chattogram" />
-                  </SelectTrigger>
-                  <SelectContent
-                    variant="primary"
-                    className="pop-shadow-sm border-4"
-                  >
-                    <SelectItem value="dhaka">Dhaka</SelectItem>
-                    <SelectItem value="chattogram">Chattogram</SelectItem>
-                    <SelectItem value="rajshahi">Rajshahi</SelectItem>
-                  </SelectContent>
-                </Select>
+                />
               </div>
 
               <div className="space-y-1">
                 <Label className="text-neutral-1100 text-sm font-medium">
-                  City / Town
+                  {addressCountry === "BD" ? "District" : "City / District"}
                 </Label>
-                <Select
-                  open={openSelect === "city"}
-                  onOpenChange={(open) => setOpenSelect(open ? "city" : null)}
-                >
-                  <SelectTrigger variant="primary" className="w-full max-w-95">
-                    <SelectValue placeholder="e.g., Dhaka" />
-                  </SelectTrigger>
-                  <SelectContent variant="primary">
-                    <SelectItem value="dhaka">Dhaka</SelectItem>
-                  </SelectContent>
-                </Select>
+                <SearchableSelect
+                  value={addressCity}
+                  onChange={setAddressCity}
+                  options={addressCityOptions}
+                  width="w-full max-w-95"
+                  disabled={!addressState || addressCities.length === 0}
+                  placeholder={
+                    addressCountry === "BD" ? "Select district" : "Select city"
+                  }
+                />
               </div>
 
               <div className="space-y-1">
                 <Label className="text-neutral-1100 text-sm font-medium">
-                  Post Code
+                  {addressCountry === "BD" ? "Post Code" : "Zip Code"}
                 </Label>
                 <Input
                   variant="primary"
                   type="number"
                   placeholder="e.g., 1209"
                   className="w-full max-w-28 px-3 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  required
                 />
               </div>
 
-              <div className="space-y-1">
-                <Label className="text-neutral-1100 text-sm font-medium">
-                  Street / Area
-                </Label>
-                <Textarea
-                  variant="primary"
-                  rows={4}
-                  className="h-16 w-full"
-                  placeholder="House 12, Road 5, Dhanmondi"
-                />
-              </div>
+              {addressCountry === "BD" ? (
+                <div className="space-y-1">
+                  <Label className="text-neutral-1100 text-sm font-medium">
+                    Street / Area
+                  </Label>
+                  <Textarea
+                    variant="primary"
+                    rows={4}
+                    className="h-16 w-full"
+                    placeholder="House 12, Road 5, Dhanmondi"
+                  />
+                </div>
+              ) : (
+                <>
+                  <div className="space-y-1">
+                    <Label className="text-neutral-1100 text-sm font-medium">
+                      Address line 1
+                    </Label>
+                    <Textarea
+                      variant="primary"
+                      rows={3}
+                      className="h-16 w-full"
+                      placeholder="Street address, P.O. box, company name, c/o"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-neutral-1100 text-sm font-medium">
+                      Address line 2
+                    </Label>
+                    <Textarea
+                      variant="primary"
+                      rows={3}
+                      className="h-16 w-full"
+                      placeholder="Apartment, suite, unit, building, floor, etc."
+                    />
+                  </div>
+                </>
+              )}
             </div>
 
             <TagsInput

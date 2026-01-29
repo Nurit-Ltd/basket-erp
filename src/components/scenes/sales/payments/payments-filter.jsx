@@ -15,7 +15,15 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { format } from "date-fns";
+import {
+  format,
+  subDays,
+  startOfWeek,
+  endOfWeek,
+  startOfMonth,
+  endOfMonth,
+  startOfToday,
+} from "date-fns";
 import { CalendarIcon, X } from "lucide-react";
 import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 
@@ -61,6 +69,37 @@ const PaymentsFilter = ({
     }
     if (dateRange?.from) return format(dateRange.from, "dd MMM, yyyy");
     return `DD MMM, YYYY \u00A0 \u00A0 - \u00A0 \u00A0 DD MMM, YYYY`;
+  };
+
+  const handlePresetDate = (preset) => {
+    const today = startOfToday();
+    let from, to;
+
+    switch (preset) {
+      case "today":
+        from = today;
+        to = today;
+        break;
+      case "yesterday":
+        const yesterday = subDays(today, 1);
+        from = yesterday;
+        to = yesterday;
+        break;
+      case "thisWeek":
+        from = startOfWeek(today, { weekStartsOn: 1 }); // Assuming Monday start
+        to = endOfWeek(today, { weekStartsOn: 1 });
+        break;
+      case "thisMonth":
+        from = startOfMonth(today);
+        to = endOfMonth(today);
+        break;
+      default:
+        return;
+    }
+    setFilters((prev) => ({
+      ...prev,
+      paymentDate: { from, to },
+    }));
   };
 
   return (
@@ -136,25 +175,37 @@ const PaymentsFilter = ({
             </Popover>
           </div>
           <div className="mt-2 flex items-center gap-2">
-            <Button className="text-purple-1000 h-8 bg-purple-100 font-semibold duration-500 hover:bg-purple-200">
+            <Button
+              className="text-purple-1000 h-8 bg-purple-100 font-semibold duration-500 hover:bg-purple-200"
+              onClick={() => handlePresetDate("today")}
+            >
               <span className="relative">
                 Today
                 <span className="bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3"></span>
               </span>
             </Button>
-            <Button className="text-purple-1000 h-8 bg-purple-100 font-semibold duration-500 hover:bg-purple-200">
+            <Button
+              className="text-purple-1000 h-8 bg-purple-100 font-semibold duration-500 hover:bg-purple-200"
+              onClick={() => handlePresetDate("yesterday")}
+            >
               <span className="relative">
                 Yesterday
                 <span className="bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3"></span>
               </span>
             </Button>
-            <Button className="text-purple-1000 h-8 bg-purple-100 font-semibold duration-500 hover:bg-purple-200">
+            <Button
+              className="text-purple-1000 h-8 bg-purple-100 font-semibold duration-500 hover:bg-purple-200"
+              onClick={() => handlePresetDate("thisWeek")}
+            >
               <span className="relative">
                 This Week
                 <span className="bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3"></span>
               </span>
             </Button>
-            <Button className="text-purple-1000 h-8 bg-purple-100 font-semibold duration-500 hover:bg-purple-200">
+            <Button
+              className="text-purple-1000 h-8 bg-purple-100 font-semibold duration-500 hover:bg-purple-200"
+              onClick={() => handlePresetDate("thisMonth")}
+            >
               <span className="relative">
                 This Month
                 <span className="bg-purple-1000 absolute bottom-0.5 left-0 h-px w-3"></span>

@@ -118,7 +118,7 @@ const DocumentSummaryCard = ({
                 }}
                 required
               >
-                <SelectTrigger className="text-neutral-1100 absolute top-1/2 right-0.75 flex h-6.5! w-full max-w-12.5 -translate-y-1/2 items-center justify-between gap-1 rounded-sm border-none bg-neutral-200 px-2 text-sm duration-200 ease-out hover:bg-neutral-300 [&_div]:h-3 [&_div]:last:w-3 [&_div]:last:bg-transparent">
+                <SelectTrigger className="text-neutral-1100 absolute top-1/2 right-0.75 flex h-6.5! w-fit max-w-20 -translate-y-1/2 items-center justify-between gap-1 rounded-sm border-none bg-neutral-200 px-2 text-sm duration-200 ease-out hover:bg-neutral-300 [&_div]:h-3 [&_div]:last:w-3 [&_div]:last:bg-transparent">
                   <div className="flex items-center gap-1">
                     <SelectValue placeholder="%" />
                   </div>
@@ -180,7 +180,7 @@ const DocumentSummaryCard = ({
                 }}
                 required
               >
-                <SelectTrigger className="text-neutral-1100 absolute top-1/2 right-0.75 flex h-6.5! w-full max-w-12.5 -translate-y-1/2 items-center justify-between gap-1 rounded-sm border-none bg-neutral-200 px-2 text-sm duration-200 ease-out hover:bg-neutral-300 [&_div]:h-3 [&_div]:last:w-3 [&_div]:last:bg-transparent">
+                <SelectTrigger className="text-neutral-1100 absolute top-1/2 right-0.75 flex h-6.5! w-fit max-w-20 -translate-y-1/2 items-center justify-between gap-1 rounded-sm border-none bg-neutral-200 px-2 text-sm duration-200 ease-out hover:bg-neutral-300 [&_div]:h-3 [&_div]:last:w-3 [&_div]:last:bg-transparent">
                   <div className="flex items-center gap-1">
                     <SelectValue placeholder="%" />
                   </div>

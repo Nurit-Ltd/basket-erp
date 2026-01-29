@@ -127,7 +127,7 @@ const Sidebar = () => {
               </div>
 
               {/* Search */}
-              <div className="border-neutral-1100/8 flex h-8 items-center gap-2 rounded-sm border px-2">
+              <div className="flex h-8 items-center gap-2 rounded-sm border border-purple-800 px-2">
                 <SidebarSearch size={16} className="text-white" />
                 <Input
                   type="text"

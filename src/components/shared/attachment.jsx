@@ -146,9 +146,9 @@ const Attachment = ({
 
                 <Button
                   onClick={() => removeFile(file.id)}
-                  className="absolute top-1 right-1 p-1 text-neutral-500 hover:text-red-500"
+                  className="group text-neutral-1100 absolute top-1 right-1 size-7 rounded-sm bg-transparent px-0 duration-200 ease-out hover:bg-red-100 hover:text-red-700"
                 >
-                  <X className="h-3 w-3" />
+                  <X className="size-4 duration-200 ease-out" />
                 </Button>
               </div>
             );

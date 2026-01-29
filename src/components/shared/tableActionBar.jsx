@@ -58,6 +58,32 @@ const TableActionBar = ({
     width: "100%",
   });
   const sentinelRef = useRef(null);
+  const filterContentRef = useRef(null);
+
+  const handlePointerDownOutside = (event) => {
+    if (event.defaultPrevented) return;
+
+    const openPopups = Array.from(
+      document.querySelectorAll('[data-state="open"]'),
+    );
+
+    const isAnotherPopupOpen = openPopups.some((popup) => {
+      if (
+        filterContentRef.current &&
+        (filterContentRef.current === popup ||
+          filterContentRef.current.contains(popup))
+      ) {
+        return false;
+      }
+      if (popup.getAttribute("role") === "tooltip") return false;
+      if (popup.tagName === "BUTTON") return false;
+      return true;
+    });
+
+    if (isAnotherPopupOpen) {
+      event.preventDefault();
+    }
+  };
 
   useEffect(() => {
     const getScrollParent = (node) => {
@@ -169,6 +195,8 @@ const TableActionBar = ({
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
+                ref={filterContentRef}
+                onPointerDownOutside={handlePointerDownOutside}
                 align="start"
                 className="border-neutral-1100/6 pop-shadow-sm scrollbar-hide h-auto w-auto rounded-lg border-4 bg-transparent p-0 outline-none"
               >
