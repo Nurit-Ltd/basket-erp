@@ -1,16 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ChevronRight, MoreVertical } from "lucide-react";
 import {
-  BrowesSmallIcon,
+  BrowseSmallIcon,
   CalendarSmallIcon,
   ChangeStatusIcon,
-  CreateNewPlusIcon,
   CustomerTypeIcon,
   DocumentIcon,
   HashSmallIcon,
@@ -21,34 +14,36 @@ import {
   ShowLink,
   TagSmallIcon,
   UserSmallIcon,
-  ValidIcon,
   WooIcon,
 } from "@/components/shared/svg";
-import Link from "next/link";
 import {
   AlertFillIcon,
-  CreditCardIcon,
   DownloadIcon,
   FileIcon,
   MessageSquareIcon,
   PrintIcon,
   TrashFillIcon,
-  UserIcon,
 } from "@/components/shared/svgs";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ChevronRight, MoreVertical } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
 
-import { formatFileSize, getFileType } from "@/lib/utils";
-import Image from "next/image";
+import BadgeSelect from "@/components/shared/badgeSelect";
+import InlineEditableField from "@/components/shared/inlineEditableField";
+import StatusBadge from "@/components/shared/statusBadge";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import InlineEditableField from "@/components/shared/inlineEditableField";
-import BadgeSelect from "@/components/shared/badgeSelect";
-import StatusBadge from "@/components/shared/statusBadge";
 import { customerTypesData } from "@/data/customer-types.data";
+import { formatFileSize, getFileType } from "@/lib/utils";
+import Image from "next/image";
 
 const statusBadge = (status) => {
   if (status === "Pending") return "bg-blue-100 text-blue-800";
@@ -176,7 +171,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                 className="border-neutral-1100/6 text-neutral-1100 pop-shadow-sm w-50 border-4 bg-neutral-100 font-semibold"
               >
                 <DropdownMenuItem className="cursor-pointer text-sm hover:bg-purple-100">
-                  Accepteds
+                  Accepted
                 </DropdownMenuItem>
                 <DropdownMenuItem className="border-neutral-1100/6 cursor-pointer border-b pb-2 text-sm hover:bg-purple-100">
                   Convert to Invoice
@@ -310,11 +305,11 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                       <table className="w-full border-separate border-spacing-y-1 px-3 py-3">
                         <thead>
                           <tr className="text-xs text-neutral-700">
-                            <th className="px-6 text-left font-semibold">
+                            <th className="px-3 text-left font-semibold">
                               Items/Services
                             </th>
 
-                            <th className="px-6 text-right font-semibold">
+                            <th className="px-3 text-right font-semibold">
                               Quantity
                             </th>
 
@@ -326,10 +321,10 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                               Tax %
                             </th>
 
-                            <th className="px-6 py-1 text-right font-semibold">
+                            <th className="px-3 py-1 text-right font-semibold">
                               Discount
                             </th>
-                            <th className="px-6 py-1 text-right font-semibold">
+                            <th className="px-3 py-1 text-right font-semibold">
                               Total
                             </th>
                           </tr>
@@ -350,22 +345,22 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                                 </div>
                               </td>
 
-                              <td className="text-neutral-1100 px-6 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 px-3 py-5 text-right text-sm font-medium">
                                 {item.quantity}
                               </td>
 
-                              <td className="text-neutral-1100 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 px-3 py-5 text-right text-sm font-medium">
                                 {item.unitPrice}
                               </td>
 
-                              <td className="text-neutral-1100 px-3.5 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 px-3 py-5 text-right text-sm font-medium">
                                 {item.taxRate}
                               </td>
 
-                              <td className="text-neutral-1100 rounded-r-sm px-6 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 px-3 py-5 text-right text-sm font-medium">
                                 {item.discount}
                               </td>
-                              <td className="text-neutral-1100 rounded-r-sm px-6 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 px-3 py-5 text-right text-sm font-medium">
                                 {item.total}
                               </td>
                             </tr>
@@ -376,7 +371,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                   </div>
 
                   <div className="ml-auto py-3">
-                    <div className="flex justify-end px-9">
+                    <div className="flex justify-end px-6">
                       <div className="w-full max-w-101 space-y-2">
                         <div className="flex justify-between text-sm">
                           <span className="text-neutral-1100 text-sm font-bold">
@@ -587,7 +582,7 @@ const QuotationDetailsModal = ({ quotation, onClose }) => {
                     {/* Source */}
                     <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <BrowseSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
                         <span className="text-sm text-neutral-700">Source</span>
                       </div>
                       <div className="flex items-center gap-3">

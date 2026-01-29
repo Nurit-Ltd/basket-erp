@@ -1,18 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ChevronRight, MoreVertical } from "lucide-react";
 import {
-  BrowesSmallIcon,
+  BrowseSmallIcon,
   CalendarSmallIcon,
   ChangeStatusIcon,
-  CreateNewPlusIcon,
   CustomerTypeIcon,
-  DocumentIcon,
   HashSmallIcon,
   HomeSmallIcon,
   InfoSmallIcon,
@@ -22,32 +14,32 @@ import {
   ShowLink,
   TagSmallIcon,
   UserSmallIcon,
-  ValidIcon,
   WooIcon,
 } from "@/components/shared/svg";
-import Link from "next/link";
 import {
-  AlertFillIcon,
-  CreditCardIcon,
   FileIcon,
   MessageSquareIcon,
   TrashFillIcon,
-  UserIcon,
 } from "@/components/shared/svgs";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ChevronRight, MoreVertical } from "lucide-react";
+import { useState } from "react";
 
-import { customerModalData, othersModalData } from "@/data/return-modal-data";
+import BadgeSelect from "@/components/shared/badgeSelect";
+import InlineEditableField from "@/components/shared/inlineEditableField";
+import StatusBadge from "@/components/shared/statusBadge";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import InlineEditableField from "@/components/shared/inlineEditableField";
-import BadgeSelect from "@/components/shared/badgeSelect";
-import StatusBadge from "@/components/shared/statusBadge";
 import { customerTypesData } from "@/data/customer-types.data";
-import { createdByList } from "@/data/invoices.data";
 import { customersData } from "@/data/customers.data";
+import { createdByList } from "@/data/invoices.data";
 
 const statusBadge = (status) => {
   if (status === "Not Received") return "bg-yellow-100 text-yellow-800";
@@ -238,19 +230,19 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                       <table className="w-full border-separate border-spacing-y-1 pt-6">
                         <thead>
                           <tr className="text-xs text-neutral-700">
-                            <th className="px-6 text-left font-semibold">
+                            <th className="px-3 text-left font-semibold">
                               Items
                             </th>
 
-                            <th className="px-6 text-right font-medium">
+                            <th className="px-3 text-right font-medium">
                               Sold Quantity
                             </th>
 
-                            <th className="px-6 text-right font-medium">
+                            <th className="px-3 text-right font-medium">
                               Sold Rate
                             </th>
 
-                            <th className="relative overflow-visible px-6 text-right font-medium">
+                            <th className="relative overflow-visible px-3 text-right font-medium">
                               <span className="text-sm font-medium text-neutral-700">
                                 Returned Quantity
                               </span>
@@ -270,15 +262,15 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                                 </div>
                               </td>
 
-                              <td className="text-neutral-1100 px-6 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 px-3 py-5 text-right text-sm font-medium">
                                 {item.soldQuantity}
                               </td>
 
-                              <td className="text-neutral-1100 px-6 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 px-3 py-5 text-right text-sm font-medium">
                                 {item.soldRate}
                               </td>
 
-                              <td className="text-neutral-1100 px-4 py-5 text-right text-sm font-medium">
+                              <td className="text-neutral-1100 px-3 py-5 text-right text-sm font-medium">
                                 {item.returnQuantity}
                               </td>
                             </tr>
@@ -460,7 +452,7 @@ const ReturnsDetailsModal = ({ returns, onClose }) => {
                     </div>
                     <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <BrowseSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
                         <span className="text-sm text-neutral-700">Source</span>
                       </div>
                       <div className="flex items-center gap-3">

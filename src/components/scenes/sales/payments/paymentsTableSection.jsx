@@ -1,24 +1,8 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { paymentsData } from "@/data/payments.data";
-import { invoicesData } from "@/data/invoices.data";
-
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from "@/components/ui/table";
-
+import AddTagModal from "@/components/shared/add-tag-modal";
+import ChangeStatusModal from "@/components/shared/changeStatusModal";
+import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
+import ModalBase from "@/components/shared/modalBase";
 import {
   ArrowSwapIcon,
   DropdownEditIcon,
@@ -27,21 +11,35 @@ import {
   MailIcon,
   PrintIcon,
 } from "@/components/shared/svg";
-import TablePagination from "@/components/shared/tablePagination";
 import TableActionBar from "@/components/shared/tableActionBar";
-import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
-import AddTagModal from "@/components/shared/add-tag-modal";
-
-import PaymentsFilter from "./payments-filter";
-import ModalBase from "@/components/shared/modalBase";
+import TablePagination from "@/components/shared/tablePagination";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { invoicesData } from "@/data/invoices.data";
+import { paymentsData } from "@/data/payments.data";
+import { cn } from "@/lib/utils";
+import { useEffect, useMemo, useRef, useState } from "react";
 import PaymentsDetailsModal from "./payments-details-modal";
-import ChangeStatusModal from "@/components/shared/changeStatusModal";
+import PaymentsFilter from "./payments-filter";
 
 const PaymentsTableSection = () => {
   const [selected, setSelected] = useState([]);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
   const [isPaymentsDetailsOpen, setIsPaymentsDetailsOpen] = useState(false);
-  const [selectedPayments, setSelectedpayments] = useState(null);
+  const [selectedPayments, setSelectedPayments] = useState(null);
   const tableRef = useRef(null);
   const [isTagModalOpen, setIsTagModalOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -231,7 +229,7 @@ const PaymentsTableSection = () => {
       paymentMethod: payment.paymentMethod,
       accountNumber: payment.accountNumber,
     };
-    setSelectedpayments(transformedPayment);
+    setSelectedPayments(transformedPayment);
     setIsPaymentsDetailsOpen(true);
   };
 
@@ -339,10 +337,16 @@ const PaymentsTableSection = () => {
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <div
-                          className={`group/data flex items-center justify-between gap-1 rounded pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100 ${col.right ? "justify-end" : ""}`}
+                          className={cn(
+                            "group/data flex items-center justify-between gap-1 rounded pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100",
+                            col.right && "justify-end",
+                          )}
                         >
                           <span
-                            className={`text-xs font-semibold text-neutral-700 ${col.right ? "text-right" : "flex-1"}`}
+                            className={cn(
+                              "text-xs font-semibold text-neutral-700",
+                              col.right ? "text-right" : "flex-1",
+                            )}
                           >
                             {col.label}
                           </span>
@@ -383,7 +387,10 @@ const PaymentsTableSection = () => {
                   >
                     <TableCell
                       variant="primary"
-                      className={`w-12 overflow-visible ${isSelected ? "bg-purple-100" : ""} rounded-l-md`}
+                      className={cn(
+                        "w-12 overflow-visible rounded-l-md",
+                        isSelected && "bg-purple-100",
+                      )}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <CheckboxWithLabel
@@ -393,7 +400,7 @@ const PaymentsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-sm leading-none font-semibold text-purple-700 uppercase">
                         {payment.paymentId}
@@ -401,7 +408,7 @@ const PaymentsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <div className="flex flex-col gap-1">
                         <span className="text-sm leading-none font-semibold text-purple-700">
@@ -414,7 +421,7 @@ const PaymentsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-neutral-1100 text-sm leading-none">
                         {payment.date}
@@ -422,13 +429,16 @@ const PaymentsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                      className={cn(
+                        "text-neutral-1100 pr-10 text-right text-base leading-none",
+                        isSelected && "bg-purple-100",
+                      )}
                     >
                       ${Number(payment.amount).toLocaleString()}
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-neutral-1100 text-sm leading-none">
                         {payment.paymentMethod} ({payment.accountNumber})
@@ -436,7 +446,7 @@ const PaymentsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-neutral-1100 text-sm leading-none">
                         {payment.reference}
@@ -444,13 +454,19 @@ const PaymentsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`text-neutral-1100 text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                      className={cn(
+                        "text-neutral-1100 pl-4 text-base leading-none",
+                        isSelected && "bg-purple-100",
+                      )}
                     >
                       {invoice.platform || "System"}
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`${isSelected ? "bg-purple-100" : ""} rounded-r-md`}
+                      className={cn(
+                        "pl-4",
+                        isSelected && "rounded-r-md bg-purple-100",
+                      )}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <DropdownMenu>

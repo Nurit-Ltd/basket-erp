@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ChevronRight, MoreVertical } from "lucide-react";
 import {
-  BrowesSmallIcon,
+  BrowseSmallIcon,
   CalendarSmallIcon,
   ChangeStatusIcon,
   CreateNewPlusIcon,
@@ -531,7 +531,7 @@ const CreditNotesDetailsModal = ({ credit, onClose }) => {
                     </div>
                     <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <BrowseSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
                         <span className="text-sm text-neutral-700">Source</span>
                       </div>
                       <div className="flex items-center gap-3">

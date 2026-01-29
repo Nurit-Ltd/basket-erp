@@ -56,7 +56,7 @@ const DocumentSummaryCard = ({
   const adjustmentAmount = parseValue(adjustment);
 
   return (
-    <div className="border-neutral-1100/3 w-full max-w-129 rounded-lg border">
+    <div className="w-full max-w-129 rounded-lg">
       <div className="rounded-lg bg-white">
         <div className="space-y-2 p-6">
           <h3 className="text-neutral-1100 text-lg font-semibold">Summary</h3>

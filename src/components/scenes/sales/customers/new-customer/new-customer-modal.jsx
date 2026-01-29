@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ChevronRight, Plus, Check } from "lucide-react";
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import {
   Popover,
@@ -56,7 +56,7 @@ const SearchableSelect = ({
   matchTriggerWidth = true,
 }) => {
   const [open, setOpen] = useState(false);
-  const listRef = React.useRef(null);
+  const listRef = useRef(null);
 
   const selectedOption = options.find(
     (opt) => opt.value.toLowerCase() === (value || "").toLowerCase(),
@@ -64,55 +64,45 @@ const SearchableSelect = ({
 
   useEffect(() => {
     if (open && value && listRef.current) {
-      setTimeout(() => {
+      // Use requestAnimationFrame for better timing with DOM updates
+      requestAnimationFrame(() => {
         const selectedItem = listRef.current.querySelector(
           `[data-value="${value.toLowerCase().replace(/"/g, '\\"')}"]`,
         );
-        if (selectedItem) {
-          const list = listRef.current;
+        if (selectedItem && listRef.current) {
+          // Calculate the position of the selected item relative to the scrollable container
           const itemTop = selectedItem.offsetTop;
-          const itemHeight = selectedItem.offsetHeight;
-          const listHeight = list.clientHeight;
 
           // Scroll to position the selected item at the top with some padding
-          list.scrollTop = itemTop - 8;
+          listRef.current.scrollTop = itemTop - 8;
         }
-      }, 50);
+      });
     }
   }, [open, value]);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          variant="ghost"
-          role="combobox"
-          aria-expanded={open}
-          disabled={disabled}
-          className={cn(
-            "border-neutral-1100/31 text-neutral-1100 [&_div]:text-neutral-1100 data-[state='open']:shadow-input-stroke relative h-8! items-center justify-between rounded-sm border bg-white px-3 py-2 text-sm whitespace-nowrap transition-all duration-200 ease-out hover:border-transparent hover:ring-2 hover:ring-purple-600 focus:ring-1 focus:ring-purple-900 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-[state='open']:border-transparent data-[state='open']:ring-1 data-[state='open']:ring-purple-600 [&_div]:last:rounded-xs [&_div]:last:bg-neutral-100 [&_span>div]:bg-transparent!",
-            width,
-            !value && "text-neutral-500",
-            className,
-          )}
-        >
-          {renderTrigger ? (
-            renderTrigger(selectedOption)
-          ) : (
-            <span className="truncate">
-              {selectedOption ? selectedOption.label : placeholder}
-            </span>
-          )}
-          <div className="bg-neutral-1100/6 absolute top-1/2 right-0.75 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs">
-            <SidebarChevronDown className="text-neutral-1100 size-4" />
-          </div>
-        </Button>
+      <PopoverTrigger
+        role="combobox"
+        aria-expanded={open}
+        disabled={disabled}
+        variant="primary"
+        className={cn("", width, !value && "text-neutral-500", className)}
+      >
+        {renderTrigger ? (
+          renderTrigger(selectedOption)
+        ) : (
+          <span className="truncate">
+            {selectedOption ? selectedOption.label : placeholder}
+          </span>
+        )}
+        <div className="bg-neutral-1100/6 absolute top-1/2 right-0.75 flex h-6.5 w-6.5 -translate-y-1/2 items-center justify-center rounded-xs">
+          <SidebarChevronDown className="text-neutral-1100 size-4" />
+        </div>
       </PopoverTrigger>
       <PopoverContent
-        className={cn(
-          "border-neutral-1100/3 pop-shadow-sm text-neutral-1100 border-4 bg-white p-0",
-          !matchTriggerWidth && "w-auto",
-        )}
+        variant="primary"
+        className={cn("p-0", !matchTriggerWidth && "w-auto")}
         align="start"
         style={
           matchTriggerWidth
@@ -120,9 +110,9 @@ const SearchableSelect = ({
             : { minWidth: "var(--radix-popover-trigger-width)" }
         }
       >
-        <Command defaultValue={value}>
+        <Command variant="primary" defaultValue={value}>
           <CommandInput placeholder={searchPlaceholder} />
-          <CommandList>
+          <CommandList ref={listRef}>
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup>
               {options.map((option) => (
@@ -407,7 +397,7 @@ const NewCustomerModal = ({ onClose }) => {
                           )
                         }
                         options={phoneCountryOptions}
-                        width="w-30"
+                        width="w-28"
                         matchTriggerWidth={false}
                         className="rounded-r-none px-1 shadow-none hover:z-10 data-[state='open']:z-10"
                         renderTrigger={(option) => (
@@ -576,7 +566,7 @@ const NewCustomerModal = ({ onClose }) => {
                     setAddressCity("");
                   }}
                   options={addressCountryOptions}
-                  width="w-full max-w-95"
+                  width="w-full max-w-96"
                   placeholder="Select country"
                   renderOption={(option) => {
                     return (

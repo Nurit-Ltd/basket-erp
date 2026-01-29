@@ -1,7 +1,13 @@
 "use client";
 
-import * as React from "react";
+import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import {
   Select,
   SelectContent,
@@ -9,17 +15,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { CalendarIcon, X } from "lucide-react";
-import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
+import * as React from "react";
 
-const QuotaionsFilter = ({
+const QuotationsFilter = ({
   onClose,
   filters: initialFilters,
   onFiltersChange,
@@ -275,4 +275,4 @@ const QuotaionsFilter = ({
   );
 };
 
-export default QuotaionsFilter;
+export default QuotationsFilter;

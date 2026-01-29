@@ -1,22 +1,24 @@
 "use client";
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { quotationsData } from "@/data/quotations.data";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
-  DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
   Table,
-  TableHeader,
   TableBody,
-  TableRow,
-  TableHead,
   TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/ui/table";
+import { quotationsData } from "@/data/quotations.data";
+import { useEffect, useMemo, useRef, useState } from "react";
 
+import AddTagModal from "@/components/shared/add-tag-modal";
+import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 import {
   ArrowSwapIcon,
   DropdownEditIcon,
@@ -27,16 +29,15 @@ import {
   MarkDeclinedIcon,
   PrintIcon,
 } from "@/components/shared/svg";
-import TablePagination from "@/components/shared/tablePagination";
 import TableActionBar from "@/components/shared/tableActionBar";
-import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
-import AddTagModal from "@/components/shared/add-tag-modal";
+import TablePagination from "@/components/shared/tablePagination";
 
-import QuotaionsFilter from "./quotations-filter";
-import ModalBase from "@/components/shared/modalBase";
-import QuotationDetailsModal from "./quotation-details-modal";
-import StatusBadge from "@/components/shared/statusBadge";
 import ChangeStatusModal from "@/components/shared/changeStatusModal";
+import ModalBase from "@/components/shared/modalBase";
+import StatusBadge from "@/components/shared/statusBadge";
+import { cn } from "@/lib/utils";
+import QuotationDetailsModal from "./quotation-details-modal";
+import QuotationsFilter from "./quotations-filter";
 
 const QuotationsTableSection = () => {
   const [selected, setSelected] = useState([]);
@@ -273,7 +274,7 @@ const QuotationsTableSection = () => {
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={
-            <QuotaionsFilter
+            <QuotationsFilter
               onClose={() => setIsFilterOpen(false)}
               filters={filters}
               onFiltersChange={setFilters}
@@ -314,10 +315,16 @@ const QuotationsTableSection = () => {
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <div
-                          className={`group/data flex items-center justify-between gap-1 rounded pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100 ${col.right ? "justify-end" : ""}`}
+                          className={cn(
+                            "group/data flex items-center justify-between gap-1 rounded pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100",
+                            col.right && "justify-end",
+                          )}
                         >
                           <span
-                            className={`text-xs font-semibold text-neutral-700 ${col.right ? "text-right" : "flex-1"}`}
+                            className={cn(
+                              "text-xs font-semibold text-neutral-700",
+                              col.right ? "text-right" : "flex-1",
+                            )}
                           >
                             {col.label}
                           </span>
@@ -488,7 +495,10 @@ const QuotationsTableSection = () => {
                   >
                     <TableCell
                       variant="primary"
-                      className={`w-12 overflow-visible ${isSelected ? "bg-purple-100" : ""} rounded-l-md`}
+                      className={cn(
+                        "w-12 overflow-visible rounded-l-md",
+                        isSelected && "bg-purple-100",
+                      )}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <CheckboxWithLabel
@@ -498,7 +508,7 @@ const QuotationsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-sm leading-none font-semibold text-purple-700 uppercase">
                         {quotation.id}
@@ -506,7 +516,7 @@ const QuotationsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <div className="flex flex-col gap-1">
                         <span className="text-sm leading-none font-semibold text-purple-700">
@@ -519,7 +529,7 @@ const QuotationsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-neutral-1100 text-sm leading-none">
                         {quotation.date}
@@ -527,7 +537,7 @@ const QuotationsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-neutral-1100 text-sm leading-none">
                         {quotation.validUntil}
@@ -535,13 +545,16 @@ const QuotationsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                      className={cn(
+                        "text-neutral-1100 pr-10 text-right text-base leading-none",
+                        isSelected && "bg-purple-100",
+                      )}
                     >
                       ${Number(quotation.amount).toLocaleString()}
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <div className="flex items-center gap-2">
                         {(Array.isArray(quotation.statuses)
@@ -558,13 +571,19 @@ const QuotationsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`text-sm font-semibold text-purple-700 ${isSelected ? "bg-purple-100" : ""}`}
+                      className={cn(
+                        "pl-4 text-sm font-semibold text-purple-700",
+                        isSelected && "bg-purple-100",
+                      )}
                     >
                       {quotation.invoice}
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`${isSelected ? "bg-purple-100" : ""} rounded-r-md`}
+                      className={cn(
+                        "rounded-r-md",
+                        isSelected && "bg-purple-100",
+                      )}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <DropdownMenu>
