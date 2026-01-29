@@ -1,31 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  Calendar,
-  ChevronRight,
-  Edit,
-  ExternalLink,
-  Globe,
-  Hash,
-  Home,
-  Info,
-  Mail,
-  MoreVertical,
-  Phone,
-  Tag,
-  User,
-  UserCircle,
-} from "lucide-react";
-import {
-  BrowesSmallIcon,
+  BrowseSmallIcon,
   CalendarSmallIcon,
-  ChangeStatusIcon,
-  CreateNewPlusIcon,
   CustomerTypeIcon,
   HashSmallIcon,
   HomeSmallIcon,
@@ -38,29 +15,31 @@ import {
   ValidIcon,
   WooIcon,
 } from "@/components/shared/svg";
-import Link from "next/link";
 import {
-  AlertFillIcon,
-  CreditCardIcon,
   DownloadIcon,
   FileIcon,
   MessageSquareIcon,
   TrashFillIcon,
-  UserIcon,
 } from "@/components/shared/svgs";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ChevronRight, MoreVertical } from "lucide-react";
+import { useState } from "react";
 
-import { paymentsData } from "@/data/payments.data";
-import { customersData } from "@/data/customers.data";
-import { customerTypesData } from "@/data/customer-types.data";
+import BadgeSelect from "@/components/shared/badgeSelect";
+import InlineEditableField from "@/components/shared/inlineEditableField";
+import StatusBadge from "@/components/shared/statusBadge";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import InlineEditableField from "@/components/shared/inlineEditableField";
-import BadgeSelect from "@/components/shared/badgeSelect";
-import StatusBadge from "@/components/shared/statusBadge";
+import { customerTypesData } from "@/data/customer-types.data";
+import { customersData } from "@/data/customers.data";
+import { paymentsData } from "@/data/payments.data";
 
 const statusBadge = (status) => {
   if (status === "Due") return "bg-blue-100 text-blue-800";
@@ -268,29 +247,29 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                       <table className="w-full border-separate border-spacing-y-1">
                         <thead>
                           <tr className="text-xs text-neutral-700">
-                            <th className="px-6 pt-6 text-left font-semibold">
+                            <th className="px-3 pt-6 text-left font-semibold">
                               Invoice #
                             </th>
 
-                            <th className="px-6 pt-6 text-right font-medium">
+                            <th className="px-3 pt-6 text-right font-medium">
                               Total Amount
                             </th>
 
-                            <th className="px-6 pt-6 text-right font-medium">
+                            <th className="px-3 pt-6 text-right font-medium">
                               Due
                             </th>
 
-                            <th className="relative overflow-visible px-6 pt-6 text-right font-medium">
+                            <th className="relative overflow-visible px-3 pt-6 text-right font-medium">
                               <div className="flex items-center justify-end gap-1">
                                 <span className="group relative inline-flex items-center">
                                   <span className="text-neutral-1100 flex h-5 w-5 cursor-pointer items-center justify-center">
                                     <ValidIcon />
                                   </span>
 
-                                  <span className="pointer-events-none absolute bottom-full left-26.5 z-50 mb-2 -translate-x-1/2 scale-95 opacity-0 transition-all duration-150 ease-out group-hover:scale-100 group-hover:opacity-100">
+                                  <span className="pointer-events-none absolute bottom-full left-0 z-50 mb-2 -translate-x-1/2 scale-95 opacity-0 transition-all duration-150 ease-out group-hover:scale-100 group-hover:opacity-100">
                                     <span className="bg-neutral-1100 relative block rounded-sm px-4 py-2 text-sm whitespace-nowrap text-neutral-300 shadow-lg">
                                       Amount paid by this payment
-                                      <span className="bg-neutral-1100 absolute top-8.5 left-3 h-3 w-3 -translate-x-1/2 -translate-y-1 rotate-45" />
+                                      <span className="bg-neutral-1100 absolute top-8.5 left-29 h-3 w-3 -translate-y-1 rotate-45" />
                                     </span>
                                   </span>
                                 </span>
@@ -301,7 +280,7 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                               </div>
                             </th>
 
-                            <th className="px-6 pt-6 text-right font-medium">
+                            <th className="px-3 pt-6 text-right font-medium">
                               Remains
                             </th>
                           </tr>
@@ -319,19 +298,19 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                                 </div>
                               </td>
 
-                              <td className="px-6 py-5 text-right text-sm font-medium">
+                              <td className="px-3 py-5 text-right text-sm font-medium">
                                 N/A
                               </td>
 
-                              <td className="px-6 py-5 text-right text-sm font-medium">
+                              <td className="px-3 py-5 text-right text-sm font-medium">
                                 N/A
                               </td>
 
-                              <td className="px-6 py-5 text-right text-sm font-medium">
+                              <td className="px-3 py-5 text-right text-sm font-medium">
                                 {payment.amount}
                               </td>
 
-                              <td className="rounded-r-sm px-4 py-5 text-right text-sm font-medium">
+                              <td className="rounded-r-sm px-3 py-5 text-right text-sm font-medium">
                                 N/A
                               </td>
                             </tr>
@@ -543,7 +522,7 @@ const PaymentsDetailsModal = ({ payments, onClose }) => {
                     {/* Source */}
                     <div className="grid items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <BrowseSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
                         <span className="text-sm text-neutral-700">Source</span>
                       </div>
                       <div className="flex items-center gap-3">

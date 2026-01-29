@@ -18,6 +18,8 @@ import {
 import { ordersData } from "@/data/orders-table-data";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import AddTagModal from "@/components/shared/add-tag-modal";
+import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 import {
   ArrowSwapIcon,
   CodIcon,
@@ -29,15 +31,14 @@ import {
   MarkDeclinedIcon,
   PrintIcon,
 } from "@/components/shared/svg";
-import TablePagination from "@/components/shared/tablePagination";
 import TableActionBar from "@/components/shared/tableActionBar";
-import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
-import AddTagModal from "@/components/shared/add-tag-modal";
+import TablePagination from "@/components/shared/tablePagination";
 
+import ChangeStatusModal from "@/components/shared/changeStatusModal";
 import ModalBase from "@/components/shared/modalBase";
+import { cn } from "@/lib/utils";
 import OrderDetailsModal from "./order-details-modal";
 import OrdersFilter from "./orders-filter";
-import ChangeStatusModal from "@/components/shared/changeStatusModal";
 
 const OrdersTableSection = () => {
   const [selected, setSelected] = useState([]);
@@ -391,10 +392,16 @@ const OrdersTableSection = () => {
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <div
-                          className={`group/data flex items-center justify-between gap-1 rounded pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100 ${col.right ? "justify-end" : ""}`}
+                          className={cn(
+                            "group/data flex items-center justify-between gap-1 rounded pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100",
+                            col.right && "justify-end",
+                          )}
                         >
                           <span
-                            className={`text-xs font-semibold text-neutral-700 ${col.right ? "text-right" : "flex-1"}`}
+                            className={cn(
+                              "text-xs font-semibold text-neutral-700",
+                              col.right ? "text-right" : "flex-1",
+                            )}
                           >
                             {col.label}
                           </span>
@@ -450,7 +457,10 @@ const OrdersTableSection = () => {
                   >
                     <TableCell
                       variant="primary"
-                      className={`w-12 overflow-visible ${isSelected ? "bg-purple-100" : ""} rounded-l-md`}
+                      className={cn(
+                        "w-12 overflow-visible rounded-l-md",
+                        isSelected && "bg-purple-100",
+                      )}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <CheckboxWithLabel
@@ -460,7 +470,7 @@ const OrdersTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-sm leading-none font-semibold text-purple-700 uppercase">
                         {order.id}
@@ -468,7 +478,7 @@ const OrdersTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <div className="flex flex-col gap-1">
                         <span className="text-sm leading-none font-semibold text-purple-700">
@@ -481,7 +491,7 @@ const OrdersTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-neutral-1100 text-sm leading-none">
                         {order.platform}
@@ -489,7 +499,7 @@ const OrdersTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-neutral-1100 text-sm leading-none">
                         {order.date}
@@ -497,7 +507,7 @@ const OrdersTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <div className="flex items-center gap-2">
                         {(Array.isArray(order.statuses)
@@ -510,25 +520,34 @@ const OrdersTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                      className={cn(
+                        "text-neutral-1100 pr-10 text-right text-base leading-none",
+                        isSelected && "bg-purple-100",
+                      )}
                     >
                       ${Number(order.amount).toLocaleString()}
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                      className={cn(
+                        "text-neutral-1100 pr-10 text-right text-base leading-none",
+                        isSelected && "bg-purple-100",
+                      )}
                     >
                       {order.paid}
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                      className={cn(
+                        "text-neutral-1100 pr-10 text-right text-base leading-none",
+                        isSelected && "bg-purple-100",
+                      )}
                     >
                       {order.due}
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-semibold text-purple-700">
@@ -542,7 +561,10 @@ const OrdersTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`${isSelected ? "bg-purple-100" : ""} rounded-r-md`}
+                      className={cn(
+                        "rounded-r-md",
+                        isSelected && "bg-purple-100",
+                      )}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <DropdownMenu>

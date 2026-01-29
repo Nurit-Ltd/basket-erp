@@ -1,29 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import BadgeSelect from "@/components/shared/badgeSelect";
+import InlineEditableField from "@/components/shared/inlineEditableField";
+import StatusBadge from "@/components/shared/statusBadge";
 import {
-  Calendar,
-  ChevronRight,
-  Download,
-  Edit,
-  ExternalLink,
-  Globe,
-  Hash,
-  Home,
-  Info,
-  Mail,
-  MoreVertical,
-  Phone,
-  Tag,
-  User,
-  UserCircle,
-} from "lucide-react";
-import {
-  BrowesSmallIcon,
+  BrowseSmallIcon,
   CalendarSmallIcon,
   ChangeStatusIcon,
   CreateNewPlusIcon,
@@ -39,7 +20,6 @@ import {
   UserSmallIcon,
   WooIcon,
 } from "@/components/shared/svg";
-import Link from "next/link";
 import {
   AlertFillIcon,
   CreditCardIcon,
@@ -48,19 +28,28 @@ import {
   TrashFillIcon,
   UserIcon,
 } from "@/components/shared/svgs";
-import { formatFileSize, getFileType } from "@/lib/utils";
-import Image from "next/image";
-import InlineEditableField from "@/components/shared/inlineEditableField";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import BadgeSelect from "@/components/shared/badgeSelect";
-import StatusBadge from "@/components/shared/statusBadge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { customerTypesData } from "@/data/customer-types.data";
-import { salesPersonsList, createdByList } from "@/data/invoices.data";
+import { createdByList, salesPersonsList } from "@/data/invoices.data";
+import { formatFileSize, getFileType } from "@/lib/utils";
+import {
+  ChevronRight,
+  Download,
+  ExternalLink,
+  MoreVertical,
+} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
 
 const InvoiceDetailsModal = ({ invoice, onClose }) => {
   const [customerDetails, setCustomerDetails] = useState({
@@ -250,22 +239,22 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     <table className="w-full border-separate border-spacing-y-1 px-3 py-3">
                       <thead>
                         <tr className="text-xs text-neutral-700">
-                          <th className="min-w-72.5 px-6 text-left font-semibold">
+                          <th className="min-w-72.5 px-3 text-left font-semibold">
                             Items/Services
                           </th>
-                          <th className="min-w-24 px-3.5 py-1 text-right font-semibold">
+                          <th className="min-w-24 px-3 py-1 text-right font-semibold">
                             Quantity
                           </th>
-                          <th className="min-w-24 px-3.5 py-1 text-right font-semibold">
+                          <th className="min-w-24 px-3 py-1 text-right font-semibold">
                             Unit Price
                           </th>
-                          <th className="min-w-24 px-3.5 py-1 text-right font-semibold">
+                          <th className="min-w-24 px-3 py-1 text-right font-semibold">
                             Tax %
                           </th>
-                          <th className="min-w-24 px-3.5 py-1 text-right font-semibold">
+                          <th className="min-w-24 px-3 py-1 text-right font-semibold">
                             Discount
                           </th>
-                          <th className="min-w-24 px-3.5 py-1 text-right font-semibold">
+                          <th className="min-w-24 px-3 py-1 text-right font-semibold">
                             Total
                           </th>
                         </tr>
@@ -286,19 +275,19 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                                 </p>
                               </div>
                             </td>
-                            <td className="text-neutral-1100 px-6 py-5 text-right text-sm font-medium">
+                            <td className="text-neutral-1100 px-3 py-5 text-right text-sm font-medium">
                               {Number(item.quantity).toLocaleString()}
                             </td>
-                            <td className="text-neutral-1100 py-5 text-right text-sm font-medium">
+                            <td className="text-neutral-1100 px-3 py-5 text-right text-sm font-medium">
                               {Number(item.unitPrice).toLocaleString()}
                             </td>
-                            <td className="text-neutral-1100 px-3.5 py-5 text-right text-sm font-medium">
+                            <td className="text-neutral-1100 px-3 py-5 text-right text-sm font-medium">
                               {Number(item.taxRate).toLocaleString()}
                             </td>
-                            <td className="text-neutral-1100 rounded-r-sm px-6 py-5 text-right text-sm font-medium">
+                            <td className="text-neutral-1100 rounded-r-sm px-3 py-5 text-right text-sm font-medium">
                               {Number(item.discount ?? 0).toLocaleString()}
                             </td>
-                            <td className="text-neutral-1100 font-medi rounded-r-sm px-6 py-5 text-right text-sm">
+                            <td className="text-neutral-1100 font-medi rounded-r-sm px-3 py-5 text-right text-sm">
                               {Number(
                                 item.total ??
                                   Number(item.quantity) *
@@ -313,7 +302,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                 </div>
               </div>
               <div className="ml-auto pb-3">
-                <div className="flex justify-end px-9">
+                <div className="flex justify-end px-6">
                   <div className="w-full max-w-101 space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="text-neutral-1100 text-sm font-bold">
@@ -518,7 +507,7 @@ const InvoiceDetailsModal = ({ invoice, onClose }) => {
                     {/* Source */}
                     <div className="items-start gap-6">
                       <div className="flex items-center gap-2">
-                        <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                        <BrowseSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
                         <span className="text-sm text-neutral-700">Source</span>
                       </div>
                       <div className="flex items-center gap-3">

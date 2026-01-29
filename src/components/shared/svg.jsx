@@ -1271,7 +1271,7 @@ export const CalendarSmallIcon = ({ className, ...props }) => (
     />
   </svg>
 );
-export const BrowesSmallIcon = ({ className, ...props }) => (
+export const BrowseSmallIcon = ({ className, ...props }) => (
   <svg
     width="20"
     height="20"

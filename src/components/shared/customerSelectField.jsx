@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Plus } from "lucide-react";
-import { Button } from "../ui/button";
+import { Button, buttonVariants } from "../ui/button";
 import { Label } from "../ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Command, CommandList, CommandGroup, CommandItem } from "../ui/command";
@@ -117,43 +117,41 @@ const CustomerSelectField = ({
           onOpenChange={handleOpenChange}
           modal={true}
         >
-          <PopoverTrigger asChild>
-            <Button
-              variant={triggerVariant}
-              size={triggerSize}
-              id={id}
-              role="combobox"
-              aria-expanded={effectiveOpen}
-              className={cn(
-                "border-neutral-1100/31 flex h-8! w-120 items-center justify-between gap-2 bg-white px-3 py-2 font-normal hover:bg-white",
-                triggerClassName,
-              )}
-            >
-              {selectedCustomer ? (
-                <div className="flex items-center gap-2">
-                  {typeof selectedCustomer !== "string" &&
-                  selectedCustomer?.image ? (
-                    <Image
-                      width={28}
-                      height={28}
-                      src={selectedCustomer.image}
-                      className="size-6 rounded-full object-cover"
-                      alt="avatar"
-                    />
-                  ) : (
-                    <div className="text-neutral-1100 flex items-center justify-center text-xs font-semibold">
-                      {displayInitial ?? "?"}
-                    </div>
-                  )}
+          <PopoverTrigger
+            id={id}
+            role="combobox"
+            variant="primary"
+            aria-expanded={effectiveOpen}
+            className={cn(
+              buttonVariants({ variant: triggerVariant, size: triggerSize }),
+              "border-neutral-1100/31 flex h-8! w-120 items-center justify-between gap-2 bg-white px-3 py-2 font-normal hover:bg-white",
+              triggerClassName,
+            )}
+          >
+            {selectedCustomer ? (
+              <div className="flex items-center gap-2">
+                {typeof selectedCustomer !== "string" &&
+                selectedCustomer?.image ? (
+                  <Image
+                    width={28}
+                    height={28}
+                    src={selectedCustomer.image}
+                    className="size-6 rounded-full object-cover"
+                    alt="avatar"
+                  />
+                ) : (
+                  <div className="text-neutral-1100 flex items-center justify-center text-xs font-semibold">
+                    {displayInitial ?? "?"}
+                  </div>
+                )}
 
-                  <span className="text-neutral-1100 text-sm font-medium">
-                    {displayName}
-                  </span>
-                </div>
-              ) : (
-                <span className="text-sm text-neutral-500">{placeholder}</span>
-              )}
-            </Button>
+                <span className="text-neutral-1100 text-sm font-medium">
+                  {displayName}
+                </span>
+              </div>
+            ) : (
+              <span className="text-sm text-neutral-500">{placeholder}</span>
+            )}
           </PopoverTrigger>
 
           <PopoverContent
@@ -171,15 +169,18 @@ const CustomerSelectField = ({
                 )}
               >
                 <div className="flex items-center gap-1 px-1 py-2">
-                  <div className="border-neutral-1100/31 flex h-8 w-full items-center rounded-sm border px-2">
-                    <SearchIcon size={16} className="text-neutral-1100/31" />
+                  <div className="border-neutral-1100/31 relative flex h-8 w-full items-center rounded-sm border px-2">
+                    <SearchIcon
+                      size={16}
+                      className="text-neutral-1100/31 absolute top-1/2 left-2.5 -translate-y-1/2"
+                    />
 
                     <CommandPrimitive.Input
                       placeholder="Search"
                       value={effectiveInputValue}
                       onValueChange={handleInputValueChange}
                       className={cn(
-                        "placeholder:text-neutral-1100/31 flex h-8 w-full border-none bg-transparent shadow-none outline-none focus-visible:ring-0",
+                        "placeholder:text-neutral-1100/31 flex h-8 w-full border-none bg-transparent pl-6 shadow-none outline-none focus-visible:ring-0",
                         searchInputClassName,
                       )}
                     />

@@ -2,7 +2,7 @@
 
 import {
   ArrowSwapIcon,
-  BrowesSmallIcon,
+  BrowseSmallIcon,
   CalendarSmallIcon,
   CustomerTypeIcon,
   DefineConditionPlusIcon,
@@ -551,7 +551,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                         {/* Source */}
                         <div className="grid items-start gap-6">
                           <div className="flex items-center gap-2">
-                            <BrowesSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
+                            <BrowseSmallIcon className="h-3.5 w-3.5 text-neutral-500" />
                             <span className="text-sm text-neutral-700">
                               Source
                             </span>
@@ -649,7 +649,7 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                     {/* Table */}
                     <div className="h-full">
                       <Table variant="primary">
-                        <TableHeader variant="primary" className="border-none">
+                        <TableHeader className="border-none">
                           <TableRow className="border-none bg-neutral-100">
                             {[
                               { label: "Date", sortable: false },
@@ -661,7 +661,6 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                               !col.sortable ? (
                                 <TableHead
                                   key={col.label}
-                                  variant="primary"
                                   className={cn(
                                     "border-none bg-neutral-100 py-0",
                                     index === 0 && "rounded-bl-lg",
@@ -687,7 +686,6 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                               ) : (
                                 <TableHead
                                   key={col.label}
-                                  variant="primary"
                                   className={cn(
                                     "border-none bg-neutral-100 py-0",
                                     index === 0 && "rounded-bl-lg",
@@ -752,21 +750,30 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                               variant="primary"
                             >
                               {/* Date */}
-                              <TableCell variant="primary" className="py-3">
+                              <TableCell
+                                variant="primary"
+                                className="py-3 pl-4"
+                              >
                                 <span className="text-neutral-1100 text-sm">
                                   {transaction.date}
                                 </span>
                               </TableCell>
 
                               {/* Type */}
-                              <TableCell variant="primary" className="py-3">
+                              <TableCell
+                                variant="primary"
+                                className="py-3 pl-4"
+                              >
                                 <span className="text-neutral-1100 text-sm">
                                   {transaction.type}
                                 </span>
                               </TableCell>
 
                               {/* Ref ID */}
-                              <TableCell variant="primary" className="py-3">
+                              <TableCell
+                                variant="primary"
+                                className="py-3 pl-4"
+                              >
                                 <span className="w-[12ch] truncate text-sm font-semibold text-purple-700 uppercase">
                                   {transaction.refId}
                                 </span>
@@ -781,7 +788,10 @@ const CustomerDetailsModal = ({ customer, onClose }) => {
                               </TableCell>
 
                               {/* Status */}
-                              <TableCell variant="primary" className="py-3">
+                              <TableCell
+                                variant="primary"
+                                className="py-3 pl-4"
+                              >
                                 <Badge className="rounded-sm border-0 bg-green-100 text-sm text-green-800 shadow-none">
                                   <span className="mr-1 h-1.5 w-1.5 rounded-full bg-green-600" />
                                   {transaction.status}

@@ -18,6 +18,8 @@ import {
 import { returnsData } from "@/data/returns.data";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import AddTagModal from "@/components/shared/add-tag-modal";
+import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
 import {
   ArrowSwapIcon,
   DropdownEditIcon,
@@ -26,16 +28,15 @@ import {
   MailIcon,
   PrintIcon,
 } from "@/components/shared/svg";
-import TablePagination from "@/components/shared/tablePagination";
 import TableActionBar from "@/components/shared/tableActionBar";
-import CheckboxWithLabel from "@/components/shared/checkboxWithLabel";
-import AddTagModal from "@/components/shared/add-tag-modal";
+import TablePagination from "@/components/shared/tablePagination";
 
-import ReturnsFilter from "./returns-filter";
+import ChangeStatusModal from "@/components/shared/changeStatusModal";
 import ModalBase from "@/components/shared/modalBase";
 import ReturnsDetailsModal from "./returns-details-modal";
-import ChangeStatusModal from "@/components/shared/changeStatusModal";
+import ReturnsFilter from "./returns-filter";
 import ReturnsReceivePaymentModal from "./returns-receive-payment-modal";
+import { cn } from "@/lib/utils";
 
 const ReturnsTableSection = () => {
   const [selected, setSelected] = useState([]);
@@ -362,10 +363,16 @@ const ReturnsTableSection = () => {
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <div
-                          className={`group/data flex items-center justify-between gap-1 rounded pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100 ${col.right ? "justify-end" : ""}`}
+                          className={cn(
+                            "group/data flex items-center justify-between gap-1 rounded pr-0 pl-2 hover:bg-purple-100 data-[state=open]:bg-purple-100",
+                            col.right && "justify-end",
+                          )}
                         >
                           <span
-                            className={`text-xs font-semibold text-neutral-700 ${col.right ? "text-right" : "flex-1"}`}
+                            className={cn(
+                              "text-xs font-semibold text-neutral-700",
+                              col.right ? "text-right" : "flex-1",
+                            )}
                           >
                             {col.label}
                           </span>
@@ -421,7 +428,10 @@ const ReturnsTableSection = () => {
                   >
                     <TableCell
                       variant="primary"
-                      className={`w-12 overflow-visible ${isSelected ? "bg-purple-100" : ""} rounded-l-md`}
+                      className={cn(
+                        "w-12 overflow-visible rounded-l-md",
+                        isSelected && "bg-purple-100",
+                      )}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <CheckboxWithLabel
@@ -431,7 +441,7 @@ const ReturnsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-sm leading-none font-semibold text-purple-700 uppercase">
                         {returns.id}
@@ -439,7 +449,7 @@ const ReturnsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <div className="flex flex-col gap-1">
                         <span className="text-sm leading-none font-semibold text-purple-700">
@@ -452,7 +462,7 @@ const ReturnsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-neutral-1100 text-sm leading-none">
                         {returns.date}
@@ -460,7 +470,7 @@ const ReturnsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <span className="text-sm leading-none font-semibold text-purple-700">
                         {returns.invoice}
@@ -468,25 +478,34 @@ const ReturnsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`text-neutral-1100 text-right text-sm leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                      className={cn(
+                        "text-neutral-1100 pr-10 text-right text-sm leading-none",
+                        isSelected && "bg-purple-100",
+                      )}
                     >
                       {returns.quantity}
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                      className={cn(
+                        "text-neutral-1100 pr-10 text-right text-base leading-none",
+                        isSelected && "bg-purple-100",
+                      )}
                     >
                       ${Number(returns.value).toLocaleString()}
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`text-neutral-1100 text-right text-base leading-none ${isSelected ? "bg-purple-100" : ""}`}
+                      className={cn(
+                        "text-neutral-1100 pr-10 text-right text-base leading-none",
+                        isSelected && "bg-purple-100",
+                      )}
                     >
                       {returns.creditEligible}
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={isSelected ? "bg-purple-100" : ""}
+                      className={cn("pl-4", isSelected && "bg-purple-100")}
                     >
                       <div className="flex items-center gap-2">
                         {(Array.isArray(returns.statuses)
@@ -499,7 +518,10 @@ const ReturnsTableSection = () => {
                     </TableCell>
                     <TableCell
                       variant="primary"
-                      className={`${isSelected ? "bg-purple-100" : ""} rounded-r-md`}
+                      className={cn(
+                        "rounded-r-md",
+                        isSelected && "bg-purple-100",
+                      )}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <DropdownMenu>
