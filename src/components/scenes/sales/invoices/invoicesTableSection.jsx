@@ -29,6 +29,7 @@ import {
 import { customersData } from "@/data/customers.data";
 import { invoicesData } from "@/data/invoices.data";
 import { paymentsData } from "@/data/payments.data";
+import { format } from "date-fns";
 import { EllipsisVertical } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -337,6 +338,107 @@ const InvoicesTableSection = () => {
     }
   };
 
+  const activeFilters = useMemo(() => {
+    const active = [];
+
+    const selectedStatuses = Object.keys(filters.status).filter(
+      (k) => filters.status[k],
+    );
+    if (selectedStatuses.length > 0) {
+      active.push({
+        id: "status",
+        label: "Status",
+        isCount: true,
+        count: selectedStatuses.length,
+      });
+    }
+
+    if (filters.invoiceDate?.from) {
+      active.push({
+        id: "invoiceDate",
+        label: "Invoice Date",
+        value: (
+          <>
+            <span className="font-normal text-neutral-500">from</span>
+            {format(filters.invoiceDate.from, "dd MMM, yyyy")}
+            <span className="font-normal text-neutral-500">to</span>
+            {filters.invoiceDate.to
+              ? format(filters.invoiceDate.to, "dd MMM, yyyy")
+              : "..."}
+          </>
+        ),
+        isCount: false,
+      });
+    }
+
+    if (filters.dueDate?.from) {
+      active.push({
+        id: "dueDate",
+        label: "Due Date",
+        value: (
+          <>
+            <span className="font-normal text-neutral-500">from</span>
+            {format(filters.dueDate.from, "dd MMM, yyyy")}
+            <span className="font-normal text-neutral-500">to</span>
+            {filters.dueDate.to
+              ? format(filters.dueDate.to, "dd MMM, yyyy")
+              : "..."}
+          </>
+        ),
+        isCount: false,
+      });
+    }
+
+    if (filters.salesPerson) {
+      active.push({
+        id: "salesPerson",
+        label: "Sales Person",
+        value: filters.salesPerson,
+        isCount: false,
+      });
+    }
+
+    const selectedSources = Object.keys(filters.source).filter(
+      (k) => filters.source[k],
+    );
+    if (selectedSources.length > 0) {
+      active.push({
+        id: "source",
+        label: "Source",
+        isCount: true,
+        count: selectedSources.length,
+      });
+    }
+
+    return active;
+  }, [filters]);
+
+  const handleRemoveActiveFilter = (filter) => {
+    setFilters((prev) => {
+      const newFilters = { ...prev };
+      if (filter.id === "status")
+        newFilters.status = {
+          draft: false,
+          due: false,
+          overdue: false,
+          paid: false,
+          partiallyPaid: false,
+        };
+      if (filter.id === "invoiceDate")
+        newFilters.invoiceDate = { from: null, to: null };
+      if (filter.id === "dueDate")
+        newFilters.dueDate = { from: null, to: null };
+      if (filter.id === "salesPerson") newFilters.salesPerson = "";
+      if (filter.id === "source")
+        newFilters.source = {
+          system: false,
+          facebook: false,
+          woocommerce: false,
+        };
+      return newFilters;
+    });
+  };
+
   return (
     <>
       <div className="flex grow flex-col px-6 pb-16">
@@ -346,6 +448,8 @@ const InvoicesTableSection = () => {
             setSearchQuery(value);
             setCurrentPage(1);
           }}
+          activeFilters={activeFilters}
+          onRemoveActiveFilter={handleRemoveActiveFilter}
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={

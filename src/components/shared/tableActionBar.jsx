@@ -35,6 +35,8 @@ const TableActionBar = ({
   isFilterOpen,
   onFilterOpenChange,
   filterContent,
+  activeFilters = [],
+  onRemoveActiveFilter,
   // Add new props
   addNewHref,
   addNewLabel = "Add New",
@@ -59,6 +61,47 @@ const TableActionBar = ({
   });
   const sentinelRef = useRef(null);
   const filterContentRef = useRef(null);
+  const scrollContainerRef = useRef(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+  const [isScrollable, setIsScrollable] = useState(false);
+
+  useEffect(() => {
+    const checkScrollable = () => {
+      if (scrollContainerRef.current) {
+        const { scrollWidth, clientWidth } = scrollContainerRef.current;
+        setIsScrollable(scrollWidth > clientWidth);
+      }
+    };
+
+    checkScrollable();
+    window.addEventListener("resize", checkScrollable);
+
+    return () => window.removeEventListener("resize", checkScrollable);
+  }, [activeFilters]);
+
+  const handleMouseDown = (e) => {
+    setIsDragging(true);
+    setStartX(e.pageX - scrollContainerRef.current.offsetLeft);
+    setScrollLeft(scrollContainerRef.current.scrollLeft);
+  };
+
+  const handleMouseLeave = () => {
+    setIsDragging(false);
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX - scrollContainerRef.current.offsetLeft;
+    const walk = x - startX;
+    scrollContainerRef.current.scrollLeft = scrollLeft - walk;
+  };
 
   const handlePointerDownOutside = (event) => {
     if (event.defaultPrevented) return;
@@ -161,15 +204,18 @@ const TableActionBar = ({
         <div ref={sentinelRef} className="h-px w-full bg-transparent" />
 
         {fillerDiv}
-
+        <div className="grid"></div>
         <div
           className={cn(
             "z-10 flex w-full items-center justify-between gap-2 bg-neutral-100 py-2",
             stickyClass,
           )}
         >
-          <div className="flex items-center gap-3">
-            <form className="relative" onSubmit={(e) => e.preventDefault()}>
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <form
+              className="relative shrink-0"
+              onSubmit={(e) => e.preventDefault()}
+            >
               <Input
                 variant="primary"
                 placeholder={searchPlaceholder}
@@ -181,17 +227,67 @@ const TableActionBar = ({
                 <Search size={16} />
               </Button>
             </form>
-            <span className="bg-neutral-1100/6 h-6 w-px" />
+            <span className="bg-neutral-1100/6 h-6 w-px shrink-0" />
+
+            {/* Active filters */}
+            {activeFilters.length > 0 && (
+              <>
+                <div
+                  ref={scrollContainerRef}
+                  className={cn(
+                    "scrollbar-hide flex max-w-full gap-1 overflow-x-auto *:shrink-0",
+                    isScrollable &&
+                      (isDragging ? "cursor-grabbing" : "cursor-grab"),
+                  )}
+                  onMouseDown={isScrollable ? handleMouseDown : undefined}
+                  onMouseLeave={isScrollable ? handleMouseLeave : undefined}
+                  onMouseUp={isScrollable ? handleMouseUp : undefined}
+                  onMouseMove={isScrollable ? handleMouseMove : undefined}
+                >
+                  {activeFilters.map((filter) => (
+                    <div
+                      key={filter.id}
+                      className="border-neutral-1100/6 text-neutral-1100 flex items-center gap-2 rounded-sm border py-0.75 pr-0.75 pl-3 text-sm leading-none font-semibold select-none"
+                    >
+                      <div className="flex items-center gap-1">
+                        <span className="font-normal">{filter.label}</span>
+                        {filter.isCount ? (
+                          <>
+                            <span className="bg-neutral-1100/3 font-archivo rounded-sm px-1 py-0.5">
+                              {filter.count}
+                            </span>
+                            <span className="text-neutral-500">Selected</span>
+                          </>
+                        ) : (
+                          filter.value
+                        )}
+                      </div>
+                      <Button
+                        size="small"
+                        className="h-6 w-6 rounded-xs bg-transparent text-red-700 hover:bg-red-100"
+                        onClick={() =>
+                          onRemoveActiveFilter && onRemoveActiveFilter(filter)
+                        }
+                      >
+                        <X size={16} />
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+                <span className="bg-neutral-1100/6 h-6 w-px shrink-0" />
+              </>
+            )}
 
             <DropdownMenu open={isFilterOpen} onOpenChange={onFilterOpenChange}>
               <DropdownMenuTrigger asChild>
                 <Button
-                  variant="secondaryCustom"
+                  variant="primaryOutline"
                   icon={<Funnel size={16} />}
                   iconPosition="left"
+                  className="shrink-0"
                 >
                   {" "}
-                  Filter
+                  {activeFilters.length > 0 ? "Edit Filter" : "Filter"}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent

@@ -15,6 +15,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { quotationsData } from "@/data/quotations.data";
+import { format } from "date-fns";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import AddTagModal from "@/components/shared/add-tag-modal";
@@ -262,6 +263,82 @@ const QuotationsTableSection = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selected.length]);
 
+  const activeFilters = useMemo(() => {
+    const active = [];
+
+    const selectedStatuses = Object.keys(filters.status).filter(
+      (k) => filters.status[k],
+    );
+    if (selectedStatuses.length > 0) {
+      active.push({
+        id: "status",
+        label: "Status",
+        isCount: true,
+        count: selectedStatuses.length,
+      });
+    }
+
+    if (filters.quotationDate?.from) {
+      active.push({
+        id: "quotationDate",
+        label: "Quotation Date",
+        value: (
+          <>
+            <span className="font-normal text-neutral-500">from</span>
+            {format(filters.quotationDate.from, "dd MMM, yyyy")}
+            <span className="font-normal text-neutral-500">to</span>
+            {filters.quotationDate.to
+              ? format(filters.quotationDate.to, "dd MMM, yyyy")
+              : "..."}
+          </>
+        ),
+        isCount: false,
+      });
+    }
+
+    if (filters.validityDate?.from) {
+      active.push({
+        id: "validityDate",
+        label: "Validity Date",
+        value: (
+          <>
+            <span className="font-normal text-neutral-500">from</span>
+            {format(filters.validityDate.from, "dd MMM, yyyy")}
+            <span className="font-normal text-neutral-500">to</span>
+            {filters.validityDate.to
+              ? format(filters.validityDate.to, "dd MMM, yyyy")
+              : "..."}
+          </>
+        ),
+        isCount: false,
+      });
+    }
+
+    if (filters.salesPerson) {
+      active.push({
+        id: "salesPerson",
+        label: "Sales Person",
+        value: filters.salesPerson,
+        isCount: false,
+      });
+    }
+
+    return active;
+  }, [filters]);
+
+  const handleRemoveActiveFilter = (filter) => {
+    setFilters((prev) => {
+      const newFilters = { ...prev };
+      if (filter.id === "status") newFilters.status = {};
+      if (filter.id === "quotationDate")
+        newFilters.quotationDate = { from: null, to: null };
+      if (filter.id === "validityDate")
+        newFilters.validityDate = { from: null, to: null };
+      if (filter.id === "salesPerson") newFilters.salesPerson = "";
+      return newFilters;
+    });
+  };
+
   return (
     <>
       <div className="flex grow flex-col px-6 pb-16">
@@ -271,6 +348,8 @@ const QuotationsTableSection = () => {
             setSearchQuery(value);
             setCurrentPage(1);
           }}
+          activeFilters={activeFilters}
+          onRemoveActiveFilter={handleRemoveActiveFilter}
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={

@@ -42,6 +42,17 @@ const ReturnsFilter = ({
     }));
   };
 
+  const handleReset = () => {
+    const resetFilters = {
+      status: {},
+      requestedDate: { from: null, to: null },
+      receivedDate: { from: null, to: null },
+      salesPerson: "",
+    };
+    setFilters(resetFilters);
+    onFiltersChange?.(resetFilters);
+  };
+
   const handleCancel = () => {
     setFilters(
       initialFilters || {
@@ -128,6 +139,21 @@ const ReturnsFilter = ({
                 >
                   {formatDateRange(filters.requestedDate)}
                 </span>
+                {filters.requestedDate?.from && (
+                  <span
+                    className="absolute top-1/2 right-8 flex size-6! h-fit w-fit -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm text-red-500 hover:bg-red-100 hover:text-red-700"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setFilters((prev) => ({
+                        ...prev,
+                        requestedDate: { from: null, to: null },
+                      }));
+                    }}
+                  >
+                    <X className="size-5" />
+                  </span>
+                )}
                 <div className="absolute top-0.75 right-0.75 bottom-0.75 flex h-6.5 w-6.5 items-center justify-center rounded-xs bg-neutral-100">
                   <CalendarIcon className="text-neutral-1100 h-4 w-4" />
                 </div>
@@ -239,21 +265,37 @@ const ReturnsFilter = ({
       {/* Footer */}
       <div className="sticky bottom-0 left-0 z-10 space-y-4 bg-white px-3 py-4">
         <hr className="border-neutral-1100/6" />
-        <div className="flex items-center justify-end gap-2">
-          <Button
-            variant="secondaryCustom"
-            onClick={handleCancel}
-            className="px-6"
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="primary"
-            onClick={handleApplyFilter}
-            className="px-3"
-          >
-            Apply Filter
-          </Button>
+        <div className="flex justify-between gap-1">
+          {Object.values(filters.status).some(Boolean) ||
+          filters.requestedDate?.from ||
+          filters.receivedDate?.from ||
+          filters.salesPerson ? (
+            <Button
+              variant="secondaryLink"
+              className="font-semibold"
+              onClick={handleReset}
+            >
+              Reset Filter
+            </Button>
+          ) : (
+            <div />
+          )}
+          <div className="flex items-center justify-end gap-2">
+            <Button
+              variant="secondaryCustom"
+              onClick={handleCancel}
+              className="px-6"
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              onClick={handleApplyFilter}
+              className="px-3"
+            >
+              Apply Filter
+            </Button>
+          </div>
         </div>
       </div>
     </div>

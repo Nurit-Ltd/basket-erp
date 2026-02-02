@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/table";
 import { customersData } from "@/data/customers.data";
 import { cn } from "@/lib/utils";
+import { format } from "date-fns";
 import { EllipsisVertical, Plus } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import CustomerDetailsModal from "./customer-details-modal";
@@ -67,6 +68,79 @@ const CustomersTableSection = () => {
         ? prev.filter((customerId) => customerId !== id)
         : [...prev, id],
     );
+  };
+
+  const activeFilters = useMemo(() => {
+    const active = [];
+
+    if (filters.types.length > 0) {
+      active.push({
+        id: "types",
+        label: "Customer Type",
+        isCount: true,
+        count: filters.types.length,
+      });
+    }
+
+    if (filters.statuses.length > 0) {
+      active.push({
+        id: "statuses",
+        label: "Status",
+        isCount: true,
+        count: filters.statuses.length,
+      });
+    }
+
+    if (filters.dateRange?.from) {
+      active.push({
+        id: "dateRange",
+        label: "Created Date",
+        value: (
+          <>
+            <span className="font-normal text-neutral-500">from</span>
+            {format(filters.dateRange.from, "dd MMM, yyyy")}
+            <span className="font-normal text-neutral-500">to</span>
+            {filters.dateRange.to
+              ? format(filters.dateRange.to, "dd MMM, yyyy")
+              : "..."}
+          </>
+        ),
+        isCount: false,
+      });
+    }
+
+    if (filters.createdBy) {
+      active.push({
+        id: "createdBy",
+        label: "Created By",
+        value: filters.createdBy,
+        isCount: false,
+      });
+    }
+
+    if (filters.tags.length > 0) {
+      active.push({
+        id: "tags",
+        label: "Tags",
+        isCount: true,
+        count: filters.tags.length,
+      });
+    }
+
+    return active;
+  }, [filters]);
+
+  const handleRemoveActiveFilter = (filter) => {
+    setFilters((prev) => {
+      const newFilters = { ...prev };
+      if (filter.id === "types") newFilters.types = [];
+      if (filter.id === "statuses") newFilters.statuses = [];
+      if (filter.id === "dateRange")
+        newFilters.dateRange = { from: undefined, to: undefined };
+      if (filter.id === "createdBy") newFilters.createdBy = "";
+      if (filter.id === "tags") newFilters.tags = [];
+      return newFilters;
+    });
   };
 
   const filtered = useMemo(() => {
@@ -271,6 +345,8 @@ const CustomersTableSection = () => {
             setSearchQuery(value);
             setCurrentPage(1);
           }}
+          activeFilters={activeFilters}
+          onRemoveActiveFilter={handleRemoveActiveFilter}
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={
