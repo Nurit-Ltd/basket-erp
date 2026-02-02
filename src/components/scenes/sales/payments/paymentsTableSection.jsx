@@ -31,6 +31,7 @@ import {
 import { invoicesData } from "@/data/invoices.data";
 import { paymentsData } from "@/data/payments.data";
 import { cn } from "@/lib/utils";
+import { format } from "date-fns";
 import { useEffect, useMemo, useRef, useState } from "react";
 import PaymentsDetailsModal from "./payments-details-modal";
 import PaymentsFilter from "./payments-filter";
@@ -284,6 +285,67 @@ const PaymentsTableSection = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selected.length]);
 
+  const activeFilters = useMemo(() => {
+    const active = [];
+
+    if (filters.paymentDate?.from) {
+      active.push({
+        id: "paymentDate",
+        label: "Payment Date",
+        value: (
+          <>
+            <span className="font-normal text-neutral-500">from</span>
+            {format(filters.paymentDate.from, "dd MMM, yyyy")}
+            <span className="font-normal text-neutral-500">to</span>
+            {filters.paymentDate.to
+              ? format(filters.paymentDate.to, "dd MMM, yyyy")
+              : "..."}
+          </>
+        ),
+        isCount: false,
+      });
+    }
+
+    if (filters.depositTo) {
+      active.push({
+        id: "depositTo",
+        label: "Deposit To",
+        value: filters.depositTo,
+        isCount: false,
+      });
+    }
+
+    const selectedSources = Object.keys(filters.source).filter(
+      (k) => filters.source[k],
+    );
+    if (selectedSources.length > 0) {
+      active.push({
+        id: "source",
+        label: "Source",
+        isCount: true,
+        count: selectedSources.length,
+      });
+    }
+
+    return active;
+  }, [filters]);
+
+  const handleRemoveActiveFilter = (filter) => {
+    setFilters((prev) => {
+      const newFilters = { ...prev };
+      if (filter.id === "paymentDate")
+        newFilters.paymentDate = { from: null, to: null };
+      if (filter.id === "depositTo") newFilters.depositTo = "";
+      if (filter.id === "source")
+        newFilters.source = {
+          system: false,
+          facebook: false,
+          woocommerce: false,
+        };
+      return newFilters;
+    });
+  };
+
   return (
     <>
       <div className="flex grow flex-col px-6 pb-16">
@@ -293,6 +355,8 @@ const PaymentsTableSection = () => {
             setSearchQuery(value);
             setCurrentPage(1);
           }}
+          activeFilters={activeFilters}
+          onRemoveActiveFilter={handleRemoveActiveFilter}
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={

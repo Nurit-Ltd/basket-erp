@@ -16,6 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { returnsData } from "@/data/returns.data";
+import { format } from "date-fns";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import AddTagModal from "@/components/shared/add-tag-modal";
@@ -66,6 +67,82 @@ const ReturnsTableSection = () => {
 
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
+
+  const activeFilters = useMemo(() => {
+    const active = [];
+
+    const selectedStatuses = Object.keys(filters.status).filter(
+      (k) => filters.status[k],
+    );
+    if (selectedStatuses.length > 0) {
+      active.push({
+        id: "status",
+        label: "Status",
+        isCount: true,
+        count: selectedStatuses.length,
+      });
+    }
+
+    if (filters.requestedDate?.from) {
+      active.push({
+        id: "requestedDate",
+        label: "Requested Date",
+        value: (
+          <>
+            <span className="font-normal text-neutral-500">from</span>
+            {format(filters.requestedDate.from, "dd MMM, yyyy")}
+            <span className="font-normal text-neutral-500">to</span>
+            {filters.requestedDate.to
+              ? format(filters.requestedDate.to, "dd MMM, yyyy")
+              : "..."}
+          </>
+        ),
+        isCount: false,
+      });
+    }
+
+    if (filters.receivedDate?.from) {
+      active.push({
+        id: "receivedDate",
+        label: "Received Date",
+        value: (
+          <>
+            <span className="font-normal text-neutral-500">from</span>
+            {format(filters.receivedDate.from, "dd MMM, yyyy")}
+            <span className="font-normal text-neutral-500">to</span>
+            {filters.receivedDate.to
+              ? format(filters.receivedDate.to, "dd MMM, yyyy")
+              : "..."}
+          </>
+        ),
+        isCount: false,
+      });
+    }
+
+    if (filters.salesPerson) {
+      active.push({
+        id: "salesPerson",
+        label: "Sales Person",
+        value: filters.salesPerson,
+        isCount: false,
+      });
+    }
+
+    return active;
+  }, [filters]);
+
+  const handleRemoveActiveFilter = (filter) => {
+    setFilters((prev) => {
+      const newFilters = { ...prev };
+      if (filter.id === "status") newFilters.status = {};
+      if (filter.id === "requestedDate")
+        newFilters.requestedDate = { from: null, to: null };
+      if (filter.id === "receivedDate")
+        newFilters.receivedDate = { from: null, to: null };
+      if (filter.id === "salesPerson") newFilters.salesPerson = "";
+      return newFilters;
+    });
+  };
 
   // Apply filters
   const filteredReturns = useMemo(() => {
@@ -314,6 +391,8 @@ const ReturnsTableSection = () => {
             setSearchQuery(value);
             setCurrentPage(1);
           }}
+          activeFilters={activeFilters}
+          onRemoveActiveFilter={handleRemoveActiveFilter}
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={

@@ -16,6 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { creditNotesData } from "@/data/creditNotes.data";
+import { format } from "date-fns";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import AddTagModal from "@/components/shared/add-tag-modal";
@@ -273,6 +274,69 @@ const CreditNotesTableSection = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selected.length]);
 
+  const activeFilters = useMemo(() => {
+    const active = [];
+
+    const selectedStatuses = Object.keys(filters.status).filter(
+      (k) => filters.status[k],
+    );
+    if (selectedStatuses.length > 0) {
+      active.push({
+        id: "status",
+        label: "Status",
+        isCount: true,
+        count: selectedStatuses.length,
+      });
+    }
+
+    if (filters.date?.from) {
+      active.push({
+        id: "date",
+        label: "Date",
+        value: (
+          <>
+            <span className="font-normal text-neutral-500">from</span>
+            {format(filters.date.from, "dd MMM, yyyy")}
+            <span className="font-normal text-neutral-500">to</span>
+            {filters.date.to ? format(filters.date.to, "dd MMM, yyyy") : "..."}
+          </>
+        ),
+        isCount: false,
+      });
+    }
+
+    if (filters.salesPerson) {
+      active.push({
+        id: "salesPerson",
+        label: "Sales Person",
+        value: filters.salesPerson,
+        isCount: false,
+      });
+    }
+
+    if (filters.createdBy) {
+      active.push({
+        id: "createdBy",
+        label: "Created By",
+        value: filters.createdBy,
+        isCount: false,
+      });
+    }
+
+    return active;
+  }, [filters]);
+
+  const handleRemoveActiveFilter = (filter) => {
+    setFilters((prev) => {
+      const newFilters = { ...prev };
+      if (filter.id === "status") newFilters.status = {};
+      if (filter.id === "date") newFilters.date = { from: null, to: null };
+      if (filter.id === "salesPerson") newFilters.salesPerson = "";
+      if (filter.id === "createdBy") newFilters.createdBy = "";
+      return newFilters;
+    });
+  };
+
   return (
     <>
       <div className="flex grow flex-col px-6 pb-16">
@@ -282,6 +346,8 @@ const CreditNotesTableSection = () => {
             setSearchQuery(value);
             setCurrentPage(1);
           }}
+          activeFilters={activeFilters}
+          onRemoveActiveFilter={handleRemoveActiveFilter}
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={

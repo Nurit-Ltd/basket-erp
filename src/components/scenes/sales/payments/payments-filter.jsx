@@ -48,6 +48,16 @@ const PaymentsFilter = ({
     }));
   };
 
+  const handleReset = () => {
+    const resetFilters = {
+      paymentDate: { from: null, to: null },
+      depositTo: "",
+      source: { system: false, facebook: false, woocommerce: false },
+    };
+    setFilters(resetFilters);
+    onFiltersChange?.(resetFilters);
+  };
+
   const handleCancel = () => {
     setFilters(
       initialFilters || {
@@ -262,21 +272,36 @@ const PaymentsFilter = ({
       {/* Footer */}
       <div className="sticky bottom-0 left-0 z-10 space-y-4 bg-white px-3 py-4">
         <hr className="border-neutral-1100/6" />
-        <div className="flex items-center justify-end gap-2">
-          <Button
-            variant="secondaryCustom"
-            onClick={handleCancel}
-            className="px-6"
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="primary"
-            onClick={handleApplyFilter}
-            className="px-3"
-          >
-            Apply Filter
-          </Button>
+        <div className="flex justify-between gap-1">
+          {filters.paymentDate?.from ||
+          filters.depositTo ||
+          Object.values(filters.source).some(Boolean) ? (
+            <Button
+              variant="secondaryLink"
+              className="font-semibold"
+              onClick={handleReset}
+            >
+              Reset Filter
+            </Button>
+          ) : (
+            <div />
+          )}
+          <div className="flex items-center justify-end gap-2">
+            <Button
+              variant="secondaryCustom"
+              onClick={handleCancel}
+              className="px-6"
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              onClick={handleApplyFilter}
+              className="px-3"
+            >
+              Apply Filter
+            </Button>
+          </div>
         </div>
       </div>
     </div>

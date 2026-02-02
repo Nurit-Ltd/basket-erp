@@ -16,6 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { ordersData } from "@/data/orders-table-data";
+import { format } from "date-fns";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import AddTagModal from "@/components/shared/add-tag-modal";
@@ -65,6 +66,105 @@ const OrdersTableSection = () => {
 
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
+
+  const activeFilters = useMemo(() => {
+    const active = [];
+
+    const selectedStatuses = Object.keys(filters.status).filter(
+      (k) => filters.status[k],
+    );
+    if (selectedStatuses.length > 0) {
+      active.push({
+        id: "status",
+        label: "Status",
+        isCount: true,
+        count: selectedStatuses.length,
+      });
+    }
+
+    const selectedChannels = Object.keys(filters.channel).filter(
+      (k) => filters.channel[k],
+    );
+    if (selectedChannels.length > 0) {
+      active.push({
+        id: "channel",
+        label: "Channel",
+        isCount: true,
+        count: selectedChannels.length,
+      });
+    }
+
+    if (filters.orderDate?.from) {
+      active.push({
+        id: "orderDate",
+        label: "Order Date",
+        value: (
+          <>
+            <span className="font-normal text-neutral-500">from</span>
+            {format(filters.orderDate.from, "dd MMM, yyyy")}
+            <span className="font-normal text-neutral-500">to</span>
+            {filters.orderDate.to
+              ? format(filters.orderDate.to, "dd MMM, yyyy")
+              : "..."}
+          </>
+        ),
+        isCount: false,
+      });
+    }
+
+    if (filters.courier) {
+      active.push({
+        id: "courier",
+        label: "Courier",
+        value: filters.courier,
+        isCount: false,
+      });
+    }
+
+    if (filters.cod) {
+      active.push({
+        id: "cod",
+        label: "COD",
+        value: "Yes",
+        isCount: false,
+      });
+    }
+
+    if (filters.salesPerson) {
+      active.push({
+        id: "salesPerson",
+        label: "Sales Person",
+        value: filters.salesPerson,
+        isCount: false,
+      });
+    }
+
+    if (filters.itemsIncluding) {
+      active.push({
+        id: "itemsIncluding",
+        label: "Items Including",
+        value: filters.itemsIncluding,
+        isCount: false,
+      });
+    }
+
+    return active;
+  }, [filters]);
+
+  const handleRemoveActiveFilter = (filter) => {
+    setFilters((prev) => {
+      const newFilters = { ...prev };
+      if (filter.id === "status") newFilters.status = {};
+      if (filter.id === "channel") newFilters.channel = {};
+      if (filter.id === "orderDate")
+        newFilters.orderDate = { from: null, to: null };
+      if (filter.id === "courier") newFilters.courier = "";
+      if (filter.id === "cod") newFilters.cod = false;
+      if (filter.id === "salesPerson") newFilters.salesPerson = "";
+      if (filter.id === "itemsIncluding") newFilters.itemsIncluding = "";
+      return newFilters;
+    });
+  };
 
   // Apply filters
   const filteredOrders = useMemo(() => {
@@ -346,6 +446,8 @@ const OrdersTableSection = () => {
             setSearchQuery(value);
             setCurrentPage(1);
           }}
+          activeFilters={activeFilters}
+          onRemoveActiveFilter={handleRemoveActiveFilter}
           isFilterOpen={isFilterOpen}
           onFilterOpenChange={setIsFilterOpen}
           filterContent={
